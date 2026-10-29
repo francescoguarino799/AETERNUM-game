@@ -1,0 +1,41 @@
+{
+  "_doc": "Mercanti, compagnie, credito e contratti (docs/merchants.md, fase commerciale 4). TUTTI I VALORI SONO PARAMETRI DI PROGETTO, non dati storici: nessuna fonte verificata e' stata usata per capitali mercantili, tassi d'interesse o margini del XV secolo. Importi in ducati di conto (d.c.).",
+  "houses": {
+    "_doc": "Una casa mercantile per mercato con uno Stato: l'aggregato dei mercanti di quel mercato, della nazionalita' dello Stato che ne tiene piu' sviluppo. Capitale iniziale: dotazione dello stato iniziale del mondo, come i tesori.",
+    "capital_per_development": 0.05,
+    "capital_min": 0.5
+  },
+  "guilds": {
+    "_doc": "Uno Stato con almeno min_houses case ha una gilda: ogni casa vi versa share_of_capital del suo capitale; ogni gennaio la gilda restituisce ai membri payout_of_yearly_profit dell'utile dell'anno, in proporzione alle quote versate.",
+    "min_houses": 2,
+    "share_of_capital": 0.2,
+    "payout_of_yearly_profit": 0.5
+  },
+  "companies": {
+    "_doc": "Fondate da uno Stato con denaro del suo tesoro (un trasferimento: il capitale e' della compagnia). Operano da e verso ogni mercato dove lo Stato ha una provincia; ogni gennaio pagano allo Stato dividend_of_yearly_profit dell'utile. L'IA di uno Stato ne fonda una quando il tesoro vale ai_treasury_months mesi di entrate, con ai_share_of_treasury del tesoro.",
+    "capital_min": 5.0,
+    "per_state": 1,
+    "dividend_of_yearly_profit": 0.3,
+    "ai_treasury_months": 36,
+    "ai_share_of_treasury": 0.1
+  },
+  "trade": {
+    "max_operations": 12
+  },
+  "loans": {
+    "_doc": "Prestiti nella valuta di chi presta; interesse annuo sul residuo, capitale in rate uguali; tre mesi di fila non pagati per intero: insolvenza (chi presta perde il residuo, chi deve non riceve prestiti per credit_ban_months).",
+    "rate_yearly": 0.08,
+    "months": 24,
+    "default_after_missed": 3,
+    "credit_ban_months": 24,
+    "max_debt_of_capital": 1.0,
+    "lend_share_of_cash": 0.3,
+    "idle_below_use": 0.5
+  },
+  "contracts": {
+    "_doc": "Contratti di fornitura: il prezzo e' il costo d'arrivo alla firma piu' margin, fisso nella valuta dell'acquirente; tre mesi di fila con consegne sotto il dovuto: inadempimento.",
+    "margin": 0.1,
+    "months_max": 24,
+    "default_after_short": 3
+  }
+}

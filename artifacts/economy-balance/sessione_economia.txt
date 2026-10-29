@@ -1,0 +1,22 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+pick 11.88 45.41
+tab 1
+shot build/shots_economy/01_economia_padova.bmp
+action invest:padova
+action invest:padova
+action invest:padova
+action invest:padova
+action loan
+action repay
+advance 31
+tab 1
+shot build/shots_economy/02_dopo_un_mese.bmp
+journal on
+shot build/shots_economy/03_registro.bmp
+save bilanciamento
+load bilanciamento
+tab 1
+shot build/shots_economy/04_dopo_il_caricamento.bmp

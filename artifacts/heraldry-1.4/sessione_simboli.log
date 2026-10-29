@@ -1,0 +1,8 @@
+OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+movement graph: 2934 land provinces, 7103 land links
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_her
+script> scene menu
+menu opened (game in progress)

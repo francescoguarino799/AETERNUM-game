@@ -1,0 +1,22 @@
+{
+ "snapshot": "2026-10-28",
+ "counts": {
+  "polities": 300,
+  "ruler": 170,
+  "confirmed": 55,
+  "compatible": 0,
+  "conflict": 1,
+  "not_in_wikidata": 112,
+  "no_item": 2,
+  "birth_day": 62,
+  "birth_partial": 66,
+  "religion": 70,
+  "religion_office": 2,
+  "culture": 1,
+  "collective": 38,
+  "vacant": 2,
+  "disputed": 4,
+  "unidentified": 86,
+  "doubts": 38
+ }
+}

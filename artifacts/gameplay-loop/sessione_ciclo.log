@@ -1,0 +1,61 @@
+﻿OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_gameplay
+script> scene menu
+menu opened (game in progress)
+script> menu open new_game
+script> menu nation VEN
+script> menu start
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 as VEN
+script> shot build/shots_gameplay/01_inizio.bmp
+script> action invest:venezia
+  refused: servono 150,0 ducati, il tesoro ne ha 45,1
+script> advance 31
+  simulated 31 days, now 1444-02-01
+  notice: 1444-02-01 conti del mese: entrate 7,5, uscite 1,9, saldo 5,6; tesoro 50,7 ducati
+script> journal on
+script> shot build/shots_gameplay/02_registro_dopo_un_mese.bmp
+script> action loan
+  ok: prestito di 90,2 ducati
+script> action loan
+  ok: prestito di 90,2 ducati
+script> action loan
+  ok: prestito di 90,2 ducati
+script> action loan
+  ok: prestito di 90,2 ducati
+script> action loan
+  ok: prestito di 90,2 ducati
+script> action invest:padova
+  ok: investiti 100,0 ducati: padova sale a sviluppo 5
+script> advance 365
+  simulated 365 days, now 1445-01-31
+  notice: 1444-03-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 405,4 ducati
+  notice: 1444-04-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 409,2 ducati
+  notice: 1444-05-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 413,0 ducati
+  notice: 1444-06-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 416,9 ducati
+  notice: 1444-07-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 420,7 ducati
+  notice: 1444-08-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 424,5 ducati
+  notice: 1444-09-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 428,4 ducati
+  notice: 1444-10-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 432,2 ducati
+  notice: 1444-11-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 436,0 ducati
+  notice: 1444-12-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 439,9 ducati
+  notice: 1445-01-01 Sultanato di Malacca: fine del regno di Muhammad Shah di Malacca nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Marchesato di Mantova: fine del regno di Gianfrancesco Gonzaga nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Impero ottomano: fine del regno di Murad II nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Regno di Polonia: fine del regno di Ladislao III di Polonia (Ladislao I d'Ungheria) nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Regno di Ryukyu: fine del regno di Shō Shitatsu nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Regno d'Ungheria: fine del regno di Ladislao III di Polonia (Ladislao I d'Ungheria) nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Ducato di Urbino: fine del regno di Oddantonio da Montefeltro nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 conti del mese: entrate 7,6, uscite 3,8, saldo 3,8; tesoro 443,7 ducati
+script> shot build/shots_gameplay/03_registro_dopo_un_anno.bmp
+script> save ciclo-gioco
+saved build/saves_gameplay/ciclo-gioco.json (1445-01-31)
+script> load ciclo-gioco
+loaded build/saves_gameplay/ciclo-gioco.json
+script> journal on
+script> shot build/shots_gameplay/04_dopo_il_caricamento.bmp
+campaign: 1445-01-31 after 396 simulated days (clock paused, speed 3)
+frames: 5, average frame 5.70 ms (175.3 fps), draw submission 3.14 ms

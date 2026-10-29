@@ -1,0 +1,44 @@
+{
+	"$comment": "Thematic maps (docs/cartography.md): colours and classes are project choices, the values come from the simulation and the scenario. A province without the data a map needs is drawn in no_data and counted apart in the legend.",
+	"no_data": [168, 164, 156],
+	"economy": {
+		"$comment": "Development of the province (the simulation's measure of tax and production, docs/economy.md): one class per range, upper bounds included; the last class has no upper bound.",
+		"upper_bounds": [4, 6, 9, 13],
+		"colors": [[232, 222, 190], [214, 196, 138], [184, 160, 86], [132, 128, 64], [78, 96, 56]]
+	},
+	"religion": {
+		"$comment": "Religion of the court of the province's owner, as the scenario records it (the first one listed). The scenario has no religion per province or per population. A religion not listed here gets a colour from its name.",
+		"colors": {
+			"Cristianesimo latino (Chiesa cattolica)": [170, 74, 64],
+			"Utraquismo (hussiti)": [204, 126, 92],
+			"Cristianesimo ortodosso orientale": [122, 86, 140],
+			"Chiesa copta": [156, 110, 160],
+			"Chiesa ortodossa Tewahedo d'Etiopia": [176, 132, 168],
+			"Islam sunnita": [76, 128, 88],
+			"Islam sciita duodecimano": [46, 104, 100],
+			"Islam zaydita": [110, 150, 104],
+			"Islam ibadita": [136, 160, 96],
+			"Induismo": [214, 142, 62],
+			"Buddhismo Theravada": [222, 186, 82],
+			"Buddhismo Mahayana": [204, 166, 108],
+			"Buddhismo tibetano": [184, 126, 76],
+			"Confucianesimo e religione cinese": [86, 122, 162],
+			"Shintō (culto dei kami) e buddhismo giapponese": [126, 146, 186],
+			"Tengrismo e sciamanesimo delle steppe": [150, 136, 100],
+			"Sciamanesimo siberiano": [126, 120, 108],
+			"Religioni tradizionali africane (molte e distinte)": [150, 106, 74],
+			"Religioni andine": [178, 120, 112],
+			"Religione mesoamericana": [140, 70, 60],
+			"Religioni austronesiane e polinesiane": [84, 148, 148],
+			"Religioni dei popoli nativi del Nord America": [120, 100, 78]
+		}
+	},
+	"evolution": {
+		"$comment": "What changed since the start of the game (or since a save older than format 7 was loaded): occupation now, a change of control in the past, development gained.",
+		"unchanged": [214, 206, 186],
+		"development": [[186, 202, 150], [132, 172, 112], [72, 130, 82]],
+		"development_upper_bounds": [1, 3],
+		"control_changed": [198, 154, 98],
+		"occupied": [172, 86, 62]
+	}
+}

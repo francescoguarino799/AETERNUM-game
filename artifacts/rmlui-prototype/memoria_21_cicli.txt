@@ -1,0 +1,69 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+pick 12.33 45.44
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml on
+rml move-at .res
+rml off
+rml status

@@ -1,0 +1,47 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+pick 12.33 45.44
+action recruit:venezia:artillery
+action recruit:venezia:infantry
+action recruit:venezia:infantry
+action recruit:venezia:infantry
+action recruit:venezia:cavalry
+tab 4
+shot build/shots_land/01_addestramento.bmp
+advance 45
+army where
+advance 50
+army where
+action war:MIL
+action hire_commander
+close
+army select 1
+army commander
+army route cremona
+view 10.8 45.4 300
+shot build/shots_land/02_percorso.bmp
+army confirm
+advance 6
+army where
+advance 6
+army where
+shot build/shots_land/03_in_marcia.bmp
+advance 10
+army where
+save guerra
+load guerra
+army select 1
+army where
+shot build/shots_land/04_dopo_caricamento.bmp
+advance 20
+army where
+advance 30
+army where
+journal on
+shot build/shots_land/05_registro.bmp
+journal off
+pick 12.33 45.44
+tab 5
+shot build/shots_land/06_scheda_guerra.bmp

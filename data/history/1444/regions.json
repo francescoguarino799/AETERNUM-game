@@ -1,0 +1,996 @@
+{
+ "schema": "aeternum-history-regions/1",
+ "start_date": "1444-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "macroregions": [
+  {
+   "id": "europe",
+   "name": "Europa",
+   "subregions": [
+    {
+     "id": "italia",
+     "name": "Penisola italiana e isole",
+     "countries": [
+      "smr",
+      "vat",
+      "mlt",
+      "mco"
+     ],
+     "inventory": "examined",
+     "notes": "Pilota a 46 province storiche; la granularità non distingue le signorie minori.",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": [
+      "italia_pilota"
+     ]
+    },
+    {
+     "id": "iberia",
+     "name": "Penisola iberica e isole atlantiche iberiche",
+     "countries": [
+      "esp",
+      "prt",
+      "and",
+      "gib"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "francia",
+     "name": "Francia e territori politicamente distinti",
+     "countries": [
+      "fra",
+      "jey",
+      "ggy"
+     ],
+     "inventory": "examined",
+     "notes": "Guerra dei cent'anni in corso (tregua di Tours solo nel maggio 1444).",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "isole_britanniche",
+     "name": "Isole britanniche e Irlanda",
+     "countries": [
+      "gbr",
+      "irl",
+      "imn"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "paesi_bassi",
+     "name": "Paesi Bassi borgognoni e vicini",
+     "countries": [
+      "bel",
+      "nld",
+      "lux"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "impero",
+     "name": "Sacro Romano Impero (Germania, Svizzera, Austria, Liechtenstein)",
+     "countries": [
+      "deu",
+      "che",
+      "aut",
+      "lie"
+     ],
+     "inventory": "partial",
+     "notes": "Le 13 unità moderne della Germania non bastano a rappresentare i principati: ogni unità va al titolare prevalente e gli altri principati sono censiti senza provincia propria.",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "scandinavia",
+     "name": "Scandinavia, Finlandia e Atlantico settentrionale",
+     "countries": [
+      "dnk",
+      "nor",
+      "swe",
+      "fin",
+      "ald",
+      "isl",
+      "fro"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "europa_centrale",
+     "name": "Polonia, Boemia, Ungheria e terre dell'Ordine teutonico",
+     "countries": [
+      "pol",
+      "cze",
+      "svk",
+      "hun",
+      "svn"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "baltico",
+     "name": "Lituania e Livonia",
+     "countries": [
+      "ltu",
+      "lva",
+      "est",
+      "blr"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "balcani",
+     "name": "Balcani",
+     "countries": [
+      "hrv",
+      "bih",
+      "srb",
+      "kos",
+      "mne",
+      "alb",
+      "mkd",
+      "bgr",
+      "grc",
+      "rou",
+      "mda",
+      "cyp",
+      "cyn",
+      "esb",
+      "wsb"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "europa_orientale",
+     "name": "Rus', steppe pontico-caspiche e Caucaso settentrionale",
+     "countries": [
+      "ukr"
+     ],
+     "inventory": "partial",
+     "notes": "Russia europea e Caucaso settentrionale per provincia; la Siberia è nella macroregione Asia.",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [
+      "rus_pskov",
+      "rus_krasnodar",
+      "rus_karachay_cherkess",
+      "rus_kabardin_balkar",
+      "rus_north_ossetia",
+      "rus_ingush",
+      "rus_chechnya",
+      "rus_dagestan",
+      "rus_murmansk",
+      "rus_karelia",
+      "rus_leningrad",
+      "rus_kaliningrad",
+      "rus_smolensk",
+      "rus_bryansk",
+      "rus_kursk",
+      "rus_belgorod",
+      "rus_voronezh",
+      "rus_rostov",
+      "rus_chelyabinsk",
+      "rus_orenburg",
+      "rus_saratov",
+      "rus_astrakhan",
+      "rus_volgograd",
+      "rus_crimea",
+      "rus_nenets",
+      "rus_city_of_st_petersburg",
+      "rus_arkhangel_sk",
+      "rus_kalmyk",
+      "rus_bashkortostan",
+      "rus_sverdlovsk",
+      "rus_lipetsk",
+      "rus_tambov",
+      "rus_tatarstan",
+      "rus_ul_yanovsk",
+      "rus_penza",
+      "rus_orel",
+      "rus_mordovia",
+      "rus_kaluga",
+      "rus_kostroma",
+      "rus_yaroslavl",
+      "rus_vladimir",
+      "rus_ryazan",
+      "rus_ivanovo",
+      "rus_nizhegorod",
+      "rus_tula",
+      "rus_chuvash",
+      "rus_vologda",
+      "rus_novgorod",
+      "rus_tver",
+      "rus_moskovskaya",
+      "rus_moskva",
+      "rus_mariy_el",
+      "rus_kirov",
+      "rus_udmurt",
+      "rus_komi",
+      "rus_perm",
+      "rus_samara",
+      "rus_stavropol",
+      "rus_adygey"
+     ],
+     "province_sets": []
+    }
+   ]
+  },
+  {
+   "id": "africa",
+   "name": "Africa",
+   "subregions": [
+    {
+     "id": "maghreb",
+     "name": "Maghreb",
+     "countries": [
+      "mar",
+      "dza",
+      "tun",
+      "lby",
+      "sah"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+     ],
+     "provinces": [
+      "esp_melilla"
+     ],
+     "province_sets": []
+    },
+    {
+     "id": "egitto_nubia",
+     "name": "Egitto, valle del Nilo e Nubia",
+     "countries": [
+      "egy",
+      "sdn",
+      "sds"
+     ],
+     "inventory": "partial",
+     "notes": "La fine dei regni nubiani (Makuria/Dotawo, Alodia) è datata in modo incerto.",
+     "review_sources": [
+      "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "corno",
+     "name": "Corno d'Africa",
+     "countries": [
+      "eth",
+      "eri",
+      "dji",
+      "som",
+      "sol"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "sahel",
+     "name": "Sahel occidentale e centrale, bacino del Niger e del Ciad",
+     "countries": [
+      "mli",
+      "ner",
+      "tcd",
+      "bfa",
+      "mrt"
+     ],
+     "inventory": "partial",
+     "notes": "Molti governanti di Mali e Songhai negli anni 1440 non sono noti con certezza.",
+     "review_sources": [
+      "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "africa_occidentale",
+     "name": "Africa occidentale costiera e foreste",
+     "countries": [
+      "sen",
+      "gmb",
+      "gnb",
+      "gin",
+      "sle",
+      "lbr",
+      "civ",
+      "gha",
+      "tgo",
+      "ben",
+      "nga"
+     ],
+     "inventory": "partial",
+     "notes": "Cronologie tradizionali (Benin, Oyo, Akan) con date incerte.",
+     "review_sources": [
+      "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "africa_centrale",
+     "name": "Africa centrale",
+     "countries": [
+      "cmr",
+      "caf",
+      "gnq",
+      "gab",
+      "cog",
+      "cod",
+      "ago",
+      "stp"
+     ],
+     "inventory": "partial",
+     "notes": "Al di fuori del Kongo le entità politiche del 1444 sono poco documentate.",
+     "review_sources": [
+      "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "grandi_laghi",
+     "name": "Regione dei Grandi Laghi",
+     "countries": [
+      "uga",
+      "rwa",
+      "bdi"
+     ],
+     "inventory": "partial",
+     "notes": "Regni noti da tradizioni orali; date di fondazione incerte.",
+     "review_sources": [
+      "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "africa_orientale",
+     "name": "Africa orientale e costa swahili",
+     "countries": [
+      "ken",
+      "tza",
+      "mwi",
+      "moz",
+      "zmb"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "africa_meridionale",
+     "name": "Africa meridionale",
+     "countries": [
+      "zwe",
+      "zaf",
+      "nam",
+      "bwa",
+      "lso",
+      "swz"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "oceano_indiano_africano",
+     "name": "Madagascar e isole",
+     "countries": [
+      "mdg",
+      "com",
+      "mus",
+      "syc"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+     ],
+     "provinces": [
+      "fra_la_reunion",
+      "fra_mayotte"
+     ],
+     "province_sets": []
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "name": "Asia",
+   "subregions": [
+    {
+     "id": "anatolia_levante",
+     "name": "Anatolia, Levante e Arabia",
+     "countries": [
+      "tur",
+      "syr",
+      "lbn",
+      "isr",
+      "psx",
+      "jor",
+      "irq",
+      "sau",
+      "yem",
+      "omn",
+      "are",
+      "qat",
+      "bhr",
+      "kwt"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "caucaso",
+     "name": "Caucaso meridionale",
+     "countries": [
+      "geo",
+      "arm",
+      "aze"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of Iran, vol. 6, The Timurid and Safavid Periods, a cura di P. Jackson e L. Lockhart (Cambridge University Press, 1986)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "iran_asia_centrale",
+     "name": "Persia e Asia centrale",
+     "countries": [
+      "irn",
+      "afg",
+      "tkm",
+      "uzb",
+      "tjk",
+      "kgz",
+      "kaz",
+      "kab"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of Iran, vol. 6, The Timurid and Safavid Periods, a cura di P. Jackson e L. Lockhart (Cambridge University Press, 1986)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "subcontinente",
+     "name": "Subcontinente indiano",
+     "countries": [
+      "ind",
+      "pak",
+      "bgd",
+      "npl",
+      "btn",
+      "lka",
+      "mdv",
+      "kas"
+     ],
+     "inventory": "partial",
+     "notes": "Molti Stati minori (raja rajput, regni delle colline) non hanno una provincia propria.",
+     "review_sources": [],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "cina_tibet_mongolia",
+     "name": "Cina, Tibet e Mongolia",
+     "countries": [
+      "chn",
+      "mng",
+      "hkg",
+      "mac",
+      "twn"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of China, vol. 7, The Ming Dynasty 1368–1644, parte 1, a cura di F. W. Mote e D. Twitchett (Cambridge University Press, 1988)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "corea_giappone",
+     "name": "Corea, Giappone e Ryukyu",
+     "countries": [
+      "kor",
+      "prk",
+      "jpn"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of Japan, vol. 3, Medieval Japan, a cura di K. Yamamura (Cambridge University Press, 1990)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "sudest_continentale",
+     "name": "Sud-est asiatico continentale",
+     "countries": [
+      "mmr",
+      "tha",
+      "lao",
+      "khm",
+      "vnm"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of Southeast Asia, vol. 1, a cura di N. Tarling (Cambridge University Press, 1992)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "sudest_marittimo",
+     "name": "Asia marittima (Malesia, Indonesia, Filippine, Timor, Brunei)",
+     "countries": [
+      "mys",
+      "sgp",
+      "brn",
+      "idn",
+      "phl",
+      "tls",
+      "pga"
+     ],
+     "inventory": "partial",
+     "notes": "Molte entità insulari note solo da fonti successive o cinesi.",
+     "review_sources": [
+      "The Cambridge History of Southeast Asia, vol. 1, a cura di N. Tarling (Cambridge University Press, 1992)"
+     ],
+     "provinces": [
+      "chn_paracel_islands"
+     ],
+     "province_sets": []
+    },
+    {
+     "id": "siberia",
+     "name": "Siberia e Asia settentrionale",
+     "countries": [],
+     "inventory": "partial",
+     "notes": "Popoli documentati, entità politiche rare (khanato di Tjumen').",
+     "review_sources": [],
+     "provinces": [
+      "rus_tyumen",
+      "rus_kurgan",
+      "rus_omsk",
+      "rus_novosibirsk",
+      "rus_tomsk",
+      "rus_kemerovo",
+      "rus_altay",
+      "rus_gorno_altay",
+      "rus_tuva",
+      "rus_khakass",
+      "rus_krasnoyarsk",
+      "rus_irkutsk",
+      "rus_buryat",
+      "rus_chita",
+      "rus_amur",
+      "rus_yevrey",
+      "rus_khabarovsk",
+      "rus_primor_ye",
+      "rus_sakhalin",
+      "rus_kamchatka",
+      "rus_maga_buryatdan",
+      "rus_chukchi_autonomous_okrug",
+      "rus_sakha_yakutia",
+      "rus_yamal_nenets",
+      "rus_khanty_mansiy"
+     ],
+     "province_sets": []
+    }
+   ]
+  },
+  {
+   "id": "north_america",
+   "name": "Nord America",
+   "subregions": [
+    {
+     "id": "artico_nordamericano",
+     "name": "Artico e subartico nordamericano",
+     "countries": [
+      "grl"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [],
+     "provinces": [
+      "can_nunavut",
+      "can_northwest_territories",
+      "can_yukon",
+      "usa_alaska"
+     ],
+     "province_sets": []
+    },
+    {
+     "id": "nord_america",
+     "name": "Canada e Stati Uniti",
+     "countries": [
+      "can",
+      "usa",
+      "spm",
+      "bmu"
+     ],
+     "inventory": "partial",
+     "notes": "Nessuna entità con estensione documentabile al 1444: popoli e culture registrati, territori senza titolare.",
+     "review_sources": [],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "messico_settentrionale",
+     "name": "Messico settentrionale",
+     "countries": [],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of the Native Peoples of the Americas, vol. II, Mesoamerica, a cura di R. E. W. Adams e M. J. MacLeod (Cambridge University Press, 2000)"
+     ],
+     "provinces": [
+      "mex_sonora",
+      "mex_baja_california",
+      "mex_baja_california_sur",
+      "mex_chihuahua",
+      "mex_coahuila",
+      "mex_nuevo_leon",
+      "mex_tamaulipas",
+      "mex_sinaloa",
+      "mex_durango",
+      "mex_zacatecas",
+      "mex_san_luis_potosi",
+      "mex_aguascalientes"
+     ],
+     "province_sets": []
+    }
+   ]
+  },
+  {
+   "id": "mesoamerica",
+   "name": "Mesoamerica, America centrale e Caraibi",
+   "subregions": [
+    {
+     "id": "messico_centrale_meridionale",
+     "name": "Messico centrale e meridionale",
+     "countries": [
+      "mex"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of the Native Peoples of the Americas, vol. II, Mesoamerica, a cura di R. E. W. Adams e M. J. MacLeod (Cambridge University Press, 2000)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "america_centrale",
+     "name": "America centrale",
+     "countries": [
+      "gtm",
+      "blz",
+      "slv",
+      "hnd",
+      "nic",
+      "cri",
+      "pan"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of the Native Peoples of the Americas, vol. II, Mesoamerica, a cura di R. E. W. Adams e M. J. MacLeod (Cambridge University Press, 2000)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "caraibi",
+     "name": "Caraibi",
+     "countries": [
+      "cub",
+      "hti",
+      "dom",
+      "jam",
+      "pri",
+      "bhs",
+      "tca",
+      "cym",
+      "atg",
+      "kna",
+      "dma",
+      "lca",
+      "vct",
+      "grd",
+      "brb",
+      "tto",
+      "aia",
+      "msr",
+      "vgb",
+      "vir",
+      "blm",
+      "maf",
+      "sxm",
+      "abw",
+      "cuw",
+      "usg"
+     ],
+     "inventory": "partial",
+     "notes": "I cacicazgos taíno sono documentati solo dal 1492.",
+     "review_sources": [],
+     "provinces": [
+      "nld_bonaire",
+      "nld_saba",
+      "nld_st_eustatius",
+      "fra_martinique",
+      "fra_guadeloupe"
+     ],
+     "province_sets": []
+    }
+   ]
+  },
+  {
+   "id": "south_america",
+   "name": "Sud America",
+   "subregions": [
+    {
+     "id": "ande",
+     "name": "Ande centrali",
+     "countries": [
+      "per",
+      "bol",
+      "ecu"
+     ],
+     "inventory": "examined",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of the Native Peoples of the Americas, vol. III, South America, a cura di F. Salomon e S. B. Schwartz (Cambridge University Press, 1999)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "caraibi_continentali",
+     "name": "Colombia, Venezuela e Guiane",
+     "countries": [
+      "col",
+      "ven",
+      "guy",
+      "sur"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of the Native Peoples of the Americas, vol. III, South America, a cura di F. Salomon e S. B. Schwartz (Cambridge University Press, 1999)"
+     ],
+     "provinces": [
+      "fra_guyane_francaise"
+     ],
+     "province_sets": []
+    },
+    {
+     "id": "amazzonia_plata",
+     "name": "Brasile, Paraguay e Río de la Plata",
+     "countries": [
+      "bra",
+      "pry",
+      "ury"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of the Native Peoples of the Americas, vol. III, South America, a cura di F. Salomon e S. B. Schwartz (Cambridge University Press, 1999)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "cono_sud",
+     "name": "Cono sud",
+     "countries": [
+      "arg",
+      "chl",
+      "flk"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [
+      "The Cambridge History of the Native Peoples of the Americas, vol. III, South America, a cura di F. Salomon e S. B. Schwartz (Cambridge University Press, 1999)"
+     ],
+     "provinces": [],
+     "province_sets": []
+    }
+   ]
+  },
+  {
+   "id": "oceania",
+   "name": "Oceania e isole del Pacifico",
+   "subregions": [
+    {
+     "id": "australia",
+     "name": "Australia",
+     "countries": [
+      "aus",
+      "nfk",
+      "atc",
+      "csi",
+      "ioa"
+     ],
+     "inventory": "partial",
+     "notes": "Centinaia di nazioni aborigene: nessuna è rappresentata come Stato.",
+     "review_sources": [],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "melanesia",
+     "name": "Nuova Guinea e Melanesia",
+     "countries": [
+      "png",
+      "slb",
+      "vut",
+      "ncl",
+      "fji"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [],
+     "provinces": [
+      "idn_papua",
+      "idn_papua_barat"
+     ],
+     "province_sets": []
+    },
+    {
+     "id": "micronesia",
+     "name": "Micronesia",
+     "countries": [
+      "fsm",
+      "plw",
+      "mhl",
+      "kir",
+      "nru",
+      "gum",
+      "mnp",
+      "umi"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [],
+     "provinces": [],
+     "province_sets": []
+    },
+    {
+     "id": "polinesia",
+     "name": "Polinesia e Nuova Zelanda",
+     "countries": [
+      "nzl",
+      "ton",
+      "wsm",
+      "asm",
+      "cok",
+      "niu",
+      "pyf",
+      "pcn",
+      "wlf",
+      "tuv"
+     ],
+     "inventory": "partial",
+     "notes": "",
+     "review_sources": [],
+     "provinces": [
+      "usa_hawaii"
+     ],
+     "province_sets": []
+    }
+   ]
+  },
+  {
+   "id": "remote",
+   "name": "Isole e territori remoti, Antartide",
+   "subregions": [
+    {
+     "id": "remote",
+     "name": "Isole remote e Antartide",
+     "countries": [
+      "ata",
+      "atf",
+      "hmd",
+      "sgs",
+      "shn",
+      "clp",
+      "iot",
+      "cpv"
+     ],
+     "inventory": "examined",
+     "notes": "Per la maggior parte disabitate nel 1444.",
+     "review_sources": [],
+     "provinces": [
+      "nor_svalbard",
+      "nor_bouvet_island"
+     ],
+     "province_sets": []
+    }
+   ]
+  }
+ ]
+}

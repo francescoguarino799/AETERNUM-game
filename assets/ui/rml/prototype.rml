@@ -1,0 +1,120 @@
+<rml>
+<!-- AETERNUM, UI prototype with RmlUi (docs/rmlui-evaluation.md).
+     Every value comes from the "hud" data model, filled by the game from the
+     state of the campaign (src/ui_rml/hud_view.*): nothing here is a number. -->
+<head>
+    <title>AETERNUM: prototipo RmlUi</title>
+    <link type="text/rcss" href="prototype.rcss"/>
+</head>
+<body data-model="hud">
+
+<!-- Top bar: the state shown, its resources, the calendar and the clock. -->
+<div id="bar">
+    <div class="bar-state" data-event-mouseover="tip('state')" data-event-mouseout="tip('')">
+        <img class="bar-emblem" data-if="emblem != ''" data-attr-src="emblem"/>
+        <div class="bar-emblem placeholder" data-if="emblem == ''"></div>
+        <div class="bar-name">{{state_name}}</div>
+    </div>
+
+    <div class="bar-resources">
+        <div class="res" data-event-mouseover="tip('treasury')" data-event-mouseout="tip('')">
+            <span class="res-label">Tesoro</span>
+            <span class="res-value">{{treasury}}</span>
+            <span class="res-delta" data-class-negative="balance_negative">{{balance}}</span>
+        </div>
+        <div class="res" data-event-mouseover="tip('income')" data-event-mouseout="tip('')">
+            <span class="res-label">Entrate</span>
+            <span class="res-value">{{income}}</span>
+        </div>
+        <div class="res" data-event-mouseover="tip('stability')" data-event-mouseout="tip('')">
+            <span class="res-label">Stabilità</span>
+            <span class="res-value">{{stability}}</span>
+        </div>
+        <div class="res" data-event-mouseover="tip('development')" data-event-mouseout="tip('')">
+            <span class="res-label">Sviluppo</span>
+            <span class="res-value">{{development}}</span>
+        </div>
+        <div class="res" data-event-mouseover="tip('forces')" data-event-mouseout="tip('')">
+            <span class="res-label">Reggimenti</span>
+            <span class="res-value">{{regiments}}</span>
+        </div>
+        <div class="res missing" data-event-mouseover="tip('manpower')" data-event-mouseout="tip('')">
+            <span class="res-label">Uomini</span>
+            <span class="res-value">non implementato</span>
+        </div>
+    </div>
+
+    <div class="bar-time">
+        <div class="date" data-event-mouseover="tip('date')" data-event-mouseout="tip('')">{{date}}</div>
+        <button id="pause" class="pause" data-class-paused="paused" data-event-click="act('pause')"
+                data-event-mouseover="tip('pause')" data-event-mouseout="tip('')">
+            <span class="pause-icon" data-if="!paused"><span class="pause-bar"></span><span class="pause-bar"></span></span>
+            <span class="pause-label">{{pause_label}}</span>
+        </button>
+        <div class="speeds" data-event-mouseover="tip('speed')" data-event-mouseout="tip('')">
+            <button class="speed" data-for="level : speed_levels" data-class-active="level <= speed"
+                    data-attr-id="'speed' + level" data-event-click="set_speed(level)"></button>
+        </div>
+    </div>
+</div>
+
+<!-- National panel: the state selected on the map, or the state played. -->
+<div id="panel" data-if="panel_open">
+    <div class="panel-head">
+        <img class="panel-emblem" data-if="emblem != ''" data-attr-src="emblem"/>
+        <div class="panel-emblem placeholder" data-if="emblem == ''"></div>
+        <div class="panel-titles">
+            <div class="panel-name">{{state_name}}</div>
+            <div class="panel-kind">{{government}}</div>
+            <div class="panel-status" data-event-mouseover="tip('status')" data-event-mouseout="tip('')">{{status}}</div>
+        </div>
+        <button id="close" class="close" data-event-click="act('close')">×</button>
+    </div>
+
+    <div class="facts">
+        <div class="fact"><span class="fact-label">Capitale</span><span class="fact-value">{{capital}}</span></div>
+        <div class="fact" data-event-mouseover="tip('ruler')" data-event-mouseout="tip('')">
+            <span class="fact-label">Sovrano</span><span class="fact-value">{{ruler}}</span>
+        </div>
+        <div class="fact"><span class="fact-label">Province</span><span class="fact-value">{{provinces}}</span></div>
+        <div class="fact" data-if="played"><span class="fact-label">Giocato da</span><span class="fact-value">te</span></div>
+    </div>
+
+    <div class="tabs">
+        <button id="tab-economy" class="tab" data-class-active="tab == 'economy'" data-event-click="tab = 'economy'">Economia</button>
+        <button id="tab-army" class="tab" data-class-active="tab == 'army'" data-event-click="tab = 'army'">Esercito</button>
+        <button id="tab-diplomacy" class="tab disabled" data-event-mouseover="tip('diplomacy')" data-event-mouseout="tip('')">Diplomazia</button>
+    </div>
+
+    <div class="tab-body" data-if="tab == 'economy'">
+        <div class="row strong"><span>Tesoro</span><span>{{treasury}}</span></div>
+        <div class="row" data-class-negative="balance_negative"><span>Saldo previsto del mese</span><span>{{balance}}</span></div>
+        <div class="group">Entrate · {{income}}</div>
+        <div class="row" data-for="line : income_lines"><span>{{line.label}}</span><span>{{line.value}}</span></div>
+        <div class="group">Uscite · {{expenses}}</div>
+        <div class="row" data-for="line : expense_lines"><span>{{line.label}}</span><span>{{line.value}}</span></div>
+        <div class="row"><span>Debito</span><span>{{debt}}</span></div>
+        <div class="row"><span>Stabilità</span><span>{{stability}}</span></div>
+        <div class="note" data-if="!has_economy">L'economia non è attiva in questa partita.</div>
+    </div>
+
+    <div class="tab-body" data-if="tab == 'army'">
+        <div class="row strong"><span>Reggimenti</span><span>{{regiments}}</span></div>
+        <div class="row"><span>Eserciti</span><span>{{armies}}</span></div>
+        <div class="row"><span>In addestramento</span><span>{{training}}</span></div>
+        <div class="row"><span>Mantenimento al mese</span><span>{{upkeep}}</span></div>
+        <div class="row"><span>Comandanti</span><span>{{commanders}}</span></div>
+        <div class="group">Guerre</div>
+        <div class="row" data-for="war : wars"><span>{{war}}</span><span></span></div>
+        <div class="note" data-if="wars.size == 0">Nessuna guerra in corso.</div>
+    </div>
+</div>
+
+<!-- Tooltip: shown while the cursor is over an element that has one. -->
+<div id="tooltip" data-if="tip_text != ''" data-style-left="tip_x + 'px'" data-style-top="tip_y + 'px'">
+    <div class="tip-title">{{tip_title}}</div>
+    <div class="tip-text">{{tip_text}}</div>
+</div>
+
+</body>
+</rml>

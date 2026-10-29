@@ -1,0 +1,156 @@
+OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+movement graph: 2934 land provinces, 7103 land links
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_3d
+script> scene menu
+menu opened (game in progress)
+script> menu open new_game
+start screen opened: 300 nations, 259 playable
+script> menu nation VEN
+script> menu start
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 as VEN
+script> gallery on
+miniatures: 4 models loaded from C:/Users/Francesco/Desktop/aeternum/assets/armies/models
+  miniatures: 4 models, armies 3d, gallery on
+script> shot build/shots_3d/00_galleria.bmp
+script> gallery off
+  miniatures: 4 models, armies 3d, gallery off
+script> action recruit:venezia:infantry
+  ok: addestramento di Fanteria a venezia: 10,0 ducati, pronta tra 60 giorni
+script> action recruit:venezia:infantry
+  ok: addestramento di Fanteria a venezia: 10,0 ducati, pronta tra 60 giorni
+script> action recruit:venezia:infantry
+  ok: addestramento di Fanteria a venezia: 10,0 ducati, pronta tra 60 giorni
+script> action recruit:venezia:cavalry
+  refused: servono 25,0 ducati, il tesoro ne ha 15,1
+script> advance 92
+  simulated 92 days, now 1444-04-02
+  notice: 1444-02-01 conti del mese: entrate 7,5, uscite 1,9, saldo 5,6; tesoro 20,7 ducati
+  notice: 1444-02-01 Ducato di Bretagna e Regno di Francia stringono un'alleanza
+  notice: 1444-02-01 Impero del Mali e Timbuctù sotto i tuareg (Akil) fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1444-02-01 Impero timuride e Regno di Hormuz stringono un'alleanza
+  notice: 1444-03-01 Fanteria pronta a venezia: si unisce all'esercito 1
+  notice: 1444-03-01 Fanteria pronta a venezia: si unisce all'esercito 1
+  notice: 1444-03-01 Fanteria pronta a venezia: si unisce all'esercito 1
+  notice: 1444-03-01 conti del mese: entrate 7,5, uscite 3,4, saldo 4,1; tesoro 24,8 ducati
+  notice: 1444-03-01 Regno di Bornu (Sayfawa) e Regno dei Bulala (Kanem) fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1444-03-01 Regno di Bosnia e Terre di Stefano Vukčić Kosača (Hum) stringono un'alleanza
+  notice: 1444-03-01 Regno di Francia e Regno d'Inghilterra fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1444-03-01 Città e repubblica di Zurigo e Confederazione elvetica (otto cantoni) fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1444-04-01 conti del mese: entrate 7,5, uscite 3,4, saldo 4,1; tesoro 28,9 ducati
+  notice: 1444-04-01 Sultanato di Adal e Impero etiopico fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1444-04-01 Impero etiopico e Medri Bahri stringono un'alleanza
+script> view 12.33 45.44 260
+script> shot build/shots_3d/01_vicino.bmp
+script> view 12.33 45.44 70
+script> shot build/shots_3d/02_medio.bmp
+script> view 12.33 45.44 20
+script> shot build/shots_3d/03_lontano.bmp
+script> army select 1
+  army 1 in venezia
+script> army split
+  ok: esercito 1 (2 reggimenti, 2000 uomini) diviso: nasce l'esercito 40 (1 reggimento, 1000 uomini)
+script> army where
+  army 1 VEN in venezia [2 regiments, 2000 men] (no order)
+  army 2 ADA in eth_somali [1 regiments, 1000 men] (no order)
+  army 3 ASH in jpn_kyoto [1 regiments, 1000 men] (no order)
+  army 4 AYU in tha_phra_nakhon_si_ayutthaya [1 regiments, 1000 men, commander 1] -> tha_chiang_mai (next tha_suphan_buri, 1 days marched, 30 to arrival)
+  army 5 BOR in fra_cote_d_or [1 regiments, 1000 men] (no order)
+  army 6 CAS in esp_valladolid [1 regiments, 1000 men] (no order)
+  army 7 CHA in vnm_binh_d_nh [1 regiments, 1000 men] -> vnm_ha_noi (next vnm_qu_ng_ngai, 1 days marched, 53 to arrival)
+  army 8 COR in esp_barcelona [1 regiments, 1000 men] (no order)
+  army 9 DAI in vnm_ha_noi [1 regiments, 1000 men, commander 2] -> vnm_binh_d_nh (next vnm_hoa_binh, 1 days marched, 53 to arrival)
+  army 10 FRA in fra_indre_et_loire [1 regiments, 1000 men] (no order)
+  army 11 GEO in geo_mtskheta_mtianeti [1 regiments, 1000 men] (no order)
+  army 12 HAF in tun_manubah [1 regiments, 1000 men] (no order)
+  army 13 HOR in irn_hormozgan [1 regiments, 1000 men] (no order)
+  army 14 ING in gbr_greater_london [1 regiments, 1000 men] (no order)
+  army 15 JOS in kor_gyeonggi [1 regiments, 1000 men] (no order)
+  army 16 KAA in gnb_gabu [1 regiments, 1000 men] (no order)
+  army 17 KAR in tur_karaman [1 regiments, 1000 men] -> tur_edirne (next tur_konya, 1 days marched, 40 to arrival)
+  army 18 KHM in khm_kandal [1 regiments, 1000 men] (no order)
+  army 19 LAA in tha_chiang_mai [1 regiments, 1000 men] -> tha_phra_nakhon_si_ayutthaya (next tha_tak, 1 days marched, 30 to arrival)
+  army 20 LAX in lao_louangphrabang [1 regiments, 1000 men] (no order)
+  army 21 LIT in ltu_vilniaus [1 regiments, 1000 men] (no order)
+  army 22 MAL in mli_koulikoro [1 regiments, 1000 men] (no order)
+  army 23 MAM in egy_al_qahirah [1 regiments, 1000 men] (no order)
+  army 24 MAR in mar_fes_boulemane [1 regiments, 1000 men] (no order)
+  army 25 MIN in chn_beijing [1 regiments, 1000 men, commander 3] -> chn_inner_mongol (next chn_hebei, 1 days marched, 46 to arrival)
+  army 26 MOI in bfa_kadiogo [1 regiments, 1000 men] (no order)
+  army 27 MOL in rou_suceava [1 regiments, 1000 men] (no order)
+  army 28 NOR in nor_hordaland [1 regiments, 1000 men] (no order)
+  army 29 OIR in mng_arhangay [1 regiments, 1000 men] -> chn_gansu (next mng_bayanhongor, 1 days marched, 55 to arrival)
+  army 30 ORI in lva_zemgale [1 regiments, 1000 men] (no order)
+  army 31 OTT in tur_edirne [1 regiments, 1000 men, commander 4] -> tur_karaman (next tur_canakkale, 1 days marched, 40 to arrival)
+  army 32 POR in prt_lisboa [1 regiments, 1000 men] (no order)
+  army 33 QAR in irn_east_azarbaijan [1 regiments, 1000 men] (no order)
+  army 34 STA in roma [1 regiments, 1000 men] -> marche (next patrimonio, 1 days marched, 7 to arrival)
+  army 35 SVE in swe_stockholm [1 regiments, 1000 men] (no order)
+  army 36 TIU in afg_hirat [1 regiments, 1000 men] (no order)
+  army 37 UNG in hun_central_hungary [1 regiments, 1000 men, commander 5] -> tur_edirne (next hun_great_southern_plain, 1 days marched, 52 to arrival)
+  army 38 VAA in rou_dambovita [1 regiments, 1000 men] (no order)
+  army 39 ZAY in dza_tlemcen [1 regiments, 1000 men] (no order)
+  army 40 VEN in venezia [1 regiments, 1000 men] (no order)
+script> view 12.33 45.44 400
+script> shot build/shots_3d/04_due_eserciti_selezione.bmp
+script> army select 1
+  army 1 in venezia
+script> army route verona
+  route to verona: 1 provinces, 7 days
+script> army confirm
+  ok: esercito 1 (2 reggimenti, 2000 uomini) in marcia verso verona: 1 province, 7 giorni
+script> advance 3
+  simulated 3 days, now 1444-04-05
+script> army where
+  army 1 VEN in venezia [2 regiments, 2000 men] -> verona (next verona, 3 days marched, 4 to arrival)
+  army 2 ADA in eth_somali [1 regiments, 1000 men] (no order)
+  army 3 ASH in jpn_kyoto [1 regiments, 1000 men] (no order)
+  army 4 AYU in tha_phra_nakhon_si_ayutthaya [1 regiments, 1000 men, commander 1] -> tha_chiang_mai (next tha_suphan_buri, 4 days marched, 27 to arrival)
+  army 5 BOR in fra_cote_d_or [1 regiments, 1000 men] (no order)
+  army 6 CAS in esp_valladolid [1 regiments, 1000 men] (no order)
+  army 7 CHA in vnm_binh_d_nh [1 regiments, 1000 men] -> vnm_ha_noi (next vnm_qu_ng_ngai, 4 days marched, 50 to arrival)
+  army 8 COR in esp_barcelona [1 regiments, 1000 men] (no order)
+  army 9 DAI in vnm_hoa_binh [1 regiments, 1000 men, commander 2] -> vnm_binh_d_nh (next vnm_thanh_hoa, 0 days marched, 50 to arrival)
+  army 10 FRA in fra_indre_et_loire [1 regiments, 1000 men] (no order)
+  army 11 GEO in geo_mtskheta_mtianeti [1 regiments, 1000 men] (no order)
+  army 12 HAF in tun_manubah [1 regiments, 1000 men] (no order)
+  army 13 HOR in irn_hormozgan [1 regiments, 1000 men] (no order)
+  army 14 ING in gbr_greater_london [1 regiments, 1000 men] (no order)
+  army 15 JOS in kor_gyeonggi [1 regiments, 1000 men] (no order)
+  army 16 KAA in gnb_gabu [1 regiments, 1000 men] (no order)
+  army 17 KAR in tur_konya [1 regiments, 1000 men] -> tur_edirne (next tur_afyonkarahisar, 0 days marched, 37 to arrival)
+  army 18 KHM in khm_kandal [1 regiments, 1000 men] (no order)
+  army 19 LAA in tha_chiang_mai [1 regiments, 1000 men] -> tha_phra_nakhon_si_ayutthaya (next tha_tak, 4 days marched, 27 to arrival)
+  army 20 LAX in lao_louangphrabang [1 regiments, 1000 men] (no order)
+  army 21 LIT in ltu_vilniaus [1 regiments, 1000 men] (no order)
+  army 22 MAL in mli_koulikoro [1 regiments, 1000 men] (no order)
+  army 23 MAM in egy_al_qahirah [1 regiments, 1000 men] (no order)
+  army 24 MAR in mar_fes_boulemane [1 regiments, 1000 men] (no order)
+  army 25 MIN in chn_beijing [1 regiments, 1000 men, commander 3] -> chn_inner_mongol (next chn_hebei, 4 days marched, 43 to arrival)
+  army 26 MOI in bfa_kadiogo [1 regiments, 1000 men] (no order)
+  army 27 MOL in rou_suceava [1 regiments, 1000 men] (no order)
+  army 28 NOR in nor_hordaland [1 regiments, 1000 men] (no order)
+  army 29 OIR in mng_arhangay [1 regiments, 1000 men] -> chn_gansu (next mng_bayanhongor, 4 days marched, 52 to arrival)
+  army 30 ORI in lva_zemgale [1 regiments, 1000 men] (no order)
+  army 31 OTT in tur_edirne [1 regiments, 1000 men, commander 4] -> tur_karaman (next tur_canakkale, 4 days marched, 37 to arrival)
+  army 32 POR in prt_lisboa [1 regiments, 1000 men] (no order)
+  army 33 QAR in irn_east_azarbaijan [1 regiments, 1000 men] (no order)
+  army 34 STA in patrimonio [1 regiments, 1000 men] -> marche (next marche, 2 days marched, 4 to arrival)
+  army 35 SVE in swe_stockholm [1 regiments, 1000 men] (no order)
+  army 36 TIU in afg_hirat [1 regiments, 1000 men] (no order)
+  army 37 UNG in hun_great_southern_plain [1 regiments, 1000 men, commander 5] -> tur_edirne (next srb_severno_banatski, 0 days marched, 49 to arrival)
+  army 38 VAA in rou_dambovita [1 regiments, 1000 men] (no order)
+  army 39 ZAY in dza_tlemcen [1 regiments, 1000 men] (no order)
+  army 40 VEN in venezia [1 regiments, 1000 men] (no order)
+script> view 11.5 45.42 300
+script> shot build/shots_3d/05_in_marcia.bmp
+script> armies 2d
+  miniatures: 4 models, armies 2d, gallery off
+script> shot build/shots_3d/06_stessa_vista_2d.bmp
+script> armies 3d
+  miniatures: 4 models, armies 3d, gallery off
+campaign: 1444-04-05 after 95 simulated days (clock paused, speed 3)
+frames: 2, average frame 11.67 ms (85.7 fps), draw submission 2.59 ms

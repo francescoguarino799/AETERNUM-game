@@ -1,0 +1,43 @@
+﻿OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_economy
+script> scene menu
+menu opened (game in progress)
+script> menu open new_game
+script> menu nation VEN
+script> menu start
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 as VEN
+script> pick 11.88 45.41
+  state: VEN
+script> tab 1
+script> shot build/shots_economy/01_economia_padova.bmp
+script> action invest:padova
+  ok: investiti 24,8 ducati: padova sale a sviluppo 5
+script> action invest:padova
+  refused: servono 33,7 ducati, il tesoro ne ha 20,2
+script> action invest:padova
+  refused: servono 33,7 ducati, il tesoro ne ha 20,2
+script> action invest:padova
+  refused: servono 33,7 ducati, il tesoro ne ha 20,2
+script> action loan
+  ok: prestito di 91,8 ducati
+script> action repay
+  ok: rimborsato un prestito di 91,8 ducati
+script> advance 31
+  simulated 31 days, now 1444-02-01
+  notice: 1444-02-01 conti del mese: entrate 7,6, uscite 1,9, saldo 5,7; tesoro 26,0 ducati
+script> tab 1
+script> shot build/shots_economy/02_dopo_un_mese.bmp
+script> journal on
+script> shot build/shots_economy/03_registro.bmp
+script> save bilanciamento
+saved build/saves_economy/bilanciamento.json (1444-02-01)
+script> load bilanciamento
+loaded build/saves_economy/bilanciamento.json
+script> tab 1
+script> shot build/shots_economy/04_dopo_il_caricamento.bmp
+campaign: 1444-02-01 after 31 simulated days (clock paused, speed 3)
+frames: 5, average frame 17.53 ms (57.1 fps), draw submission 2.71 ms

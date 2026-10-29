@@ -1,0 +1,51 @@
+name: Dati storici o fonte
+description: Correggere un dato storico, proporre una fonte o segnalare un problema di licenza o provenienza.
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Regole: `docs/data-sources-and-licensing.md`. Non serve essere esperti:
+        servono riferimenti che chiunque possa ritrovare.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo di segnalazione
+      options:
+        - Correzione di un dato (proprietario, nome, cultura, confine, ...)
+        - Proposta di una nuova fonte
+        - Dubbio sulla licenza di una fonte
+        - Fonti in disaccordo
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Dato o fonte interessati
+      placeholder: "campaign:demo_1444 / province:bologna.owner  oppure  registry: openhistoricalmap"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Che cosa proponi
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Fonti e citazioni precise
+      description: Titolo, autore, pagina o carta, URL, data di consultazione. Per una fonte nuova, il link ai termini d'uso del dataset.
+    validations:
+      required: true
+  - type: textarea
+    id: uncertainty
+    attributes:
+      label: Incertezze, stime o divergenze tra fonti
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Verifica
+      options:
+        - label: I dati proposti non sono copiati da giochi commerciali né da fonti con licenza incompatibile.
+          required: true

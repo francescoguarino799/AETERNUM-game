@@ -1,0 +1,91 @@
+OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+movement graph: 2934 land provinces, 7103 land links
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_sess
+script> scene menu
+menu opened (game in progress)
+script> menu open new_game
+start screen opened: 300 nations, 259 playable
+script> start status
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen -, card closed, player -, zoom 5
+script> shot build/shots_start/01_schermata.bmp
+script> start type venezia
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "venezia", chosen -, card closed, player -, zoom 5
+script> start status
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "venezia", chosen -, card closed, player -, zoom 5
+script> start list 0
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "venezia", chosen VEN (playable), card VEN, player -, zoom 14
+script> start status
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "venezia", chosen VEN (playable), card VEN, player -, zoom 14
+script> shot build/shots_start/02_ricerca_venezia.bmp
+script> start clear
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen VEN (playable), card VEN, player -, zoom 14
+script> start pick 9.19 45.46
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen MIL (playable), card MIL, player -, zoom 14
+script> start status
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen MIL (playable), card MIL, player -, zoom 14
+script> start move 600 450
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen MIL (playable), card MIL, player -, zoom 14
+script> shot build/shots_start/03_milano_dalla_mappa.bmp
+script> start type ordine teut
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "ordine teut", chosen MIL (playable), card MIL, player -, zoom 14
+script> start status
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "ordine teut", chosen MIL (playable), card MIL, player -, zoom 14
+script> start clear
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen MIL (playable), card MIL, player -, zoom 14
+script> start type Saluzzo
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "Saluzzo", chosen MIL (playable), card MIL, player -, zoom 14
+script> start list 0
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "Saluzzo", chosen SAL (blocked), card SAL, player -, zoom 14
+script> start play
+  start play refused: Marchesato di Saluzzo: nessuna provincia nello scenario: non esiste un territorio da cui iniziare
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "Saluzzo", chosen SAL (blocked), card SAL, player -, zoom 14, notice: Marchesato di Saluzzo: nessuna provincia nello scenario: non esiste un territorio da cui iniziare
+script> start status
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "Saluzzo", chosen SAL (blocked), card SAL, player -, zoom 14, notice: Marchesato di Saluzzo: nessuna provincia nello scenario: non esiste un territorio da cui iniziare
+script> shot build/shots_start/04_senza_territorio.bmp
+script> start clear
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen SAL (blocked), card SAL, player -, zoom 14, notice: Marchesato di Saluzzo: nessuna provincia nello scenario: non esiste un territorio da cui iniziare
+script> start recommended 0
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen TIU (playable), card TIU, player -, zoom 14
+script> start status
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen TIU (playable), card TIU, player -, zoom 14
+script> start random
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen TAA (playable), card TAA, player -, zoom 14
+script> start status
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen TAA (playable), card TAA, player -, zoom 14
+script> start tab 0
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen TAA (playable), card TAA, player -, zoom 14
+script> shot build/shots_start/05_scenari.bmp
+script> start tab 2
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen TAA (playable), card TAA, player -, zoom 14
+script> shot build/shots_start/06_salvataggi.bmp
+script> start tab 1
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen TAA (playable), card TAA, player -, zoom 14
+script> start type venezia
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "venezia", chosen TAA (playable), card TAA, player -, zoom 14
+script> start list 0
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 1, query "venezia", chosen VEN (playable), card VEN, player -, zoom 14
+script> window 1366 768
+  window 1366 x 768 px
+script> shot build/shots_start/08_1366x768.bmp
+script> window 1920 1080
+  window 1920 x 1080 px
+script> shot build/shots_start/09_1920x1080.bmp
+script> window 1600 900
+  window 1600 x 900 px
+script> start clear
+  start: scene start, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen VEN (playable), card VEN, player -, zoom 14
+script> menu nation VEN
+script> start play
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 as VEN
+  start: scene map, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen VEN (playable), card VEN, player VEN, zoom 36
+script> start status
+  start: scene map, scenario world_1444, nations 300 (259 playable), rows 300, query "", chosen VEN (playable), card VEN, player VEN, zoom 36
+script> advance 5
+  simulated 5 days, now 1444-01-06
+script> shot build/shots_start/07_campagna_avviata.bmp
+campaign: 1444-01-06 after 5 simulated days (clock paused, speed 3)
+frames: 2, average frame 11.54 ms (86.7 fps), draw submission 2.33 ms

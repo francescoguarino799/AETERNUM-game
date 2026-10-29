@@ -1,0 +1,21 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.ico binary
+*.webp binary
+*.ogg binary
+*.exe binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary
+*.aegeo binary
+*.glb binary
+*.shp binary
+*.shx binary
+*.dbf binary
+# Licence texts are kept byte for byte as distributed upstream.
+assets/fonts/OFL-IM-FELL.txt -text

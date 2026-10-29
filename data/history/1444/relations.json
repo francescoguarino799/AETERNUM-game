@@ -1,0 +1,1724 @@
+{
+ "schema": "aeternum-history-relations/1",
+ "start_date": "1444-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "relations": [
+  {
+   "id": "personal_union.danimarca.unione_kalmar",
+   "type": "personal_union",
+   "a": "danimarca",
+   "b": "unione_kalmar",
+   "since": "1397",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kalmar Union"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "personal_union.svezia.unione_kalmar",
+   "type": "personal_union",
+   "a": "svezia",
+   "b": "unione_kalmar",
+   "since": "1441",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kalmar Union"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "personal_union.norvegia.unione_kalmar",
+   "type": "personal_union",
+   "a": "norvegia",
+   "b": "unione_kalmar",
+   "since": "1442",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kalmar Union"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "personal_union.polonia.ungheria",
+   "type": "personal_union",
+   "a": "polonia",
+   "b": "ungheria",
+   "since": "1440",
+   "until": "1444",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Władysław III of Poland"
+    }
+   ],
+   "notes": "Ladislao III re di entrambi fino a Varna."
+  },
+  {
+   "id": "personal_union.napoli.corona_aragona",
+   "type": "personal_union",
+   "a": "napoli",
+   "b": "corona_aragona",
+   "since": "1442",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Alfonso V of Aragon"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "dynastic.polonia.lituania",
+   "type": "dynastic",
+   "a": "polonia",
+   "b": "lituania",
+   "since": "1386",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Polish–Lithuanian union"
+    }
+   ],
+   "notes": "Fratelli Jagelloni sui due troni; unione personale solo dal 1447."
+  },
+  {
+   "id": "war.francia.inghilterra",
+   "type": "war",
+   "a": "francia",
+   "b": "inghilterra",
+   "since": "1337",
+   "until": "1444-05-28",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Hundred Years' War"
+    }
+   ],
+   "notes": "Tregua di Tours il 28 maggio 1444."
+  },
+  {
+   "id": "war.ungheria.ottomano",
+   "type": "war",
+   "a": "ungheria",
+   "b": "ottomano",
+   "since": "1443",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Crusade of Varna"
+    }
+   ],
+   "notes": "Lunga campagna (1443–gennaio 1444), poi pace di Seghedino e crociata di Varna."
+  },
+  {
+   "id": "war.kastrioti.ottomano",
+   "type": "war",
+   "a": "kastrioti",
+   "b": "ottomano",
+   "since": "1443-11",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Skanderbeg"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "war.zurigo.confederazione_svizzera",
+   "type": "war",
+   "a": "zurigo",
+   "b": "confederazione_svizzera",
+   "since": "1440",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Old Zürich War"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "alliance.zurigo.austria",
+   "type": "alliance",
+   "a": "zurigo",
+   "b": "austria",
+   "since": "1442",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Old Zürich War"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "war.stato_chiesa.sforza_marca",
+   "type": "war",
+   "a": "stato_chiesa",
+   "b": "sforza_marca",
+   "since": "1443",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Francesco I Sforza"
+    }
+   ],
+   "notes": "Il papa, alleato di Alfonso di Napoli, cerca di togliere la Marca a Sforza."
+  },
+  {
+   "id": "alliance.stato_chiesa.napoli",
+   "type": "alliance",
+   "a": "stato_chiesa",
+   "b": "napoli",
+   "since": "1443",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Pope Eugene IV"
+    }
+   ],
+   "notes": "Trattato di Terracina (1443)."
+  },
+  {
+   "id": "tributary.valacchia.ottomano",
+   "type": "tributary",
+   "a": "valacchia",
+   "b": "ottomano",
+   "since": "1417",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Wallachia"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.bizantino.ottomano",
+   "type": "tributary",
+   "a": "bizantino",
+   "b": "ottomano",
+   "since": "1424",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Byzantine–Ottoman wars"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.bosnia.ottomano",
+   "type": "tributary",
+   "a": "bosnia",
+   "b": "ottomano",
+   "since": "1428",
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Bosnia"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.atene.ottomano",
+   "type": "tributary",
+   "a": "atene",
+   "b": "ottomano",
+   "since": "1394",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Athens"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.epiro.ottomano",
+   "type": "vassal",
+   "a": "epiro",
+   "b": "ottomano",
+   "since": "1430",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Despotate of Epirus"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.ragusa.ungheria",
+   "type": "tributary",
+   "a": "ragusa",
+   "b": "ungheria",
+   "since": "1358",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Ragusa"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.moldavia.polonia",
+   "type": "vassal",
+   "a": "moldavia",
+   "b": "polonia",
+   "since": "1387",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Moldavia"
+    }
+   ],
+   "notes": "Omaggio dei voivoda al re di Polonia."
+  },
+  {
+   "id": "appanage.morea.bizantino",
+   "type": "appanage",
+   "a": "morea",
+   "b": "bizantino",
+   "since": "1349",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Despotate of the Morea"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.cipro.mamelucchi",
+   "type": "tributary",
+   "a": "cipro",
+   "b": "mamelucchi",
+   "since": "1426",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Cyprus"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.signoria_isole.scozia",
+   "type": "vassal",
+   "a": "signoria_isole",
+   "b": "scozia",
+   "since": "1336",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lord of the Isles"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.signoria_irlanda.inghilterra",
+   "type": "vassal",
+   "a": "signoria_irlanda",
+   "b": "inghilterra",
+   "since": "1171",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lordship of Ireland"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.bretagna.francia",
+   "type": "vassal",
+   "a": "bretagna",
+   "b": "francia",
+   "since": "1213",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Brittany"
+    }
+   ],
+   "notes": "Omaggio contestato nella forma (semplice o ligio)."
+  },
+  {
+   "id": "vassal.borgogna.francia",
+   "type": "vassal",
+   "a": "borgogna",
+   "b": "francia",
+   "since": "1363",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Treaty of Arras (1435)"
+    }
+   ],
+   "notes": "Per i feudi francesi; il trattato di Arras esenta Filippo dall'omaggio personale a Carlo VII."
+  },
+  {
+   "id": "vassal.masovia.polonia",
+   "type": "vassal",
+   "a": "masovia",
+   "b": "polonia",
+   "since": "1351",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Masovia"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.holstein.danimarca",
+   "type": "vassal",
+   "a": "holstein",
+   "b": "danimarca",
+   "since": "1440",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Adolphus VIII of Holstein"
+    }
+   ],
+   "notes": "Per il ducato di Schleswig."
+  },
+  {
+   "id": "vassal.kosaca.bosnia",
+   "type": "vassal",
+   "a": "kosaca",
+   "b": "bosnia",
+   "since": "1435",
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Stjepan Vukčić Kosača"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.rimini.stato_chiesa",
+   "type": "nominal_suzerainty",
+   "a": "stato_chiesa",
+   "b": "rimini",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Malatesta"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "civil_war.moscovia",
+   "type": "civil_war",
+   "a": "moscovia",
+   "b": "moscovia",
+   "since": "1425",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Muscovite War of Succession"
+    }
+   ],
+   "notes": "Guerra dinastica di Vasilij II con Dmitrij Šemjaka."
+  },
+  {
+   "id": "confederation_member.ordine_livoniano.confederazione_livonia",
+   "type": "confederation_member",
+   "a": "ordine_livoniano",
+   "b": "confederazione_livonia",
+   "since": "1435",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Livonian Confederation"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "confederation_member.riga_arcivescovato.confederazione_livonia",
+   "type": "confederation_member",
+   "a": "riga_arcivescovato",
+   "b": "confederazione_livonia",
+   "since": "1435",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Livonian Confederation"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "confederation_member.dorpat.confederazione_livonia",
+   "type": "confederation_member",
+   "a": "dorpat",
+   "b": "confederazione_livonia",
+   "since": "1435",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Livonian Confederation"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "confederation_member.osel_wiek.confederazione_livonia",
+   "type": "confederation_member",
+   "a": "osel_wiek",
+   "b": "confederazione_livonia",
+   "since": "1435",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Livonian Confederation"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.austria.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "austria",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.austria_interna.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "austria_interna",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.tirolo.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "tirolo",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.salisburgo.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "salisburgo",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.cilli.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "cilli",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.gorizia.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "gorizia",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.baviera_monaco.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "baviera_monaco",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.baviera_landshut.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "baviera_landshut",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.sassonia.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "sassonia",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.brandeburgo.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "brandeburgo",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.palatinato.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "palatinato",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.treviri.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "treviri",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.colonia.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "colonia",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.magonza.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "magonza",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.assia.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "assia",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.wurttemberg.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "wurttemberg",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.brunswick.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "brunswick",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.holstein.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "holstein",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.meclemburgo.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "meclemburgo",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.pomerania.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "pomerania",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.magdeburgo.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "magdeburgo",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.saarbruecken.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "saarbruecken",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.strasburgo.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "strasburgo",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.lorena.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "lorena",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.savoia.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "savoia",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.milano.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "milano",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.boemia.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "boemia",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.utrecht.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "utrecht",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.gheldria.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "gheldria",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.liegi.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "liegi",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "imperial_estate.trento.sacro_romano_impero",
+   "type": "imperial_estate",
+   "a": "trento",
+   "b": "sacro_romano_impero",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Imperial State"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.medri_bahri.etiopia",
+   "type": "tributary",
+   "a": "medri_bahri",
+   "b": "etiopia",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Medri Bahri"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.hadiya.etiopia",
+   "type": "tributary",
+   "a": "hadiya",
+   "b": "etiopia",
+   "since": "1332",
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Hadiya Sultanate"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "war.etiopia.adal",
+   "type": "war",
+   "a": "etiopia",
+   "b": "adal",
+   "since": "1415",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ethiopian–Adal war"
+    }
+   ],
+   "notes": "Conflitto ricorrente; Badlay muore a Gomit nel 1445."
+  },
+  {
+   "id": "vassal.kaabu.mali",
+   "type": "vassal",
+   "a": "kaabu",
+   "b": "mali",
+   "since": "1230",
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kaabu"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "war.bornu.bulala",
+   "type": "war",
+   "a": "bornu",
+   "b": "bulala",
+   "since": "1380",
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bulala"
+    }
+   ],
+   "notes": "Conflitto per il Kanem."
+  },
+  {
+   "id": "war.timbuctu_tuareg.mali",
+   "type": "war",
+   "a": "timbuctu_tuareg",
+   "b": "mali",
+   "since": "1433",
+   "until": null,
+   "status": "disputed",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Timbuktu"
+    }
+   ],
+   "notes": "Conquista tuareg senza pace documentata."
+  },
+  {
+   "id": "vassal.zayyanidi.hafsidi",
+   "type": "nominal_suzerainty",
+   "a": "zayyanidi",
+   "b": "hafsidi",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Tlemcen"
+    }
+   ],
+   "notes": "Influenza hafside su Tlemcen nel XV secolo."
+  },
+  {
+   "id": "rivalry.marinidi.portogallo",
+   "type": "rivalry",
+   "a": "marinidi",
+   "b": "portogallo",
+   "since": "1415",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Portuguese conquest of Ceuta"
+    }
+   ],
+   "notes": "Ceuta portoghese; spedizione di Tangeri del 1437."
+  },
+  {
+   "id": "tributary.malacca.ming",
+   "type": "tributary",
+   "a": "malacca",
+   "b": "ming",
+   "since": "1405",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Malacca Sultanate"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.ryukyu.ming",
+   "type": "tributary",
+   "a": "ryukyu",
+   "b": "ming",
+   "since": "1429",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ryukyu Kingdom"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.joseon.ming",
+   "type": "tributary",
+   "a": "joseon",
+   "b": "ming",
+   "since": "1392",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Joseon"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.dai_viet.ming",
+   "type": "tributary",
+   "a": "dai_viet",
+   "b": "ming",
+   "since": "1431",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Later Lê dynasty"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.hormuz.timuridi",
+   "type": "tributary",
+   "a": "hormuz",
+   "b": "timuridi",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Ormus"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.qara_qoyunlu.timuridi",
+   "type": "vassal",
+   "a": "qara_qoyunlu",
+   "b": "timuridi",
+   "since": "1438",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Jahan Shah"
+    }
+   ],
+   "notes": "Jahan Shah regna con l'investitura di Shah Rukh."
+  },
+  {
+   "id": "vassal.dulkadir.mamelucchi",
+   "type": "vassal",
+   "a": "dulkadir",
+   "b": "mamelucchi",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Dulkadirids"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.ramadanidi.mamelucchi",
+   "type": "vassal",
+   "a": "ramadanidi",
+   "b": "mamelucchi",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ramadanids"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.sharifato_mecca.mamelucchi",
+   "type": "vassal",
+   "a": "sharifato_mecca",
+   "b": "mamelucchi",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sharifate of Mecca"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.kamakura_kubo.ashikaga",
+   "type": "vassal",
+   "a": "kamakura_kubo",
+   "b": "ashikaga",
+   "since": "1349",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kantō kubō"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.lodi_punjab.delhi",
+   "type": "vassal",
+   "a": "lodi_punjab",
+   "b": "delhi",
+   "since": "1441",
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bahlul Lodi"
+    }
+   ],
+   "notes": "Fedeltà nominale."
+  },
+  {
+   "id": "vassal.samtskhe.georgia",
+   "type": "vassal",
+   "a": "samtskhe",
+   "b": "georgia",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Principality of Samtskhe"
+    }
+   ],
+   "notes": "Fedeltà contestata."
+  },
+  {
+   "id": "vassal.bali_gelgel.majapahit",
+   "type": "vassal",
+   "a": "bali_gelgel",
+   "b": "majapahit",
+   "since": "1343",
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Gelgel, Indonesia"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.pattani.ayutthaya",
+   "type": "tributary",
+   "a": "pattani",
+   "b": "ayutthaya",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Pattani Kingdom"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tributary.kedah.ayutthaya",
+   "type": "tributary",
+   "a": "kedah",
+   "b": "ayutthaya",
+   "since": null,
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kedah Sultanate"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.jurchen_tribu.ming",
+   "type": "vassal",
+   "a": "jurchen_tribu",
+   "b": "ming",
+   "since": "1403",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Jurchen people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vassal.hami.ming",
+   "type": "vassal",
+   "a": "hami",
+   "b": "ming",
+   "since": "1404",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kara Del"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "war.ottomano.karaman",
+   "type": "war",
+   "a": "ottomano",
+   "b": "karaman",
+   "since": "1443",
+   "until": null,
+   "status": "disputed",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Karamanids"
+    }
+   ],
+   "notes": "Ostilità intermittenti; pace nel 1444."
+  },
+  {
+   "id": "war.lan_na.ayutthaya",
+   "type": "war",
+   "a": "lan_na",
+   "b": "ayutthaya",
+   "since": "1441",
+   "until": null,
+   "status": "disputed",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ayutthaya–Lan Na War (1441–1474)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "war.bahmanidi.vijayanagara",
+   "type": "war",
+   "a": "bahmanidi",
+   "b": "vijayanagara",
+   "since": "1443",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Deva Raya II"
+    }
+   ],
+   "notes": "Campagna bahmanide del 1443 per il doab del Raichur."
+  },
+  {
+   "id": "war.malwa.mewar",
+   "type": "war",
+   "a": "malwa",
+   "b": "mewar",
+   "since": "1442",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Rana Kumbha"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "war.oirati.ming",
+   "type": "war",
+   "a": "oirati",
+   "b": "ming",
+   "since": null,
+   "until": null,
+   "status": "disputed",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Esen Taishi"
+    }
+   ],
+   "notes": "Tensioni sul commercio tributario; la guerra aperta è del 1449 (Tumu)."
+  },
+  {
+   "id": "dominance.oirati.yuan_settentrionali",
+   "type": "dominance",
+   "a": "oirati",
+   "b": "yuan_settentrionali",
+   "since": "1438",
+   "until": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Esen Taishi"
+    }
+   ],
+   "notes": "Il taishi oirato domina il khan borjigin."
+  },
+  {
+   "id": "war.champa.dai_viet",
+   "type": "war",
+   "a": "champa",
+   "b": "dai_viet",
+   "since": "1443",
+   "until": null,
+   "status": "disputed",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Champa"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ritual_war.triplice_alleanza.tlaxcala",
+   "type": "ritual_war",
+   "a": "triplice_alleanza",
+   "b": "tlaxcala",
+   "since": null,
+   "until": null,
+   "status": "disputed",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Flower war"
+    }
+   ],
+   "notes": "Guerre dei fiori datate dalle fonti dopo il 1450."
+  },
+  {
+   "id": "war.triplice_alleanza.tarasco",
+   "type": "war",
+   "a": "triplice_alleanza",
+   "b": "tarasco",
+   "since": null,
+   "until": null,
+   "status": "disputed",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Purépecha Empire"
+    }
+   ],
+   "notes": "Conflitto documentato soprattutto dopo il 1469."
+  },
+  {
+   "id": "rivalry.inca.regni_aymara",
+   "type": "rivalry",
+   "a": "inca",
+   "b": "regni_aymara",
+   "since": "1438",
+   "until": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Pachacuti"
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

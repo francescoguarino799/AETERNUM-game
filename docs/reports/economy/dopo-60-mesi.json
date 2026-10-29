@@ -1,0 +1,1099 @@
+{
+  "all_states": {
+    "anomalies": 0,
+    "bankrupt": 0,
+    "debt_end": 0.0,
+    "development_end": 7043,
+    "development_points_bought": 866,
+    "development_start": 6177,
+    "in_debt": 0,
+    "investing": 163,
+    "median_months_to_afford": 10.412658227848102,
+    "median_payback_months": 144.00000000000003,
+    "states": 259,
+    "treasury_end": 25262.072,
+    "treasury_start": 4796.778,
+    "unaffordable_at_start": 190,
+    "with_deficit": 0
+  },
+  "checksum": 18097321363434478008,
+  "end_date": "1449-01-01",
+  "months": 60,
+  "player_policies": [
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 56,
+        "12": 56,
+        "120": 56,
+        "240": 56,
+        "36": 56,
+        "60": 56
+      },
+      "final_stability": 3.0,
+      "forced_loans": 0,
+      "income_total": 1886.498,
+      "interest_paid": 0.0,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 45.084,
+        "12": 99.705,
+        "120": 710.942,
+        "240": 1471.262,
+        "36": 217.224,
+        "60": 345.703
+      },
+      "policy": "tasse Basse",
+      "tag": "VEN"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 56,
+        "12": 56,
+        "120": 56,
+        "240": 56,
+        "36": 56,
+        "60": 56
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 1803.36,
+      "interest_paid": 0.0,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 45.084,
+        "12": 112.236,
+        "120": 716.604,
+        "240": 1388.124,
+        "36": 246.54,
+        "60": 380.844
+      },
+      "policy": "tasse Normali",
+      "tag": "VEN"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 56,
+        "12": 56,
+        "120": 56,
+        "240": 56,
+        "36": 56,
+        "60": 56
+      },
+      "final_stability": -3.0,
+      "forced_loans": 0,
+      "income_total": 1565.879,
+      "interest_paid": 0.0,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 45.084,
+        "12": 125.327,
+        "120": 631.403,
+        "240": 1150.643,
+        "36": 262.645,
+        "60": 371.783
+      },
+      "policy": "tasse Alte",
+      "tag": "VEN"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 58,
+        "12": 61,
+        "120": 88,
+        "240": 115,
+        "36": 67,
+        "60": 74
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 2802.027,
+      "interest_paid": 0.0,
+      "investments": 59,
+      "net_worth_at_month": {
+        "0": 15.132,
+        "12": 16.49,
+        "120": 10.363,
+        "240": 36.211,
+        "36": 23.056,
+        "60": 2.152
+      },
+      "policy": "tasse Normali, investe i risparmi",
+      "tag": "VEN"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 56,
+        "12": 56,
+        "120": 56,
+        "240": 56,
+        "36": 56,
+        "60": 56
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 1803.36,
+      "interest_paid": 1.878,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 45.084,
+        "12": 110.358,
+        "120": 714.726,
+        "240": 1386.246,
+        "36": 244.662,
+        "60": 378.966
+      },
+      "policy": "prestiti al massimo, poi rimborsa",
+      "tag": "VEN"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 75,
+        "12": 77,
+        "120": 98,
+        "240": 120,
+        "36": 82,
+        "60": 86
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 3124.261,
+      "interest_paid": 450.72,
+      "investments": 64,
+      "net_worth_at_month": {
+        "0": -431.916,
+        "12": -427.74,
+        "120": -447.919,
+        "240": -435.235,
+        "36": -443.724,
+        "60": -420.565
+      },
+      "policy": "prestiti al massimo per investire, poi rimborsa",
+      "tag": "VEN"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 349,
+        "12": 349,
+        "120": 349,
+        "240": 349,
+        "36": 349,
+        "60": 349
+      },
+      "final_stability": 3.0,
+      "forced_loans": 0,
+      "income_total": 11137.317,
+      "interest_paid": 0.0,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 268.278,
+        "12": 509.881,
+        "120": 3390.555,
+        "240": 7072.395,
+        "36": 1041.796,
+        "60": 1638.549
+      },
+      "policy": "tasse Basse",
+      "tag": "OTT"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 349,
+        "12": 349,
+        "120": 349,
+        "240": 349,
+        "36": 349,
+        "60": 349
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 10731.12,
+      "interest_paid": 0.0,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 268.278,
+        "12": 588.174,
+        "120": 3467.238,
+        "240": 6666.198,
+        "36": 1227.966,
+        "60": 1867.758
+      },
+      "policy": "tasse Normali",
+      "tag": "OTT"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 349,
+        "12": 349,
+        "120": 349,
+        "240": 349,
+        "36": 349,
+        "60": 349
+      },
+      "final_stability": -3.0,
+      "forced_loans": 0,
+      "income_total": 9398.646,
+      "interest_paid": 0.0,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 268.278,
+        "12": 670.812,
+        "120": 3000.924,
+        "240": 5333.724,
+        "36": 1336.879,
+        "60": 1834.524
+      },
+      "policy": "tasse Alte",
+      "tag": "OTT"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 366,
+        "12": 390,
+        "120": 582,
+        "240": 781,
+        "36": 439,
+        "60": 479
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 17710.543,
+      "interest_paid": 0.0,
+      "investments": 432,
+      "net_worth_at_month": {
+        "0": 13.686,
+        "12": 9.102,
+        "120": 15.439,
+        "240": 0.937,
+        "36": 9.451,
+        "60": 14.359
+      },
+      "policy": "tasse Normali, investe i risparmi",
+      "tag": "OTT"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 349,
+        "12": 349,
+        "120": 349,
+        "240": 349,
+        "36": 349,
+        "60": 349
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 10731.12,
+      "interest_paid": 11.178,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 268.278,
+        "12": 576.996,
+        "120": 3456.06,
+        "240": 6655.02,
+        "36": 1216.788,
+        "60": 1856.58
+      },
+      "policy": "prestiti al massimo, poi rimborsa",
+      "tag": "OTT"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 506,
+        "12": 522,
+        "120": 663,
+        "240": 828,
+        "36": 553,
+        "60": 583
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 20287.641,
+      "interest_paid": 2682.72,
+      "investments": 479,
+      "net_worth_at_month": {
+        "0": -2668.458,
+        "12": -2662.4,
+        "120": -2660.862,
+        "240": -2642.005,
+        "36": -2679.603,
+        "60": -2669.975
+      },
+      "policy": "prestiti al massimo per investire, poi rimborsa",
+      "tag": "OTT"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 3,
+        "12": 3,
+        "120": 3,
+        "240": 3,
+        "36": 3,
+        "60": 3
+      },
+      "final_stability": 3.0,
+      "forced_loans": 0,
+      "income_total": 92.997,
+      "interest_paid": 0.0,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 2.25,
+        "12": 4.744,
+        "120": 33.087,
+        "240": 68.607,
+        "36": 10.138,
+        "60": 16.074
+      },
+      "policy": "tasse Basse",
+      "tag": "TRL"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 3,
+        "12": 3,
+        "120": 3,
+        "240": 3,
+        "36": 3,
+        "60": 3
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 90.0,
+      "interest_paid": 0.0,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 2.25,
+        "12": 5.418,
+        "120": 33.93,
+        "240": 65.61,
+        "36": 11.754,
+        "60": 18.09
+      },
+      "policy": "tasse Normali",
+      "tag": "TRL"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 3,
+        "12": 3,
+        "120": 3,
+        "240": 3,
+        "36": 3,
+        "60": 3
+      },
+      "final_stability": -3.0,
+      "forced_loans": 0,
+      "income_total": 79.197,
+      "interest_paid": 0.0,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 2.25,
+        "12": 6.133,
+        "120": 30.207,
+        "240": 54.807,
+        "36": 12.728,
+        "60": 17.907
+      },
+      "policy": "tasse Alte",
+      "tag": "TRL"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 3,
+        "12": 3,
+        "120": 5,
+        "240": 7,
+        "36": 3,
+        "60": 4
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 137.999,
+      "interest_paid": 0.0,
+      "investments": 4,
+      "net_worth_at_month": {
+        "0": 2.25,
+        "12": 5.418,
+        "120": 4.603,
+        "240": 0.285,
+        "36": 11.754,
+        "60": 4.258
+      },
+      "policy": "tasse Normali, investe i risparmi",
+      "tag": "TRL"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 3,
+        "12": 3,
+        "120": 3,
+        "240": 3,
+        "36": 3,
+        "60": 3
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 90.0,
+      "interest_paid": 0.093,
+      "investments": 0,
+      "net_worth_at_month": {
+        "0": 2.25,
+        "12": 5.325,
+        "120": 33.837,
+        "240": 65.517,
+        "36": 11.661,
+        "60": 17.997
+      },
+      "policy": "prestiti al massimo, poi rimborsa",
+      "tag": "TRL"
+    },
+    {
+      "bankruptcies": 0,
+      "deficit_months": 0,
+      "development_at_month": {
+        "0": 4,
+        "12": 4,
+        "120": 5,
+        "240": 7,
+        "36": 4,
+        "60": 4
+      },
+      "final_stability": 0.0,
+      "forced_loans": 0,
+      "income_total": 147.825,
+      "interest_paid": 1.48,
+      "investments": 4,
+      "net_worth_at_month": {
+        "0": -12.726,
+        "12": -9.019,
+        "120": 9.269,
+        "240": 7.051,
+        "36": -0.904,
+        "60": 7.874
+      },
+      "policy": "prestiti al massimo per investire, poi rimborsa",
+      "tag": "TRL"
+    }
+  ],
+  "sample": [
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 14.976,
+      "data_flags": [],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        349,
+        379
+      ],
+      "first_month": {
+        "administration": 11.075,
+        "balance": 26.658,
+        "court": 6.98,
+        "interest": 0.0,
+        "production": 15.638,
+        "tax": 29.075
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.104,
+      "interest_paid": 0.0,
+      "invest_spent": 449.28,
+      "investments": 30,
+      "loans_end": 0,
+      "months_to_afford": 0.0,
+      "name": "Impero ottomano",
+      "payback_months": 144.00000000000003,
+      "provinces": 107,
+      "repaid": 0.0,
+      "roles": [
+        "entrate più alte",
+        "campione fissato"
+      ],
+      "tag": "OTT",
+      "treasury_at_month": {
+        "12": 588.174,
+        "36": 1139.67,
+        "60": 1463.718
+      },
+      "treasury_start": 268.278
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 14.976,
+      "data_flags": [],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        220,
+        251
+      ],
+      "first_month": {
+        "administration": 6.071,
+        "balance": 17.233,
+        "court": 4.4,
+        "interest": 0.0,
+        "production": 9.373,
+        "tax": 18.331
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.104,
+      "interest_paid": 0.0,
+      "invest_spent": 464.256,
+      "investments": 31,
+      "loans_end": 0,
+      "months_to_afford": 0.0,
+      "name": "Impero timuride",
+      "payback_months": 144.00000000000003,
+      "provinces": 71,
+      "repaid": 0.0,
+      "roles": [
+        "entrate più alte",
+        "campione fissato"
+      ],
+      "tag": "TIU",
+      "treasury_at_month": {
+        "12": 373.02,
+        "36": 683.964,
+        "60": 784.308
+      },
+      "treasury_start": 166.224
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 14.976,
+      "data_flags": [],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        199,
+        232
+      ],
+      "first_month": {
+        "administration": 4.582,
+        "balance": 17.255,
+        "court": 3.98,
+        "interest": 0.0,
+        "production": 9.242,
+        "tax": 16.575
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.104,
+      "interest_paid": 0.0,
+      "invest_spent": 494.208,
+      "investments": 33,
+      "loans_end": 0,
+      "months_to_afford": 0.0,
+      "name": "Sultanato mamelucco",
+      "payback_months": 144.00000000000003,
+      "provinces": 58,
+      "repaid": 0.0,
+      "roles": [
+        "entrate più alte",
+        "campione fissato"
+      ],
+      "tag": "MAM",
+      "treasury_at_month": {
+        "12": 361.962,
+        "36": 645.042,
+        "60": 750.906
+      },
+      "treasury_start": 154.902
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 24.84,
+      "data_flags": [],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        10,
+        11
+      ],
+      "first_month": {
+        "administration": 0.102,
+        "balance": 1.052,
+        "court": 0.2,
+        "interest": 0.0,
+        "production": 0.521,
+        "tax": 0.833
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.115,
+      "interest_paid": 0.0,
+      "invest_spent": 24.84,
+      "investments": 1,
+      "loans_end": 0,
+      "months_to_afford": 15.889733840304183,
+      "name": "Regno di Sunda (Galuh)",
+      "payback_months": 216.0,
+      "provinces": 2,
+      "repaid": 0.0,
+      "roles": [
+        "dimensione intermedia",
+        "campione fissato"
+      ],
+      "tag": "SUN",
+      "treasury_at_month": {
+        "12": 20.748,
+        "36": 45.996,
+        "60": 47.899
+      },
+      "treasury_start": 8.124
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 24.84,
+      "data_flags": [],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        10,
+        11
+      ],
+      "first_month": {
+        "administration": 0.102,
+        "balance": 1.052,
+        "court": 0.2,
+        "interest": 0.0,
+        "production": 0.521,
+        "tax": 0.833
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.115,
+      "interest_paid": 0.0,
+      "invest_spent": 24.84,
+      "investments": 1,
+      "loans_end": 0,
+      "months_to_afford": 15.889733840304183,
+      "name": "Impero del Tu’i Tonga",
+      "payback_months": 216.0,
+      "provinces": 2,
+      "repaid": 0.0,
+      "roles": [
+        "dimensione intermedia",
+        "campione fissato"
+      ],
+      "tag": "TUI",
+      "treasury_at_month": {
+        "12": 20.748,
+        "36": 45.996,
+        "60": 47.899
+      },
+      "treasury_start": 8.124
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 24.84,
+      "data_flags": [
+        "2/2 province con attribuzione incerta",
+        "confidenza bassa sull'entità"
+      ],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        10,
+        11
+      ],
+      "first_month": {
+        "administration": 0.102,
+        "balance": 1.052,
+        "court": 0.2,
+        "interest": 0.0,
+        "production": 0.521,
+        "tax": 0.833
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.115,
+      "interest_paid": 0.0,
+      "invest_spent": 24.84,
+      "investments": 1,
+      "loans_end": 0,
+      "months_to_afford": 15.889733840304183,
+      "name": "Signoria di Ychsma (Pachacamac)",
+      "payback_months": 216.0,
+      "provinces": 2,
+      "repaid": 0.0,
+      "roles": [
+        "dimensione intermedia",
+        "campione fissato"
+      ],
+      "tag": "YCH",
+      "treasury_at_month": {
+        "12": 20.748,
+        "36": 45.996,
+        "60": 47.899
+      },
+      "treasury_start": 8.124
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 14.976,
+      "data_flags": [
+        "capitale non documentata (nessun bonus di capitale)"
+      ],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        3,
+        3
+      ],
+      "first_month": {
+        "administration": 0.051,
+        "balance": 0.264,
+        "court": 0.06,
+        "interest": 0.0,
+        "production": 0.125,
+        "tax": 0.25
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.104,
+      "interest_paid": 0.0,
+      "invest_spent": 0.0,
+      "investments": 0,
+      "loans_end": 0,
+      "months_to_afford": 48.20454545454545,
+      "name": "Tre Leghe (Grigioni)",
+      "payback_months": 144.00000000000003,
+      "provinces": 1,
+      "repaid": 0.0,
+      "roles": [
+        "piccolo Stato",
+        "campione fissato"
+      ],
+      "tag": "TRL",
+      "treasury_at_month": {
+        "12": 5.418,
+        "36": 11.754,
+        "60": 18.09
+      },
+      "treasury_start": 2.25
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 14.976,
+      "data_flags": [
+        "capitale non documentata (nessun bonus di capitale)",
+        "1/1 province con attribuzione incerta",
+        "confidenza bassa sull'entità"
+      ],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        3,
+        3
+      ],
+      "first_month": {
+        "administration": 0.051,
+        "balance": 0.264,
+        "court": 0.06,
+        "interest": 0.0,
+        "production": 0.125,
+        "tax": 0.25
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.104,
+      "interest_paid": 0.0,
+      "invest_spent": 0.0,
+      "investments": 0,
+      "loans_end": 0,
+      "months_to_afford": 48.20454545454545,
+      "name": "Signorie gaeliche delle Midlands",
+      "payback_months": 144.00000000000003,
+      "provinces": 1,
+      "repaid": 0.0,
+      "roles": [
+        "piccolo Stato",
+        "campione fissato"
+      ],
+      "tag": "SIO",
+      "treasury_at_month": {
+        "12": 5.418,
+        "36": 11.754,
+        "60": 18.09
+      },
+      "treasury_start": 2.25
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 14.976,
+      "data_flags": [
+        "capitale non documentata (nessun bonus di capitale)",
+        "1/1 province con attribuzione incerta",
+        "confidenza bassa sull'entità"
+      ],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        3,
+        3
+      ],
+      "first_month": {
+        "administration": 0.051,
+        "balance": 0.264,
+        "court": 0.06,
+        "interest": 0.0,
+        "production": 0.125,
+        "tax": 0.25
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.104,
+      "interest_paid": 0.0,
+      "invest_spent": 0.0,
+      "investments": 0,
+      "loans_end": 0,
+      "months_to_afford": 48.20454545454545,
+      "name": "Regno di Nupe",
+      "payback_months": 144.00000000000003,
+      "provinces": 1,
+      "repaid": 0.0,
+      "roles": [
+        "piccolo Stato",
+        "campione fissato"
+      ],
+      "tag": "NUP",
+      "treasury_at_month": {
+        "12": 5.418,
+        "36": 11.754,
+        "60": 18.09
+      },
+      "treasury_start": 2.25
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 14.976,
+      "data_flags": [
+        "capitale non documentata (nessun bonus di capitale)"
+      ],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        3,
+        3
+      ],
+      "first_month": {
+        "administration": 0.051,
+        "balance": 0.264,
+        "court": 0.06,
+        "interest": 0.0,
+        "production": 0.125,
+        "tax": 0.25
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.104,
+      "interest_paid": 0.0,
+      "invest_spent": 0.0,
+      "investments": 0,
+      "loans_end": 0,
+      "months_to_afford": 48.20454545454545,
+      "name": "Co-principato d'Andorra",
+      "payback_months": 144.00000000000003,
+      "provinces": 1,
+      "repaid": 0.0,
+      "roles": [
+        "tesoro iniziale minimo",
+        "campione fissato"
+      ],
+      "tag": "AND",
+      "treasury_at_month": {
+        "12": 5.418,
+        "36": 11.754,
+        "60": 18.09
+      },
+      "treasury_start": 2.25
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 14.976,
+      "data_flags": [],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        172,
+        198
+      ],
+      "first_month": {
+        "administration": 4.368,
+        "balance": 13.773,
+        "court": 3.44,
+        "interest": 0.0,
+        "production": 7.249,
+        "tax": 14.332
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.104,
+      "interest_paid": 0.0,
+      "invest_spent": 389.376,
+      "investments": 26,
+      "loans_end": 0,
+      "months_to_afford": 0.0,
+      "name": "Regno d'Ungheria",
+      "payback_months": 144.00000000000003,
+      "provinces": 56,
+      "repaid": 0.0,
+      "roles": [
+        "costi alti rispetto alle entrate",
+        "campione fissato"
+      ],
+      "tag": "UNG",
+      "treasury_at_month": {
+        "12": 294.762,
+        "36": 537.33,
+        "60": 606.738
+      },
+      "treasury_start": 129.486
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 14.976,
+      "data_flags": [],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        130,
+        151
+      ],
+      "first_month": {
+        "administration": 2.982,
+        "balance": 10.749,
+        "court": 2.6,
+        "interest": 0.0,
+        "production": 5.499,
+        "tax": 10.832
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.104,
+      "interest_paid": 0.0,
+      "invest_spent": 314.496,
+      "investments": 21,
+      "loans_end": 0,
+      "months_to_afford": 0.0,
+      "name": "Confederazione Qara Qoyunlu",
+      "payback_months": 144.00000000000003,
+      "provinces": 42,
+      "repaid": 0.0,
+      "roles": [
+        "margine più basso (rischio di deficit)",
+        "campione fissato"
+      ],
+      "tag": "QAR",
+      "treasury_at_month": {
+        "12": 226.974,
+        "36": 411.838,
+        "60": 461.294
+      },
+      "treasury_start": 97.986
+    },
+    {
+      "anomalies": [],
+      "bankruptcies": 0,
+      "cheapest_investment": 14.976,
+      "data_flags": [],
+      "debt_end": 0.0,
+      "debt_max": 0.0,
+      "deficit_months": 0,
+      "development": [
+        56,
+        64
+      ],
+      "first_month": {
+        "administration": 0.798,
+        "balance": 5.596,
+        "court": 1.12,
+        "interest": 0.0,
+        "production": 2.851,
+        "tax": 4.663
+      },
+      "forced_borrowed": 0.0,
+      "forced_loans": 0,
+      "gain_per_point_monthly": 0.104,
+      "interest_paid": 0.0,
+      "invest_spent": 176.832,
+      "investments": 8,
+      "loans_end": 0,
+      "months_to_afford": 0.0,
+      "name": "Repubblica di Venezia",
+      "payback_months": 144.00000000000003,
+      "provinces": 14,
+      "repaid": 0.0,
+      "roles": [
+        "riferimento della fase precedente",
+        "campione fissato"
+      ],
+      "tag": "VEN",
+      "treasury_at_month": {
+        "12": 112.236,
+        "36": 193.423,
+        "60": 219.719
+      },
+      "treasury_start": 45.084
+    }
+  ]
+}

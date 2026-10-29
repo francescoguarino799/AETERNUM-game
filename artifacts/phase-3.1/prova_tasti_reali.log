@@ -1,0 +1,25 @@
+OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_test
+menu opened
+DEBUG menu key 13 screen 0 focus 0
+DEBUG menu key 13 screen 1 focus 0
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 (observer)
+menu opened (game in progress)
+DEBUG menu key 27 screen 0 focus 0
+back to the game, 1444-01-01
+menu opened (game in progress)
+DEBUG menu key 1073741905 screen 0 focus 0
+DEBUG menu key 1073741905 screen 0 focus 1
+DEBUG menu key 1073741905 screen 0 focus 2
+DEBUG menu key 1073741905 screen 0 focus 3
+DEBUG menu key 1073741905 screen 0 focus 4
+DEBUG menu key 1073741905 screen 0 focus 5
+DEBUG menu key 1073741905 screen 0 focus 6
+DEBUG menu key 13 screen 0 focus 7
+DEBUG menu key 13 screen 8 focus 7
+AETERNUM: exit from the main menu
+AETERNUM: textures, fonts, renderer and OpenGL context released

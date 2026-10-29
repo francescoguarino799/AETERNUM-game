@@ -1,0 +1,66 @@
+OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+movement graph: 2934 land provinces, 7103 land links
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_sess
+script> scene menu
+menu opened (game in progress)
+script> menu open new_game
+start screen opened: 300 nations, 259 playable
+script> menu nation VEN
+script> menu start
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 as VEN
+script> advance 40
+  simulated 40 days, now 1444-02-10
+  notice: 1444-02-01 conti del mese: entrate 7,5, uscite 1,9, saldo 5,6; tesoro 50,7 ducati
+script> shot build/shots_ui/01_mappa_libera.bmp
+script> pick 12.33 45.44
+  state: VEN
+script> shot build/shots_ui/02_pannello_venezia.bmp
+script> click 640 700
+  click 640, 700: panel closed, journal closed, mode 1, scroll 0, zoom 36
+script> shot build/shots_ui/03_chiuso_clic_sul_mare.bmp
+script> pick 12.33 45.44
+  state: VEN
+script> tab 4
+script> wheel 1300 600 -4
+  wheel 1300, 600: panel VEN / Economia, journal closed, mode 1, scroll 192, zoom 36
+script> shot build/shots_ui/04_economia_scorrimento.bmp
+script> pick 11.88 45.41
+  state: VEN
+script> shot build/shots_ui/05_provincia_padova.bmp
+script> pick 9.19 45.46
+  state: MIL
+script> shot build/shots_ui/06_altra_nazione_milano.bmp
+script> click 1574 80
+  click 1574, 80: panel closed, journal closed, mode 1, scroll 0, zoom 36
+script> shot build/shots_ui/07_chiuso_con_pulsante.bmp
+script> click 34 210
+  click 34, 210: panel VEN / Economia, journal closed, mode 1, scroll 0, zoom 36
+script> shot build/shots_ui/08_barra_sinistra_economia.bmp
+script> click 34 372
+  click 34, 372: panel VEN / Economia, journal open, mode 1, scroll 0, zoom 36
+script> shot build/shots_ui/09_registro.bmp
+script> click 34 372
+  click 34, 372: panel VEN / Economia, journal closed, mode 1, scroll 0, zoom 36
+script> mouse 520 26
+  mouse 520, 26: army 0
+script> shot build/shots_ui/10_tooltip_indicatore.bmp
+script> click 163 745
+  click 163, 745: panel VEN / Economia, journal closed, mode 1, scroll 0, zoom 36
+script> shot build/shots_ui/11_minimappa_europa.bmp
+script> window 1366 768
+  window 1366 x 768 px
+script> pick 12.33 45.44
+  state: VEN
+script> shot build/shots_ui/12_1366x768.bmp
+script> window 1920 1080
+  window 1920 x 1080 px
+script> shot build/shots_ui/13_1920x1080.bmp
+script> window 1600 900
+  window 1600 x 900 px
+script> close
+campaign: 1444-02-10 after 40 simulated days (clock paused, speed 3)
+frames: 2, average frame 34.01 ms (29.4 fps), draw submission 2.59 ms

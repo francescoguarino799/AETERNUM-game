@@ -1,0 +1,36 @@
+# Phase 2.9: the main menu and its pages, driven by the same code paths as keys and clicks.
+# aeternum --size 1920x1080 --screenshot build/shots29/s/99_fine.bmp --editor-script artifacts/phase-2.9/sessione_verifica.txt
+scene menu
+shot build/shots29/s/01_menu.bmp
+menu focus 3
+shot build/shots29/s/02_menu_opzioni_evidenziata.bmp
+menu open new_game
+shot build/shots29/s/03_nuova_partita.bmp
+menu nation VEN
+shot build/shots29/s/04_nuova_partita_venezia.bmp
+menu open load
+shot build/shots29/s/05_carica_partita.bmp
+menu open multiplayer
+shot build/shots29/s/06_multigiocatore.bmp
+menu open options
+shot build/shots29/s/07_opzioni.bmp
+menu open encyclopedia
+menu entry VEN
+shot build/shots29/s/08_enciclopedia_venezia.bmp
+menu tab 1
+shot build/shots29/s/09_enciclopedia_fonti.bmp
+menu tab 2
+shot build/shots29/s/10_enciclopedia_glossario.bmp
+menu open mods
+shot build/shots29/s/11_mod.bmp
+menu open credits
+shot build/shots29/s/12_crediti.bmp
+menu back
+shot build/shots29/s/13_ritorno_al_menu.bmp
+menu back
+shot build/shots29/s/14_conferma_uscita.bmp
+menu back
+menu open new_game
+menu nation VEN
+menu start
+shot build/shots29/s/15_partita_avviata_venezia.bmp

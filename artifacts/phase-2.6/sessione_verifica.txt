@@ -1,0 +1,32 @@
+# Phase 2.6 visual check: one game session, no restart between the steps.
+view 11.5 44.5 70
+pick 11.95 45.6
+expect-state VEN
+shot build/shots26/01_venezia_repubblica_doge.bmp
+tab 1
+shot build/shots26/02_venezia_scheda_stato.bmp
+tab 2
+shot build/shots26/03_venezia_storia_fonti.bmp
+pick 9.19 45.46
+shot build/shots26/04_passaggio_a_milano.bmp
+view 2.5 47 16
+pick 2.35 48.85
+shot build/shots26/05_francia_regno_erede_non_documentato.bmp
+view 8.3 46.8 60
+pick 8.3 47.05
+shot build/shots26/06_confederazione_svizzera.bmp
+view -83 40 18
+pick -82.9 40.3
+shot build/shots26/07_provincia_senza_stato_ohio.bmp
+view 11.5 45.2 90
+pick 11.95 45.6
+shot build/shots26/08_prima_padova_veneziana.bmp
+owner padova MIL
+shot build/shots26/09_dopo_padova_a_milano.bmp
+owner padova VEN
+shot build/shots26/10_ripristino_padova_veneziana.bmp
+view 15 40 40
+pick 19.6 42.1
+shot build/shots26/11_venezia_territorio_discontinuo_albania.bmp
+close
+shot build/shots26/12_scheda_chiusa.bmp

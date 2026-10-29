@@ -1,0 +1,1866 @@
+{
+	"schema": "aeternum-history-coverage/1",
+	"start_date": "1444-01-01",
+	"generated_by": "aeternum_history build",
+	"note": "Conteggi calcolati dal dataset: descrivono la copertura del modello, non la completezza storica.",
+	"provinces": {
+		"provinces": 2934,
+		"attributed": 1554,
+		"uncertain": 199,
+		"no_polity_identified": 1122,
+		"tributary_peoples": 5,
+		"contested_frontier": 11,
+		"fragmented": 3,
+		"uninhabited": 40,
+		"unresolved": 0,
+		"low_confidence": 1319,
+		"manual_overrides": 0,
+		"owning_entities": 259
+	},
+	"entities": {
+		"recorded": 304,
+		"in_campaign": 300,
+		"founded_after_start": 3,
+		"ended_before_start": 1,
+		"in_campaign_without_territory": 29,
+		"by_status": {
+			"disputed": 25,
+			"draft": 275
+		},
+		"by_confidence": {
+			"high": 92,
+			"low": 95,
+			"medium": 113
+		},
+		"by_type": {
+			"alliance_empire": 1,
+			"beylik": 4,
+			"chiefdom": 12,
+			"city_state": 12,
+			"co_principality": 1,
+			"colony": 1,
+			"confederation": 13,
+			"county": 12,
+			"despotate": 3,
+			"duchy": 21,
+			"electorate": 3,
+			"emirate": 3,
+			"empire": 12,
+			"grand_duchy": 1,
+			"grand_principality": 3,
+			"khanate": 9,
+			"kingdom": 89,
+			"landgraviate": 1,
+			"league": 2,
+			"lordship": 16,
+			"march": 1,
+			"marquisate": 4,
+			"merchant_company": 1,
+			"military_lordship": 1,
+			"military_order": 3,
+			"personal_union": 1,
+			"prince_bishopric": 14,
+			"principality": 8,
+			"republic": 10,
+			"shogunate": 1,
+			"sultanate": 27,
+			"theocracy": 6,
+			"tribal_confederation": 4
+		}
+	},
+	"relations": {
+		"total": 101,
+		"by_type": {
+			"alliance": 2,
+			"appanage": 1,
+			"civil_war": 1,
+			"confederation_member": 4,
+			"dominance": 1,
+			"dynastic": 1,
+			"imperial_estate": 31,
+			"nominal_suzerainty": 2,
+			"personal_union": 5,
+			"ritual_war": 1,
+			"rivalry": 2,
+			"tributary": 15,
+			"vassal": 20,
+			"war": 15
+		}
+	},
+	"rulers": {
+		"recorded": 162,
+		"reigning_on_start_date": 161
+	},
+	"peoples": 184,
+	"catalogs": {
+		"cultures": 126,
+		"religions": 30,
+		"languages": 75
+	},
+	"citations": {
+		"wikipedia_articles": 957,
+		"checked_against_api": 957,
+		"checked_at": "2026-10-28T11:30:49Z"
+	},
+	"license_issues": [],
+	"macroregions": [
+		{
+			"id": "europe",
+			"name": "Europa",
+			"provinces": {
+				"provinces": 718,
+				"attributed": 682,
+				"uncertain": 17,
+				"no_polity_identified": 6,
+				"tributary_peoples": 2,
+				"contested_frontier": 11,
+				"fragmented": 0,
+				"uninhabited": 0,
+				"unresolved": 0,
+				"low_confidence": 101,
+				"manual_overrides": 0,
+				"owning_entities": 117
+			},
+			"entities": {
+				"recorded": 144,
+				"in_campaign": 142,
+				"founded_after_start": 2,
+				"ended_before_start": 0,
+				"in_campaign_without_territory": 17,
+				"by_status": {
+					"disputed": 2,
+					"draft": 140
+				},
+				"by_confidence": {
+					"high": 52,
+					"low": 22,
+					"medium": 68
+				},
+				"by_type": {
+					"chiefdom": 4,
+					"city_state": 5,
+					"co_principality": 1,
+					"colony": 1,
+					"confederation": 3,
+					"county": 12,
+					"despotate": 3,
+					"duchy": 21,
+					"electorate": 3,
+					"emirate": 1,
+					"empire": 2,
+					"grand_duchy": 1,
+					"grand_principality": 3,
+					"khanate": 4,
+					"kingdom": 20,
+					"landgraviate": 1,
+					"league": 2,
+					"lordship": 12,
+					"march": 1,
+					"marquisate": 4,
+					"merchant_company": 1,
+					"military_lordship": 1,
+					"military_order": 3,
+					"personal_union": 1,
+					"prince_bishopric": 14,
+					"principality": 5,
+					"republic": 10,
+					"sultanate": 1,
+					"theocracy": 2
+				}
+			},
+			"peoples": 9,
+			"subregions": [
+				{
+					"id": "italia",
+					"name": "Penisola italiana e isole",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 50,
+						"attributed": 49,
+						"uncertain": 1,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 1,
+						"manual_overrides": 0,
+						"owning_entities": 16
+					},
+					"entities_in_campaign": 21,
+					"entities_by_status": {
+						"draft": 21
+					},
+					"notes": "Pilota a 46 province storiche; la granularità non distingue le signorie minori.",
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "iberia",
+					"name": "Penisola iberica e isole atlantiche iberiche",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 72,
+						"attributed": 70,
+						"uncertain": 2,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 2,
+						"manual_overrides": 0,
+						"owning_entities": 8
+					},
+					"entities_in_campaign": 8,
+					"entities_by_status": {
+						"draft": 8
+					},
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "francia",
+					"name": "Francia e territori politicamente distinti",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 88,
+						"attributed": 87,
+						"uncertain": 1,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 10,
+						"manual_overrides": 0,
+						"owning_entities": 17
+					},
+					"entities_in_campaign": 11,
+					"entities_by_status": {
+						"draft": 11
+					},
+					"notes": "Guerra dei cent'anni in corso (tregua di Tours solo nel maggio 1444).",
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "isole_britanniche",
+					"name": "Isole britanniche e Irlanda",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 24,
+						"attributed": 24,
+						"uncertain": 0,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 8,
+						"manual_overrides": 0,
+						"owning_entities": 9
+					},
+					"entities_in_campaign": 12,
+					"entities_by_status": {
+						"draft": 12
+					},
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "paesi_bassi",
+					"name": "Paesi Bassi borgognoni e vicini",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 15,
+						"attributed": 15,
+						"uncertain": 0,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 1,
+						"manual_overrides": 0,
+						"owning_entities": 5
+					},
+					"entities_in_campaign": 5,
+					"entities_by_status": {
+						"draft": 5
+					},
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "impero",
+					"name": "Sacro Romano Impero (Germania, Svizzera, Austria, Liechtenstein)",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 35,
+						"attributed": 35,
+						"uncertain": 0,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 14,
+						"manual_overrides": 0,
+						"owning_entities": 26
+					},
+					"entities_in_campaign": 33,
+					"entities_by_status": {
+						"draft": 33
+					},
+					"notes": "Le 13 unità moderne della Germania non bastano a rappresentare i principati: ogni unità va al titolare prevalente e gli altri principati sono censiti senza provincia propria.",
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "scandinavia",
+					"name": "Scandinavia, Finlandia e Atlantico settentrionale",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 71,
+						"attributed": 71,
+						"uncertain": 0,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 5,
+						"manual_overrides": 0,
+						"owning_entities": 3
+					},
+					"entities_in_campaign": 4,
+					"entities_by_status": {
+						"draft": 4
+					},
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "europa_centrale",
+					"name": "Polonia, Boemia, Ungheria e terre dell'Ordine teutonico",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 54,
+						"attributed": 54,
+						"uncertain": 0,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 3,
+						"manual_overrides": 0,
+						"owning_entities": 13
+					},
+					"entities_in_campaign": 9,
+					"entities_by_status": {
+						"draft": 9
+					},
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "baltico",
+					"name": "Lituania e Livonia",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 36,
+						"attributed": 36,
+						"uncertain": 0,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 2,
+						"manual_overrides": 0,
+						"owning_entities": 6
+					},
+					"entities_in_campaign": 6,
+					"entities_by_status": {
+						"draft": 6
+					},
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "balcani",
+					"name": "Balcani",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 189,
+						"attributed": 183,
+						"uncertain": 6,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 17,
+						"manual_overrides": 0,
+						"owning_entities": 18
+					},
+					"entities_in_campaign": 19,
+					"entities_by_status": {
+						"draft": 19
+					},
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "europa_orientale",
+					"name": "Rus', steppe pontico-caspiche e Caucaso settentrionale",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 84,
+						"attributed": 58,
+						"uncertain": 7,
+						"no_polity_identified": 6,
+						"tributary_peoples": 2,
+						"contested_frontier": 11,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 38,
+						"manual_overrides": 0,
+						"owning_entities": 17
+					},
+					"entities_in_campaign": 14,
+					"entities_by_status": {
+						"disputed": 2,
+						"draft": 12
+					},
+					"notes": "Russia europea e Caucaso settentrionale per provincia; la Siberia è nella macroregione Asia.",
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				}
+			],
+			"gaps": [
+				"gap_grande_perm"
+			],
+			"cited_articles": 197,
+			"uncertain_claims": {
+				"provinces_not_attributed_with_certainty": 36,
+				"provinces_low_confidence": 101,
+				"entities_disputed": 2,
+				"entities_low_confidence": 22
+			},
+			"partially_examined": [
+				"Sacro Romano Impero (Germania, Svizzera, Austria, Liechtenstein): Le 13 unità moderne della Germania non bastano a rappresentare i principati: ogni unità va al titolare prevalente e gli altri principati sono censiti senza provincia propria.",
+				"Rus', steppe pontico-caspiche e Caucaso settentrionale: Russia europea e Caucaso settentrionale per provincia; la Siberia è nella macroregione Asia."
+			]
+		},
+		{
+			"id": "africa",
+			"name": "Africa",
+			"provinces": {
+				"provinces": 788,
+				"attributed": 186,
+				"uncertain": 107,
+				"no_polity_identified": 490,
+				"tributary_peoples": 0,
+				"contested_frontier": 0,
+				"fragmented": 0,
+				"uninhabited": 5,
+				"unresolved": 0,
+				"low_confidence": 601,
+				"manual_overrides": 0,
+				"owning_entities": 43
+			},
+			"entities": {
+				"recorded": 45,
+				"in_campaign": 45,
+				"founded_after_start": 0,
+				"ended_before_start": 0,
+				"in_campaign_without_territory": 2,
+				"by_status": {
+					"disputed": 13,
+					"draft": 32
+				},
+				"by_confidence": {
+					"high": 6,
+					"low": 28,
+					"medium": 11
+				},
+				"by_type": {
+					"chiefdom": 1,
+					"city_state": 6,
+					"confederation": 1,
+					"empire": 3,
+					"kingdom": 24,
+					"sultanate": 9,
+					"theocracy": 1
+				}
+			},
+			"peoples": 50,
+			"subregions": [
+				{
+					"id": "maghreb",
+					"name": "Maghreb",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 107,
+						"attributed": 78,
+						"uncertain": 8,
+						"no_polity_identified": 21,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 33,
+						"manual_overrides": 0,
+						"owning_entities": 3
+					},
+					"entities_in_campaign": 3,
+					"entities_by_status": {
+						"draft": 3
+					},
+					"review_sources": [
+						"The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+					]
+				},
+				{
+					"id": "egitto_nubia",
+					"name": "Egitto, valle del Nilo e Nubia",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 51,
+						"attributed": 24,
+						"uncertain": 13,
+						"no_polity_identified": 14,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 15,
+						"manual_overrides": 0,
+						"owning_entities": 4
+					},
+					"entities_in_campaign": 4,
+					"entities_by_status": {
+						"disputed": 3,
+						"draft": 1
+					},
+					"notes": "La fine dei regni nubiani (Makuria/Dotawo, Alodia) è datata in modo incerto.",
+					"review_sources": [
+						"The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+					]
+				},
+				{
+					"id": "corno",
+					"name": "Corno d'Africa",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 33,
+						"attributed": 25,
+						"uncertain": 0,
+						"no_polity_identified": 8,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 20,
+						"manual_overrides": 0,
+						"owning_entities": 5
+					},
+					"entities_in_campaign": 6,
+					"entities_by_status": {
+						"draft": 6
+					},
+					"review_sources": [
+						"The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+					]
+				},
+				{
+					"id": "sahel",
+					"name": "Sahel occidentale e centrale, bacino del Niger e del Ciad",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 94,
+						"attributed": 13,
+						"uncertain": 26,
+						"no_polity_identified": 55,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 85,
+						"manual_overrides": 0,
+						"owning_entities": 9
+					},
+					"entities_in_campaign": 13,
+					"entities_by_status": {
+						"disputed": 2,
+						"draft": 11
+					},
+					"notes": "Molti governanti di Mali e Songhai negli anni 1440 non sono noti con certezza.",
+					"review_sources": [
+						"The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+					]
+				},
+				{
+					"id": "africa_occidentale",
+					"name": "Africa occidentale costiera e foreste",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 158,
+						"attributed": 35,
+						"uncertain": 22,
+						"no_polity_identified": 101,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 136,
+						"manual_overrides": 0,
+						"owning_entities": 16
+					},
+					"entities_in_campaign": 9,
+					"entities_by_status": {
+						"disputed": 2,
+						"draft": 7
+					},
+					"notes": "Cronologie tradizionali (Benin, Oyo, Akan) con date incerte.",
+					"review_sources": [
+						"The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+					]
+				},
+				{
+					"id": "africa_centrale",
+					"name": "Africa centrale",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 82,
+						"attributed": 3,
+						"uncertain": 8,
+						"no_polity_identified": 69,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 2,
+						"unresolved": 0,
+						"low_confidence": 76,
+						"manual_overrides": 0,
+						"owning_entities": 3
+					},
+					"entities_in_campaign": 3,
+					"entities_by_status": {
+						"disputed": 2,
+						"draft": 1
+					},
+					"notes": "Al di fuori del Kongo le entità politiche del 1444 sono poco documentate.",
+					"review_sources": [
+						"The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+					]
+				},
+				{
+					"id": "grandi_laghi",
+					"name": "Regione dei Grandi Laghi",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 105,
+						"attributed": 0,
+						"uncertain": 19,
+						"no_polity_identified": 86,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 105,
+						"manual_overrides": 0,
+						"owning_entities": 3
+					},
+					"entities_in_campaign": 3,
+					"entities_by_status": {
+						"disputed": 3
+					},
+					"notes": "Regni noti da tradizioni orali; date di fondazione incerte.",
+					"review_sources": [
+						"The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+					]
+				},
+				{
+					"id": "africa_orientale",
+					"name": "Africa orientale e costa swahili",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 78,
+						"attributed": 5,
+						"uncertain": 4,
+						"no_polity_identified": 69,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 78,
+						"manual_overrides": 0,
+						"owning_entities": 4
+					},
+					"entities_in_campaign": 3,
+					"entities_by_status": {
+						"disputed": 1,
+						"draft": 2
+					},
+					"review_sources": [
+						"The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+					]
+				},
+				{
+					"id": "africa_meridionale",
+					"name": "Africa meridionale",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 53,
+						"attributed": 3,
+						"uncertain": 5,
+						"no_polity_identified": 45,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 51,
+						"manual_overrides": 0,
+						"owning_entities": 1
+					},
+					"entities_in_campaign": 1,
+					"entities_by_status": {
+						"draft": 1
+					},
+					"review_sources": [
+						"The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+					]
+				},
+				{
+					"id": "oceano_indiano_africano",
+					"name": "Madagascar e isole",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 27,
+						"attributed": 0,
+						"uncertain": 2,
+						"no_polity_identified": 22,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 3,
+						"unresolved": 0,
+						"low_confidence": 2,
+						"manual_overrides": 0,
+						"owning_entities": 0
+					},
+					"entities_in_campaign": 0,
+					"entities_by_status": {},
+					"review_sources": [
+						"The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+					]
+				}
+			],
+			"gaps": [
+				"gap_fezzan",
+				"gap_alodia",
+				"gap_luba",
+				"gap_grande_zimbabwe",
+				"gap_comore",
+				"gap_mali_sovrani"
+			],
+			"cited_articles": 131,
+			"uncertain_claims": {
+				"provinces_not_attributed_with_certainty": 602,
+				"provinces_low_confidence": 601,
+				"entities_disputed": 13,
+				"entities_low_confidence": 28
+			},
+			"partially_examined": [
+				"Egitto, valle del Nilo e Nubia: La fine dei regni nubiani (Makuria/Dotawo, Alodia) è datata in modo incerto.",
+				"Sahel occidentale e centrale, bacino del Niger e del Ciad: Molti governanti di Mali e Songhai negli anni 1440 non sono noti con certezza.",
+				"Africa occidentale costiera e foreste: Cronologie tradizionali (Benin, Oyo, Akan) con date incerte.",
+				"Africa centrale: Al di fuori del Kongo le entità politiche del 1444 sono poco documentate.",
+				"Regione dei Grandi Laghi: Regni noti da tradizioni orali; date di fondazione incerte.",
+				"Africa orientale e costa swahili",
+				"Africa meridionale",
+				"Madagascar e isole"
+			]
+		},
+		{
+			"id": "asia",
+			"name": "Asia",
+			"provinces": {
+				"provinces": 799,
+				"attributed": 647,
+				"uncertain": 56,
+				"no_polity_identified": 91,
+				"tributary_peoples": 3,
+				"contested_frontier": 0,
+				"fragmented": 0,
+				"uninhabited": 2,
+				"unresolved": 0,
+				"low_confidence": 299,
+				"manual_overrides": 0,
+				"owning_entities": 81
+			},
+			"entities": {
+				"recorded": 90,
+				"in_campaign": 89,
+				"founded_after_start": 1,
+				"ended_before_start": 0,
+				"in_campaign_without_territory": 7,
+				"by_status": {
+					"disputed": 6,
+					"draft": 83
+				},
+				"by_confidence": {
+					"high": 32,
+					"low": 29,
+					"medium": 28
+				},
+				"by_type": {
+					"beylik": 4,
+					"chiefdom": 4,
+					"confederation": 1,
+					"emirate": 2,
+					"empire": 6,
+					"khanate": 5,
+					"kingdom": 35,
+					"lordship": 4,
+					"principality": 3,
+					"shogunate": 1,
+					"sultanate": 17,
+					"theocracy": 3,
+					"tribal_confederation": 4
+				}
+			},
+			"peoples": 31,
+			"subregions": [
+				{
+					"id": "anatolia_levante",
+					"name": "Anatolia, Levante e Arabia",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 182,
+						"attributed": 149,
+						"uncertain": 26,
+						"no_polity_identified": 7,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 85,
+						"manual_overrides": 0,
+						"owning_entities": 21
+					},
+					"entities_in_campaign": 15,
+					"entities_by_status": {
+						"disputed": 1,
+						"draft": 14
+					},
+					"review_sources": [
+						"The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+					]
+				},
+				{
+					"id": "caucaso",
+					"name": "Caucaso meridionale",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 31,
+						"attributed": 31,
+						"uncertain": 0,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 9,
+						"manual_overrides": 0,
+						"owning_entities": 4
+					},
+					"entities_in_campaign": 4,
+					"entities_by_status": {
+						"disputed": 1,
+						"draft": 3
+					},
+					"review_sources": [
+						"The Cambridge History of Iran, vol. 6, The Timurid and Safavid Periods, a cura di P. Jackson e L. Lockhart (Cambridge University Press, 1986)"
+					]
+				},
+				{
+					"id": "iran_asia_centrale",
+					"name": "Persia e Asia centrale",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 109,
+						"attributed": 96,
+						"uncertain": 5,
+						"no_polity_identified": 8,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 38,
+						"manual_overrides": 0,
+						"owning_entities": 7
+					},
+					"entities_in_campaign": 7,
+					"entities_by_status": {
+						"draft": 7
+					},
+					"review_sources": [
+						"The Cambridge History of Iran, vol. 6, The Timurid and Safavid Periods, a cura di P. Jackson e L. Lockhart (Cambridge University Press, 1986)"
+					]
+				},
+				{
+					"id": "subcontinente",
+					"name": "Subcontinente indiano",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 75,
+						"attributed": 49,
+						"uncertain": 3,
+						"no_polity_identified": 23,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 44,
+						"manual_overrides": 0,
+						"owning_entities": 20
+					},
+					"entities_in_campaign": 24,
+					"entities_by_status": {
+						"draft": 24
+					},
+					"notes": "Molti Stati minori (raja rajput, regni delle colline) non hanno una provincia propria.",
+					"review_sources": []
+				},
+				{
+					"id": "cina_tibet_mongolia",
+					"name": "Cina, Tibet e Mongolia",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 55,
+						"attributed": 51,
+						"uncertain": 1,
+						"no_polity_identified": 2,
+						"tributary_peoples": 1,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 10,
+						"manual_overrides": 0,
+						"owning_entities": 6
+					},
+					"entities_in_campaign": 8,
+					"entities_by_status": {
+						"disputed": 1,
+						"draft": 7
+					},
+					"review_sources": [
+						"The Cambridge History of China, vol. 7, The Ming Dynasty 1368–1644, parte 1, a cura di F. W. Mote e D. Twitchett (Cambridge University Press, 1988)"
+					]
+				},
+				{
+					"id": "corea_giappone",
+					"name": "Corea, Giappone e Ryukyu",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 67,
+						"attributed": 67,
+						"uncertain": 0,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 3,
+						"manual_overrides": 0,
+						"owning_entities": 4
+					},
+					"entities_in_campaign": 5,
+					"entities_by_status": {
+						"draft": 5
+					},
+					"review_sources": [
+						"The Cambridge History of Japan, vol. 3, Medieval Japan, a cura di K. Yamamura (Cambridge University Press, 1990)"
+					]
+				},
+				{
+					"id": "sudest_continentale",
+					"name": "Sud-est asiatico continentale",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 182,
+						"attributed": 181,
+						"uncertain": 0,
+						"no_polity_identified": 1,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 36,
+						"manual_overrides": 0,
+						"owning_entities": 11
+					},
+					"entities_in_campaign": 10,
+					"entities_by_status": {
+						"draft": 10
+					},
+					"review_sources": [
+						"The Cambridge History of Southeast Asia, vol. 1, a cura di N. Tarling (Cambridge University Press, 1992)"
+					]
+				},
+				{
+					"id": "sudest_marittimo",
+					"name": "Asia marittima (Malesia, Indonesia, Filippine, Timor, Brunei)",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 73,
+						"attributed": 23,
+						"uncertain": 16,
+						"no_polity_identified": 30,
+						"tributary_peoples": 2,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 2,
+						"unresolved": 0,
+						"low_confidence": 55,
+						"manual_overrides": 0,
+						"owning_entities": 14
+					},
+					"entities_in_campaign": 15,
+					"entities_by_status": {
+						"disputed": 3,
+						"draft": 12
+					},
+					"notes": "Molte entità insulari note solo da fonti successive o cinesi.",
+					"review_sources": [
+						"The Cambridge History of Southeast Asia, vol. 1, a cura di N. Tarling (Cambridge University Press, 1992)"
+					]
+				},
+				{
+					"id": "siberia",
+					"name": "Siberia e Asia settentrionale",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 25,
+						"attributed": 0,
+						"uncertain": 5,
+						"no_polity_identified": 20,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 19,
+						"manual_overrides": 0,
+						"owning_entities": 2
+					},
+					"entities_in_campaign": 1,
+					"entities_by_status": {
+						"draft": 1
+					},
+					"notes": "Popoli documentati, entità politiche rare (khanato di Tjumen').",
+					"review_sources": []
+				}
+			],
+			"gaps": [
+				"gap_ladakh",
+				"gap_lan_xang_sovrano",
+				"gap_tibet_1444",
+				"gap_georgia_1444"
+			],
+			"cited_articles": 151,
+			"uncertain_claims": {
+				"provinces_not_attributed_with_certainty": 152,
+				"provinces_low_confidence": 299,
+				"entities_disputed": 6,
+				"entities_low_confidence": 29
+			},
+			"partially_examined": [
+				"Subcontinente indiano: Molti Stati minori (raja rajput, regni delle colline) non hanno una provincia propria.",
+				"Asia marittima (Malesia, Indonesia, Filippine, Timor, Brunei): Molte entità insulari note solo da fonti successive o cinesi.",
+				"Siberia e Asia settentrionale: Popoli documentati, entità politiche rare (khanato di Tjumen')."
+			]
+		},
+		{
+			"id": "north_america",
+			"name": "Nord America",
+			"provinces": {
+				"provinces": 81,
+				"attributed": 0,
+				"uncertain": 3,
+				"no_polity_identified": 77,
+				"tributary_peoples": 0,
+				"contested_frontier": 0,
+				"fragmented": 0,
+				"uninhabited": 1,
+				"unresolved": 0,
+				"low_confidence": 44,
+				"manual_overrides": 0,
+				"owning_entities": 0
+			},
+			"entities": {
+				"recorded": 1,
+				"in_campaign": 1,
+				"founded_after_start": 0,
+				"ended_before_start": 0,
+				"in_campaign_without_territory": 1,
+				"by_status": {
+					"disputed": 1
+				},
+				"by_confidence": {
+					"low": 1
+				},
+				"by_type": {
+					"confederation": 1
+				}
+			},
+			"peoples": 25,
+			"subregions": [
+				{
+					"id": "artico_nordamericano",
+					"name": "Artico e subartico nordamericano",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 9,
+						"attributed": 0,
+						"uncertain": 1,
+						"no_polity_identified": 8,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 1,
+						"manual_overrides": 0,
+						"owning_entities": 0
+					},
+					"entities_in_campaign": 0,
+					"entities_by_status": {},
+					"review_sources": []
+				},
+				{
+					"id": "nord_america",
+					"name": "Canada e Stati Uniti",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 60,
+						"attributed": 0,
+						"uncertain": 1,
+						"no_polity_identified": 58,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 1,
+						"unresolved": 0,
+						"low_confidence": 36,
+						"manual_overrides": 0,
+						"owning_entities": 0
+					},
+					"entities_in_campaign": 1,
+					"entities_by_status": {
+						"disputed": 1
+					},
+					"notes": "Nessuna entità con estensione documentabile al 1444: popoli e culture registrati, territori senza titolare.",
+					"review_sources": []
+				},
+				{
+					"id": "messico_settentrionale",
+					"name": "Messico settentrionale",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 12,
+						"attributed": 0,
+						"uncertain": 1,
+						"no_polity_identified": 11,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 7,
+						"manual_overrides": 0,
+						"owning_entities": 0
+					},
+					"entities_in_campaign": 0,
+					"entities_by_status": {},
+					"review_sources": [
+						"The Cambridge History of the Native Peoples of the Americas, vol. II, Mesoamerica, a cura di R. E. W. Adams e M. J. MacLeod (Cambridge University Press, 2000)"
+					]
+				}
+			],
+			"gaps": [
+				"gap_groenlandia_norrena",
+				"gap_paquime",
+				"gap_haudenosaunee"
+			],
+			"cited_articles": 33,
+			"uncertain_claims": {
+				"provinces_not_attributed_with_certainty": 81,
+				"provinces_low_confidence": 44,
+				"entities_disputed": 1,
+				"entities_low_confidence": 1
+			},
+			"partially_examined": [
+				"Artico e subartico nordamericano",
+				"Canada e Stati Uniti: Nessuna entità con estensione documentabile al 1444: popoli e culture registrati, territori senza titolare.",
+				"Messico settentrionale"
+			]
+		},
+		{
+			"id": "mesoamerica",
+			"name": "Mesoamerica, America centrale e Caraibi",
+			"provinces": {
+				"provinces": 201,
+				"attributed": 13,
+				"uncertain": 7,
+				"no_polity_identified": 177,
+				"tributary_peoples": 0,
+				"contested_frontier": 0,
+				"fragmented": 3,
+				"uninhabited": 1,
+				"unresolved": 0,
+				"low_confidence": 129,
+				"manual_overrides": 0,
+				"owning_entities": 8
+			},
+			"entities": {
+				"recorded": 10,
+				"in_campaign": 9,
+				"founded_after_start": 0,
+				"ended_before_start": 1,
+				"in_campaign_without_territory": 1,
+				"by_status": {
+					"disputed": 1,
+					"draft": 8
+				},
+				"by_confidence": {
+					"high": 1,
+					"low": 5,
+					"medium": 3
+				},
+				"by_type": {
+					"alliance_empire": 1,
+					"city_state": 1,
+					"confederation": 1,
+					"kingdom": 6
+				}
+			},
+			"peoples": 22,
+			"subregions": [
+				{
+					"id": "messico_centrale_meridionale",
+					"name": "Messico centrale e meridionale",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 20,
+						"attributed": 6,
+						"uncertain": 2,
+						"no_polity_identified": 9,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 3,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 15,
+						"manual_overrides": 0,
+						"owning_entities": 5
+					},
+					"entities_in_campaign": 6,
+					"entities_by_status": {
+						"draft": 6
+					},
+					"review_sources": [
+						"The Cambridge History of the Native Peoples of the Americas, vol. II, Mesoamerica, a cura di R. E. W. Adams e M. J. MacLeod (Cambridge University Press, 2000)"
+					]
+				},
+				{
+					"id": "america_centrale",
+					"name": "America centrale",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 92,
+						"attributed": 7,
+						"uncertain": 5,
+						"no_polity_identified": 80,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 92,
+						"manual_overrides": 0,
+						"owning_entities": 3
+					},
+					"entities_in_campaign": 3,
+					"entities_by_status": {
+						"disputed": 1,
+						"draft": 2
+					},
+					"review_sources": [
+						"The Cambridge History of the Native Peoples of the Americas, vol. II, Mesoamerica, a cura di R. E. W. Adams e M. J. MacLeod (Cambridge University Press, 2000)"
+					]
+				},
+				{
+					"id": "caraibi",
+					"name": "Caraibi",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 89,
+						"attributed": 0,
+						"uncertain": 0,
+						"no_polity_identified": 88,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 1,
+						"unresolved": 0,
+						"low_confidence": 22,
+						"manual_overrides": 0,
+						"owning_entities": 0
+					},
+					"entities_in_campaign": 0,
+					"entities_by_status": {},
+					"notes": "I cacicazgos taíno sono documentati solo dal 1492.",
+					"review_sources": []
+				}
+			],
+			"gaps": [
+				"gap_mayapan"
+			],
+			"cited_articles": 35,
+			"uncertain_claims": {
+				"provinces_not_attributed_with_certainty": 188,
+				"provinces_low_confidence": 129,
+				"entities_disputed": 1,
+				"entities_low_confidence": 5
+			},
+			"partially_examined": [
+				"America centrale",
+				"Caraibi: I cacicazgos taíno sono documentati solo dal 1492."
+			]
+		},
+		{
+			"id": "south_america",
+			"name": "Sud America",
+			"provinces": {
+				"provinces": 237,
+				"attributed": 25,
+				"uncertain": 6,
+				"no_polity_identified": 201,
+				"tributary_peoples": 0,
+				"contested_frontier": 0,
+				"fragmented": 0,
+				"uninhabited": 5,
+				"unresolved": 0,
+				"low_confidence": 142,
+				"manual_overrides": 0,
+				"owning_entities": 11
+			},
+			"entities": {
+				"recorded": 11,
+				"in_campaign": 11,
+				"founded_after_start": 0,
+				"ended_before_start": 0,
+				"in_campaign_without_territory": 0,
+				"by_status": {
+					"disputed": 1,
+					"draft": 10
+				},
+				"by_confidence": {
+					"high": 1,
+					"low": 8,
+					"medium": 2
+				},
+				"by_type": {
+					"confederation": 6,
+					"empire": 1,
+					"kingdom": 4
+				}
+			},
+			"peoples": 32,
+			"subregions": [
+				{
+					"id": "ande",
+					"name": "Ande centrali",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 58,
+						"attributed": 16,
+						"uncertain": 6,
+						"no_polity_identified": 35,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 1,
+						"unresolved": 0,
+						"low_confidence": 51,
+						"manual_overrides": 0,
+						"owning_entities": 8
+					},
+					"entities_in_campaign": 8,
+					"entities_by_status": {
+						"disputed": 1,
+						"draft": 7
+					},
+					"review_sources": [
+						"The Cambridge History of the Native Peoples of the Americas, vol. III, South America, a cura di F. Salomon e S. B. Schwartz (Cambridge University Press, 1999)"
+					]
+				},
+				{
+					"id": "caraibi_continentali",
+					"name": "Colombia, Venezuela e Guiane",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 77,
+						"attributed": 9,
+						"uncertain": 0,
+						"no_polity_identified": 65,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 3,
+						"unresolved": 0,
+						"low_confidence": 69,
+						"manual_overrides": 0,
+						"owning_entities": 3
+					},
+					"entities_in_campaign": 3,
+					"entities_by_status": {
+						"draft": 3
+					},
+					"review_sources": [
+						"The Cambridge History of the Native Peoples of the Americas, vol. III, South America, a cura di F. Salomon e S. B. Schwartz (Cambridge University Press, 1999)"
+					]
+				},
+				{
+					"id": "amazzonia_plata",
+					"name": "Brasile, Paraguay e Río de la Plata",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 62,
+						"attributed": 0,
+						"uncertain": 0,
+						"no_polity_identified": 62,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 14,
+						"manual_overrides": 0,
+						"owning_entities": 0
+					},
+					"entities_in_campaign": 0,
+					"entities_by_status": {},
+					"review_sources": [
+						"The Cambridge History of the Native Peoples of the Americas, vol. III, South America, a cura di F. Salomon e S. B. Schwartz (Cambridge University Press, 1999)"
+					]
+				},
+				{
+					"id": "cono_sud",
+					"name": "Cono sud",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 40,
+						"attributed": 0,
+						"uncertain": 0,
+						"no_polity_identified": 39,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 1,
+						"unresolved": 0,
+						"low_confidence": 8,
+						"manual_overrides": 0,
+						"owning_entities": 0
+					},
+					"entities_in_campaign": 0,
+					"entities_by_status": {},
+					"review_sources": [
+						"The Cambridge History of the Native Peoples of the Americas, vol. III, South America, a cura di F. Salomon e S. B. Schwartz (Cambridge University Press, 1999)"
+					]
+				}
+			],
+			"gaps": [
+				"gap_inca_espansione"
+			],
+			"cited_articles": 51,
+			"uncertain_claims": {
+				"provinces_not_attributed_with_certainty": 212,
+				"provinces_low_confidence": 142,
+				"entities_disputed": 1,
+				"entities_low_confidence": 8
+			},
+			"partially_examined": [
+				"Colombia, Venezuela e Guiane",
+				"Brasile, Paraguay e Río de la Plata",
+				"Cono sud"
+			]
+		},
+		{
+			"id": "oceania",
+			"name": "Oceania e isole del Pacifico",
+			"provinces": {
+				"provinces": 95,
+				"attributed": 1,
+				"uncertain": 3,
+				"no_polity_identified": 80,
+				"tributary_peoples": 0,
+				"contested_frontier": 0,
+				"fragmented": 0,
+				"uninhabited": 11,
+				"unresolved": 0,
+				"low_confidence": 3,
+				"manual_overrides": 0,
+				"owning_entities": 2
+			},
+			"entities": {
+				"recorded": 3,
+				"in_campaign": 3,
+				"founded_after_start": 0,
+				"ended_before_start": 0,
+				"in_campaign_without_territory": 1,
+				"by_status": {
+					"disputed": 1,
+					"draft": 2
+				},
+				"by_confidence": {
+					"low": 2,
+					"medium": 1
+				},
+				"by_type": {
+					"chiefdom": 3
+				}
+			},
+			"peoples": 15,
+			"subregions": [
+				{
+					"id": "australia",
+					"name": "Australia",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 14,
+						"attributed": 0,
+						"uncertain": 0,
+						"no_polity_identified": 8,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 6,
+						"unresolved": 0,
+						"low_confidence": 0,
+						"manual_overrides": 0,
+						"owning_entities": 0
+					},
+					"entities_in_campaign": 0,
+					"entities_by_status": {},
+					"notes": "Centinaia di nazioni aborigene: nessuna è rappresentata come Stato.",
+					"review_sources": []
+				},
+				{
+					"id": "melanesia",
+					"name": "Nuova Guinea e Melanesia",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 41,
+						"attributed": 0,
+						"uncertain": 0,
+						"no_polity_identified": 41,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 0,
+						"unresolved": 0,
+						"low_confidence": 0,
+						"manual_overrides": 0,
+						"owning_entities": 0
+					},
+					"entities_in_campaign": 0,
+					"entities_by_status": {},
+					"review_sources": []
+				},
+				{
+					"id": "micronesia",
+					"name": "Micronesia",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 8,
+						"attributed": 0,
+						"uncertain": 1,
+						"no_polity_identified": 6,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 1,
+						"unresolved": 0,
+						"low_confidence": 1,
+						"manual_overrides": 0,
+						"owning_entities": 1
+					},
+					"entities_in_campaign": 2,
+					"entities_by_status": {
+						"disputed": 1,
+						"draft": 1
+					},
+					"review_sources": []
+				},
+				{
+					"id": "polinesia",
+					"name": "Polinesia e Nuova Zelanda",
+					"inventory": "partial",
+					"provinces": {
+						"provinces": 32,
+						"attributed": 1,
+						"uncertain": 2,
+						"no_polity_identified": 25,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 4,
+						"unresolved": 0,
+						"low_confidence": 2,
+						"manual_overrides": 0,
+						"owning_entities": 1
+					},
+					"entities_in_campaign": 1,
+					"entities_by_status": {
+						"draft": 1
+					},
+					"review_sources": []
+				}
+			],
+			"gaps": [
+				"gap_pitcairn",
+				"gap_tui_tonga"
+			],
+			"cited_articles": 30,
+			"uncertain_claims": {
+				"provinces_not_attributed_with_certainty": 94,
+				"provinces_low_confidence": 3,
+				"entities_disputed": 1,
+				"entities_low_confidence": 2
+			},
+			"partially_examined": [
+				"Australia: Centinaia di nazioni aborigene: nessuna è rappresentata come Stato.",
+				"Nuova Guinea e Melanesia",
+				"Micronesia",
+				"Polinesia e Nuova Zelanda"
+			]
+		},
+		{
+			"id": "remote",
+			"name": "Isole e territori remoti, Antartide",
+			"provinces": {
+				"provinces": 15,
+				"attributed": 0,
+				"uncertain": 0,
+				"no_polity_identified": 0,
+				"tributary_peoples": 0,
+				"contested_frontier": 0,
+				"fragmented": 0,
+				"uninhabited": 15,
+				"unresolved": 0,
+				"low_confidence": 0,
+				"manual_overrides": 0,
+				"owning_entities": 0
+			},
+			"entities": {
+				"recorded": 0,
+				"in_campaign": 0,
+				"founded_after_start": 0,
+				"ended_before_start": 0,
+				"in_campaign_without_territory": 0,
+				"by_status": {},
+				"by_confidence": {},
+				"by_type": {}
+			},
+			"peoples": 0,
+			"subregions": [
+				{
+					"id": "remote",
+					"name": "Isole remote e Antartide",
+					"inventory": "examined",
+					"provinces": {
+						"provinces": 15,
+						"attributed": 0,
+						"uncertain": 0,
+						"no_polity_identified": 0,
+						"tributary_peoples": 0,
+						"contested_frontier": 0,
+						"fragmented": 0,
+						"uninhabited": 15,
+						"unresolved": 0,
+						"low_confidence": 0,
+						"manual_overrides": 0,
+						"owning_entities": 0
+					},
+					"entities_in_campaign": 0,
+					"entities_by_status": {},
+					"notes": "Per la maggior parte disabitate nel 1444.",
+					"review_sources": []
+				}
+			],
+			"gaps": [],
+			"cited_articles": 2,
+			"uncertain_claims": {
+				"provinces_not_attributed_with_certainty": 15,
+				"provinces_low_confidence": 0,
+				"entities_disputed": 0,
+				"entities_low_confidence": 0
+			},
+			"partially_examined": []
+		}
+	],
+	"gaps": [
+		{
+			"id": "gap_grande_perm",
+			"region": "europe/europa_orientale",
+			"status": "open",
+			"description": "Nascita del principato della Grande Perm' e controllo dei territori komi negli anni 1440: fonti da verificare."
+		},
+		{
+			"id": "gap_fezzan",
+			"region": "africa/maghreb",
+			"status": "open",
+			"description": "Assetto politico del Fezzan prima degli Awlad Muhammad (XVI secolo): nessuna fonte consultata identifica il potere locale nel 1444."
+		},
+		{
+			"id": "gap_alodia",
+			"region": "africa/egitto_nubia",
+			"status": "open",
+			"description": "Sopravvivenza e confini di Alodia nel 1444: le fonti divergono sulla data della sua scomparsa."
+		},
+		{
+			"id": "gap_luba",
+			"region": "africa/africa_centrale",
+			"status": "open",
+			"description": "Formazioni politiche del bacino dell'Upemba prima del regno luba (tradizionalmente fine XV–XVI secolo)."
+		},
+		{
+			"id": "gap_grande_zimbabwe",
+			"region": "africa/africa_meridionale",
+			"status": "open",
+			"description": "Stato politico di Grande Zimbabwe nel 1444 (declino e abbandono nel XV secolo, data discussa)."
+		},
+		{
+			"id": "gap_comore",
+			"region": "africa/oceano_indiano_africano",
+			"status": "open",
+			"description": "Sultanati shirazi delle Comore e di Mayotte nel XV secolo: esistenza e capi non accertati per il 1444."
+		},
+		{
+			"id": "gap_mali_sovrani",
+			"region": "africa/sahel",
+			"status": "open",
+			"description": "Successione dei mansa del Mali negli anni 1440: nessun sovrano attestato con sicurezza."
+		},
+		{
+			"id": "gap_ladakh",
+			"region": "asia/subcontinente",
+			"status": "open",
+			"description": "Status politico del Ladakh nel 1444 (re locali e rapporti con il Kashmir)."
+		},
+		{
+			"id": "gap_lan_xang_sovrano",
+			"region": "asia/sudest_continentale",
+			"status": "open",
+			"description": "Sovrano di Lan Xang nel 1444 (periodo di successioni rapide 1428–1442)."
+		},
+		{
+			"id": "gap_tibet_1444",
+			"region": "asia/cina_tibet_mongolia",
+			"status": "open",
+			"description": "Ripartizione del potere tra Phagmodrupa, Rinpungpa e signorie dello Tsang nel 1444."
+		},
+		{
+			"id": "gap_georgia_1444",
+			"region": "asia/caucaso",
+			"status": "open",
+			"description": "Data dell'abdicazione di Alessandro I di Georgia e reggenza effettiva al 1º gennaio 1444."
+		},
+		{
+			"id": "gap_groenlandia_norrena",
+			"region": "north_america/artico_nordamericano",
+			"status": "open",
+			"description": "Sopravvivenza dell'Insediamento orientale norreno nel 1444: ultima attestazione 1408, abbandono datato dall'archeologia verso la metà del XV secolo."
+		},
+		{
+			"id": "gap_paquime",
+			"region": "north_america/messico_settentrionale",
+			"status": "open",
+			"description": "Data dell'abbandono di Paquimé (Casas Grandes), stimata verso il 1450."
+		},
+		{
+			"id": "gap_haudenosaunee",
+			"region": "north_america/nord_america",
+			"status": "open",
+			"description": "Data di fondazione della Lega haudenosaunee: proposte comprese tra il XII e il XVII secolo."
+		},
+		{
+			"id": "gap_mayapan",
+			"region": "mesoamerica/messico_centrale_meridionale",
+			"status": "open",
+			"description": "Data della caduta di Mayapán (1441 o 1461) e assetto delle province maya del Yucatán nel 1444."
+		},
+		{
+			"id": "gap_inca_espansione",
+			"region": "south_america/ande",
+			"status": "open",
+			"description": "Estensione reale del dominio inca il 1º gennaio 1444: cronologia delle campagne di Pachacuti ricostruita da fonti coloniali discordanti."
+		},
+		{
+			"id": "gap_pitcairn",
+			"region": "oceania/polinesia",
+			"status": "open",
+			"description": "Data dell'abbandono polinesiano di Pitcairn e Henderson."
+		},
+		{
+			"id": "gap_tui_tonga",
+			"region": "oceania/polinesia",
+			"status": "open",
+			"description": "Identità del Tu’i Tonga nel 1444 e rapporto con la nuova linea Tu’i Ha’atakalaua."
+		}
+	]
+}

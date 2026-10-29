@@ -1,0 +1,86 @@
+{
+	"$comment": "Diplomacy (docs/diplomacy.md). Design choices, not historical data: what a state thinks of another, what a war, a peace, an alliance and a gift change, and when the states the player does not govern act. Opinion is in points, from -200 to +200.",
+	"opinion": {
+		"$comment": "Opinion of A about B = the relations of the scenario and of the game between them (each counted once, the largest of each kind) + religion and culture of the two courts + a common border + what happened in play (opinion_events), which fades by decay_monthly points a month towards 0.",
+		"relations": {
+			"alliance": 60, "personal_union": 50, "dynastic": 40, "appanage": 30, "vassal": 25, "confederation_member": 20,
+			"tributary": 15, "imperial_estate": 10, "nominal_suzerainty": 10, "dominance": -10,
+			"ritual_war": -40, "rivalry": -60, "war": -100, "civil_war": -100
+		},
+		"shared_religion": 15,
+		"different_religion": -15,
+		"shared_culture": 10,
+		"border": -10,
+		"min": -200,
+		"max": 200,
+		"decay_monthly": 2
+	},
+	"war": {
+		"$comment": "Declaring a war costs the declarer stability and the target's goodwill; the target's allies join it in defence (a war each with the attacker) unless they are bound to the attacker too. A peace leaves a truce: no war between the two before truce_months.",
+		"declaration_stability": -1.0,
+		"declaration_opinion": -80,
+		"defensive_allies": true,
+		"truce_months": 60
+	},
+	"peace": {
+		"$comment": "War score of A against B, from -100 to +100: share of B's development A controls minus the share of A's development B controls. A state governed by the AI accepts a white peace when its score is below accept_below_score, or after exhaustion_months of war.",
+		"accept_below_score": 25,
+		"exhaustion_months": 48
+	},
+	"alliance": {
+		"$comment": "At most max alliances each; the other state accepts when its opinion of the proposer is at least accept_opinion. Breaking one costs the other's goodwill.",
+		"max": 3,
+		"accept_opinion": 30,
+		"break_opinion": -60
+	},
+	"gift": {
+		"$comment": "Ducats from the treasury for goodwill: the receiver's opinion of the giver rises by opinion, up to cap points from play.",
+		"cost": 10.0,
+		"opinion": 20,
+		"cap": 100
+	},
+	"pact": {
+		"$comment": "Non-aggression pact: no war between the two until it ends (months chosen among the durations). The other state accepts when its opinion of the proposer is at least accept_opinion (plus its ruler's pact_opinion). While in force it adds opinion both ways. At most max pacts each. Breaking it early costs the breaker break_stability. The AI proposes one only to a stronger neighbour (men at least 1,2 times its own).",
+		"durations": [60, 120],
+		"opinion": 10,
+		"accept_opinion": 10,
+		"max": 3,
+		"break_stability": -1.0
+	},
+	"marriage": {
+		"$comment": "Royal marriage between two monarchies (hereditary courts, docs/dynasties.md), each with a living heir: accepted with an opinion of at least accept_opinion (plus the ruler's alliance_opinion); adds opinion both ways while it lasts; at most max each; a war between the two ends it.",
+		"opinion": 15,
+		"accept_opinion": 25,
+		"max": 2
+	},
+	"denounce": {
+		"$comment": "Denouncing a state: each thinks this much worse of the other (fading as any event of play).",
+		"opinion": -25
+	},
+	"proposals": {
+		"$comment": "A proposal of the AI to the player waits this many days; a refusal costs the proposer's goodwill.",
+		"days": 30,
+		"decline_opinion": -10
+	},
+	"ai": {
+		"$comment": "States the player does not govern look at their diplomacy once every evaluate_every_months, each on its own month (from its tag), in this order: peace, alliances, war. War only on a neighbour with no truce, no bond, opinion at most war_max_opinion, while at peace, with stability at least 0, treasury at least war_min_treasury and men at least war_strength_ratio times the target's and its allies' (each side counted at least 1000), then with war_chance in a thousand on the campaign's random stream. Alliance: at peace, with a neighbour or a neighbour's neighbour whose opinion both ways is at least alliance_min_opinion, alliance_chance in a thousand. Peace: after peace_after_months of war, with a score at most peace_losing_score or after the exhaustion of the peace rules; the enemy decides by the same rules. Pacts (pact_chance) and royal marriages (marriage_chance) in thousandths per evaluation, at most one of each. The player is asked through a proposal (player_offer_chance in thousandths when the AI would propose): it answers in the panel. The ruler's traits (data/rules/dynasty.json) add to these chances and thresholds.",
+		"evaluate_every_months": 3,
+		"war_max_opinion": -20,
+		"war_min_treasury": 20.0,
+		"war_strength_ratio": 1.6,
+		"war_chance": 150,
+		"alliance_min_opinion": 30,
+		"alliance_chance": 300,
+		"peace_after_months": 12,
+		"peace_losing_score": -15,
+		"pact_chance": 60,
+		"marriage_chance": 40,
+		"player_offer_chance": 250,
+		"internal_politics": {
+			"$comment": "A neighbour's internal politics (docs/politics/README.md): its men count less by crisis_weakness thousandths at crisis levels 0-3 and by civil_war_weakness in a civil war (its armies are split); a state whose own crisis is above war_max_own_crisis starts no war.",
+			"crisis_weakness": [0, 0, 150, 250],
+			"civil_war_weakness": 400,
+			"war_max_own_crisis": 1
+		}
+	}
+}

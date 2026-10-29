@@ -1,0 +1,21 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+shot build/shots_gameplay/01_inizio.bmp
+action invest:venezia
+advance 31
+journal on
+shot build/shots_gameplay/02_registro_dopo_un_mese.bmp
+action loan
+action loan
+action loan
+action loan
+action loan
+action invest:padova
+advance 365
+shot build/shots_gameplay/03_registro_dopo_un_anno.bmp
+save ciclo-gioco
+load ciclo-gioco
+journal on
+shot build/shots_gameplay/04_dopo_il_caricamento.bmp

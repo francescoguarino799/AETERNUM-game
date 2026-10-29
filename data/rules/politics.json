@@ -1,0 +1,391 @@
+{
+	"$comment": "Internal politics (docs/politics/README.md). Every regime has its own factions and bodies; the algorithms (seats, coalitions, stability) are shared (src/sim/electoral.cpp, ported from ElectoralSim). Weights and positions are design choices, not historical measurements. Positions: [centralization, tradition], -1000..1000. Thousandths everywhere.",
+	"thresholds": {
+		"majority": 500,
+		"support_ok": 450,
+		"regime_ok": 400,
+		"control_lost": 400,
+		"revolution_opposition": 800,
+		"anti_regime_share": 500,
+		"organization_min": 300,
+		"mobilization_min": 250,
+		"army_loyal": 600,
+		"army_deserts": 400,
+		"cohesion_distance": 0.9,
+		"cooldown_years": 10,
+		"revolt_months_min": 3,
+		"revolt_months_max": 14
+	},
+	"effects": {
+		"tax_crisis": [0, 40, 110, 220],
+		"stability_crisis_monthly": [0, -40, -120, -250],
+		"tax_per_centralization": 120,
+		"tax_min": 600,
+		"tax_max": 1150,
+		"desertion_monthly": 25,
+		"rebel_men_per_wealth": 30,
+		"rebel_men_max_share": 600,
+		"civil_war_treasury_monthly": 20
+	},
+	"interests": {
+		"low_taxes": {"name": "imposte basse"},
+		"high_taxes": {"name": "entrate della corona"},
+		"centralization": {"name": "potere del centro"},
+		"autonomy": {"name": "autonomie e privilegi"},
+		"war": {"name": "guerra e gloria"},
+		"peace": {"name": "pace"},
+		"trade": {"name": "commercio"},
+		"church": {"name": "privilegi della Chiesa"},
+		"offices": {"name": "incarichi"},
+		"order": {"name": "ordine e stabilità"},
+		"reform": {"name": "riforme"},
+		"tradition": {"name": "tradizione"}
+	},
+	"eras": [
+		{"from": 1444, "name": "Tardo Medioevo", "weights": {}},
+		{"from": 1520, "name": "Età delle riforme religiose", "weights": {"burghers": 1150, "clergy": 1100, "nobility": 950, "merchants": 1150, "guilds": 1100}},
+		{"from": 1648, "name": "Età dell'assolutismo", "weights": {"crown": 1250, "nobility": 850, "burghers": 1250, "military": 1150, "clergy": 900, "merchants": 1250, "commercial": 1200}},
+		{"from": 1750, "name": "Età dei Lumi e delle rivoluzioni", "weights": {"burghers": 1450, "reformers": 1500, "clergy": 800, "nobility": 800, "merchants": 1400, "commercial": 1400, "radicals": 1300}}
+	],
+	"mortality": [[40, 8], [55, 20], [65, 50], [75, 110], [200, 240]],
+	"society": {
+		"$comment": "Social groups (docs/politics/README.md, Società). No population in the data: each group's share comes from drivers the game has, in thousandths: rural and urban (share of development in provinces below and from urban_development, the capital counted urban), coastal, capital, provinces (20 per province held, up to 1000), centralization, war (months at war in the last twelve), peace, army (men per development x10), debt (debt over a year of income). Score = base + sum of weight x driver / 1000, shares by largest remainder, moved a third of the way each year. A faction's power is multiplied by the mean of share / starting share of the groups of its kind, within effect_min..effect_max. Investment in development is the game's urbanisation; coastal development in peace stands for commerce, which the economy does not simulate yet. Design choices, not historical measurements.",
+		"urban_development": 7,
+		"effect_min": 500,
+		"effect_max": 2000,
+		"drivers": {
+			"rural": "campagne e feudi",
+			"urban": "province sviluppate e città",
+			"coastal": "sviluppo delle coste (commercio)",
+			"capital": "peso della capitale",
+			"provinces": "ampiezza dello Stato da amministrare",
+			"centralization": "accentramento",
+			"war": "guerre",
+			"peace": "pace",
+			"army": "eserciti permanenti",
+			"debt": "debito"
+		},
+		"groups": [
+			{"id": "nobility", "name": "Nobiltà e proprietari terrieri", "base": 220, "drivers": {"rural": 300, "war": 80, "centralization": -150}, "kinds": ["nobility", "electors"]},
+			{"id": "merchants", "name": "Mercanti", "base": 60, "drivers": {"coastal": 400, "peace": 100, "urban": 120, "debt": 80}, "kinds": ["merchants", "commercial", "burghers", "family"]},
+			{"id": "artisans", "name": "Artigiani e corporazioni", "base": 60, "drivers": {"urban": 450, "capital": 100}, "kinds": ["guilds", "burghers", "reformers", "radicals"]},
+			{"id": "clergy", "name": "Clero", "base": 160, "drivers": {"rural": 40}, "kinds": ["clergy"]},
+			{"id": "officials", "name": "Funzionari", "base": 40, "drivers": {"provinces": 150, "centralization": 250}, "kinds": ["crown", "officials"]},
+			{"id": "military", "name": "Uomini d'arme", "base": 60, "drivers": {"war": 300, "army": 250}, "kinds": ["military"]},
+			{"id": "rural", "name": "Comunità rurali", "base": 120, "drivers": {"rural": 350, "debt": 60}, "kinds": ["rural", "popolo"]}
+		]
+	},
+	"regimes": {
+		"feudal_monarchy": {
+			"name": "Monarchia feudale",
+			"elections": false,
+			"reform_to": "constitutional_monarchy",
+			"centralize_to": "absolute_monarchy",
+			"overthrow_to": "oligarchic_republic",
+			"factions": [
+				{"id": "crown", "name": "Partito di corte", "kind": "crown", "weight": 260, "rank": "ministerial", "families": 2, "positions": [800, 200], "interests": ["high_taxes", "centralization", "order"], "army": 300},
+				{"id": "nobility", "name": "Alta nobiltà", "kind": "nobility", "weight": 300, "rank": "noble", "families": 4, "positions": [-700, 600], "interests": ["autonomy", "low_taxes", "war", "offices"], "army": 500},
+				{"id": "clergy", "name": "Clero", "kind": "clergy", "weight": 180, "rank": "clerical", "families": 2, "positions": [-200, 900], "interests": ["church", "tradition", "peace"], "army": 0},
+				{"id": "burghers", "name": "Città e mercanti", "kind": "burghers", "weight": 140, "rank": "burgher", "families": 3, "positions": [300, -400], "interests": ["trade", "low_taxes", "peace"], "army": 50},
+				{"id": "military", "name": "Capitani e uomini d'arme", "kind": "military", "weight": 120, "rank": "military", "families": 2, "positions": [400, 0], "interests": ["war", "offices"], "army": 900}
+			],
+			"bodies": [
+				{"id": "council", "name": "Consiglio del sovrano", "kind": "council", "selection": "appointed", "offices": [
+					{"id": "chancellor", "name": "cancelliere", "factions": ["clergy", "nobility", "crown"]},
+					{"id": "marshal", "name": "maresciallo", "factions": ["military", "nobility"]},
+					{"id": "treasurer", "name": "tesoriere", "factions": ["burghers", "crown"]},
+					{"id": "chamberlain", "name": "gran ciambellano", "factions": ["nobility", "crown"]},
+					{"id": "chaplain", "name": "cappellano maggiore", "factions": ["clergy"]},
+					{"id": "councillor", "name": "consigliere segreto", "factions": ["crown", "nobility"]}
+				]},
+				{"id": "estates", "name": "Assemblea dei ceti", "kind": "assembly", "selection": "apportioned", "seats": 15, "factions": ["nobility", "clergy", "burghers"], "only_with_estates": true}
+			]
+		},
+		"absolute_monarchy": {
+			"name": "Monarchia assoluta",
+			"elections": false,
+			"reform_to": "constitutional_monarchy",
+			"overthrow_to": "revolutionary_republic",
+			"factions": [
+				{"id": "crown", "name": "Partito di corte", "kind": "crown", "weight": 420, "rank": "ministerial", "families": 3, "positions": [900, 300], "interests": ["high_taxes", "centralization", "order"], "army": 400},
+				{"id": "nobility", "name": "Nobiltà di corte", "kind": "nobility", "weight": 220, "rank": "noble", "families": 4, "positions": [-300, 600], "interests": ["autonomy", "offices", "war"], "army": 300},
+				{"id": "clergy", "name": "Clero", "kind": "clergy", "weight": 130, "rank": "clerical", "families": 2, "positions": [0, 900], "interests": ["church", "tradition"], "army": 0},
+				{"id": "burghers", "name": "Borghesia e finanzieri", "kind": "burghers", "weight": 130, "rank": "burgher", "families": 3, "positions": [300, -500], "interests": ["trade", "low_taxes", "reform"], "army": 50},
+				{"id": "military", "name": "Ufficiali dell'esercito", "kind": "military", "weight": 100, "rank": "military", "families": 2, "positions": [600, 100], "interests": ["war", "offices"], "army": 900}
+			],
+			"bodies": [
+				{"id": "council", "name": "Consiglio di Stato", "kind": "council", "selection": "appointed", "offices": [
+					{"id": "first_minister", "name": "primo ministro", "factions": ["crown", "nobility"]},
+					{"id": "finance", "name": "controllore delle finanze", "factions": ["burghers", "crown"]},
+					{"id": "war", "name": "segretario di Stato alla guerra", "factions": ["military", "nobility"]},
+					{"id": "foreign", "name": "segretario di Stato agli esteri", "factions": ["nobility", "crown"]},
+					{"id": "chaplain", "name": "confessore del sovrano", "factions": ["clergy"]},
+					{"id": "councillor", "name": "consigliere di Stato", "factions": ["crown"]}
+				]}
+			]
+		},
+		"constitutional_monarchy": {
+			"name": "Monarchia costituzionale",
+			"elections": true,
+			"election_years": 7,
+			"coalitions": true,
+			"overthrow_to": "revolutionary_republic",
+			"factions": [
+				{"id": "crown", "name": "Partito del re", "kind": "crown", "weight": 160, "rank": "ministerial", "families": 2, "positions": [700, 500], "interests": ["centralization", "order"], "army": 400},
+				{"id": "landed", "name": "Proprietari terrieri", "kind": "nobility", "weight": 260, "rank": "noble", "families": 4, "positions": [-300, 600], "interests": ["low_taxes", "tradition", "autonomy"], "army": 300},
+				{"id": "commercial", "name": "Interessi commerciali", "kind": "burghers", "weight": 230, "rank": "burgher", "families": 3, "positions": [200, -300], "interests": ["trade", "peace", "low_taxes"], "army": 50},
+				{"id": "reformers", "name": "Riformatori", "kind": "reformers", "weight": 150, "rank": "burgher", "families": 2, "positions": [100, -800], "interests": ["reform", "peace"], "army": 50},
+				{"id": "clergy", "name": "Chiesa stabilita", "kind": "clergy", "weight": 110, "rank": "clerical", "families": 1, "positions": [0, 900], "interests": ["church", "tradition"], "army": 0},
+				{"id": "military", "name": "Ufficiali", "kind": "military", "weight": 90, "rank": "military", "families": 2, "positions": [500, 200], "interests": ["war", "offices"], "army": 900}
+			],
+			"bodies": [
+				{"id": "parliament", "name": "Parlamento", "kind": "assembly", "selection": "elected", "seats": 21, "method": "sainte_lague", "factions": ["crown", "landed", "commercial", "reformers", "clergy", "military"]},
+				{"id": "cabinet", "name": "Gabinetto", "kind": "council", "selection": "coalition", "offices": [
+					{"id": "first_minister", "name": "primo ministro", "factions": []},
+					{"id": "treasury", "name": "ministro del tesoro", "factions": []},
+					{"id": "war", "name": "ministro della guerra", "factions": []},
+					{"id": "foreign", "name": "ministro degli esteri", "factions": []}
+				]}
+			]
+		},
+		"oligarchic_republic": {
+			"name": "Repubblica oligarchica",
+			"elections": true,
+			"election_years": 1,
+			"coalitions": true,
+			"overthrow_to": "feudal_monarchy",
+			"factions": [
+				{"id": "house_a", "name": "Consorteria {family}", "kind": "family", "weight": 230, "rank": "patrician", "families": 3, "positions": [300, 500], "interests": ["trade", "offices", "order"], "army": 200},
+				{"id": "house_b", "name": "Consorteria {family}", "kind": "family", "weight": 200, "rank": "patrician", "families": 3, "positions": [-200, 300], "interests": ["trade", "autonomy", "offices"], "army": 200},
+				{"id": "house_c", "name": "Consorteria {family}", "kind": "family", "weight": 150, "rank": "patrician", "families": 2, "positions": [0, -200], "interests": ["peace", "offices"], "army": 150},
+				{"id": "guilds", "name": "Arti e corporazioni", "kind": "guilds", "weight": 200, "rank": "burgher", "families": 3, "positions": [-100, -400], "interests": ["trade", "low_taxes", "reform"], "army": 100},
+				{"id": "clergy", "name": "Clero cittadino", "kind": "clergy", "weight": 90, "rank": "clerical", "families": 1, "positions": [0, 900], "interests": ["church", "tradition"], "army": 0},
+				{"id": "popolo", "name": "Popolo minuto", "kind": "popolo", "weight": 130, "rank": "burgher", "families": 1, "positions": [-300, -900], "interests": ["low_taxes", "reform"], "army": 250, "excluded": true}
+			],
+			"bodies": [
+				{"id": "great_council", "name": "Consiglio maggiore", "kind": "assembly", "selection": "apportioned", "seats": 21, "method": "dhondt", "factions": ["house_a", "house_b", "house_c", "guilds", "clergy"]},
+				{"id": "signoria", "name": "Signoria", "kind": "magistracy", "selection": "elected_by", "elector": "great_council", "offices": [
+					{"id": "head", "name": "capo della repubblica", "factions": ["house_a", "house_b", "house_c"]},
+					{"id": "councillor_1", "name": "consigliere", "factions": ["house_a", "house_b", "house_c", "guilds"]},
+					{"id": "councillor_2", "name": "consigliere", "factions": ["house_a", "house_b", "house_c", "guilds"]},
+					{"id": "councillor_3", "name": "consigliere", "factions": ["house_a", "house_b", "house_c", "guilds"]},
+					{"id": "chancellor", "name": "cancelliere", "factions": ["guilds", "clergy"]}
+				]}
+			]
+		},
+		"ecclesiastical": {
+			"name": "Stato ecclesiastico",
+			"elections": false,
+			"overthrow_to": "feudal_monarchy",
+			"factions": [
+				{"id": "curia", "name": "Curia e capitolo", "kind": "clergy", "weight": 380, "rank": "clerical", "families": 3, "positions": [500, 900], "interests": ["church", "tradition", "offices"], "army": 100},
+				{"id": "nobility", "name": "Nobiltà vassalla", "kind": "nobility", "weight": 280, "rank": "noble", "families": 3, "positions": [-600, 500], "interests": ["autonomy", "offices", "low_taxes"], "army": 600},
+				{"id": "burghers", "name": "Città", "kind": "burghers", "weight": 200, "rank": "burgher", "families": 2, "positions": [-200, -400], "interests": ["autonomy", "trade", "low_taxes"], "army": 150},
+				{"id": "military", "name": "Capitani al soldo", "kind": "military", "weight": 140, "rank": "military", "families": 1, "positions": [300, 0], "interests": ["war", "offices"], "army": 900}
+			],
+			"bodies": [
+				{"id": "chapter", "name": "Capitolo", "kind": "college", "selection": "apportioned", "seats": 9, "method": "dhondt", "factions": ["curia", "nobility"]},
+				{"id": "council", "name": "Consiglio di governo", "kind": "council", "selection": "appointed", "offices": [
+					{"id": "vicar", "name": "vicario generale", "factions": ["curia"]},
+					{"id": "chamberlain", "name": "camerlengo", "factions": ["curia", "nobility"]},
+					{"id": "marshal", "name": "maresciallo", "factions": ["military", "nobility"]},
+					{"id": "treasurer", "name": "tesoriere", "factions": ["burghers", "curia"]}
+				]}
+			]
+		},
+		"confederal": {
+			"name": "Confederazione",
+			"elections": false,
+			"overthrow_to": "feudal_monarchy",
+			"factions": [
+				{"id": "urban", "name": "Membri cittadini", "kind": "burghers", "weight": 330, "rank": "patrician", "families": 3, "positions": [200, -200], "interests": ["trade", "autonomy", "peace"], "army": 300},
+				{"id": "rural", "name": "Comunità rurali", "kind": "rural", "weight": 330, "rank": "burgher", "families": 3, "positions": [-600, 400], "interests": ["autonomy", "low_taxes", "tradition"], "army": 500},
+				{"id": "nobility", "name": "Signori e patroni", "kind": "nobility", "weight": 200, "rank": "noble", "families": 2, "positions": [100, 600], "interests": ["offices", "war"], "army": 400},
+				{"id": "clergy", "name": "Clero", "kind": "clergy", "weight": 140, "rank": "clerical", "families": 1, "positions": [0, 900], "interests": ["church", "tradition"], "army": 0}
+			],
+			"bodies": [
+				{"id": "diet", "name": "Dieta dei membri", "kind": "assembly", "selection": "apportioned", "seats": 12, "method": "sainte_lague", "factions": ["urban", "rural", "nobility", "clergy"], "threshold": 667}
+			]
+		},
+		"imperial_diet": {
+			"name": "Impero di principi e città",
+			"elections": false,
+			"overthrow_to": "imperial_diet",
+			"factions": [
+				{"id": "imperial", "name": "Partito imperiale", "kind": "crown", "weight": 220, "rank": "ministerial", "families": 2, "positions": [800, 400], "interests": ["centralization", "order", "high_taxes"], "army": 400},
+				{"id": "electors", "name": "Principi elettori", "kind": "electors", "weight": 320, "rank": "noble", "families": 0, "positions": [-600, 500], "interests": ["autonomy", "offices"], "army": 400},
+				{"id": "princes", "name": "Principi e prelati", "kind": "nobility", "weight": 280, "rank": "noble", "families": 4, "positions": [-800, 600], "interests": ["autonomy", "low_taxes", "tradition"], "army": 500},
+				{"id": "cities", "name": "Città imperiali", "kind": "burghers", "weight": 180, "rank": "patrician", "families": 3, "positions": [-300, -300], "interests": ["trade", "peace", "autonomy"], "army": 150}
+			],
+			"bodies": [
+				{"id": "electors", "name": "Collegio dei principi elettori", "kind": "college", "selection": "member_states", "faction": "electors", "members": [
+					{"tag": "MAG", "name": "arcicancelliere di Germania (Magonza)"},
+					{"tag": "COL", "name": "arcicancelliere d'Italia (Colonia)"},
+					{"tag": "TRV", "name": "arcicancelliere di Borgogna (Treviri)"},
+					{"tag": "BOE", "name": "re di Boemia, arcicoppiere"},
+					{"tag": "PAL", "name": "conte palatino del Reno, arcisiniscalco"},
+					{"tag": "SAS", "name": "duca di Sassonia, arcimaresciallo"},
+					{"tag": "BRA", "name": "margravio di Brandeburgo, arciciambellano"}
+				]},
+				{"id": "diet", "name": "Dieta imperiale", "kind": "assembly", "selection": "apportioned", "seats": 15, "method": "dhondt", "factions": ["princes", "cities", "imperial"]},
+				{"id": "court", "name": "Consiglio aulico", "kind": "council", "selection": "appointed", "offices": [
+					{"id": "vice_chancellor", "name": "vicecancelliere dell'Impero", "factions": ["imperial"]},
+					{"id": "court_councillor", "name": "consigliere aulico", "factions": ["imperial", "princes"]},
+					{"id": "fiscal", "name": "procuratore fiscale", "factions": ["cities", "imperial"]}
+				]}
+			]
+		},
+		"sultanate": {
+			"name": "Sultanato",
+			"elections": false,
+			"overthrow_to": "sultanate",
+			"factions": [
+				{"id": "court", "name": "Corte e casa regnante", "kind": "crown", "weight": 300, "rank": "ministerial", "families": 3, "positions": [800, 400], "interests": ["centralization", "high_taxes", "order"], "army": 300},
+				{"id": "military", "name": "Comandanti e truppe di palazzo", "kind": "military", "weight": 240, "rank": "military", "families": 3, "positions": [500, 200], "interests": ["war", "offices"], "army": 900},
+				{"id": "ulema", "name": "Ulema", "kind": "clergy", "weight": 170, "rank": "clerical", "families": 2, "positions": [0, 900], "interests": ["church", "tradition"], "army": 0},
+				{"id": "notables", "name": "Notabili e capi provinciali", "kind": "nobility", "weight": 180, "rank": "noble", "families": 3, "positions": [-700, 500], "interests": ["autonomy", "low_taxes"], "army": 500},
+				{"id": "merchants", "name": "Mercanti", "kind": "merchants", "weight": 110, "rank": "burgher", "families": 2, "positions": [100, -300], "interests": ["trade", "peace"], "army": 0}
+			],
+			"bodies": [
+				{"id": "divan", "name": "Divano", "kind": "council", "selection": "appointed", "offices": [
+					{"id": "grand_vizier", "name": "gran visir", "factions": ["court", "military"], "honorific": "pasha"},
+					{"id": "vizier", "name": "visir", "factions": ["court", "notables"], "honorific": "pasha"},
+					{"id": "treasurer", "name": "defterdar (tesoriere)", "factions": ["merchants", "court"], "honorific": "efendi"},
+					{"id": "judge", "name": "qadi dell'esercito", "factions": ["ulema"], "honorific": "efendi"},
+					{"id": "commander", "name": "comandante dell'esercito", "factions": ["military"], "honorific": "bey"}
+				]}
+			]
+		},
+		"steppe_khanate": {
+			"name": "Khanato delle steppe",
+			"elections": false,
+			"overthrow_to": "steppe_khanate",
+			"factions": [
+				{"id": "lineage", "name": "Lignaggio del khan", "kind": "crown", "weight": 280, "rank": "noble", "families": 2, "positions": [600, 600], "interests": ["centralization", "war"], "army": 500},
+				{"id": "clans", "name": "Clan e bey", "kind": "nobility", "weight": 420, "rank": "tribal", "families": 4, "positions": [-800, 500], "interests": ["autonomy", "war", "offices"], "army": 900},
+				{"id": "religious", "name": "Guide religiose", "kind": "clergy", "weight": 140, "rank": "clerical", "families": 1, "positions": [0, 900], "interests": ["church", "tradition"], "army": 0},
+				{"id": "merchants", "name": "Mercanti delle carovane", "kind": "merchants", "weight": 160, "rank": "burgher", "families": 2, "positions": [100, -200], "interests": ["trade", "peace"], "army": 0}
+			],
+			"bodies": [
+				{"id": "kurultai", "name": "Kurultai", "kind": "assembly", "selection": "apportioned", "seats": 9, "method": "dhondt", "factions": ["lineage", "clans"]},
+				{"id": "council", "name": "Consiglio dei bey", "kind": "council", "selection": "appointed", "offices": [
+					{"id": "beylerbey", "name": "beylerbey (primo dei bey)", "factions": ["clans", "lineage"], "honorific": "bey"},
+					{"id": "karachi_1", "name": "karachi bey", "factions": ["clans"], "honorific": "bey"},
+					{"id": "karachi_2", "name": "karachi bey", "factions": ["clans"], "honorific": "bey"}
+				]}
+			]
+		},
+		"imperial_bureaucracy": {
+			"name": "Impero burocratico",
+			"elections": false,
+			"overthrow_to": "imperial_bureaucracy",
+			"factions": [
+				{"id": "officials", "name": "Funzionari letterati", "kind": "officials", "weight": 380, "rank": "ministerial", "families": 4, "positions": [600, 700], "interests": ["order", "tradition", "offices"], "army": 100},
+				{"id": "eunuchs", "name": "Eunuchi di palazzo", "kind": "crown", "weight": 220, "rank": "ministerial", "families": 2, "positions": [900, 200], "interests": ["centralization", "high_taxes"], "army": 300},
+				{"id": "military", "name": "Comandanti militari", "kind": "military", "weight": 220, "rank": "military", "families": 2, "positions": [400, 0], "interests": ["war", "offices"], "army": 900},
+				{"id": "clan", "name": "Famiglia imperiale e consorti", "kind": "nobility", "weight": 180, "rank": "noble", "families": 2, "positions": [-300, 600], "interests": ["autonomy", "offices"], "army": 200}
+			],
+			"bodies": [
+				{"id": "secretariat", "name": "Gran Segreteria e ministeri", "kind": "council", "selection": "appointed", "offices": [
+					{"id": "grand_secretary", "name": "gran segretario", "factions": ["officials"]},
+					{"id": "personnel", "name": "ministro del personale", "factions": ["officials"]},
+					{"id": "revenue", "name": "ministro delle entrate", "factions": ["officials", "eunuchs"]},
+					{"id": "war", "name": "ministro della guerra", "factions": ["military", "officials"]},
+					{"id": "ceremonial", "name": "direttore del cerimoniale (eunuco)", "factions": ["eunuchs"]}
+				]}
+			]
+		},
+		"shogunate": {
+			"name": "Shogunato",
+			"elections": false,
+			"overthrow_to": "shogunate",
+			"factions": [
+				{"id": "shogunal", "name": "Casa dello shōgun", "kind": "crown", "weight": 220, "rank": "noble", "families": 1, "positions": [700, 500], "interests": ["centralization", "order"], "army": 300},
+				{"id": "kanrei", "name": "Grandi casate dei kanrei", "kind": "nobility", "weight": 320, "rank": "noble", "families": 3, "positions": [0, 600], "interests": ["offices", "autonomy"], "army": 600},
+				{"id": "shugo", "name": "Governatori provinciali (shugo)", "kind": "military", "weight": 320, "rank": "military", "families": 4, "positions": [-800, 300], "interests": ["autonomy", "war"], "army": 900},
+				{"id": "temples", "name": "Templi e corte imperiale", "kind": "clergy", "weight": 140, "rank": "clerical", "families": 2, "positions": [-100, 900], "interests": ["church", "tradition"], "army": 100}
+			],
+			"bodies": [
+				{"id": "bakufu", "name": "Bakufu", "kind": "council", "selection": "appointed", "offices": [
+					{"id": "kanrei", "name": "kanrei (vice dello shōgun)", "factions": ["kanrei"]},
+					{"id": "samurai_dokoro", "name": "capo del samurai-dokoro", "factions": ["shugo", "kanrei"]},
+					{"id": "mandokoro", "name": "capo del mandokoro (amministrazione)", "factions": ["shogunal", "kanrei"]},
+					{"id": "shugo_1", "name": "shugo", "factions": ["shugo"]},
+					{"id": "shugo_2", "name": "shugo", "factions": ["shugo"]}
+				]}
+			]
+		},
+		"sacred_kingdom": {
+			"name": "Regno di capi e lignaggi",
+			"elections": false,
+			"overthrow_to": "sacred_kingdom",
+			"factions": [
+				{"id": "royal", "name": "Lignaggio reale", "kind": "crown", "weight": 280, "rank": "noble", "families": 2, "positions": [600, 700], "interests": ["centralization", "tradition"], "army": 400},
+				{"id": "chiefs", "name": "Capi e anziani", "kind": "nobility", "weight": 300, "rank": "tribal", "families": 4, "positions": [-700, 600], "interests": ["autonomy", "tradition", "offices"], "army": 600},
+				{"id": "ritual", "name": "Custodi dei riti", "kind": "clergy", "weight": 160, "rank": "clerical", "families": 1, "positions": [0, 900], "interests": ["church", "tradition"], "army": 0},
+				{"id": "warriors", "name": "Guerrieri", "kind": "military", "weight": 160, "rank": "military", "families": 2, "positions": [300, 300], "interests": ["war", "offices"], "army": 900},
+				{"id": "traders", "name": "Mercanti", "kind": "merchants", "weight": 100, "rank": "burgher", "families": 1, "positions": [0, -300], "interests": ["trade", "peace"], "army": 0}
+			],
+			"bodies": [
+				{"id": "council", "name": "Consiglio dei capi", "kind": "council", "selection": "appointed", "offices": [
+					{"id": "first_councillor", "name": "primo consigliere", "factions": ["chiefs", "royal"]},
+					{"id": "war_chief", "name": "capo dei guerrieri", "factions": ["warriors"]},
+					{"id": "ritual_keeper", "name": "custode dei riti", "factions": ["ritual"]},
+					{"id": "steward", "name": "intendente dei tributi", "factions": ["traders", "royal"]}
+				]}
+			]
+		},
+		"revolutionary_republic": {
+			"name": "Repubblica nata da una rivoluzione",
+			"elections": true,
+			"election_years": 3,
+			"coalitions": true,
+			"overthrow_to": "feudal_monarchy",
+			"factions": [
+				{"id": "moderates", "name": "Moderati", "kind": "burghers", "weight": 300, "rank": "burgher", "families": 3, "positions": [200, -200], "interests": ["trade", "order"], "army": 200},
+				{"id": "radicals", "name": "Radicali", "kind": "radicals", "weight": 250, "rank": "burgher", "families": 2, "positions": [600, -900], "interests": ["reform", "centralization"], "army": 300},
+				{"id": "military", "name": "Generali", "kind": "military", "weight": 200, "rank": "military", "families": 2, "positions": [700, 0], "interests": ["war", "offices"], "army": 900},
+				{"id": "royalists", "name": "Fedeli al vecchio regime", "kind": "crown", "weight": 250, "rank": "noble", "families": 2, "positions": [-200, 900], "interests": ["tradition", "order"], "army": 300}
+			],
+			"bodies": [
+				{"id": "assembly", "name": "Assemblea", "kind": "assembly", "selection": "elected", "seats": 21, "method": "sainte_lague", "factions": ["moderates", "radicals", "military", "royalists"]},
+				{"id": "executive", "name": "Consiglio esecutivo", "kind": "council", "selection": "coalition", "offices": [
+					{"id": "president", "name": "presidente del consiglio", "factions": []},
+					{"id": "finance", "name": "commissario alle finanze", "factions": []},
+					{"id": "war", "name": "commissario alla guerra", "factions": []}
+				]}
+			]
+		}
+	},
+	"assignment": {
+		"$comment": "Regime of each state at the start: by tag first, then by kind of polity; kingdoms and empires of Africa, the Americas and Oceania are kingdoms of chiefs and lineages unless their court is Muslim (then a sultanate).",
+		"tags": {
+			"VEN": "oligarchic_republic", "GEN": "oligarchic_republic", "FIR": "oligarchic_republic", "LUC": "oligarchic_republic", "SIE": "oligarchic_republic",
+			"RAG": "oligarchic_republic", "SAN": "oligarchic_republic", "NOV": "oligarchic_republic", "PSK": "oligarchic_republic", "MAO": "oligarchic_republic",
+			"SAC": "imperial_diet", "OTT": "sultanate", "MIN": "imperial_bureaucracy", "JOS": "imperial_bureaucracy", "DAI": "imperial_bureaucracy",
+			"ASH": "shogunate", "STA": "ecclesiastical", "CON": "confederal", "LEG": "confederal", "TRL": "confederal", "COF": "confederal", "FRI": "confederal"
+		},
+		"types": {
+			"kingdom": "feudal_monarchy", "duchy": "feudal_monarchy", "grand_duchy": "feudal_monarchy", "county": "feudal_monarchy", "marquisate": "feudal_monarchy",
+			"march": "feudal_monarchy", "principality": "feudal_monarchy", "grand_principality": "feudal_monarchy", "lordship": "feudal_monarchy", "despotate": "feudal_monarchy",
+			"landgraviate": "feudal_monarchy", "electorate": "feudal_monarchy", "personal_union": "feudal_monarchy", "military_lordship": "feudal_monarchy",
+			"co_principality": "feudal_monarchy", "colony": "oligarchic_republic", "empire": "feudal_monarchy",
+			"republic": "oligarchic_republic", "city_state": "oligarchic_republic", "merchant_company": "oligarchic_republic",
+			"theocracy": "ecclesiastical", "prince_bishopric": "ecclesiastical", "military_order": "ecclesiastical",
+			"confederation": "confederal", "league": "confederal", "tribal_confederation": "confederal", "alliance_empire": "confederal",
+			"sultanate": "sultanate", "emirate": "sultanate", "beylik": "sultanate", "khanate": "steppe_khanate", "shogunate": "shogunate", "chiefdom": "sacred_kingdom"
+		},
+		"lineage_regions": ["africa", "mesoamerica", "south_america", "north_america", "oceania"],
+		"lineage_types": ["kingdom", "empire", "city_state"]
+	},
+	"estates": {
+		"$comment": "Kingdoms whose estates met in an assembly in the fifteenth century (design choice: an assembly of estates, not a modern parliament; it is summoned, not elected).",
+		"ING": "Parlamento d'Inghilterra", "FRA": "Stati generali", "CAS": "Cortes di Castiglia", "COR": "Corts della Corona d'Aragona", "POR": "Cortes del Portogallo",
+		"NAV": "Cortes di Navarra", "SCO": "Parlamento di Scozia", "POL": "Sejm", "UNG": "Dieta d'Ungheria", "SVE": "Riksdag", "BOE": "Dieta boema", "SIC": "Parlamento di Sicilia"
+	},
+	"republic_heads": {
+		"$comment": "Title of the head magistrate; term in months (0: for life, the court's ruler holds it).",
+		"VEN": ["doge", 0], "GEN": ["doge", 0], "FIR": ["gonfaloniere di giustizia", 2], "LUC": ["gonfaloniere di giustizia", 2], "SIE": ["capitano del popolo", 2],
+		"RAG": ["rettore", 1], "SAN": ["capitano reggente", 6], "NOV": ["posadnik", 12], "PSK": ["posadnik", 12], "MAO": ["governatore della Maona", 12]
+	}
+}

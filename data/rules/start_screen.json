@@ -1,0 +1,12 @@
+{
+	"$comment": "Start screen (docs/start-screen.md). titles: the heading above the map, by scenario id (a label; without it the scenario name is shown). recommended: a stated criterion, not a list of names. Playable nations (they hold provinces) with at least min_provinces provinces, whose primary symbol is a symbol of the state with one of the historical statuses below (a documented symbol: no placeholder is put forward), the largest first; count of them. A shortcut only: every nation stays in the catalogue.",
+	"titles": {
+		"world_1444": "Il mondo nel 1444",
+		"demo_1444": "Italia nel 1444 (dimostrazione)"
+	},
+	"recommended": {
+		"count": 8,
+		"min_provinces": 5,
+		"symbol_status": ["VERIFICATO_STORICAMENTE", "RICOSTRUZIONE_DOCUMENTATA"]
+	}
+}

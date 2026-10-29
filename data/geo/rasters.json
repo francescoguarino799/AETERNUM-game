@@ -1,0 +1,11 @@
+{
+	"$comment": "Natural Earth 1:50m rasters for the physical map (docs/cartography.md): downloaded by scripts/fetch_natural_earth into data/geo/raw/raster/<id>/, checked by SHA-256 of the zip, then reduced by `aeternum_import terrain` to data/geo/build/terrain/. Public domain (https://www.naturalearthdata.com/about/terms-of-use/). Kept apart from sources.json, whose content is part of the world map's fingerprint: the rasters do not change the vector import.",
+	"provider": "Natural Earth",
+	"terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+	"base_url": "https://naciscdn.org/naturalearth/50m/raster/",
+	"datasets": [
+		{ "id": "SR_50M", "file": "SR_50M.zip", "bytes": 11380369, "sha256": "ff810f5f2747463fd8ffa612b23e5f5e5d593a345218976872b6749610976ab7", "version": "2.0.0 (SR_50M.VERSION.txt)", "use": "Grey shaded relief from SRTM Plus elevations: the relief of land and provinces" },
+		{ "id": "NE2_50M_SR", "file": "NE2_50M_SR.zip", "bytes": 41618548, "sha256": "0e9838cb3acb10ce4674b74a8f79bd5aae02e4b715185d54f018afaf4d9451f4", "version": "not stated in the archive", "use": "Natural Earth II colours (vegetation and dry lands) with relief: the land colours of the physical map and the water mask" },
+		{ "id": "OB_50M", "file": "OB_50M.zip", "bytes": 50875258, "sha256": "7339ee90615232596bbfd67f20c09bbefaef596ab0fdddc45dcb56edc3b98710", "version": "not stated in the archive", "use": "Ocean bottom shading: the basins of the open oceans (shelves and enclosed seas are one flat tint in it)" }
+	]
+}

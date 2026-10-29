@@ -1,0 +1,38 @@
+name: Segnalazione di bug
+description: Qualcosa non funziona come documentato.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Cosa succede
+      description: Descrivi il problema e cosa ti aspettavi.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passi per riprodurlo
+      placeholder: |
+        1. Avvia una partita come ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versione o commit
+      placeholder: "0.1.0 / abc1234"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Sistema operativo, GPU e driver OpenGL
+      placeholder: "Windows 11, Intel UHD 770, OpenGL 3.3 (riga stampata all'avvio)"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log o salvataggio
+      description: Output della console e, per problemi di dati, data/geo/build/import_report.txt.
+      render: text

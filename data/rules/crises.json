@@ -1,0 +1,23 @@
+{
+  "_doc": "Crisi economiche (docs/economy_integration.md, fase commerciale 6). Riconoscono squilibri gia' presenti nella simulazione e ne seguono durata e recupero; non aggiungono penalita' proprie. TUTTE LE SOGLIE SONO PARAMETRI DI PROGETTO.",
+  "recovery_months": 3,
+  "supply": {
+    "_doc": "Crisi di approvvigionamento: la popolazione di uno Stato manca di unmet_share del valore dei beni essenziali per months mesi di fila.",
+    "unmet_share": 0.1,
+    "months": 3
+  },
+  "commercial": {
+    "_doc": "Crisi commerciale: il commercio con altri mercati scende sotto (1 - drop) della media degli ultimi window_months mesi, con una causa tra guerre, blocchi, embarghi e nuovi dazi; finisce sopra recover della media iniziale. Sotto minimum_dc d.c. al mese il commercio non e' osservato.",
+    "window_months": 12,
+    "drop": 0.5,
+    "recover": 0.8,
+    "minimum_dc": 0.1
+  },
+  "monetary": {
+    "_doc": "Crisi monetaria: credibilita' della valuta sotto credibility_below o livello dei prezzi sopra price_level_above; finisce sopra recover_credibility e sotto recover_price_level.",
+    "credibility_below": 0.35,
+    "price_level_above": 1.5,
+    "recover_credibility": 0.5,
+    "recover_price_level": 1.3
+  }
+}

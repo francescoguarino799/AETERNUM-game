@@ -1,0 +1,53 @@
+OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+movement graph: 2934 land provinces, 7103 land links
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_military
+script> scene menu
+menu opened (game in progress)
+script> menu open new_game
+script> menu nation VEN
+script> menu start
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 as VEN
+script> pick 12.33 45.44
+  state: VEN
+script> action recruit:venezia
+  ok: reclutato l'esercito 1 a venezia per 10,0 ducati, mantenimento 0,5 al mese
+script> close
+script> army select last
+  army 1 in venezia
+script> army route milano
+  route to milano: none, la destinazione non è accessibile a questo esercito
+script> army route grc_kriti
+  route to grc_kriti: none, la destinazione si raggiunge solo per mare: i trasporti navali non esistono ancora
+script> army route bergamo
+  route to bergamo: 2 provinces, 14 days
+script> view 11.4 45.4 260
+script> shot build/shots_military/01_percorso_proposto.bmp
+script> army confirm
+  ok: esercito 1 (1 reggimento) in marcia verso bergamo: 2 province, 14 giorni
+script> advance 3
+  simulated 3 days, now 1444-01-04
+script> army where
+  army 1 VEN in venezia -> bergamo (next verona, 3 days marched, 11 to arrival)
+script> shot build/shots_military/02_in_marcia.bmp
+script> save marcia
+saved build/saves_military/marcia.json (1444-01-04)
+script> load marcia
+loaded build/saves_military/marcia.json
+script> army select last
+  army 1 in venezia
+script> army where
+  army 1 VEN in venezia -> bergamo (next verona, 3 days marched, 11 to arrival)
+script> advance 30
+  simulated 30 days, now 1444-02-03
+  notice: 1444-01-15 esercito 1 (1 reggimento) è arrivato a bergamo
+  notice: 1444-02-01 conti del mese: entrate 7,5, uscite 2,4, saldo 5,1; tesoro 40,2 ducati
+script> army where
+  army 1 VEN in bergamo (no order)
+script> journal on
+script> shot build/shots_military/03_arrivato_registro.bmp
+campaign: 1444-02-03 after 33 simulated days (clock paused, speed 3)
+frames: 5, average frame 14.66 ms (68.2 fps), draw submission 2.71 ms

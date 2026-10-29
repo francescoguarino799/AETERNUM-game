@@ -1,0 +1,44 @@
+{
+ "by_historical_status": {
+  "MANCANTE": 189,
+  "PERIODO_INCERTO": 68,
+  "RICOSTRUZIONE_DOCUMENTATA": 43
+ },
+ "by_kind": {
+  "coat_of_arms": 56,
+  "emblem": 14,
+  "flag": 66,
+  "seal": 3
+ },
+ "by_license": {
+  "Attribution": 8,
+  "CC BY 2.5": 1,
+  "CC BY 3.0": 6,
+  "CC BY 4.0": 5,
+  "CC BY-SA 2.5": 1,
+  "CC BY-SA 3.0": 33,
+  "CC BY-SA 4.0": 38,
+  "CC0": 10,
+  "Public domain": 37
+ },
+ "candidates": 111,
+ "certainty": {
+  "high": 0,
+  "low": 68,
+  "medium": 43
+ },
+ "errors": 0,
+ "flags_repository_matches": 61,
+ "house_only": 13,
+ "images": 139,
+ "missing": 189,
+ "nations": 300,
+ "rejected": 251,
+ "start_date": "1444-01-01",
+ "state_symbol": 98,
+ "suspicious_associations": 3,
+ "verified": 0,
+ "warnings": 4,
+ "with_symbol": 111,
+ "with_wikidata": 300
+}

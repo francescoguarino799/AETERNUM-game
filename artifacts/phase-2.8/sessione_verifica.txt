@@ -1,0 +1,52 @@
+# Phase 2.8: heraldic symbols on the card and on the map (real data, real renderer).
+# aeternum --screenshot build/shots28/final/00_mondo.bmp --view 20,30,4 --mode political --editor-script artifacts/phase-2.8/sessione_verifica.txt
+# Europe: arms and banners of the state (Savoy, Castile, Venice), the card follows the selection.
+view 10 46 26
+pick 7.7 45.1
+expect-state SAV
+shot build/shots28/final/01_europa_savoia.bmp
+pick -3.7 40.4
+shot build/shots28/final/02_castiglia.bmp
+pick 11.95 45.6
+expect-state VEN
+shot build/shots28/final/03_venezia_selezione_aggiornata.bmp
+# Provenance in the "Simbolo" tab (the last one)
+tab 9
+shot build/shots28/final/04_venezia_scheda_simbolo.bmp
+tab 0
+# Emblems off (key C), then on again
+emblems off
+shot build/shots28/final/05_europa_emblemi_spenti.bmp
+emblems on
+close
+# Asia: Timurid annulets, Mamluk banner, Qara Qoyunlu
+view 50 34 13
+pick 66.9 39.65
+shot build/shots28/final/06_timuridi.bmp
+# Japan: Ashikaga mon (dynastic, shown as such)
+view 136 36 28
+pick 135.75 35.0
+shot build/shots28/final/07_giappone_ashikaga.bmp
+# Southeast Asia: Majapahit Surya
+view 112 -4 16
+pick 112.4 -7.5
+shot build/shots28/final/08_majapahit.bmp
+# Africa: Mamluks and Marinids (banners); Mali has no documented symbol: placeholder
+view 5 22 20
+pick 31.2 30.0
+shot build/shots28/final/09_mamelucchi.bmp
+pick -8.0 13.5
+shot build/shots28/final/10_mali_segnaposto.bmp
+tab 9
+shot build/shots28/final/11_mali_scheda_simbolo.bmp
+tab 0
+# Americas: glyphs of the Triple Alliance, Tlaxcala
+view -99 19.5 60
+pick -99.13 19.43
+shot build/shots28/final/12_triplice_alleanza.bmp
+pick -98.2 19.3
+shot build/shots28/final/13_tlaxcala.bmp
+close
+# Low zoom: most names are small and carry no emblem; only the largest names reach the threshold
+view 20 30 1
+shot build/shots28/final/14_zoom_basso_solo_nomi_grandi.bmp

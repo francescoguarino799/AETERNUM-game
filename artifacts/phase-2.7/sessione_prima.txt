@@ -1,0 +1,6 @@
+# Phase 2.7: the interface before the redesign (same views as after).
+shot build/shots27/before/01_europa_senza_selezione.bmp
+pick 11.95 45.6
+shot build/shots27/before/02_venezia_scheda.bmp
+pick 2.35 48.85
+shot build/shots27/before/03_francia_scheda.bmp

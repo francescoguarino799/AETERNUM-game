@@ -1,0 +1,1393 @@
+{
+ "schema": "aeternum-history-cultures/1",
+ "start_date": "1444-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "cultures": [
+  {
+   "id": "italiana",
+   "name": "Gruppo culturale italiano (volgari italo-romanzi)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Italians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "iberica",
+   "name": "Gruppo culturale iberico (castigliani, portoghesi, catalani, aragonesi)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Iberian Peninsula"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "francese",
+   "name": "Gruppo culturale francese e occitano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "French people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "inglese",
+   "name": "Inglesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "English people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "scozzese",
+   "name": "Scozzesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Scottish people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "gaelica",
+   "name": "Gaelici (Irlanda e Highlands)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Gaels"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "gallese",
+   "name": "Gallesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Welsh people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "bretone",
+   "name": "Bretoni",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bretons"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "basca",
+   "name": "Baschi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Basques"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tedesca",
+   "name": "Gruppo culturale tedesco (alto e basso tedesco)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Germans"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "olandese",
+   "name": "Popoli dei Paesi Bassi (fiamminghi, olandesi, frisoni)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Low Countries"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "scandinava",
+   "name": "Scandinavi (danesi, svedesi, norvegesi, islandesi)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Scandinavians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "finnica",
+   "name": "Finni, estoni e careliani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Finnic peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "sami",
+   "name": "Sami",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sámi"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "baltica",
+   "name": "Popoli baltici (lituani, lettoni, prussiani)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Balts"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "polacca",
+   "name": "Polacchi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Poles"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ceca",
+   "name": "Cechi e moravi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Czechs"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ungherese",
+   "name": "Ungheresi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Hungarians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "slava_meridionale",
+   "name": "Slavi meridionali (serbi, croati, bosniaci, bulgari, sloveni)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "South Slavs"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "romena",
+   "name": "Romeni e valacchi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Romanians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "albanese",
+   "name": "Albanesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Albanians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "greca",
+   "name": "Greci (romei)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Byzantine Greeks"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "rutena",
+   "name": "Ruteni e russi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ruthenians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tatara",
+   "name": "Tatari e popoli turchi delle steppe occidentali",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tatars"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "circassa",
+   "name": "Circassi e popoli del Caucaso settentrionale",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Circassians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "georgiana",
+   "name": "Georgiani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Georgians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "armena",
+   "name": "Armeni",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Armenians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "turca",
+   "name": "Turchi di Anatolia e turcomanni",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Turkmens"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "araba",
+   "name": "Arabi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Arabs"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "curda",
+   "name": "Curdi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kurds"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "persiana",
+   "name": "Persiani e popoli iranici",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Persians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "turco_centrasiatica",
+   "name": "Popoli turchi dell'Asia centrale",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Turkic peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tagika",
+   "name": "Tagichi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tajiks"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "pashtun",
+   "name": "Pashtun (afghani)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Pashtuns"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "beluci",
+   "name": "Beluci",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Baloch people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mongola",
+   "name": "Mongoli e oirati",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mongols"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "indoaria",
+   "name": "Popoli indoari dell'India settentrionale",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indo-Aryan peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "dravidica",
+   "name": "Popoli dravidici dell'India meridionale",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Dravidian peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "bengalese",
+   "name": "Bengalesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bengalis"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "singalese",
+   "name": "Singalesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sinhalese people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tamil",
+   "name": "Tamil",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tamils"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tibetana",
+   "name": "Tibetani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tibetan people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tibeto_birmana_nordorientale",
+   "name": "Popoli tibeto-birmani dell'India nordorientale",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tibeto-Burman languages"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nepalese",
+   "name": "Popoli del Nepal (newar, khas)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Newar people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "han",
+   "name": "Cinesi han",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Han Chinese"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "coreana",
+   "name": "Coreani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Koreans"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "giapponese",
+   "name": "Giapponesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Japanese people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ryukyuana",
+   "name": "Ryukyuani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ryukyuan people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ainu",
+   "name": "Ainu",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ainu people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "jurchen",
+   "name": "Jurchen",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Jurchen people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vietnamita",
+   "name": "Vietnamiti (kinh)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Vietnamese people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "cham",
+   "name": "Cham",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Cham people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "khmer",
+   "name": "Khmer",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Khmer people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "thai",
+   "name": "Popoli tai (siamesi, lao, shan, tai yuan)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tai peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "birmana",
+   "name": "Bamar (birmani)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bamar people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mon",
+   "name": "Mon",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mon people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "arakanese",
+   "name": "Arakanesi (rakhine)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Rakhine people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "malese",
+   "name": "Malesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Malays (ethnic group)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "giavanese",
+   "name": "Giavanesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Javanese people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "sundanese",
+   "name": "Sundanesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sundanese people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "balinese",
+   "name": "Balinesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Balinese people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "bugis",
+   "name": "Bugis e makassaresi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bugis"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "dayak",
+   "name": "Dayak",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Dayak people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "filippina",
+   "name": "Popoli delle Filippine",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Filipinos"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "moluccana",
+   "name": "Popoli delle Molucche",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Moluccans"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "papuana",
+   "name": "Popoli papuani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Papuan people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "siberiana",
+   "name": "Popoli della Siberia (molti e distinti)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples of Siberia"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "berbera",
+   "name": "Berberi (amazigh)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Berbers"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tuareg",
+   "name": "Tuareg",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tuareg people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "egiziana",
+   "name": "Egiziani (arabofoni e copti)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Egyptians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nubiana",
+   "name": "Nubiani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nubians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "beja",
+   "name": "Beja",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Beja people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "abissina",
+   "name": "Popoli abissini (amhara, tigrini)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Habesha peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "somala",
+   "name": "Somali",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Somalis"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "afar",
+   "name": "Afar",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Afar people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "oromo",
+   "name": "Oromo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Oromo people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mande",
+   "name": "Popoli mande (malinke, soninke, bambara)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mandé peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "songhai",
+   "name": "Songhai",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Songhai people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "wolof",
+   "name": "Wolof e serer",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Wolof people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "fula",
+   "name": "Fulani (peul)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Fula people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "hausa",
+   "name": "Hausa",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Hausa people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "kanuri",
+   "name": "Kanuri",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kanuri people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mossi",
+   "name": "Mossi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mossi people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "akan",
+   "name": "Akan",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Akan people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "yoruba",
+   "name": "Yoruba",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Yoruba people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "edo",
+   "name": "Edo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Edo people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "igbo",
+   "name": "Igbo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Igbo people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "bantu_occidentale",
+   "name": "Popoli bantu occidentali (kongo, mbundu)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kongo people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "bantu_grandi_laghi",
+   "name": "Popoli bantu dei Grandi Laghi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Great Lakes Bantu"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "swahili",
+   "name": "Swahili",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Swahili people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "shona",
+   "name": "Shona",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Shona people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nguni",
+   "name": "Nguni e sotho-tswana",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nguni people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "khoisan",
+   "name": "Khoikhoi e san",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Khoisan"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "malgascia",
+   "name": "Malgasci",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Malagasy people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nilotica",
+   "name": "Popoli nilotici",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nilotic peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nahua",
+   "name": "Nahua",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nahuas"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "purepecha",
+   "name": "Purépecha",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Purépecha"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mixteca_zapoteca",
+   "name": "Mixtechi e zapotechi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mixtec"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "maya",
+   "name": "Maya",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Maya peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "totonaca",
+   "name": "Totonachi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Totonac"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "huasteca",
+   "name": "Huastechi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Huastec people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chichimeca",
+   "name": "Popoli chichimechi del Messico settentrionale",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chichimeca"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_centroamericani",
+   "name": "Popoli dell'America centrale (lenca, pipil, chorotega, cueva)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples of the Americas"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "taino",
+   "name": "Taíno",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Taíno"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "kalinago",
+   "name": "Kalinago (caribi insulari)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kalinago"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "quechua",
+   "name": "Popoli quechua",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Quechua people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "aymara",
+   "name": "Aymara",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Aymara people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mochica_chimu",
+   "name": "Popoli della costa settentrionale peruviana (muchik)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chimú culture"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "muisca",
+   "name": "Muisca",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Muisca"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chibcha",
+   "name": "Altri popoli chibcha (tairona, zenú)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chibchan languages"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tupi_guarani",
+   "name": "Tupí-guaraní",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tupi people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "amazzonica",
+   "name": "Popoli amazzonici (molti e distinti)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples in Brazil"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mapuche",
+   "name": "Mapuche",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mapuche"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "patagonica",
+   "name": "Popoli della Patagonia e della Terra del Fuoco",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tehuelche people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "diaguita",
+   "name": "Diaguita",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Diaguita"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "irochese",
+   "name": "Popoli irochesi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Iroquoian peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "algonchina",
+   "name": "Popoli algonchini",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Algonquian peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mississippiana",
+   "name": "Società mississippiane",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mississippian culture"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "pueblo",
+   "name": "Popoli pueblo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Puebloans"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nativi_nordamericani",
+   "name": "Altri popoli nativi del Nord America (molti e distinti)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples of the Americas"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "inuit",
+   "name": "Inuit",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Inuit"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "polinesiana",
+   "name": "Polinesiani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Polynesians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "micronesiana",
+   "name": "Micronesiani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Micronesians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "melanesiana",
+   "name": "Melanesiani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Melanesians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "maori",
+   "name": "Māori",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Māori people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "aborigena_australiana",
+   "name": "Aborigeni australiani (centinaia di nazioni)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Aboriginal Australians"
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

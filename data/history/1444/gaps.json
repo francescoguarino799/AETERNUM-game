@@ -1,0 +1,173 @@
+{
+ "schema": "aeternum-history-gaps/1",
+ "start_date": "1444-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "gaps": [
+  {
+   "id": "gap_grande_perm",
+   "macroregion": "europe",
+   "subregion": "europa_orientale",
+   "description": "Nascita del principato della Grande Perm' e controllo dei territori komi negli anni 1440: fonti da verificare.",
+   "status": "open",
+   "review_sources": []
+  },
+  {
+   "id": "gap_fezzan",
+   "macroregion": "africa",
+   "subregion": "maghreb",
+   "description": "Assetto politico del Fezzan prima degli Awlad Muhammad (XVI secolo): nessuna fonte consultata identifica il potere locale nel 1444.",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+   ]
+  },
+  {
+   "id": "gap_alodia",
+   "macroregion": "africa",
+   "subregion": "egitto_nubia",
+   "description": "Sopravvivenza e confini di Alodia nel 1444: le fonti divergono sulla data della sua scomparsa.",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+   ]
+  },
+  {
+   "id": "gap_luba",
+   "macroregion": "africa",
+   "subregion": "africa_centrale",
+   "description": "Formazioni politiche del bacino dell'Upemba prima del regno luba (tradizionalmente fine XV–XVI secolo).",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+   ]
+  },
+  {
+   "id": "gap_grande_zimbabwe",
+   "macroregion": "africa",
+   "subregion": "africa_meridionale",
+   "description": "Stato politico di Grande Zimbabwe nel 1444 (declino e abbandono nel XV secolo, data discussa).",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+   ]
+  },
+  {
+   "id": "gap_comore",
+   "macroregion": "africa",
+   "subregion": "oceano_indiano_africano",
+   "description": "Sultanati shirazi delle Comore e di Mayotte nel XV secolo: esistenza e capi non accertati per il 1444.",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of Africa, vol. 3, from c.1050 to c.1600, a cura di R. Oliver (Cambridge University Press, 1977)"
+   ]
+  },
+  {
+   "id": "gap_mali_sovrani",
+   "macroregion": "africa",
+   "subregion": "sahel",
+   "description": "Successione dei mansa del Mali negli anni 1440: nessun sovrano attestato con sicurezza.",
+   "status": "open",
+   "review_sources": []
+  },
+  {
+   "id": "gap_ladakh",
+   "macroregion": "asia",
+   "subregion": "subcontinente",
+   "description": "Status politico del Ladakh nel 1444 (re locali e rapporti con il Kashmir).",
+   "status": "open",
+   "review_sources": []
+  },
+  {
+   "id": "gap_lan_xang_sovrano",
+   "macroregion": "asia",
+   "subregion": "sudest_continentale",
+   "description": "Sovrano di Lan Xang nel 1444 (periodo di successioni rapide 1428–1442).",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of Southeast Asia, vol. 1, a cura di N. Tarling (Cambridge University Press, 1992)"
+   ]
+  },
+  {
+   "id": "gap_tibet_1444",
+   "macroregion": "asia",
+   "subregion": "cina_tibet_mongolia",
+   "description": "Ripartizione del potere tra Phagmodrupa, Rinpungpa e signorie dello Tsang nel 1444.",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of China, vol. 7, The Ming Dynasty 1368–1644, parte 1, a cura di F. W. Mote e D. Twitchett (Cambridge University Press, 1988)"
+   ]
+  },
+  {
+   "id": "gap_georgia_1444",
+   "macroregion": "asia",
+   "subregion": "caucaso",
+   "description": "Data dell'abdicazione di Alessandro I di Georgia e reggenza effettiva al 1º gennaio 1444.",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of Iran, vol. 6, The Timurid and Safavid Periods, a cura di P. Jackson e L. Lockhart (Cambridge University Press, 1986)"
+   ]
+  },
+  {
+   "id": "gap_groenlandia_norrena",
+   "macroregion": "north_america",
+   "subregion": "artico_nordamericano",
+   "description": "Sopravvivenza dell'Insediamento orientale norreno nel 1444: ultima attestazione 1408, abbandono datato dall'archeologia verso la metà del XV secolo.",
+   "status": "open",
+   "review_sources": []
+  },
+  {
+   "id": "gap_paquime",
+   "macroregion": "north_america",
+   "subregion": "messico_settentrionale",
+   "description": "Data dell'abbandono di Paquimé (Casas Grandes), stimata verso il 1450.",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of the Native Peoples of the Americas, vol. II, Mesoamerica, a cura di R. E. W. Adams e M. J. MacLeod (Cambridge University Press, 2000)"
+   ]
+  },
+  {
+   "id": "gap_haudenosaunee",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "description": "Data di fondazione della Lega haudenosaunee: proposte comprese tra il XII e il XVII secolo.",
+   "status": "open",
+   "review_sources": []
+  },
+  {
+   "id": "gap_mayapan",
+   "macroregion": "mesoamerica",
+   "subregion": "messico_centrale_meridionale",
+   "description": "Data della caduta di Mayapán (1441 o 1461) e assetto delle province maya del Yucatán nel 1444.",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of the Native Peoples of the Americas, vol. II, Mesoamerica, a cura di R. E. W. Adams e M. J. MacLeod (Cambridge University Press, 2000)"
+   ]
+  },
+  {
+   "id": "gap_inca_espansione",
+   "macroregion": "south_america",
+   "subregion": "ande",
+   "description": "Estensione reale del dominio inca il 1º gennaio 1444: cronologia delle campagne di Pachacuti ricostruita da fonti coloniali discordanti.",
+   "status": "open",
+   "review_sources": [
+    "The Cambridge History of the Native Peoples of the Americas, vol. III, South America, a cura di F. Salomon e S. B. Schwartz (Cambridge University Press, 1999)"
+   ]
+  },
+  {
+   "id": "gap_pitcairn",
+   "macroregion": "oceania",
+   "subregion": "polinesia",
+   "description": "Data dell'abbandono polinesiano di Pitcairn e Henderson.",
+   "status": "open",
+   "review_sources": []
+  },
+  {
+   "id": "gap_tui_tonga",
+   "macroregion": "oceania",
+   "subregion": "polinesia",
+   "description": "Identità del Tu’i Tonga nel 1444 e rapporto con la nuova linea Tu’i Ha’atakalaua.",
+   "status": "open",
+   "review_sources": []
+  }
+ ]
+}

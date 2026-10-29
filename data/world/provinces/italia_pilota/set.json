@@ -1,0 +1,747 @@
+{
+	"schema": "aeternum-province-set/2",
+	"id": "italia_pilota",
+	"name": "Penisola italiana (regione pilota)",
+	"purpose": "pilot",
+	"description": "Regione pilota su geografia reale. Ogni provincia è l'unione di unità amministrative moderne (province italiane e dipartimenti francesi di Natural Earth admin-1 1:10m) scelte per approssimare gli Stati e le circoscrizioni del 1444: un'approssimazione di gioco su confini moderni, non una ricostruzione storica. I semi sono conservati come punti di riferimento (capoluoghi) e per la provenienza; non generano più le geometrie.",
+	"coverage": "complete_land",
+	"continent_id": "europe",
+	"extent": "provinces",
+	"adjacency": "shared_edges",
+	"regions": [
+		{
+			"id": "italia_nord_occidentale",
+			"name": "Italia nord-occidentale"
+		},
+		{
+			"id": "lombardia",
+			"name": "Lombardia"
+		},
+		{
+			"id": "emilia",
+			"name": "Emilia"
+		},
+		{
+			"id": "veneto",
+			"name": "Veneto"
+		},
+		{
+			"id": "liguria",
+			"name": "Liguria"
+		},
+		{
+			"id": "isole_tirreniche",
+			"name": "Isole tirreniche"
+		},
+		{
+			"id": "toscana",
+			"name": "Toscana"
+		},
+		{
+			"id": "italia_centrale",
+			"name": "Italia centrale"
+		},
+		{
+			"id": "mezzogiorno",
+			"name": "Mezzogiorno"
+		},
+		{
+			"id": "sicilia",
+			"name": "Sicilia"
+		},
+		{
+			"id": "sardegna",
+			"name": "Sardegna"
+		}
+	],
+	"generation": {
+		"method": "admin_units",
+		"dataset": "admin1_10m",
+		"assign": {
+			"savoia": [
+				"FRA-5341",
+				"FRA-5302"
+			],
+			"aosta": [
+				"ITA-5442"
+			],
+			"torino": [
+				"ITA-5434",
+				"ITA-5441",
+				"ITA-5436",
+				"ITA-5435"
+			],
+			"nizza": [
+				"FRA-5266"
+			],
+			"monferrato": [
+				"ITA-5440",
+				"ITA-5439"
+			],
+			"como": [
+				"ITA-5452",
+				"ITA-5451",
+				"ITA-5444",
+				"ITA-5453",
+				"ITA-5437"
+			],
+			"milano": [
+				"ITA-5450",
+				"ITA-5454",
+				"ITA-5448",
+				"ITA-5449",
+				"ITA-5438"
+			],
+			"cremona": [
+				"ITA-5447",
+				"ITA-5361"
+			],
+			"parma": [
+				"ITA-5360"
+			],
+			"mantova": [
+				"ITA-5446"
+			],
+			"bergamo": [
+				"ITA-5443",
+				"ITA-5445"
+			],
+			"verona": [
+				"ITA-5464",
+				"ITA-5460",
+				"ITA-5459"
+			],
+			"padova": [
+				"ITA-5463",
+				"ITA-5465"
+			],
+			"venezia": [
+				"ITA-5461",
+				"ITA-5466",
+				"ITA-5467"
+			],
+			"friuli": [
+				"ITA-5455",
+				"ITA-5456",
+				"ITA-5457",
+				"ITA-5458"
+			],
+			"ferrara": [
+				"ITA-5363",
+				"ITA-5462"
+			],
+			"modena": [
+				"ITA-5358",
+				"ITA-5359"
+			],
+			"genova": [
+				"ITA-5367",
+				"ITA-5370"
+			],
+			"ponente": [
+				"ITA-5369",
+				"ITA-5368"
+			],
+			"corsica": [
+				"FRA-5297",
+				"FRA-5281"
+			],
+			"lucca": [
+				"ITA-5383",
+				"ITA-5382"
+			],
+			"firenze": [
+				"ITA-5386",
+				"ITA-5385",
+				"ITA-5384"
+			],
+			"pisa": [
+				"ITA-5381",
+				"ITA-5380"
+			],
+			"arezzo": [
+				"ITA-5387"
+			],
+			"siena": [
+				"ITA-5388",
+				"ITA-5379"
+			],
+			"bologna": [
+				"ITA-5362"
+			],
+			"romagna": [
+				"ITA-5364",
+				"ITA-5365",
+				"ITA-5366"
+			],
+			"urbino": [
+				"ITA-5428"
+			],
+			"marche": [
+				"ITA-5427",
+				"ITA-5429",
+				"ITA-5430",
+				"ITA-5431"
+			],
+			"perugia": [
+				"ITA-5432",
+				"ITA-5433"
+			],
+			"patrimonio": [
+				"ITA-5423",
+				"ITA-5424"
+			],
+			"roma": [
+				"ITA-5422",
+				"ITA-5426"
+			],
+			"abruzzo": [
+				"ITA-5420",
+				"ITA-5419",
+				"ITA-5418",
+				"ITA-5421"
+			],
+			"terra_di_lavoro": [
+				"ITA-5396",
+				"ITA-5425"
+			],
+			"napoli": [
+				"ITA-5397",
+				"ITA-5400",
+				"ITA-5399",
+				"ITA-5398"
+			],
+			"capitanata": [
+				"ITA-5404",
+				"ITA-5401",
+				"ITA-5402"
+			],
+			"bari": [
+				"ITA-5403",
+				"ITA-5405"
+			],
+			"otranto": [
+				"ITA-5407",
+				"ITA-5406",
+				"ITA-5408"
+			],
+			"basilicata": [
+				"ITA-5390",
+				"ITA-5389"
+			],
+			"calabria_citra": [
+				"ITA-5391",
+				"ITA-5392"
+			],
+			"calabria_ultra": [
+				"ITA-5393",
+				"ITA-5394",
+				"ITA-5395"
+			],
+			"val_di_mazara": [
+				"ITA-5410",
+				"ITA-5409",
+				"ITA-5417",
+				"ITA-5416"
+			],
+			"val_demone": [
+				"ITA-5411",
+				"ITA-5412"
+			],
+			"val_di_noto": [
+				"ITA-5413",
+				"ITA-5414",
+				"ITA-5415"
+			],
+			"logudoro": [
+				"ITA-5374",
+				"ITA-5375",
+				"ITA-5376",
+				"ITA-5377"
+			],
+			"cagliari": [
+				"ITA-5378",
+				"ITA-5373",
+				"ITA-5372",
+				"ITA-5371"
+			]
+		},
+		"seeds": [
+			{
+				"id": "savoia",
+				"name": "Savoia",
+				"region_id": "italia_nord_occidentale",
+				"seed": [
+					5.92,
+					45.57
+				],
+				"seed_source": "manual: Chambéry (not in ne_10m_populated_places_simple)"
+			},
+			{
+				"id": "aosta",
+				"name": "Aosta",
+				"region_id": "italia_nord_occidentale",
+				"seed": [
+					7.315,
+					45.737
+				],
+				"seed_source": "ne_10m_populated_places_simple: Aosta"
+			},
+			{
+				"id": "torino",
+				"name": "Torino",
+				"region_id": "italia_nord_occidentale",
+				"seed": [
+					7.668,
+					45.0723
+				],
+				"seed_source": "ne_10m_populated_places_simple: Turin"
+			},
+			{
+				"id": "nizza",
+				"name": "Nizza",
+				"region_id": "italia_nord_occidentale",
+				"seed": [
+					7.2631,
+					43.717
+				],
+				"seed_source": "ne_10m_populated_places_simple: Nice"
+			},
+			{
+				"id": "monferrato",
+				"name": "Monferrato",
+				"region_id": "italia_nord_occidentale",
+				"seed": [
+					8.45,
+					45.13
+				],
+				"seed_source": "manual: Casale Monferrato"
+			},
+			{
+				"id": "como",
+				"name": "Como",
+				"region_id": "lombardia",
+				"seed": [
+					9.08,
+					45.81
+				],
+				"seed_source": "ne_10m_populated_places_simple: Como"
+			},
+			{
+				"id": "milano",
+				"name": "Milano",
+				"region_id": "lombardia",
+				"seed": [
+					9.2031,
+					45.4719
+				],
+				"seed_source": "ne_10m_populated_places_simple: Milan"
+			},
+			{
+				"id": "cremona",
+				"name": "Cremona",
+				"region_id": "lombardia",
+				"seed": [
+					10.02,
+					45.13
+				],
+				"seed_source": "manual: Cremona"
+			},
+			{
+				"id": "parma",
+				"name": "Parma",
+				"region_id": "emilia",
+				"seed": [
+					10.32,
+					44.8104
+				],
+				"seed_source": "ne_10m_populated_places_simple: Parma"
+			},
+			{
+				"id": "mantova",
+				"name": "Mantova",
+				"region_id": "lombardia",
+				"seed": [
+					10.79,
+					45.16
+				],
+				"seed_source": "manual: Mantova"
+			},
+			{
+				"id": "bergamo",
+				"name": "Bergamo e Brescia",
+				"region_id": "lombardia",
+				"seed": [
+					9.67,
+					45.7004
+				],
+				"seed_source": "ne_10m_populated_places_simple: Bergamo"
+			},
+			{
+				"id": "verona",
+				"name": "Verona",
+				"region_id": "veneto",
+				"seed": [
+					10.99,
+					45.4404
+				],
+				"seed_source": "ne_10m_populated_places_simple: Verona"
+			},
+			{
+				"id": "padova",
+				"name": "Padova",
+				"region_id": "veneto",
+				"seed": [
+					11.88,
+					45.41
+				],
+				"seed_source": "manual: Padova"
+			},
+			{
+				"id": "venezia",
+				"name": "Venezia",
+				"region_id": "veneto",
+				"seed": [
+					12.24,
+					45.49
+				],
+				"seed_source": "manual: Mestre, mainland next to Venice (ne_10m_populated_places_simple 'Venice' at 12.335,45.4387 lies in the lagoon at 1:10m; the lagoon islands are attached to this province by proximity)"
+			},
+			{
+				"id": "friuli",
+				"name": "Friuli",
+				"region_id": "veneto",
+				"seed": [
+					13.24,
+					46.07
+				],
+				"seed_source": "ne_10m_populated_places_simple: Udine"
+			},
+			{
+				"id": "ferrara",
+				"name": "Ferrara",
+				"region_id": "emilia",
+				"seed": [
+					11.6099,
+					44.8504
+				],
+				"seed_source": "ne_10m_populated_places_simple: Ferrara"
+			},
+			{
+				"id": "modena",
+				"name": "Modena",
+				"region_id": "emilia",
+				"seed": [
+					10.92,
+					44.65
+				],
+				"seed_source": "ne_10m_populated_places_simple: Modena"
+			},
+			{
+				"id": "genova",
+				"name": "Genova",
+				"region_id": "liguria",
+				"seed": [
+					8.93,
+					44.41
+				],
+				"seed_source": "ne_10m_populated_places_simple: Genoa"
+			},
+			{
+				"id": "ponente",
+				"name": "Riviera di Ponente",
+				"region_id": "liguria",
+				"seed": [
+					8.44,
+					44.34
+				],
+				"seed_source": "manual: Savona, moved ~4 km inland (the city falls just offshore at 1:10m)"
+			},
+			{
+				"id": "corsica",
+				"name": "Corsica",
+				"region_id": "isole_tirreniche",
+				"seed": [
+					9.45,
+					42.7032
+				],
+				"seed_source": "ne_10m_populated_places_simple: Bastia"
+			},
+			{
+				"id": "lucca",
+				"name": "Lucca",
+				"region_id": "toscana",
+				"seed": [
+					10.5,
+					43.84
+				],
+				"seed_source": "manual: Lucca"
+			},
+			{
+				"id": "firenze",
+				"name": "Firenze",
+				"region_id": "toscana",
+				"seed": [
+					11.25,
+					43.78
+				],
+				"seed_source": "ne_10m_populated_places_simple: Florence"
+			},
+			{
+				"id": "pisa",
+				"name": "Pisa",
+				"region_id": "toscana",
+				"seed": [
+					10.4,
+					43.7205
+				],
+				"seed_source": "ne_10m_populated_places_simple: Pisa"
+			},
+			{
+				"id": "arezzo",
+				"name": "Arezzo",
+				"region_id": "toscana",
+				"seed": [
+					11.875,
+					43.4617
+				],
+				"seed_source": "ne_10m_populated_places_simple: Arezzo"
+			},
+			{
+				"id": "siena",
+				"name": "Siena",
+				"region_id": "toscana",
+				"seed": [
+					11.35,
+					43.317
+				],
+				"seed_source": "ne_10m_populated_places_simple: Siena"
+			},
+			{
+				"id": "bologna",
+				"name": "Bologna",
+				"region_id": "emilia",
+				"seed": [
+					11.34,
+					44.5004
+				],
+				"seed_source": "ne_10m_populated_places_simple: Bologna"
+			},
+			{
+				"id": "romagna",
+				"name": "Romagna",
+				"region_id": "emilia",
+				"seed": [
+					12.22,
+					44.4204
+				],
+				"seed_source": "ne_10m_populated_places_simple: Ravenna"
+			},
+			{
+				"id": "urbino",
+				"name": "Urbino",
+				"region_id": "italia_centrale",
+				"seed": [
+					12.64,
+					43.73
+				],
+				"seed_source": "manual: Urbino"
+			},
+			{
+				"id": "marche",
+				"name": "Marca Anconitana",
+				"region_id": "italia_centrale",
+				"seed": [
+					13.4999,
+					43.6004
+				],
+				"seed_source": "ne_10m_populated_places_simple: Ancona"
+			},
+			{
+				"id": "perugia",
+				"name": "Perugia",
+				"region_id": "italia_centrale",
+				"seed": [
+					12.39,
+					43.1104
+				],
+				"seed_source": "ne_10m_populated_places_simple: Perugia"
+			},
+			{
+				"id": "patrimonio",
+				"name": "Patrimonio di San Pietro",
+				"region_id": "italia_centrale",
+				"seed": [
+					12.11,
+					42.42
+				],
+				"seed_source": "manual: Viterbo"
+			},
+			{
+				"id": "roma",
+				"name": "Roma",
+				"region_id": "italia_centrale",
+				"seed": [
+					12.4813,
+					41.8979
+				],
+				"seed_source": "ne_10m_populated_places_simple: Rome"
+			},
+			{
+				"id": "abruzzo",
+				"name": "Abruzzo",
+				"region_id": "mezzogiorno",
+				"seed": [
+					13.39,
+					42.3504
+				],
+				"seed_source": "ne_10m_populated_places_simple: L'Aquila"
+			},
+			{
+				"id": "terra_di_lavoro",
+				"name": "Terra di Lavoro",
+				"region_id": "mezzogiorno",
+				"seed": [
+					14.3374,
+					41.06
+				],
+				"seed_source": "ne_10m_populated_places_simple: Caserta"
+			},
+			{
+				"id": "napoli",
+				"name": "Napoli",
+				"region_id": "mezzogiorno",
+				"seed": [
+					14.2431,
+					40.842
+				],
+				"seed_source": "ne_10m_populated_places_simple: Naples"
+			},
+			{
+				"id": "capitanata",
+				"name": "Capitanata",
+				"region_id": "mezzogiorno",
+				"seed": [
+					15.56,
+					41.4605
+				],
+				"seed_source": "ne_10m_populated_places_simple: Foggia"
+			},
+			{
+				"id": "bari",
+				"name": "Terra di Bari",
+				"region_id": "mezzogiorno",
+				"seed": [
+					16.8728,
+					41.1142
+				],
+				"seed_source": "ne_10m_populated_places_simple: Bari"
+			},
+			{
+				"id": "otranto",
+				"name": "Terra d'Otranto",
+				"region_id": "mezzogiorno",
+				"seed": [
+					18.15,
+					40.3604
+				],
+				"seed_source": "ne_10m_populated_places_simple: Lecce"
+			},
+			{
+				"id": "basilicata",
+				"name": "Basilicata",
+				"region_id": "mezzogiorno",
+				"seed": [
+					15.799,
+					40.642
+				],
+				"seed_source": "ne_10m_populated_places_simple: Potenza"
+			},
+			{
+				"id": "calabria_citra",
+				"name": "Calabria Citra",
+				"region_id": "mezzogiorno",
+				"seed": [
+					16.25,
+					39.3
+				],
+				"seed_source": "manual: Cosenza"
+			},
+			{
+				"id": "calabria_ultra",
+				"name": "Calabria Ultra",
+				"region_id": "mezzogiorno",
+				"seed": [
+					15.6414,
+					38.115
+				],
+				"seed_source": "ne_10m_populated_places_simple: Reggio di Calabria"
+			},
+			{
+				"id": "val_di_mazara",
+				"name": "Val di Mazara",
+				"region_id": "sicilia",
+				"seed": [
+					13.3481,
+					38.127
+				],
+				"seed_source": "ne_10m_populated_places_simple: Palermo"
+			},
+			{
+				"id": "val_demone",
+				"name": "Val Demone",
+				"region_id": "sicilia",
+				"seed": [
+					15.55,
+					38.2005
+				],
+				"seed_source": "ne_10m_populated_places_simple: Messina"
+			},
+			{
+				"id": "val_di_noto",
+				"name": "Val di Noto",
+				"region_id": "sicilia",
+				"seed": [
+					15.29,
+					37.0704
+				],
+				"seed_source": "ne_10m_populated_places_simple: Siracusa"
+			},
+			{
+				"id": "logudoro",
+				"name": "Logudoro",
+				"region_id": "sardegna",
+				"seed": [
+					8.57,
+					40.73
+				],
+				"seed_source": "ne_10m_populated_places_simple: Sassari"
+			},
+			{
+				"id": "cagliari",
+				"name": "Cagliari",
+				"region_id": "sardegna",
+				"seed": [
+					9.104,
+					39.2224
+				],
+				"seed_source": "ne_10m_populated_places_simple: Cagliari"
+			}
+		]
+	},
+	"links": [
+		{
+			"a": "val_demone",
+			"b": "calabria_ultra",
+			"type": "strait",
+			"note": "Stretto di Messina: collegamento geografico tra Sicilia e Calabria (Natural Earth 1:10m: alcuni km di mare)."
+		},
+		{
+			"a": "corsica",
+			"b": "logudoro",
+			"type": "strait",
+			"note": "Bocche di Bonifacio: collegamento geografico tra Corsica e Sardegna."
+		}
+	],
+	"exceptions": []
+}

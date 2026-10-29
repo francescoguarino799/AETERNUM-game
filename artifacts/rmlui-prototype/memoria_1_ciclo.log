@@ -1,0 +1,26 @@
+OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+movement graph: 2934 land provinces, 7103 land links
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_rml
+script> scene menu
+menu opened (game in progress)
+script> menu open new_game
+script> menu nation VEN
+script> menu start
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 as VEN
+script> pick 12.33 45.44
+  state: VEN
+script> rml on
+RmlUi 6.3: prototype on (Loaded OpenGL 3.3.)
+  rml: on, 1600 x 900 px, dp 1.00, last frame 0.000 ms, 0 images loaded, tab economy, tooltip ""; over ui no; clock paused, speed 3; card VEN; zoom 36
+script> rml move-at .res
+  .res at 396, 27
+  rml: on, 1600 x 900 px, dp 1.00, last frame 0.951 ms, 1 images loaded, tab economy, tooltip "45,1 ducati. Saldo previsto alla chiusur"; over ui yes; clock paused, speed 3; card VEN; zoom 36
+script> rml off
+RmlUi: prototype off
+  rml: off; over ui no; clock paused, speed 3; card VEN; zoom 36
+script> rml status
+  rml: off; over ui no; clock paused, speed 3; card VEN; zoom 36

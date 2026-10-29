@@ -1,0 +1,21 @@
+prestazioni_zoom_5.txt ci: frames: 200, average frame 1.55 ms (645.2 fps), draw submission 1.10 ms
+prestazioni_zoom_5.txt release: frames: 200, average frame 2.20 ms (453.8 fps), draw submission 1.51 ms
+prestazioni_zoom_5.txt ci-norml: frames: 200, average frame 2.33 ms (429.4 fps), draw submission 1.59 ms
+prestazioni_zoom_20.txt ci: frames: 200, average frame 3.74 ms (267.2 fps), draw submission 2.86 ms
+prestazioni_zoom_20.txt release: frames: 200, average frame 3.68 ms (271.4 fps), draw submission 2.89 ms
+prestazioni_zoom_20.txt ci-norml: frames: 200, average frame 4.00 ms (249.9 fps), draw submission 3.02 ms
+prestazioni_zoom_260.txt ci: frames: 200, average frame 5.51 ms (181.6 fps), draw submission 4.73 ms
+prestazioni_zoom_260.txt release: frames: 200, average frame 5.56 ms (179.7 fps), draw submission 4.78 ms
+prestazioni_zoom_260.txt ci-norml: frames: 200, average frame 5.47 ms (182.9 fps), draw submission 4.67 ms
+prestazioni_zoom_20_fisica.txt ci: frames: 200, average frame 1.35 ms (738.1 fps), draw submission 0.93 ms
+prestazioni_zoom_20_fisica.txt release: frames: 200, average frame 1.72 ms (580.3 fps), draw submission 1.17 ms
+prestazioni_zoom_20_fisica.txt ci-norml: 
+prestazioni_zoom_20_senza_tratteggio.txt ci: frames: 200, average frame 4.01 ms (249.6 fps), draw submission 3.13 ms
+prestazioni_zoom_20_senza_tratteggio.txt release: frames: 200, average frame 3.48 ms (287.0 fps), draw submission 2.72 ms
+prestazioni_zoom_20_senza_tratteggio.txt ci-norml: 
+prestazioni_zoom_20_senza_stemmi.txt ci: frames: 200, average frame 4.20 ms (237.9 fps), draw submission 3.18 ms
+prestazioni_zoom_20_senza_stemmi.txt release: frames: 200, average frame 3.65 ms (274.3 fps), draw submission 2.58 ms
+prestazioni_zoom_20_senza_stemmi.txt ci-norml: frames: 200, average frame 2.79 ms (357.8 fps), draw submission 2.10 ms
+prestazioni_zoom_20_scheda_chiusa.txt ci: frames: 200, average frame 2.99 ms (334.3 fps), draw submission 2.27 ms
+prestazioni_zoom_20_scheda_chiusa.txt release: frames: 200, average frame 2.43 ms (411.7 fps), draw submission 1.83 ms
+prestazioni_zoom_20_scheda_chiusa.txt ci-norml: frames: 200, average frame 3.18 ms (314.1 fps), draw submission 2.33 ms

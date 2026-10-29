@@ -1,0 +1,42 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+view 11.5 45.0 120
+rml status
+shot build/shots_rml/00_interfaccia_nativa.bmp
+rml on
+shot build/shots_rml/01_prototipo_barra.bmp
+pick 12.33 45.44
+rml status
+shot build/shots_rml/02_pannello_venezia.bmp
+rml move-at .res
+shot build/shots_rml/03_tooltip_tesoro.bmp
+rml click-at #pause
+rml move-at #pause
+shot build/shots_rml/04_tooltip_pausa.bmp
+rml click-at #pause
+rml click-at #speed4
+rml wheel-at #panel
+rml wheel 500 450
+rml click 500 450
+pick 12.33 45.44
+advance 31
+rml status
+shot build/shots_rml/05_dopo_un_mese.bmp
+pick 9.19 45.46
+rml click-at #tab-army
+rml status
+shot build/shots_rml/06_milano_esercito.bmp
+window 1366 768
+rml status
+shot build/shots_rml/07_finestra_1366.bmp
+window 1920 1080
+rml status
+shot build/shots_rml/08_finestra_1920.bmp
+window 1600 900
+rml click-at #close
+rml off
+shot build/shots_rml/09_nativa_dopo_spegnimento.bmp
+rml on
+rml status

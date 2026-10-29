@@ -1,0 +1,28 @@
+name: Proposta di funzionalità
+description: Una nuova meccanica, uno strumento o un miglioramento.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema o obiettivo
+      description: Quale esperienza di gioco o di sviluppo vuoi migliorare?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: Regole esplicite, formule e conseguenze leggibili per il giocatore.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criteri di accettazione
+      description: Come verifichiamo che funziona? Quali test servono?
+  - type: textarea
+    id: originality
+    attributes:
+      label: Originalità
+      description: Se ti ispiri a un gioco esistente, spiega come la proposta se ne distingue.

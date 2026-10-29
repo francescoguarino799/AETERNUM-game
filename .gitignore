@@ -1,0 +1,47 @@
+# Godot prototype (prototype/godot)
+.godot/
+*.translation
+export.cfg
+export_credentials.cfg
+
+# Local engine binaries (tools/setup_godot.*)
+.godot-bin/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.tmp
+.vscode/
+.idea/
+
+# C++ engine: everything below is produced or downloaded by the scripts
+# (scripts/setup_toolchain.ps1, scripts/build.ps1, fetch_natural_earth, fetch_istat)
+/build/
+/.toolchain/
+# Pinned dependency archives kept between clean builds (cmake/AeternumDependencies.cmake)
+/.deps/
+/data/geo/raw/
+/data/geo/build/
+/out/
+/screenshots/
+/data/reference/raw/
+/data/reference/build/
+# Local safety copies made by aeternum_provinces (migrate, editor saves) and by saved games
+*.bak
+
+# Saved games when --saves points inside the repository
+saves/
+
+# Verification screenshots (about 214 MB of PNG/BMP): kept on disk, not in the
+# history. The session scripts and logs next to them stay versioned, so every
+# screenshot can be produced again (see FIRST_COMMIT_PLAN.md).
+/artifacts/**/*.png
+/artifacts/**/*.bmp
+# Local test script with absolute paths of this machine (user name)
+/artifacts/phase-3.1/prova_tasti_reali.ps1
+
+# Images supplied for the project whose author and licence are not declared:
+# out of the history until the licence is confirmed (FIRST_COMMIT_PLAN.md, THIRD_PARTY.md).
+# Without the background the main menu is drawn on its dark wall (docs/main-menu.md).
+/assets/ui/main_menu/background.jpg
+/docs/references/aeternum-world-map-reference.png

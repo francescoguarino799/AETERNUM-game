@@ -1,0 +1,832 @@
+{
+ "schema": "aeternum-history-languages/1",
+ "start_date": "1444-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "languages": [
+  {
+   "id": "latino",
+   "name": "Latino",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Medieval Latin"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "italiano",
+   "name": "Volgari italiani",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Italian language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "castigliano",
+   "name": "Castigliano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Old Spanish"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "portoghese",
+   "name": "Portoghese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Galician-Portuguese"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "catalano",
+   "name": "Catalano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Catalan language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "francese",
+   "name": "Francese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Middle French"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "inglese",
+   "name": "Inglese medio",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Middle English"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "scots",
+   "name": "Scots",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Scots language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "gaelico",
+   "name": "Gaelico",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Middle Irish"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tedesco",
+   "name": "Tedesco (alto e basso)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Middle High German"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "olandese",
+   "name": "Medio nederlandese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Middle Dutch"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "danese",
+   "name": "Danese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Danish language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "svedese",
+   "name": "Svedese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Swedish language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "norvegese",
+   "name": "Norvegese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Norwegian language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "polacco",
+   "name": "Polacco",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Polish language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ceco",
+   "name": "Ceco",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Czech language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ungherese",
+   "name": "Ungherese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Hungarian language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ruteno",
+   "name": "Ruteno",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ruthenian language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "russo",
+   "name": "Russo antico",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Old East Slavic"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "slavo_ecclesiastico",
+   "name": "Slavo ecclesiastico",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Church Slavonic"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "serbo_croato",
+   "name": "Serbo-croato",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Serbo-Croatian"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "greco",
+   "name": "Greco medievale",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Medieval Greek"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "albanese",
+   "name": "Albanese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Albanian language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "romeno",
+   "name": "Romeno",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Romanian language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "georgiano",
+   "name": "Georgiano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Georgian language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "armeno",
+   "name": "Armeno",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Armenian language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "turco_ottomano",
+   "name": "Turco ottomano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ottoman Turkish"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "arabo",
+   "name": "Arabo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Arabic"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "persiano",
+   "name": "Persiano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Persian language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chagatai",
+   "name": "Chagatai",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chagatai language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tataro",
+   "name": "Kipčako (tataro)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kipchak languages"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mongolo",
+   "name": "Mongolo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mongolian language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tibetano",
+   "name": "Tibetano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Classical Tibetan"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "sanscrito",
+   "name": "Sanscrito",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sanskrit"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "kannada",
+   "name": "Kannada",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kannada"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "telugu",
+   "name": "Telugu",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Telugu language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tamil",
+   "name": "Tamil",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tamil language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "malayalam",
+   "name": "Malayalam",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Malayalam"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "odia",
+   "name": "Odia",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Odia language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "bengali",
+   "name": "Bengali",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bengali language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "marathi",
+   "name": "Marathi",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Marathi language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "gujarati",
+   "name": "Gujarati",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Gujarati language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "kashmiri",
+   "name": "Kashmiri",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kashmiri language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "singalese",
+   "name": "Singalese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sinhala language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "cinese",
+   "name": "Cinese classico",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Classical Chinese"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "coreano",
+   "name": "Coreano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Korean language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "giapponese",
+   "name": "Giapponese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Late Middle Japanese"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vietnamita",
+   "name": "Vietnamita",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Vietnamese language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "khmer",
+   "name": "Khmer",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Khmer language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "thai",
+   "name": "Siamese e lingue tai",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Thai language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "birmano",
+   "name": "Birmano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Burmese language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mon",
+   "name": "Mon",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mon language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "malese",
+   "name": "Malese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Classical Malay"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "giavanese",
+   "name": "Giavanese antico",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Old Javanese"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "geez",
+   "name": "Ge'ez",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ge'ez"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "amarico",
+   "name": "Amarico",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Amharic"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "somalo",
+   "name": "Somalo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Somali language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "swahili",
+   "name": "Swahili",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Swahili language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mandinka",
+   "name": "Mandinka",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mandinka language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "songhai",
+   "name": "Songhai",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Songhay languages"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "hausa",
+   "name": "Hausa",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Hausa language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "kanuri",
+   "name": "Kanuri",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kanuri language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "yoruba",
+   "name": "Yoruba",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Yoruba language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "edo",
+   "name": "Edo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Edo language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "kikongo",
+   "name": "Kikongo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kongo language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "berbero",
+   "name": "Lingue berbere",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Berber languages"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nahuatl",
+   "name": "Nahuatl classico",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Classical Nahuatl"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "purepecha",
+   "name": "Purépecha",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Purépecha language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "maya_yucateco",
+   "name": "Maya yucateco",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Yucatec Maya language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "kiche",
+   "name": "K'iche'",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "K'iche' language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "quechua",
+   "name": "Quechua",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Quechuan languages"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "aymara",
+   "name": "Aymara",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Aymara language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "muisca",
+   "name": "Muisca language",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Muisca language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tongano",
+   "name": "Tongano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tongan language"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "hawaiano",
+   "name": "Hawaiano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Hawaiian language"
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

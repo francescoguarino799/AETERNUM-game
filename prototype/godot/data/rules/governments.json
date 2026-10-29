@@ -1,0 +1,5 @@
+{
+	"monarchy": { "name": "Monarchia" },
+	"republic": { "name": "Repubblica" },
+	"theocracy": { "name": "Teocrazia" }
+}

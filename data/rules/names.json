@@ -1,0 +1,1491 @@
+{
+	"$comment": "Naming traditions for the characters the game generates (docs/dynasties.md): heirs, and rulers where the 1444 dataset documents none. Given names in use in the 15th century in each tradition; houses are plausible inventions (toponyms or patronymic forms), never the name of a real dynasty, so that no generated character can be taken for a historical one. `pattern` builds the full name: {given}, {house}. `law` is the succession of a monarchy of that tradition when the dataset says nothing: male_preference (sons, then daughters, then brothers) or agnatic (men only). Every culture of the scenario is mapped to one tradition; a culture not listed uses `fallback`.",
+	"fallback": "european_generic",
+	"traditions": {
+		"italian": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Ruggero",
+				"Guidobaldo",
+				"Ottaviano",
+				"Ludovico",
+				"Galeazzo",
+				"Bernabò",
+				"Taddeo",
+				"Corrado",
+				"Niccolò",
+				"Uberto",
+				"Ercole",
+				"Guglielmo",
+				"Giovanni",
+				"Pietro",
+				"Antonio",
+				"Federico"
+			],
+			"female": [
+				"Bianca",
+				"Costanza",
+				"Beatrice",
+				"Caterina",
+				"Isotta",
+				"Margherita",
+				"Bona",
+				"Lucrezia"
+			],
+			"houses": [
+				"da Valmorra",
+				"di Roccalta",
+				"da Castelbruno",
+				"dei Montaldi",
+				"di Serravalle",
+				"da Pietralunga",
+				"dei Corradeschi",
+				"di Monteforte"
+			]
+		},
+		"french": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Philippe",
+				"Louis",
+				"Charles",
+				"Jean",
+				"Pierre",
+				"Guillaume",
+				"Thibaut",
+				"Enguerrand",
+				"Gaston",
+				"Raoul",
+				"Amaury",
+				"Hugues",
+				"Bertrand",
+				"Arnaud"
+			],
+			"female": [
+				"Blanche",
+				"Isabeau",
+				"Jeanne",
+				"Marguerite",
+				"Agnès",
+				"Yolande",
+				"Marie",
+				"Catherine"
+			],
+			"houses": [
+				"de Vaudricourt",
+				"de Montclair",
+				"de Beaurivage",
+				"d'Aubrecourt",
+				"de Rochebrune",
+				"de Valmont",
+				"de Sainte-Aure",
+				"de Clairvaux-le-Haut"
+			]
+		},
+		"german": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Friedrich",
+				"Heinrich",
+				"Albrecht",
+				"Ludwig",
+				"Otto",
+				"Konrad",
+				"Ruprecht",
+				"Wilhelm",
+				"Eberhard",
+				"Siegmund",
+				"Johann",
+				"Ulrich",
+				"Ernst",
+				"Wolfgang"
+			],
+			"female": [
+				"Margarete",
+				"Elisabeth",
+				"Agnes",
+				"Kunigunde",
+				"Mechthild",
+				"Anna",
+				"Barbara",
+				"Dorothea"
+			],
+			"houses": [
+				"von Hohenfels",
+				"von Rabenstein",
+				"von Lindenau",
+				"von Falkenburg",
+				"von Eichwald",
+				"von Greifenstein",
+				"von Rotenberg",
+				"von Wildenau"
+			]
+		},
+		"iberian": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Sancho",
+				"Alfonso",
+				"Fernando",
+				"Enrique",
+				"Pedro",
+				"Juan",
+				"Diego",
+				"Rodrigo",
+				"Gonzalo",
+				"Álvaro",
+				"Martín",
+				"Íñigo",
+				"Nuño",
+				"Jaime"
+			],
+			"female": [
+				"Leonor",
+				"Urraca",
+				"Isabel",
+				"Juana",
+				"Catalina",
+				"Blanca",
+				"Beatriz",
+				"María"
+			],
+			"houses": [
+				"de Valdeolmos",
+				"de Peñalba",
+				"de Torrejón",
+				"de Monterroso",
+				"de Aldealta",
+				"de Villafría",
+				"de Castroviejo",
+				"de Riomayor"
+			]
+		},
+		"english": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Edmund",
+				"Henry",
+				"Richard",
+				"Thomas",
+				"John",
+				"William",
+				"Humphrey",
+				"Edward",
+				"Ralph",
+				"Walter",
+				"Geoffrey",
+				"Robert",
+				"Hugh",
+				"Roger"
+			],
+			"female": [
+				"Eleanor",
+				"Joan",
+				"Margaret",
+				"Isabel",
+				"Cecily",
+				"Alice",
+				"Philippa",
+				"Anne"
+			],
+			"houses": [
+				"of Ashby",
+				"of Wrenford",
+				"of Halstow",
+				"of Kellingham",
+				"of Rothmere",
+				"of Stanbridge",
+				"of Elmsworth",
+				"of Thornleigh"
+			]
+		},
+		"dutch": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Willem",
+				"Jan",
+				"Floris",
+				"Dirk",
+				"Arnoud",
+				"Hendrik",
+				"Gijsbrecht",
+				"Reinoud",
+				"Jacob",
+				"Lodewijk",
+				"Pieter",
+				"Engelbrecht"
+			],
+			"female": [
+				"Jacoba",
+				"Machteld",
+				"Aleid",
+				"Margriet",
+				"Beatrijs",
+				"Clementia",
+				"Hadewijch",
+				"Mechteld"
+			],
+			"houses": [
+				"van Hoogwoude",
+				"van Ravensberg",
+				"van Lindewaard",
+				"van Merwede",
+				"van Heemskerk-Oost",
+				"van Oosterhout"
+			]
+		},
+		"celtic": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Domhnall",
+				"Aodh",
+				"Brian",
+				"Conn",
+				"Niall",
+				"Toirdhealbhach",
+				"Ruaidhrí",
+				"Alasdair",
+				"Seumas",
+				"Eoghan",
+				"Cormac",
+				"Diarmait"
+			],
+			"female": [
+				"Gormlaith",
+				"Mór",
+				"Siobhán",
+				"Úna",
+				"Fionnghuala",
+				"Màiri",
+				"Eithne",
+				"Sadhbh"
+			],
+			"houses": [
+				"Mac Ruadh",
+				"Ó Coileáin",
+				"Mac Gilleain",
+				"Ó Briain Óg",
+				"Mac Ailpein",
+				"Ó Néill Buidhe"
+			]
+		},
+		"breton": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Alain",
+				"Yann",
+				"Erwan",
+				"Hoël",
+				"Riwal",
+				"Judicaël",
+				"Tanguy",
+				"Guyomarc'h",
+				"Morvan",
+				"Conan"
+			],
+			"female": [
+				"Aliénor",
+				"Azenor",
+				"Constance",
+				"Enora",
+				"Jehanne",
+				"Tifenn"
+			],
+			"houses": [
+				"de Kerlouan",
+				"de Penhoët",
+				"de Kermarec",
+				"de Lanvaux",
+				"de Trégarec"
+			]
+		},
+		"basque": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Íñigo",
+				"Sancho",
+				"García",
+				"Ochoa",
+				"Lope",
+				"Fortún",
+				"Martín",
+				"Jimeno"
+			],
+			"female": [
+				"Toda",
+				"Urraca",
+				"Andregoto",
+				"Oneca",
+				"Teresa",
+				"Elvira"
+			],
+			"houses": [
+				"de Aizpuru",
+				"de Larrea",
+				"de Goikoetxea",
+				"de Echeverri"
+			]
+		},
+		"czech": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Václav",
+				"Jiří",
+				"Jindřich",
+				"Oldřich",
+				"Vilém",
+				"Bohuslav",
+				"Ctibor",
+				"Zdeněk",
+				"Jan",
+				"Petr",
+				"Hynek",
+				"Boček"
+			],
+			"female": [
+				"Kunhuta",
+				"Eliška",
+				"Anežka",
+				"Johana",
+				"Ludmila",
+				"Žofie"
+			],
+			"houses": [
+				"z Rožnova",
+				"z Lipé Horní",
+				"z Kostelce",
+				"ze Strakonic Dolních",
+				"z Velhartic Nových",
+				"z Hradce Jižního"
+			]
+		},
+		"polish": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Kazimierz",
+				"Władysław",
+				"Bolesław",
+				"Mieszko",
+				"Siemowit",
+				"Przemysław",
+				"Jan",
+				"Mikołaj",
+				"Zbigniew",
+				"Spytek",
+				"Jakub",
+				"Henryk"
+			],
+			"female": [
+				"Jadwiga",
+				"Elżbieta",
+				"Anna",
+				"Ryksa",
+				"Salomea",
+				"Konstancja"
+			],
+			"houses": [
+				"z Wierzbna",
+				"z Lipowca",
+				"z Brzezia Górnego",
+				"z Tęczyna Nowego",
+				"z Ostrowa",
+				"z Bnina Wielkiego"
+			]
+		},
+		"hungarian": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"László",
+				"István",
+				"Miklós",
+				"János",
+				"András",
+				"Péter",
+				"Mátyás",
+				"Benedek",
+				"Gáspár",
+				"Imre",
+				"Tamás",
+				"Dénes"
+			],
+			"female": [
+				"Erzsébet",
+				"Katalin",
+				"Ilona",
+				"Borbála",
+				"Margit",
+				"Orsolya"
+			],
+			"houses": [
+				"Szentgyörgyi-Hollós",
+				"Kisvárdai",
+				"Tarnóci",
+				"Bánfalvi",
+				"Szécsényi-Kőszegi",
+				"Hédervári Ifjabb"
+			]
+		},
+		"south_slavic": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Stefan",
+				"Lazar",
+				"Đurađ",
+				"Vuk",
+				"Radoslav",
+				"Tvrtko",
+				"Hrvoje",
+				"Ostoja",
+				"Dragutin",
+				"Milutin",
+				"Petar",
+				"Ivan"
+			],
+			"female": [
+				"Jelena",
+				"Milica",
+				"Katarina",
+				"Mara",
+				"Teodora",
+				"Ana"
+			],
+			"houses": [
+				"Vukosalić",
+				"Radinović",
+				"Dragišić",
+				"Hranić Mlađi",
+				"Belopoljac",
+				"Ostojić"
+			]
+		},
+		"scandinavian": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Erik",
+				"Knut",
+				"Olav",
+				"Magnus",
+				"Haakon",
+				"Valdemar",
+				"Sten",
+				"Karl",
+				"Bo",
+				"Sigurd",
+				"Ragnvald",
+				"Torgils"
+			],
+			"female": [
+				"Ingeborg",
+				"Margareta",
+				"Kristina",
+				"Cecilia",
+				"Birgitta",
+				"Ragnhild"
+			],
+			"houses": [
+				"av Vindeby",
+				"av Stenholm",
+				"av Ekeberg",
+				"av Hjortsund",
+				"av Lindarö",
+				"av Granvik"
+			]
+		},
+		"finnic": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Lauri",
+				"Olavi",
+				"Henrik",
+				"Matti",
+				"Jaakko",
+				"Mikael",
+				"Tönis",
+				"Jüri"
+			],
+			"female": [
+				"Kaarina",
+				"Elina",
+				"Marketta",
+				"Anna",
+				"Liisa"
+			],
+			"houses": [
+				"Kivijärvi",
+				"Lehtola",
+				"Saarenpää",
+				"Mäkelä"
+			]
+		},
+		"baltic": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Kęstutis",
+				"Algirdas",
+				"Vytenis",
+				"Butautas",
+				"Mantvydas",
+				"Jaunutis",
+				"Kaributas",
+				"Narimantas",
+				"Tautvilas",
+				"Daumantas"
+			],
+			"female": [
+				"Aldona",
+				"Birutė",
+				"Danutė",
+				"Ona",
+				"Rimgailė",
+				"Uliana"
+			],
+			"houses": [
+				"Giedraitis Jaunesnis",
+				"Algimantaitis",
+				"Sudimantaitis",
+				"Mantigirdaitis"
+			]
+		},
+		"romanian": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Mircea",
+				"Vlad",
+				"Dan",
+				"Radu",
+				"Alexandru",
+				"Bogdan",
+				"Petru",
+				"Ștefan",
+				"Iliaș",
+				"Roman"
+			],
+			"female": [
+				"Maria",
+				"Ana",
+				"Elena",
+				"Despina",
+				"Chiajna",
+				"Stana"
+			],
+			"houses": [
+				"Basarab-Olteanu",
+				"din Râmnic",
+				"din Siret",
+				"Movilă-Sârbu"
+			]
+		},
+		"russian": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Vasily",
+				"Ivan",
+				"Dmitry",
+				"Yury",
+				"Mikhail",
+				"Boris",
+				"Fyodor",
+				"Andrei",
+				"Semyon",
+				"Konstantin",
+				"Gleb",
+				"Svyatoslav"
+			],
+			"female": [
+				"Sofya",
+				"Anastasia",
+				"Yevdokiya",
+				"Mariya",
+				"Yelena",
+				"Fedosya"
+			],
+			"houses": [
+				"Belozersky Mladshy",
+				"Starodubsky-Ryapolov",
+				"Kemsky",
+				"Ukhtomsky Novy",
+				"Obolensky Dalny",
+				"Trubetskoy Vtoroy"
+			]
+		},
+		"greek": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Ioannes",
+				"Manouel",
+				"Theodoros",
+				"Konstantinos",
+				"Demetrios",
+				"Andronikos",
+				"Michael",
+				"Alexios",
+				"Nikephoros",
+				"Isaakios",
+				"Georgios",
+				"Thomas"
+			],
+			"female": [
+				"Anna",
+				"Eirene",
+				"Theodora",
+				"Helena",
+				"Maria",
+				"Zoe"
+			],
+			"houses": [
+				"Melissenos-Kallistos",
+				"Tarchaneiotes",
+				"Philanthropenos Neos",
+				"Asanes-Raoul",
+				"Leontares",
+				"Kantakouzenos Mikros"
+			]
+		},
+		"albanian": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Gjergj",
+				"Gjon",
+				"Lekë",
+				"Pal",
+				"Nikollë",
+				"Andrea",
+				"Tanush",
+				"Progon"
+			],
+			"female": [
+				"Mara",
+				"Vojsava",
+				"Donika",
+				"Jelena",
+				"Angjelina"
+			],
+			"houses": [
+				"Arianiti i Ri",
+				"Dukagjini i Vogël",
+				"Spani",
+				"Zenebishi i Ri"
+			]
+		},
+		"armenian": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Levon",
+				"Hetum",
+				"Oshin",
+				"Smbat",
+				"Vasak",
+				"Grigor",
+				"Kostandin",
+				"Tigran"
+			],
+			"female": [
+				"Zabel",
+				"Mariun",
+				"Rita",
+				"Fimi",
+				"Keran"
+			],
+			"houses": [
+				"Orbelyan Kroser",
+				"Proshyan",
+				"Zakaryan Nor",
+				"Dopyan"
+			]
+		},
+		"georgian": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Giorgi",
+				"Bagrat",
+				"Davit",
+				"Konstantine",
+				"Aleksandre",
+				"Vakhtang",
+				"Demetre",
+				"Kvarkvare"
+			],
+			"female": [
+				"Tamar",
+				"Rusudan",
+				"Ketevan",
+				"Nestan-Darejan",
+				"Elene"
+			],
+			"houses": [
+				"Dadiani Umtsrosi",
+				"Abashidze",
+				"Tsereteli",
+				"Eristavi Ksani"
+			]
+		},
+		"circassian": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Inal",
+				"Temryuk",
+				"Kansaug",
+				"Aslan",
+				"Beslan",
+				"Kazy"
+			],
+			"female": [
+				"Goshaney",
+				"Malkhurub",
+				"Satanay"
+			],
+			"houses": [
+				"Inalukho",
+				"Bzhedug",
+				"Kabardey"
+			]
+		},
+		"turkish": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Mehmed",
+				"Murad",
+				"Bayezid",
+				"Süleyman",
+				"Orhan",
+				"Mustafa",
+				"Ahmed",
+				"İsa",
+				"Musa",
+				"Alaeddin",
+				"Kasım",
+				"Yakub",
+				"İbrahim",
+				"Hamza"
+			],
+			"female": [
+				"Hatice",
+				"Fatma",
+				"Hüma",
+				"Gülbahar",
+				"Devlet",
+				"Selçuk"
+			],
+			"houses": [
+				"Karaoğlu",
+				"Akçaoğlu",
+				"Kızılbeyoğlu",
+				"Ertuğrulzade",
+				"Yıldırımoğlu",
+				"Saruhanzade"
+			]
+		},
+		"steppe_turkic": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Toqtamish",
+				"Ulugh",
+				"Kuchuk",
+				"Hajji",
+				"Edigu",
+				"Nur",
+				"Mengli",
+				"Sayyid",
+				"Ahmad",
+				"Mahmud",
+				"Abu'l-Khayr",
+				"Shadi"
+			],
+			"female": [
+				"Taydula",
+				"Nur-Sultan",
+				"Janike",
+				"Bike",
+				"Aisha"
+			],
+			"houses": [
+				"Kiyat Kichi",
+				"Shirin Yangi",
+				"Barin",
+				"Mangit Kichi",
+				"Arghin"
+			]
+		},
+		"arabic": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Muhammad",
+				"Ahmad",
+				"Abu Bakr",
+				"Yusuf",
+				"Ali",
+				"Hasan",
+				"Husayn",
+				"Sulayman",
+				"Ibrahim",
+				"Isma'il",
+				"Umar",
+				"Barsbay",
+				"Jaqmaq",
+				"Qaytbay"
+			],
+			"female": [
+				"Fatima",
+				"Khadija",
+				"Aisha",
+				"Zaynab",
+				"Maryam",
+				"Sitt al-Mulk"
+			],
+			"houses": [
+				"Banu Hassun",
+				"Banu Wattas al-Sughra",
+				"Al Rashid",
+				"Banu Mazin",
+				"Al Zuhayr",
+				"Banu Qasim"
+			]
+		},
+		"berber": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Yaghmurasen",
+				"Abu Hammu",
+				"Abu Faris",
+				"Yahya",
+				"Mansur",
+				"Tashfin",
+				"Abu Inan",
+				"Ziyan"
+			],
+			"female": [
+				"Tazmut",
+				"Zaynab",
+				"Fanu",
+				"Tawayt"
+			],
+			"houses": [
+				"Ait Tamghart",
+				"Banu Ifren al-Jadid",
+				"Ait Wartaj",
+				"Banu Marin al-Saghir"
+			]
+		},
+		"persian": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Mirza Ali",
+				"Pir Muhammad",
+				"Khalil",
+				"Ibrahim",
+				"Bayqara",
+				"Iskandar",
+				"Jahanshah",
+				"Shah Mahmud",
+				"Sultan Husayn",
+				"Abu Sa'id",
+				"Muzaffar",
+				"Rustam"
+			],
+			"female": [
+				"Gawhar Shad",
+				"Khanzada",
+				"Saray Malik",
+				"Payanda",
+				"Bika"
+			],
+			"houses": [
+				"Sarbadar-e Now",
+				"Mozaffari Kuchak",
+				"Injuid",
+				"Chupanid-e Now",
+				"Kart-e Herati"
+			]
+		},
+		"kurdish": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Sharaf",
+				"Badr",
+				"Izz al-Din",
+				"Shams al-Din",
+				"Mir Hasan",
+				"Ahmad"
+			],
+			"female": [
+				"Khanzad",
+				"Leyla",
+				"Zarifa"
+			],
+			"houses": [
+				"Bohtan",
+				"Ardalan Kuchik",
+				"Soran",
+				"Hakkari"
+			]
+		},
+		"ethiopic": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Gabra Masqal",
+				"Baeda Maryam",
+				"Yeshaq",
+				"Dawit",
+				"Tewodros",
+				"Takla Maryam",
+				"Walda Seyon",
+				"Iyasu"
+			],
+			"female": [
+				"Eleni",
+				"Seyon Mogesa",
+				"Romna",
+				"Fre Seyon",
+				"Marta"
+			],
+			"houses": [
+				"Beta Seyon",
+				"Beta Gabra",
+				"Beta Amda"
+			]
+		},
+		"west_african": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Musa",
+				"Sulayman",
+				"Daoud",
+				"Boubakar",
+				"Dunama",
+				"Idris",
+				"Ali",
+				"Uthman",
+				"Kanta",
+				"Djata",
+				"Sakura",
+				"Ibrahim"
+			],
+			"female": [
+				"Kassi",
+				"Sogolon",
+				"Nana",
+				"Amina",
+				"Zaria",
+				"Bintou"
+			],
+			"houses": [
+				"Keita Dyeli",
+				"Za Kanda",
+				"Sefuwa Ndi",
+				"Diakhite",
+				"Kagoro"
+			]
+		},
+		"bantu": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Nzinga",
+				"Nkuwu",
+				"Mbemba",
+				"Mukama",
+				"Ruhinda",
+				"Nyatsimba",
+				"Mutota",
+				"Ntare",
+				"Kimera",
+				"Lukeni"
+			],
+			"female": [
+				"Nzinga",
+				"Nyakaima",
+				"Lukeni",
+				"Nakato",
+				"Mpanzu"
+			],
+			"houses": [
+				"Kilukeni",
+				"Bachwezi Mpya",
+				"Mwene Mutapa Mdogo",
+				"Bahinda"
+			]
+		},
+		"swahili": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Sulayman",
+				"Hasan",
+				"Daud",
+				"Muhammad",
+				"Ali",
+				"Fumo Liongo",
+				"Abu'l-Mawahib",
+				"Yusuf"
+			],
+			"female": [
+				"Mwana Mkisi",
+				"Fatima",
+				"Mwana Hadia"
+			],
+			"houses": [
+				"Nabhani",
+				"Mahdali",
+				"Shirazi Mdogo"
+			]
+		},
+		"indian_north": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Rana Kumbha",
+				"Maharaja Rao",
+				"Jaitra Singh",
+				"Hammira",
+				"Mahmud",
+				"Bahlul",
+				"Husayn",
+				"Kirti Singh",
+				"Rao Jodha",
+				"Ahmad",
+				"Hoshang",
+				"Ghiyath"
+			],
+			"female": [
+				"Mira",
+				"Padmini",
+				"Karmavati",
+				"Jayavanti",
+				"Roshanara"
+			],
+			"houses": [
+				"Chauhan Navin",
+				"Rathore Chota",
+				"Tomara",
+				"Bhati",
+				"Lodi Khurd"
+			]
+		},
+		"indian_south": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Venkata",
+				"Tirumala",
+				"Bukka",
+				"Virupaksha",
+				"Mallikarjuna",
+				"Ahmad",
+				"Muhammad",
+				"Kapilendra",
+				"Purushottama",
+				"Narasimha"
+			],
+			"female": [
+				"Ganga Devi",
+				"Tirumalamba",
+				"Chinna Devi",
+				"Varadambika"
+			],
+			"houses": [
+				"Sangama Kiriya",
+				"Saluva",
+				"Tuluva",
+				"Gajapati Ilaya"
+			]
+		},
+		"chinese": {
+			"pattern": "{house} {given}",
+			"law": "agnatic",
+			"male": [
+				"Qiyu",
+				"Qizhen",
+				"Jianshen",
+				"Youtang",
+				"Gaoxu",
+				"Zhanji",
+				"Yuanzhang",
+				"Shouqian",
+				"Chongjing",
+				"Weiyong"
+			],
+			"female": [
+				"Yunlan",
+				"Ruoxi",
+				"Shuzhen",
+				"Huiyin",
+				"Lijuan"
+			],
+			"houses": [
+				"Zhu",
+				"Fang",
+				"Liang",
+				"Xu",
+				"Tan",
+				"Qian"
+			]
+		},
+		"korean": {
+			"pattern": "{house} {given}",
+			"law": "agnatic",
+			"male": [
+				"Hyang",
+				"Yu",
+				"Do",
+				"Yeong",
+				"Gyun",
+				"Hwang",
+				"Bang-won",
+				"Seung"
+			],
+			"female": [
+				"Sun-yeong",
+				"Hye-jin",
+				"Yeon-hwa",
+				"Myeong-suk"
+			],
+			"houses": [
+				"Yi",
+				"Kim",
+				"Pak",
+				"Han",
+				"Seo"
+			]
+		},
+		"japanese": {
+			"pattern": "{house} {given}",
+			"law": "agnatic",
+			"male": [
+				"Yoshinori",
+				"Yoshikatsu",
+				"Yoshitsune",
+				"Mochiuji",
+				"Norizane",
+				"Takatsune",
+				"Masatomo",
+				"Shigeuji",
+				"Yoshitada",
+				"Mitsuyuki"
+			],
+			"female": [
+				"Tomiko",
+				"Hino",
+				"Shigeko",
+				"Kiyoko"
+			],
+			"houses": [
+				"Hosokura",
+				"Shibayama",
+				"Kanzaki",
+				"Ōtomo-no-Shita",
+				"Uesaka",
+				"Hatanaka"
+			]
+		},
+		"southeast_asian": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Borommaracha",
+				"Chaiya",
+				"Ramesuan",
+				"Intharacha",
+				"Le Khang",
+				"Tran Quy",
+				"Ponhea Yat",
+				"Muhammad Shah",
+				"Sri Rama",
+				"Iskandar",
+				"Mingyi Swa",
+				"Razadarit"
+			],
+			"female": [
+				"Sao Kham",
+				"Nguyen Thi Anh",
+				"Tun Fatimah",
+				"Shin Sawbu",
+				"Sri Sudachan"
+			],
+			"houses": [
+				"Suphannaphum",
+				"Uthong Noi",
+				"Sri Wijaya Baru",
+				"Ava Taung",
+				"Tran Hau"
+			]
+		},
+		"himalayan": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Yaksha Malla",
+				"Jayasthiti",
+				"Drakpa Gyaltsen",
+				"Sonam",
+				"Tashi",
+				"Ratna",
+				"Jyoti",
+				"Kirti"
+			],
+			"female": [
+				"Rajalla Devi",
+				"Dolma",
+				"Pema",
+				"Yangchen"
+			],
+			"houses": [
+				"Malla Kancha",
+				"Phagmodru Chungwa",
+				"Rinpungpa",
+				"Lho Tsang"
+			]
+		},
+		"mesoamerican": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Xiuhcoatl",
+				"Cuauhtli",
+				"Mazatl",
+				"Tochtli",
+				"Tzitzipandacuare",
+				"Cocijoeza",
+				"K'iche' Ahau",
+				"Tecum",
+				"Quiqab",
+				"Totoquihuaztli"
+			],
+			"female": [
+				"Chalchiuhnenetzin",
+				"Azcalxochitzin",
+				"Matlalcihuatzin",
+				"Ixchel"
+			],
+			"houses": [
+				"Tlacateccatl",
+				"Huitznahua",
+				"Tzintzuntzan",
+				"Kawek"
+			]
+		},
+		"andean": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Amaru",
+				"Tupac",
+				"Sinchi",
+				"Inca Roca",
+				"Fempellec",
+				"Capac",
+				"Yupanqui",
+				"Mayta"
+			],
+			"female": [
+				"Mama Ocllo",
+				"Chimpu Ocllo",
+				"Mama Anahuarque",
+				"Rahua"
+			],
+			"houses": [
+				"Hurin Panaca",
+				"Chima Panaca",
+				"Chimor Nuevo",
+				"Lupaqa"
+			]
+		},
+		"north_american": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Teyonhehkon",
+				"Ronyadenhawe",
+				"Kanatakon",
+				"Tekarihoken",
+				"Odatshehdeh",
+				"Kanyadariyo"
+			],
+			"female": [
+				"Kawennote",
+				"Tekonwatonti",
+				"Kanenstenhawi"
+			],
+			"houses": [
+				"del clan del Lupo",
+				"del clan dell'Orso",
+				"del clan della Tartaruga"
+			]
+		},
+		"oceanic": {
+			"pattern": "{given} {house}",
+			"law": "agnatic",
+			"male": [
+				"Tu'i",
+				"Kalaunuiohua",
+				"Liloa",
+				"Ariki",
+				"Tangaroa",
+				"Moana"
+			],
+			"female": [
+				"Hina",
+				"Akahi",
+				"Pele",
+				"Laieikawai"
+			],
+			"houses": [
+				"Tu'i Ha'a",
+				"Kalani",
+				"Pomare Iti"
+			]
+		},
+		"european_generic": {
+			"pattern": "{given} {house}",
+			"law": "male_preference",
+			"male": [
+				"Johannes",
+				"Petrus",
+				"Nicolaus",
+				"Henricus",
+				"Andreas",
+				"Georgius",
+				"Stephanus",
+				"Ladislaus"
+			],
+			"female": [
+				"Margareta",
+				"Elisabeth",
+				"Anna",
+				"Catharina"
+			],
+			"houses": [
+				"de Monte Alto",
+				"de Valle Clara",
+				"de Rupe Nova"
+			]
+		}
+	},
+	"cultures": {
+		"Gruppo culturale italiano (volgari italo-romanzi)": "italian",
+		"Gruppo culturale francese e occitano": "french",
+		"Gruppo culturale tedesco (alto e basso tedesco)": "german",
+		"Gruppo culturale iberico (castigliani, portoghesi, catalani, aragonesi)": "iberian",
+		"Baschi": "basque",
+		"Arabi": "arabic",
+		"Berberi (amazigh)": "berber",
+		"Inglesi": "english",
+		"Popoli dei Paesi Bassi (fiamminghi, olandesi, frisoni)": "dutch",
+		"Bretoni": "breton",
+		"Scozzesi": "english",
+		"Gaelici (Irlanda e Highlands)": "celtic",
+		"Cechi e moravi": "czech",
+		"Slavi meridionali (serbi, croati, bosniaci, bulgari, sloveni)": "south_slavic",
+		"Scandinavi (danesi, svedesi, norvegesi, islandesi)": "scandinavian",
+		"Finni, estoni e careliani": "finnic",
+		"Polacchi": "polish",
+		"Ungheresi": "hungarian",
+		"Romeni e valacchi": "romanian",
+		"Popoli baltici (lituani, lettoni, prussiani)": "baltic",
+		"Ruteni e russi": "russian",
+		"Greci (romei)": "greek",
+		"Albanesi": "albanian",
+		"Turchi di Anatolia e turcomanni": "turkish",
+		"Tatari e popoli turchi delle steppe occidentali": "steppe_turkic",
+		"Armeni": "armenian",
+		"Circassi e popoli del Caucaso settentrionale": "circassian",
+		"Egiziani (arabofoni e copti)": "arabic",
+		"Nubiani": "ethiopic",
+		"Popoli abissini (amhara, tigrini)": "ethiopic",
+		"Somali": "arabic",
+		"Afar": "arabic",
+		"Oromo": "ethiopic",
+		"Popoli mande (malinke, soninke, bambara)": "west_african",
+		"Songhai": "west_african",
+		"Tuareg": "berber",
+		"Kanuri": "west_african",
+		"Hausa": "west_african",
+		"Yoruba": "west_african",
+		"Mossi": "west_african",
+		"Wolof e serer": "west_african",
+		"Akan": "west_african",
+		"Edo": "west_african",
+		"Igbo": "west_african",
+		"Popoli bantu occidentali (kongo, mbundu)": "bantu",
+		"Popoli bantu dei Grandi Laghi": "bantu",
+		"Swahili": "swahili",
+		"Shona": "bantu",
+		"Persiani e popoli iranici": "persian",
+		"Curdi": "kurdish",
+		"Georgiani": "georgian",
+		"Popoli turchi dell'Asia centrale": "persian",
+		"Tagichi": "persian",
+		"Mongoli e oirati": "steppe_turkic",
+		"Popoli indoari dell'India settentrionale": "indian_north",
+		"Pashtun (afghani)": "indian_north",
+		"Bengalesi": "indian_north",
+		"Popoli dravidici dell'India meridionale": "indian_south",
+		"Popoli tibeto-birmani dell'India nordorientale": "himalayan",
+		"Popoli tai (siamesi, lao, shan, tai yuan)": "southeast_asian",
+		"Popoli del Nepal (newar, khas)": "himalayan",
+		"Singalesi": "indian_south",
+		"Tamil": "indian_south",
+		"Cinesi han": "chinese",
+		"Tibetani": "himalayan",
+		"Jurchen": "chinese",
+		"Coreani": "korean",
+		"Giapponesi": "japanese",
+		"Ryukyuani": "japanese",
+		"Ainu": "japanese",
+		"Vietnamiti (kinh)": "southeast_asian",
+		"Cham": "southeast_asian",
+		"Khmer": "southeast_asian",
+		"Bamar (birmani)": "southeast_asian",
+		"Mon": "southeast_asian",
+		"Arakanesi (rakhine)": "southeast_asian",
+		"Malesi": "southeast_asian",
+		"Giavanesi": "southeast_asian",
+		"Sundanesi": "southeast_asian",
+		"Popoli delle Filippine": "southeast_asian",
+		"Popoli delle Molucche": "southeast_asian",
+		"Balinesi": "southeast_asian",
+		"Bugis e makassaresi": "southeast_asian",
+		"Popoli irochesi": "north_american",
+		"Nahua": "mesoamerican",
+		"Purépecha": "mesoamerican",
+		"Mixtechi e zapotechi": "mesoamerican",
+		"Maya": "mesoamerican",
+		"Popoli quechua": "andean",
+		"Popoli della costa settentrionale peruviana (muchik)": "andean",
+		"Aymara": "andean",
+		"Muisca": "andean",
+		"Altri popoli chibcha (tairona, zenú)": "andean",
+		"Polinesiani": "oceanic",
+		"Micronesiani": "oceanic"
+	}
+}

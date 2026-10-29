@@ -1,0 +1,11 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+shot build/shots31/01_avvio_in_pausa.bmp
+pause off
+speed 4
+advance 45
+shot build/shots31/02_in_corsa_veloce.bmp
+scene menu
+shot build/shots31/03_menu_con_partita_in_corso.bmp

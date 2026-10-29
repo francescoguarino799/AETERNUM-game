@@ -1,0 +1,1035 @@
+{
+	"schema": "aeternum-province-set/2",
+	"id": "mondo",
+	"name": "Mondo: province provvisorie",
+	"purpose": "provisional",
+	"description": "Copertura provinciale provvisoria di tutte le terre fuori dalla regione pilota. Ogni provincia è un'unità amministrativa moderna di primo livello (Natural Earth admin-1 1:10m) o un gruppo di unità secondo regole documentate in docs/world.md. Confini moderni come riferimento geografico: nessuna provincia è una ricostruzione del 1444.",
+	"coverage": "partial",
+	"continent_id": "",
+	"extent": {
+		"world_except": [
+			"italia_pilota"
+		]
+	},
+	"adjacency": "shared_edges",
+	"regions": [
+		{
+			"id": "abw",
+			"name": "Aruba (moderno)"
+		},
+		{
+			"id": "afg",
+			"name": "Afghanistan (moderno)"
+		},
+		{
+			"id": "ago",
+			"name": "Angola (moderno)"
+		},
+		{
+			"id": "aia",
+			"name": "Anguilla (moderno)"
+		},
+		{
+			"id": "alb",
+			"name": "Albania (moderno)"
+		},
+		{
+			"id": "ald",
+			"name": "Isole Åland (moderno)"
+		},
+		{
+			"id": "and",
+			"name": "Andorra (moderno)"
+		},
+		{
+			"id": "are",
+			"name": "Emirati Arabi Uniti (moderno)"
+		},
+		{
+			"id": "arg",
+			"name": "Argentina (moderno)"
+		},
+		{
+			"id": "arm",
+			"name": "Armenia (moderno)"
+		},
+		{
+			"id": "asm",
+			"name": "Samoa Americane (moderno)"
+		},
+		{
+			"id": "ata",
+			"name": "Antartide (moderno)"
+		},
+		{
+			"id": "atc",
+			"name": "Isole Ashmore e Cartier (moderno)"
+		},
+		{
+			"id": "atf",
+			"name": "Terre australi e antartiche francesi (moderno)"
+		},
+		{
+			"id": "atg",
+			"name": "Antigua e Barbuda (moderno)"
+		},
+		{
+			"id": "aus",
+			"name": "Australia (moderno)"
+		},
+		{
+			"id": "aut",
+			"name": "Austria (moderno)"
+		},
+		{
+			"id": "aze",
+			"name": "Azerbaigian (moderno)"
+		},
+		{
+			"id": "bdi",
+			"name": "Burundi (moderno)"
+		},
+		{
+			"id": "bel",
+			"name": "Belgio (moderno)"
+		},
+		{
+			"id": "ben",
+			"name": "Benin (moderno)"
+		},
+		{
+			"id": "bfa",
+			"name": "Burkina Faso (moderno)"
+		},
+		{
+			"id": "bgd",
+			"name": "Bangladesh (moderno)"
+		},
+		{
+			"id": "bgr",
+			"name": "Bulgaria (moderno)"
+		},
+		{
+			"id": "bhr",
+			"name": "Bahrein (moderno)"
+		},
+		{
+			"id": "bhs",
+			"name": "Bahamas (moderno)"
+		},
+		{
+			"id": "bih",
+			"name": "Bosnia ed Erzegovina (moderno)"
+		},
+		{
+			"id": "blm",
+			"name": "Saint-Barthélemy (moderno)"
+		},
+		{
+			"id": "blr",
+			"name": "Bielorussia (moderno)"
+		},
+		{
+			"id": "blz",
+			"name": "Belize (moderno)"
+		},
+		{
+			"id": "bmu",
+			"name": "Bermuda (moderno)"
+		},
+		{
+			"id": "bol",
+			"name": "Bolivia (moderno)"
+		},
+		{
+			"id": "bra",
+			"name": "Brasile (moderno)"
+		},
+		{
+			"id": "brb",
+			"name": "Barbados (moderno)"
+		},
+		{
+			"id": "brn",
+			"name": "Brunei (moderno)"
+		},
+		{
+			"id": "btn",
+			"name": "Bhutan (moderno)"
+		},
+		{
+			"id": "bwa",
+			"name": "Botswana (moderno)"
+		},
+		{
+			"id": "caf",
+			"name": "Repubblica Centrafricana (moderno)"
+		},
+		{
+			"id": "can",
+			"name": "Canada (moderno)"
+		},
+		{
+			"id": "che",
+			"name": "Svizzera (moderno)"
+		},
+		{
+			"id": "chl",
+			"name": "Cile (moderno)"
+		},
+		{
+			"id": "chn",
+			"name": "Cina (moderno)"
+		},
+		{
+			"id": "civ",
+			"name": "Costa d'Avorio (moderno)"
+		},
+		{
+			"id": "clp",
+			"name": "Clipperton Island (moderno)"
+		},
+		{
+			"id": "cmr",
+			"name": "Camerun (moderno)"
+		},
+		{
+			"id": "cod",
+			"name": "Repubblica Democratica del Congo (moderno)"
+		},
+		{
+			"id": "cog",
+			"name": "Repubblica del Congo (moderno)"
+		},
+		{
+			"id": "cok",
+			"name": "Isole Cook (moderno)"
+		},
+		{
+			"id": "col",
+			"name": "Colombia (moderno)"
+		},
+		{
+			"id": "com",
+			"name": "Comore (moderno)"
+		},
+		{
+			"id": "cpv",
+			"name": "Capo Verde (moderno)"
+		},
+		{
+			"id": "cri",
+			"name": "Costa Rica (moderno)"
+		},
+		{
+			"id": "csi",
+			"name": "Coral Sea Islands (moderno)"
+		},
+		{
+			"id": "cub",
+			"name": "Cuba (moderno)"
+		},
+		{
+			"id": "cuw",
+			"name": "Curaçao (moderno)"
+		},
+		{
+			"id": "cym",
+			"name": "Isole Cayman (moderno)"
+		},
+		{
+			"id": "cyn",
+			"name": "Cipro del Nord (moderno)"
+		},
+		{
+			"id": "cyp",
+			"name": "Cipro (moderno)"
+		},
+		{
+			"id": "cze",
+			"name": "Repubblica Ceca (moderno)"
+		},
+		{
+			"id": "deu",
+			"name": "Germania (moderno)"
+		},
+		{
+			"id": "dji",
+			"name": "Gibuti (moderno)"
+		},
+		{
+			"id": "dma",
+			"name": "Dominica (moderno)"
+		},
+		{
+			"id": "dnk",
+			"name": "Danimarca (moderno)"
+		},
+		{
+			"id": "dom",
+			"name": "Repubblica Dominicana (moderno)"
+		},
+		{
+			"id": "dza",
+			"name": "Algeria (moderno)"
+		},
+		{
+			"id": "ecu",
+			"name": "Ecuador (moderno)"
+		},
+		{
+			"id": "egy",
+			"name": "Egitto (moderno)"
+		},
+		{
+			"id": "eri",
+			"name": "Eritrea (moderno)"
+		},
+		{
+			"id": "esb",
+			"name": "Dhekelia Sovereign Base Area (moderno)"
+		},
+		{
+			"id": "esp",
+			"name": "Spagna (moderno)"
+		},
+		{
+			"id": "est",
+			"name": "Estonia (moderno)"
+		},
+		{
+			"id": "eth",
+			"name": "Etiopia (moderno)"
+		},
+		{
+			"id": "fin",
+			"name": "Finlandia (moderno)"
+		},
+		{
+			"id": "fji",
+			"name": "Figi (moderno)"
+		},
+		{
+			"id": "flk",
+			"name": "Isole Falkland (moderno)"
+		},
+		{
+			"id": "fra",
+			"name": "Francia (moderno)"
+		},
+		{
+			"id": "fro",
+			"name": "Fær Øer (moderno)"
+		},
+		{
+			"id": "fsm",
+			"name": "Stati Federati di Micronesia (moderno)"
+		},
+		{
+			"id": "gab",
+			"name": "Gabon (moderno)"
+		},
+		{
+			"id": "gbr",
+			"name": "Regno Unito (moderno)"
+		},
+		{
+			"id": "geo",
+			"name": "Georgia (moderno)"
+		},
+		{
+			"id": "ggy",
+			"name": "Guernsey (moderno)"
+		},
+		{
+			"id": "gha",
+			"name": "Ghana (moderno)"
+		},
+		{
+			"id": "gib",
+			"name": "Gibraltar (moderno)"
+		},
+		{
+			"id": "gin",
+			"name": "Guinea (moderno)"
+		},
+		{
+			"id": "gmb",
+			"name": "Gambia (moderno)"
+		},
+		{
+			"id": "gnb",
+			"name": "Guinea-Bissau (moderno)"
+		},
+		{
+			"id": "gnq",
+			"name": "Guinea Equatoriale (moderno)"
+		},
+		{
+			"id": "grc",
+			"name": "Grecia (moderno)"
+		},
+		{
+			"id": "grd",
+			"name": "Grenada (moderno)"
+		},
+		{
+			"id": "grl",
+			"name": "Groenlandia (moderno)"
+		},
+		{
+			"id": "gtm",
+			"name": "Guatemala (moderno)"
+		},
+		{
+			"id": "gum",
+			"name": "Guam (moderno)"
+		},
+		{
+			"id": "guy",
+			"name": "Guyana (moderno)"
+		},
+		{
+			"id": "hkg",
+			"name": "Hong Kong (moderno)"
+		},
+		{
+			"id": "hmd",
+			"name": "Isole Heard e McDonald (moderno)"
+		},
+		{
+			"id": "hnd",
+			"name": "Honduras (moderno)"
+		},
+		{
+			"id": "hrv",
+			"name": "Croazia (moderno)"
+		},
+		{
+			"id": "hti",
+			"name": "Haiti (moderno)"
+		},
+		{
+			"id": "hun",
+			"name": "Ungheria (moderno)"
+		},
+		{
+			"id": "idn",
+			"name": "Indonesia (moderno)"
+		},
+		{
+			"id": "imn",
+			"name": "Isola di Man (moderno)"
+		},
+		{
+			"id": "ind",
+			"name": "India (moderno)"
+		},
+		{
+			"id": "ioa",
+			"name": "Australian Indian Ocean Territories (moderno)"
+		},
+		{
+			"id": "iot",
+			"name": "Territorio britannico dell'oceano Indiano (moderno)"
+		},
+		{
+			"id": "irl",
+			"name": "Irlanda (moderno)"
+		},
+		{
+			"id": "irn",
+			"name": "Iran (moderno)"
+		},
+		{
+			"id": "irq",
+			"name": "Iraq (moderno)"
+		},
+		{
+			"id": "isl",
+			"name": "Islanda (moderno)"
+		},
+		{
+			"id": "isr",
+			"name": "Israele (moderno)"
+		},
+		{
+			"id": "jam",
+			"name": "Giamaica (moderno)"
+		},
+		{
+			"id": "jey",
+			"name": "baliato di Jersey (moderno)"
+		},
+		{
+			"id": "jor",
+			"name": "Giordania (moderno)"
+		},
+		{
+			"id": "jpn",
+			"name": "Giappone (moderno)"
+		},
+		{
+			"id": "kab",
+			"name": "Baykonur Cosmodrome (moderno)"
+		},
+		{
+			"id": "kas",
+			"name": "ghiacciaio Siachen (moderno)"
+		},
+		{
+			"id": "kaz",
+			"name": "Kazakistan (moderno)"
+		},
+		{
+			"id": "ken",
+			"name": "Kenya (moderno)"
+		},
+		{
+			"id": "kgz",
+			"name": "Kirghizistan (moderno)"
+		},
+		{
+			"id": "khm",
+			"name": "Cambogia (moderno)"
+		},
+		{
+			"id": "kir",
+			"name": "Kiribati (moderno)"
+		},
+		{
+			"id": "kna",
+			"name": "Saint Kitts e Nevis (moderno)"
+		},
+		{
+			"id": "kor",
+			"name": "Corea del Sud (moderno)"
+		},
+		{
+			"id": "kos",
+			"name": "Kosovo (moderno)"
+		},
+		{
+			"id": "kwt",
+			"name": "Kuwait (moderno)"
+		},
+		{
+			"id": "lao",
+			"name": "Laos (moderno)"
+		},
+		{
+			"id": "lbn",
+			"name": "Libano (moderno)"
+		},
+		{
+			"id": "lbr",
+			"name": "Liberia (moderno)"
+		},
+		{
+			"id": "lby",
+			"name": "Libia (moderno)"
+		},
+		{
+			"id": "lca",
+			"name": "Saint Lucia (moderno)"
+		},
+		{
+			"id": "lie",
+			"name": "Liechtenstein (moderno)"
+		},
+		{
+			"id": "lka",
+			"name": "Sri Lanka (moderno)"
+		},
+		{
+			"id": "lso",
+			"name": "Lesotho (moderno)"
+		},
+		{
+			"id": "ltu",
+			"name": "Lituania (moderno)"
+		},
+		{
+			"id": "lux",
+			"name": "Lussemburgo (moderno)"
+		},
+		{
+			"id": "lva",
+			"name": "Lettonia (moderno)"
+		},
+		{
+			"id": "mac",
+			"name": "Macao (moderno)"
+		},
+		{
+			"id": "maf",
+			"name": "Saint-Martin (moderno)"
+		},
+		{
+			"id": "mar",
+			"name": "Marocco (moderno)"
+		},
+		{
+			"id": "mco",
+			"name": "Principato di Monaco (moderno)"
+		},
+		{
+			"id": "mda",
+			"name": "Moldavia (moderno)"
+		},
+		{
+			"id": "mdg",
+			"name": "Madagascar (moderno)"
+		},
+		{
+			"id": "mdv",
+			"name": "Maldive (moderno)"
+		},
+		{
+			"id": "mex",
+			"name": "Messico (moderno)"
+		},
+		{
+			"id": "mhl",
+			"name": "Isole Marshall (moderno)"
+		},
+		{
+			"id": "mkd",
+			"name": "Macedonia del Nord (moderno)"
+		},
+		{
+			"id": "mli",
+			"name": "Mali (moderno)"
+		},
+		{
+			"id": "mlt",
+			"name": "Malta (moderno)"
+		},
+		{
+			"id": "mmr",
+			"name": "Birmania (moderno)"
+		},
+		{
+			"id": "mne",
+			"name": "Montenegro (moderno)"
+		},
+		{
+			"id": "mng",
+			"name": "Mongolia (moderno)"
+		},
+		{
+			"id": "mnp",
+			"name": "Isole Marianne Settentrionali (moderno)"
+		},
+		{
+			"id": "moz",
+			"name": "Mozambico (moderno)"
+		},
+		{
+			"id": "mrt",
+			"name": "Mauritania (moderno)"
+		},
+		{
+			"id": "msr",
+			"name": "Montserrat (moderno)"
+		},
+		{
+			"id": "mus",
+			"name": "Mauritius (moderno)"
+		},
+		{
+			"id": "mwi",
+			"name": "Malawi (moderno)"
+		},
+		{
+			"id": "mys",
+			"name": "Malaysia (moderno)"
+		},
+		{
+			"id": "nam",
+			"name": "Namibia (moderno)"
+		},
+		{
+			"id": "ncl",
+			"name": "Nuova Caledonia (moderno)"
+		},
+		{
+			"id": "ner",
+			"name": "Niger (moderno)"
+		},
+		{
+			"id": "nfk",
+			"name": "Isola Norfolk (moderno)"
+		},
+		{
+			"id": "nga",
+			"name": "Nigeria (moderno)"
+		},
+		{
+			"id": "nic",
+			"name": "Nicaragua (moderno)"
+		},
+		{
+			"id": "niu",
+			"name": "Niue (moderno)"
+		},
+		{
+			"id": "nld",
+			"name": "Paesi Bassi (moderno)"
+		},
+		{
+			"id": "nor",
+			"name": "Norvegia (moderno)"
+		},
+		{
+			"id": "npl",
+			"name": "Nepal (moderno)"
+		},
+		{
+			"id": "nru",
+			"name": "Nauru (moderno)"
+		},
+		{
+			"id": "nzl",
+			"name": "Nuova Zelanda (moderno)"
+		},
+		{
+			"id": "omn",
+			"name": "Oman (moderno)"
+		},
+		{
+			"id": "pak",
+			"name": "Pakistan (moderno)"
+		},
+		{
+			"id": "pan",
+			"name": "Panama (moderno)"
+		},
+		{
+			"id": "pcn",
+			"name": "Isole Pitcairn (moderno)"
+		},
+		{
+			"id": "per",
+			"name": "Perù (moderno)"
+		},
+		{
+			"id": "pga",
+			"name": "Spratly Is. (moderno)"
+		},
+		{
+			"id": "phl",
+			"name": "Filippine (moderno)"
+		},
+		{
+			"id": "plw",
+			"name": "Palau (moderno)"
+		},
+		{
+			"id": "png",
+			"name": "Papua Nuova Guinea (moderno)"
+		},
+		{
+			"id": "pol",
+			"name": "Polonia (moderno)"
+		},
+		{
+			"id": "pri",
+			"name": "Porto Rico (moderno)"
+		},
+		{
+			"id": "prk",
+			"name": "Corea del Nord (moderno)"
+		},
+		{
+			"id": "prt",
+			"name": "Portogallo (moderno)"
+		},
+		{
+			"id": "pry",
+			"name": "Paraguay (moderno)"
+		},
+		{
+			"id": "psx",
+			"name": "Palestina (moderno)"
+		},
+		{
+			"id": "pyf",
+			"name": "Polinesia francese (moderno)"
+		},
+		{
+			"id": "qat",
+			"name": "Qatar (moderno)"
+		},
+		{
+			"id": "rou",
+			"name": "Romania (moderno)"
+		},
+		{
+			"id": "rus",
+			"name": "Russia (moderno)"
+		},
+		{
+			"id": "rwa",
+			"name": "Ruanda (moderno)"
+		},
+		{
+			"id": "sah",
+			"name": "Sahara Occidentale (moderno)"
+		},
+		{
+			"id": "sau",
+			"name": "Arabia Saudita (moderno)"
+		},
+		{
+			"id": "sdn",
+			"name": "Sudan (moderno)"
+		},
+		{
+			"id": "sds",
+			"name": "Sudan del Sud (moderno)"
+		},
+		{
+			"id": "sen",
+			"name": "Senegal (moderno)"
+		},
+		{
+			"id": "sgp",
+			"name": "Singapore (moderno)"
+		},
+		{
+			"id": "sgs",
+			"name": "Georgia del Sud e isole Sandwich meridionali (moderno)"
+		},
+		{
+			"id": "shn",
+			"name": "Sant'Elena (moderno)"
+		},
+		{
+			"id": "slb",
+			"name": "Isole Salomone (moderno)"
+		},
+		{
+			"id": "sle",
+			"name": "Sierra Leone (moderno)"
+		},
+		{
+			"id": "slv",
+			"name": "El Salvador (moderno)"
+		},
+		{
+			"id": "smr",
+			"name": "San Marino (moderno)"
+		},
+		{
+			"id": "sol",
+			"name": "Somaliland (moderno)"
+		},
+		{
+			"id": "som",
+			"name": "Somalia (moderno)"
+		},
+		{
+			"id": "spm",
+			"name": "Saint-Pierre e Miquelon (moderno)"
+		},
+		{
+			"id": "srb",
+			"name": "Serbia (moderno)"
+		},
+		{
+			"id": "stp",
+			"name": "São Tomé e Príncipe (moderno)"
+		},
+		{
+			"id": "sur",
+			"name": "Suriname (moderno)"
+		},
+		{
+			"id": "svk",
+			"name": "Slovacchia (moderno)"
+		},
+		{
+			"id": "svn",
+			"name": "Slovenia (moderno)"
+		},
+		{
+			"id": "swe",
+			"name": "Svezia (moderno)"
+		},
+		{
+			"id": "swz",
+			"name": "eSwatini (moderno)"
+		},
+		{
+			"id": "sxm",
+			"name": "Sint Maarten (moderno)"
+		},
+		{
+			"id": "syc",
+			"name": "Seychelles (moderno)"
+		},
+		{
+			"id": "syr",
+			"name": "Siria (moderno)"
+		},
+		{
+			"id": "tca",
+			"name": "Turks e Caicos (moderno)"
+		},
+		{
+			"id": "tcd",
+			"name": "Ciad (moderno)"
+		},
+		{
+			"id": "tgo",
+			"name": "Togo (moderno)"
+		},
+		{
+			"id": "tha",
+			"name": "Thailandia (moderno)"
+		},
+		{
+			"id": "tjk",
+			"name": "Tagikistan (moderno)"
+		},
+		{
+			"id": "tkm",
+			"name": "Turkmenistan (moderno)"
+		},
+		{
+			"id": "tls",
+			"name": "Timor Est (moderno)"
+		},
+		{
+			"id": "ton",
+			"name": "Tonga (moderno)"
+		},
+		{
+			"id": "tto",
+			"name": "Trinidad e Tobago (moderno)"
+		},
+		{
+			"id": "tun",
+			"name": "Tunisia (moderno)"
+		},
+		{
+			"id": "tur",
+			"name": "Turchia (moderno)"
+		},
+		{
+			"id": "tuv",
+			"name": "Tuvalu (moderno)"
+		},
+		{
+			"id": "twn",
+			"name": "Taiwan (moderno)"
+		},
+		{
+			"id": "tza",
+			"name": "Tanzania (moderno)"
+		},
+		{
+			"id": "uga",
+			"name": "Uganda (moderno)"
+		},
+		{
+			"id": "ukr",
+			"name": "Ucraina (moderno)"
+		},
+		{
+			"id": "umi",
+			"name": "United States Minor Outlying Islands (moderno)"
+		},
+		{
+			"id": "ury",
+			"name": "Uruguay (moderno)"
+		},
+		{
+			"id": "usa",
+			"name": "Stati Uniti d'America (moderno)"
+		},
+		{
+			"id": "usg",
+			"name": "US Naval Base Guantanamo Bay (moderno)"
+		},
+		{
+			"id": "uzb",
+			"name": "Uzbekistan (moderno)"
+		},
+		{
+			"id": "vat",
+			"name": "Città del Vaticano (moderno)"
+		},
+		{
+			"id": "vct",
+			"name": "Saint Vincent e Grenadine (moderno)"
+		},
+		{
+			"id": "ven",
+			"name": "Venezuela (moderno)"
+		},
+		{
+			"id": "vgb",
+			"name": "Isole Vergini britanniche (moderno)"
+		},
+		{
+			"id": "vir",
+			"name": "Isole Vergini americane (moderno)"
+		},
+		{
+			"id": "vnm",
+			"name": "Vietnam (moderno)"
+		},
+		{
+			"id": "vut",
+			"name": "Vanuatu (moderno)"
+		},
+		{
+			"id": "wlf",
+			"name": "Wallis e Futuna (moderno)"
+		},
+		{
+			"id": "wsb",
+			"name": "Akrotiri Sovereign Base Area (moderno)"
+		},
+		{
+			"id": "wsm",
+			"name": "Samoa (moderno)"
+		},
+		{
+			"id": "yem",
+			"name": "Yemen (moderno)"
+		},
+		{
+			"id": "zaf",
+			"name": "Sudafrica (moderno)"
+		},
+		{
+			"id": "zmb",
+			"name": "Zambia (moderno)"
+		},
+		{
+			"id": "zwe",
+			"name": "Zimbabwe (moderno)"
+		}
+	],
+	"generation": {
+		"method": "admin_units",
+		"dataset": "admin1_10m",
+		"exclude_units_of": [
+			"italia_pilota"
+		],
+		"rules": {
+			"small_country_km2": 3000,
+			"fragmented_median_km2": 3000,
+			"region_min_median_km2": 1000,
+			"region_max_median_km2": 40000,
+			"tiny_km2": 1000,
+			"island_merge_km": 100,
+			"country_mode": {}
+		}
+	},
+	"links": [],
+	"exceptions": []
+}

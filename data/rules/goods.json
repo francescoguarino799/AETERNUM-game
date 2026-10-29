@@ -1,0 +1,115 @@
+{
+  "_doc": "Merci, produzione, domanda, scorte e mercati regionali (docs/goods.md, fase commerciale 2). Scala dei prezzi (fase 6, docs/economy_integration.md): prezzi base moltiplicati per 20 rispetto alla fase 2 perche' un punto di sviluppo produca circa dieci volte cio' che lo Stato ne ricava (ancora di progetto). TUTTI I VALORI SONO PARAMETRI DI PROGETTO, non dati storici: il dataset del 1444 non contiene produzione, consumi, prezzi ne' popolazione per provincia. Prezzi base reali in ducati di conto per unita'; quantita' al mese per punto di sviluppo. Le aree di produzione (spezie, seta) sono riquadri geografici approssimativi di progetto, non ricostruzioni storiche; nessun dato sui giacimenti: il ferro e' distribuito in modo uniforme.",
+  "_transport_doc": "transport.tonnes_per_unit: peso di un'unita' per i costi e le capacita' di trasporto (docs/trade.md). Valori di progetto.",
+  "markets": {
+    "_doc": "Un mercato regionale riunisce le province della stessa cella della griglia (cell_degrees: longitudine, latitudine) unite da un confine di terra o da una zona di mare comune. Modello provvisorio e sostituibile, non una rete logistica: le rotte arrivano con la fase 3.",
+    "cell_degrees": [20.0, 15.0],
+    "town_development": 3,
+    "occupied_production": 0.5,
+    "reserve_months": 1.0,
+    "import_budget_of_treasury": 0.1,
+    "price_elasticity": 1.0,
+    "price_smoothing": 0.25,
+    "price_min": 0.25,
+    "price_max": 4.0,
+    "shortage_income_loss": 0.3
+  },
+  "catalog": [
+    {
+      "id": "grain", "name": "cereali", "category": "alimentari", "unit": "tonnellata", "unit_plural": "tonnellate",
+      "base_price": 0.04,
+      "production": { "per_development": 1.15, "latitude": [[55.0, 1.0], [62.0, 0.6], [90.0, 0.0]] },
+      "demand": { "per_development": 1.0, "army_per_1000_men": 10.0, "essential": true },
+      "transport": { "tonnes_per_unit": 1 },
+      "storage": { "decay_monthly": 0.02, "months": 12, "start_months": 3 },
+      "notes": "Il bene essenziale: la sua mancanza riduce le entrate della provincia. Oltre 62 gradi di latitudine non si coltiva (regola di progetto)."
+    },
+    {
+      "id": "livestock", "name": "bestiame", "category": "alimentari", "unit": "capo", "unit_plural": "capi",
+      "base_price": 0.2,
+      "production": { "per_development": 0.25 },
+      "demand": { "per_development": 0.2 },
+      "transport": { "tonnes_per_unit": 0.4 },
+      "storage": { "decay_monthly": 0.0, "months": 6, "start_months": 2 }
+    },
+    {
+      "id": "fish", "name": "pesce", "category": "alimentari", "unit": "tonnellata", "unit_plural": "tonnellate",
+      "base_price": 0.08,
+      "production": { "per_development": 0.6, "coastal_only": true },
+      "demand": { "per_development": 0.1 },
+      "transport": { "tonnes_per_unit": 1 },
+      "storage": { "decay_monthly": 0.1, "months": 2, "start_months": 0 },
+      "notes": "Solo province costiere; si conserva poco."
+    },
+    {
+      "id": "salt", "name": "sale", "category": "alimentari", "unit": "tonnellata", "unit_plural": "tonnellate",
+      "base_price": 0.4,
+      "production": { "per_development": 0.12, "coastal_only": true },
+      "demand": { "per_development": 0.03 },
+      "transport": { "tonnes_per_unit": 1 },
+      "storage": { "months": 24, "start_months": 3 },
+      "notes": "Sale marino: solo le coste lo producono (nessun dato sulle saline interne)."
+    },
+    {
+      "id": "wood", "name": "legname", "category": "materie prime", "unit": "tonnellata", "unit_plural": "tonnellate",
+      "base_price": 0.03,
+      "production": { "per_development": 0.5, "latitude": [[30.0, 0.7], [90.0, 1.2]] },
+      "demand": { "per_development": 0.4 },
+      "transport": { "tonnes_per_unit": 1 },
+      "storage": { "decay_monthly": 0.01, "months": 12, "start_months": 1 }
+    },
+    {
+      "id": "iron", "name": "ferro", "category": "materie prime", "unit": "tonnellata", "unit_plural": "tonnellate",
+      "base_price": 0.6,
+      "production": { "per_development": 0.05 },
+      "demand": { "per_development": 0.03 },
+      "transport": { "tonnes_per_unit": 1 },
+      "storage": { "months": 24, "start_months": 1 },
+      "notes": "Distribuzione uniforme: nessun dato sui giacimenti."
+    },
+    {
+      "id": "cloth", "name": "tessuti", "category": "manufatti", "unit": "pezza", "unit_plural": "pezze",
+      "base_price": 0.8,
+      "production": { "per_development": 0.12, "town": true },
+      "demand": { "per_development": 0.05 },
+      "transport": { "tonnes_per_unit": 0.02 },
+      "storage": { "months": 12, "start_months": 1 },
+      "notes": "Prodotti solo oltre la soglia di sviluppo delle citta' (town_development)."
+    },
+    {
+      "id": "tools", "name": "utensili", "category": "manufatti", "unit": "cassa", "unit_plural": "casse",
+      "base_price": 1,
+      "production": { "per_development": 0.05, "town": true },
+      "demand": { "per_development": 0.02 },
+      "transport": { "tonnes_per_unit": 0.05 },
+      "storage": { "months": 24, "start_months": 1 }
+    },
+    {
+      "id": "weapons", "name": "armi", "category": "manufatti", "unit": "cassa", "unit_plural": "casse",
+      "base_price": 1.6,
+      "production": { "per_development": 0.02, "town": true },
+      "demand": { "per_development": 0.002, "army_per_1000_men": 0.5 },
+      "transport": { "tonnes_per_unit": 0.05 },
+      "storage": { "months": 24, "start_months": 1 },
+      "notes": "Gli eserciti ne consumano dove stanno."
+    },
+    {
+      "id": "spices", "name": "spezie", "category": "merci di pregio", "unit": "quintale", "unit_plural": "quintali",
+      "base_price": 8,
+      "production": { "per_development": 0.05, "area": { "continents": ["asia"], "lat_min": -11.0, "lat_max": 25.0, "lon_min": 70.0, "lon_max": 135.0 } },
+      "demand": { "per_development": 0.005, "town": true },
+      "transport": { "tonnes_per_unit": 0.1 },
+      "storage": { "months": 24, "start_months": 0 },
+      "notes": "Riquadro di progetto sull'Asia meridionale e sud-orientale; nessun commercio intercontinentale prima della fase 3."
+    },
+    {
+      "id": "silk", "name": "seta", "category": "merci di pregio", "unit": "quintale", "unit_plural": "quintali",
+      "base_price": 12,
+      "production": { "per_development": 0.03, "area": { "continents": ["asia"], "lat_min": 20.0, "lat_max": 42.0, "lon_min": 95.0, "lon_max": 125.0 } },
+      "demand": { "per_development": 0.003, "town": true },
+      "transport": { "tonnes_per_unit": 0.1 },
+      "storage": { "months": 24, "start_months": 0 },
+      "notes": "Riquadro di progetto sulla Cina."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# gdtoolkit (gdlint) configuration. Advisory in CI for now, see ci.yml.
+max-line-length: 160
+max-file-lines: 1000
+function-arguments-number: 10

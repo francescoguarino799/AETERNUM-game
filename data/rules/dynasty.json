@@ -1,0 +1,31 @@
+{
+	"$comment": "Rulers, heirs and succession (docs/dynasties.md). Design choices, not historical data. Documented rulers of the 1444 dataset keep their name and reign; their birth year is estimated (and said so) and they leave the throne at the end documented in the data, not by chance. Generated characters (heirs, and rulers where the dataset has none) follow the rules below and are marked as not historical.",
+	"elective_kinds": ["republic", "city_state", "theocracy", "prince_bishopric", "military_order", "merchant_company", "league", "confederation", "tribal_confederation", "colony", "alliance_empire"],
+	"age": {
+		"$comment": "Estimated age at the start of a documented reign; age of a generated ruler at the start; age gap between a ruler and a child heir; a ruler younger than child_min_parent_age has a brother as heir.",
+		"reign_start_min": 18, "reign_start_max": 34,
+		"generated_ruler_min": 24, "generated_ruler_max": 58,
+		"parent_gap_min": 18, "parent_gap_max": 32,
+		"child_min_parent_age": 34,
+		"elective_head_min": 45, "elective_head_max": 68
+	},
+	"mortality": {
+		"$comment": "Yearly chance of death in thousandths by age band (upper bound of the band, years). Only generated characters roll it: documented rulers end their reign on the documented date.",
+		"bands": [[30, 12], [40, 18], [50, 30], [60, 55], [70, 110], [80, 220], [200, 400]]
+	},
+	"births": {
+		"$comment": "A ruler between these ages with no heir has a child this many thousandths a year (the child is the new heir).",
+		"min_age": 18, "max_age": 46, "chance": 220, "daughter_share": 480
+	},
+	"traits_per_ruler": 2,
+	"traits": {
+		"$comment": "Effects on the diplomatic AI (docs/diplomacy.md): war_chance and alliance_chance in thousandths added to the AI's chances; war_strength in thousandths added to the strength it needs before attacking; alliance_opinion and pact_opinion added to the opinion it needs to accept; peace_score added to the war score under which it accepts a white peace; betrayal added to its opinion of an ally that breaks the alliance. Never more than a moderate push.",
+		"ambizioso":   {"name": "Ambizioso",   "war_chance": 60,  "alliance_chance": 0,   "war_strength": -100, "alliance_opinion": 0,   "pact_opinion": 5,   "peace_score": -10, "betrayal": -10, "opposite": "prudente", "summary": "cerca guerre e vantaggi, cede la pace più tardi"},
+		"prudente":    {"name": "Prudente",    "war_chance": -80, "alliance_chance": 40,  "war_strength": 300,  "alliance_opinion": -5,  "pact_opinion": -15, "peace_score": 15,  "betrayal": -10, "opposite": "ambizioso", "summary": "attacca solo se molto più forte, accetta volentieri patti e pace"},
+		"diplomatico": {"name": "Diplomatico", "war_chance": -40, "alliance_chance": 120, "war_strength": 100,  "alliance_opinion": -15, "pact_opinion": -10, "peace_score": 10,  "betrayal": -10, "opposite": "aggressivo", "summary": "stringe alleanze più facilmente, negozia"},
+		"aggressivo":  {"name": "Aggressivo",  "war_chance": 120, "alliance_chance": -60, "war_strength": -200, "alliance_opinion": 10,  "pact_opinion": 15,  "peace_score": -15, "betrayal": -20, "opposite": "diplomatico", "summary": "dichiara guerra più spesso, diffida dei patti"},
+		"opportunista":{"name": "Opportunista","war_chance": 40,  "alliance_chance": 0,   "war_strength": -250, "alliance_opinion": 0,   "pact_opinion": 0,   "peace_score": 5,   "betrayal": -5,  "opposite": "leale", "summary": "colpisce i deboli con un margine minore, cambia fronte"},
+		"leale":       {"name": "Leale",       "war_chance": -20, "alliance_chance": 40,  "war_strength": 0,    "alliance_opinion": -5,  "pact_opinion": -5,  "peace_score": 0,   "betrayal": -40, "opposite": "opportunista", "summary": "mantiene gli accordi, non perdona i tradimenti"},
+		"calcolatore": {"name": "Calcolatore", "war_chance": 0,   "alliance_chance": 0,   "war_strength": 200,  "alliance_opinion": 5,   "pact_opinion": 0,   "peace_score": 5,   "betrayal": 0,   "opposite": "", "summary": "pesa le forze prima di agire, non si lascia trascinare dai rancori"}
+	}
+}

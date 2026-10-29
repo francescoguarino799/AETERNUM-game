@@ -1,0 +1,535 @@
+{
+	"$comment": "Provenance of data/campaigns/demo_1444/campaign.json.",
+	"schema": "aeternum-provenance/1",
+	"dataset": "campaign:demo_1444",
+	"target": "data/campaigns/demo_1444/campaign.json",
+	"distribution": "development",
+	"defaults": {
+		"kind": "design_choice",
+		"rationale": "Owners, nations, colours, cultures, religions and development values were carried over from the milestone-1 prototype to exercise the political layer. They are plausible placeholders, not researched: no source supports them yet.",
+		"review": {
+			"status": "draft",
+			"history": []
+		}
+	},
+	"claims": [
+		{
+			"id": "demo_1444.campaign.start_date",
+			"subject": "campaign",
+			"field": "start_date",
+			"value": "1444-01-01",
+			"kind": "design_choice",
+			"rationale": "Start date chosen for the demonstration campaign; no historical event is implied.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.savoia.population",
+			"subject": "province:savoia",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.aosta.population",
+			"subject": "province:aosta",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.torino.population",
+			"subject": "province:torino",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.nizza.population",
+			"subject": "province:nizza",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.monferrato.population",
+			"subject": "province:monferrato",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.como.population",
+			"subject": "province:como",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.milano.population",
+			"subject": "province:milano",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.cremona.population",
+			"subject": "province:cremona",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.parma.population",
+			"subject": "province:parma",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.mantova.population",
+			"subject": "province:mantova",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.bergamo.population",
+			"subject": "province:bergamo",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.verona.population",
+			"subject": "province:verona",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.padova.population",
+			"subject": "province:padova",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.venezia.population",
+			"subject": "province:venezia",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.friuli.population",
+			"subject": "province:friuli",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.ferrara.population",
+			"subject": "province:ferrara",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.modena.population",
+			"subject": "province:modena",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.genova.population",
+			"subject": "province:genova",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.ponente.population",
+			"subject": "province:ponente",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.corsica.population",
+			"subject": "province:corsica",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.lucca.population",
+			"subject": "province:lucca",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.firenze.population",
+			"subject": "province:firenze",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.pisa.population",
+			"subject": "province:pisa",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.arezzo.population",
+			"subject": "province:arezzo",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.siena.population",
+			"subject": "province:siena",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.bologna.population",
+			"subject": "province:bologna",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.romagna.population",
+			"subject": "province:romagna",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.urbino.population",
+			"subject": "province:urbino",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.marche.population",
+			"subject": "province:marche",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.perugia.population",
+			"subject": "province:perugia",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.patrimonio.population",
+			"subject": "province:patrimonio",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.roma.population",
+			"subject": "province:roma",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.abruzzo.population",
+			"subject": "province:abruzzo",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.terra_di_lavoro.population",
+			"subject": "province:terra_di_lavoro",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.napoli.population",
+			"subject": "province:napoli",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.capitanata.population",
+			"subject": "province:capitanata",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.bari.population",
+			"subject": "province:bari",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.otranto.population",
+			"subject": "province:otranto",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.basilicata.population",
+			"subject": "province:basilicata",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.calabria_citra.population",
+			"subject": "province:calabria_citra",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.calabria_ultra.population",
+			"subject": "province:calabria_ultra",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.val_di_mazara.population",
+			"subject": "province:val_di_mazara",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.val_demone.population",
+			"subject": "province:val_demone",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.val_di_noto.population",
+			"subject": "province:val_di_noto",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.logudoro.population",
+			"subject": "province:logudoro",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "demo_1444.cagliari.population",
+			"subject": "province:cagliari",
+			"field": "population",
+			"kind": "unknown",
+			"notes": "No population figure has been researched; the campaign leaves it undefined on purpose.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		}
+	]
+}

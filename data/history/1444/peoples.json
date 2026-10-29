@@ -1,0 +1,2767 @@
+{
+ "schema": "aeternum-history-peoples/1",
+ "start_date": "1444-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "peoples": [
+  {
+   "id": "sami",
+   "name": "Sami",
+   "macroregion": "europe",
+   "subregion": "scandinavia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sámi"
+    }
+   ],
+   "notes": "Popolo della Lapponia sotto tributo norvegese, svedese e novgorodese."
+  },
+  {
+   "id": "nenets",
+   "name": "Nenec (samoiedi)",
+   "macroregion": "europe",
+   "subregion": "europa_orientale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nenets"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "komi",
+   "name": "Komi e zirjani",
+   "macroregion": "europe",
+   "subregion": "europa_orientale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Komi peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mordvini",
+   "name": "Mordvini (erzja e mokša)",
+   "macroregion": "europe",
+   "subregion": "europa_orientale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mordvins"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "baschiri",
+   "name": "Baschiri",
+   "macroregion": "europe",
+   "subregion": "europa_orientale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bashkirs"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mansi",
+   "name": "Mansi (voguli)",
+   "macroregion": "europe",
+   "subregion": "europa_orientale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mansi people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "alani",
+   "name": "Osseti (alani)",
+   "macroregion": "europe",
+   "subregion": "europa_orientale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ossetians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vainakh",
+   "name": "Popoli vainakh (ceceni e ingusci)",
+   "macroregion": "europe",
+   "subregion": "europa_orientale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Vainakh peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tatari",
+   "name": "Tatari nomadi delle steppe",
+   "macroregion": "europe",
+   "subregion": "europa_orientale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nogais"
+    }
+   ],
+   "notes": "Gruppi nomadi della steppa pontica e caspica."
+  },
+  {
+   "id": "caquetio",
+   "name": "Caquetío",
+   "macroregion": "south_america",
+   "subregion": "caraibi_continentali",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Caquetio"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "berberi_sus",
+   "name": "Berberi del Sus e dell'Anti-Atlante",
+   "macroregion": "africa",
+   "subregion": "maghreb",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Shilha people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "sanhaja",
+   "name": "Sanhaja del Sahara occidentale",
+   "macroregion": "africa",
+   "subregion": "maghreb",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sanhaja"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "hassani",
+   "name": "Arabi Banu Hassan (Maqil)",
+   "macroregion": "africa",
+   "subregion": "maghreb",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Beni Ḥassān"
+    }
+   ],
+   "notes": "Espansione araba verso il Sahara occidentale nei secoli XIV–XVII."
+  },
+  {
+   "id": "tuareg",
+   "name": "Tuareg (confederazioni)",
+   "macroregion": "africa",
+   "subregion": "sahel",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tuareg people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mzab",
+   "name": "Mozabiti (comunità ibadite del Mzab)",
+   "macroregion": "africa",
+   "subregion": "maghreb",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mozabite people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tubu",
+   "name": "Tubu (teda e daza)",
+   "macroregion": "africa",
+   "subregion": "sahel",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Toubou people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "beduini_cirenaica",
+   "name": "Tribù beduine della Cirenaica (Banu Sulaym)",
+   "macroregion": "africa",
+   "subregion": "maghreb",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Banu Sulaym"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "beja",
+   "name": "Beja",
+   "macroregion": "africa",
+   "subregion": "egitto_nubia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Beja people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "arabi_sudanesi",
+   "name": "Tribù arabe del Sudan (Juhayna)",
+   "macroregion": "africa",
+   "subregion": "egitto_nubia",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Juhaynah"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "daju",
+   "name": "Daju",
+   "macroregion": "africa",
+   "subregion": "egitto_nubia",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Daju people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nuba",
+   "name": "Nuba",
+   "macroregion": "africa",
+   "subregion": "egitto_nubia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nuba peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nilotici",
+   "name": "Popoli nilotici (shilluk, dinka, nuer)",
+   "macroregion": "africa",
+   "subregion": "egitto_nubia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nilotic peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "afar",
+   "name": "Afar",
+   "macroregion": "africa",
+   "subregion": "corno",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Afar people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "oromo",
+   "name": "Oromo",
+   "macroregion": "africa",
+   "subregion": "corno",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Oromo people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "somali_nord",
+   "name": "Clan somali del nord-est",
+   "macroregion": "africa",
+   "subregion": "corno",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Somalis"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "hausa_settentrionali",
+   "name": "Comunità hausa e gobirawa",
+   "macroregion": "africa",
+   "subregion": "sahel",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Hausa people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_chari",
+   "name": "Popoli del bacino del Chari (sara e altri)",
+   "macroregion": "africa",
+   "subregion": "sahel",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sara people"
+    }
+   ],
+   "notes": "Raggruppamento per la granularità della mappa."
+  },
+  {
+   "id": "popoli_altopiano_nigeriano",
+   "name": "Popoli dell'altopiano nigeriano",
+   "macroregion": "africa",
+   "subregion": "sahel",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Middle Belt"
+    }
+   ],
+   "notes": "Raggruppamento di popoli molto diversi."
+  },
+  {
+   "id": "popoli_volta",
+   "name": "Popoli del bacino del Volta (gurunsi, lobi, bwa)",
+   "macroregion": "africa",
+   "subregion": "sahel",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Gurunsi peoples"
+    }
+   ],
+   "notes": "Raggruppamento per la granularità della mappa."
+  },
+  {
+   "id": "soninke",
+   "name": "Soninké",
+   "macroregion": "africa",
+   "subregion": "sahel",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Soninke people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "toucouleur",
+   "name": "Toucouleur (haalpulaar) del Futa Toro",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Toucouleur people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_costa_guinea",
+   "name": "Popoli della costa della Guinea superiore (baga, nalu, susu, temne, balanta)",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Susu people"
+    }
+   ],
+   "notes": "Raggruppamento per la granularità della mappa."
+  },
+  {
+   "id": "jalonke",
+   "name": "Jalonke",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Fouta Djallon"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "kru",
+   "name": "Kru e popoli della costa liberiana",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kru people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_costa_avorio",
+   "name": "Popoli della Costa d'Avorio (akan lagunari, kru, mande meridionali)",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Akan people"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "senufo",
+   "name": "Senufo",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Senufo people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "akan",
+   "name": "Akan",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Akan people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ewe_aja",
+   "name": "Ewe e aja",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ewe people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "bariba",
+   "name": "Bariba (Borgu)",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bariba people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "igbo",
+   "name": "Igbo",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Igbo people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ijaw_ibibio",
+   "name": "Ijaw, ibibio ed efik",
+   "macroregion": "africa",
+   "subregion": "africa_occidentale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ijaw people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mbundu",
+   "name": "Mbundu",
+   "macroregion": "africa",
+   "subregion": "africa_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mbundu people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ovimbundu",
+   "name": "Ovimbundu",
+   "macroregion": "africa",
+   "subregion": "africa_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ovimbundu"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ovambo_herero",
+   "name": "Ovambo e herero",
+   "macroregion": "africa",
+   "subregion": "africa_meridionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ovambo people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_bantu_savana",
+   "name": "Popoli bantu della savana meridionale (luba, lunda, lozi)",
+   "macroregion": "africa",
+   "subregion": "africa_centrale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Luba people"
+    }
+   ],
+   "notes": "I regni luba e lunda si consolidano dopo il 1444."
+  },
+  {
+   "id": "popoli_foresta_equatoriale",
+   "name": "Popoli della foresta equatoriale (mongo, teke, fang, mpongwe, pigmei)",
+   "macroregion": "africa",
+   "subregion": "africa_centrale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mongo people"
+    }
+   ],
+   "notes": "Raggruppamento di popoli molto diversi."
+  },
+  {
+   "id": "bubi",
+   "name": "Bubi di Bioko",
+   "macroregion": "africa",
+   "subregion": "africa_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bubi people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_camerun",
+   "name": "Popoli del Camerun (bamileke, tikar, duala, fulbe)",
+   "macroregion": "africa",
+   "subregion": "africa_centrale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Demographics of Cameroon"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "sao_kotoko",
+   "name": "Sao e kotoko",
+   "macroregion": "africa",
+   "subregion": "africa_centrale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sao civilisation"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_ubangi",
+   "name": "Popoli dell'Ubangi (banda, gbaya, zande)",
+   "macroregion": "africa",
+   "subregion": "africa_centrale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Banda people"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "bantu_grandi_laghi",
+   "name": "Popoli bantu dei Grandi Laghi",
+   "macroregion": "africa",
+   "subregion": "grandi_laghi",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Great Lakes Bantu"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_bantu_orientali",
+   "name": "Popoli bantu dell'Africa orientale (kikuyu, chagga, nyamwezi, sukuma)",
+   "macroregion": "africa",
+   "subregion": "africa_orientale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nyamwezi people"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "popoli_cuscitici_kenya",
+   "name": "Popoli cuscitici del Kenya settentrionale",
+   "macroregion": "africa",
+   "subregion": "africa_orientale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Cushitic-speaking peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_bantu_mozambico",
+   "name": "Popoli bantu del Mozambico e del Malawi (makua, yao, chewa, tsonga)",
+   "macroregion": "africa",
+   "subregion": "africa_orientale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Makua people"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "shona_meridionali",
+   "name": "Shona meridionali",
+   "macroregion": "africa",
+   "subregion": "africa_meridionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Shona people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nguni_sotho",
+   "name": "Nguni e sotho-tswana",
+   "macroregion": "africa",
+   "subregion": "africa_meridionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nguni people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "khoikhoi",
+   "name": "Khoikhoi",
+   "macroregion": "africa",
+   "subregion": "africa_meridionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Khoikhoi"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "san",
+   "name": "San",
+   "macroregion": "africa",
+   "subregion": "africa_meridionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "San people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "malgasci",
+   "name": "Malgasci",
+   "macroregion": "africa",
+   "subregion": "oceano_indiano_africano",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Malagasy people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_comore",
+   "name": "Comoriani e città shirazi",
+   "macroregion": "africa",
+   "subregion": "oceano_indiano_africano",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Comorians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "beduini_arabia",
+   "name": "Tribù beduine della penisola arabica",
+   "macroregion": "asia",
+   "subregion": "anatolia_levante",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bedouin"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "beluci",
+   "name": "Beluci",
+   "macroregion": "asia",
+   "subregion": "iran_asia_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Baloch people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "pashtun",
+   "name": "Tribù pashtun",
+   "macroregion": "asia",
+   "subregion": "iran_asia_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Pashtuns"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "nuristani",
+   "name": "Kafiri (nuristani)",
+   "macroregion": "asia",
+   "subregion": "iran_asia_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nuristanis"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "turkmeni",
+   "name": "Tribù turkmene della Transcaspiana",
+   "macroregion": "asia",
+   "subregion": "iran_asia_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Turkmens"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "regni_colline",
+   "name": "Regni delle colline himalayane (rajput delle colline, khas)",
+   "macroregion": "asia",
+   "subregion": "subcontinente",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Garhwal Kingdom"
+    }
+   ],
+   "notes": "Raggruppamento di piccoli regni."
+  },
+  {
+   "id": "popoli_nordest_india",
+   "name": "Popoli naga, khasi, garo, mizo",
+   "macroregion": "asia",
+   "subregion": "subcontinente",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Naga people"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "lepcha",
+   "name": "Lepcha",
+   "macroregion": "asia",
+   "subregion": "subcontinente",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lepcha people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "andamanesi",
+   "name": "Andamanesi e nicobaresi",
+   "macroregion": "asia",
+   "subregion": "subcontinente",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Andamanese peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_bhutan",
+   "name": "Popoli del Bhutan (ngalop, sharchop)",
+   "macroregion": "asia",
+   "subregion": "subcontinente",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "History of Bhutan"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tibetani_amdo",
+   "name": "Tibetani dell'Amdo",
+   "macroregion": "asia",
+   "subregion": "cina_tibet_mongolia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Amdo"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mongoli_kokonor",
+   "name": "Mongoli del Kokonor",
+   "macroregion": "asia",
+   "subregion": "cina_tibet_mongolia",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Qinghai Lake"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "aborigeni_taiwan",
+   "name": "Popoli aborigeni di Taiwan",
+   "macroregion": "asia",
+   "subregion": "cina_tibet_mongolia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Taiwanese indigenous peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chin",
+   "name": "Chin",
+   "macroregion": "asia",
+   "subregion": "sudest_continentale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chin people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "dayak",
+   "name": "Dayak",
+   "macroregion": "asia",
+   "subregion": "sudest_marittimo",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Dayak people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_piccole_sonda",
+   "name": "Popoli delle Piccole Isole della Sonda e di Timor",
+   "macroregion": "asia",
+   "subregion": "sudest_marittimo",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lesser Sunda Islands"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "batak",
+   "name": "Batak",
+   "macroregion": "asia",
+   "subregion": "sudest_marittimo",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Batak"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_sumatra_meridionale",
+   "name": "Popoli di Sumatra meridionale (malesi di Palembang, rejang, lampung)",
+   "macroregion": "asia",
+   "subregion": "sudest_marittimo",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lampung people"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "popoli_sulawesi",
+   "name": "Popoli del Sulawesi settentrionale e centrale (minahasa, toraja)",
+   "macroregion": "asia",
+   "subregion": "sudest_marittimo",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Minahasa people"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "moluccani_meridionali",
+   "name": "Popoli delle Molucche meridionali",
+   "macroregion": "asia",
+   "subregion": "sudest_marittimo",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ambonese"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_filippine",
+   "name": "Comunità barangay delle Filippine",
+   "macroregion": "asia",
+   "subregion": "sudest_marittimo",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Barangay state"
+    }
+   ],
+   "notes": "Molti principati locali non documentati singolarmente per il 1444."
+  },
+  {
+   "id": "igorot",
+   "name": "Igorot",
+   "macroregion": "asia",
+   "subregion": "sudest_marittimo",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Igorot people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "khanty",
+   "name": "Chanty (ostiachi)",
+   "macroregion": "asia",
+   "subregion": "siberia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Khanty"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_altai_sayan",
+   "name": "Popoli turchi dell'Altai e dei Sayan",
+   "macroregion": "asia",
+   "subregion": "siberia",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Altaians"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "buriati",
+   "name": "Buriati",
+   "macroregion": "asia",
+   "subregion": "siberia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Buryats"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "evenchi",
+   "name": "Evenchi (tungusi)",
+   "macroregion": "asia",
+   "subregion": "siberia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Evenks"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ket",
+   "name": "Ket e popoli dello Enisej",
+   "macroregion": "asia",
+   "subregion": "siberia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kets"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "jakuti",
+   "name": "Jakuti (sacha)",
+   "macroregion": "asia",
+   "subregion": "siberia",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Yakuts"
+    }
+   ],
+   "notes": "Migrazione nella Lena tra il XIII e il XV secolo."
+  },
+  {
+   "id": "popoli_amur",
+   "name": "Popoli dell'Amur (nanai, nivchi, ulči)",
+   "macroregion": "asia",
+   "subregion": "siberia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nanai people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ainu_sachalin",
+   "name": "Ainu di Sachalin",
+   "macroregion": "asia",
+   "subregion": "siberia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ainu people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_paleosiberiani",
+   "name": "Popoli paleosiberiani (čukči, koriachi, itelmeni, jukaghiri)",
+   "macroregion": "asia",
+   "subregion": "siberia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chukchi people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "inuit",
+   "name": "Inuit (cultura Thule)",
+   "macroregion": "north_america",
+   "subregion": "artico_nordamericano",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Thule people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "dene",
+   "name": "Dene (athabaska settentrionali)",
+   "macroregion": "north_america",
+   "subregion": "artico_nordamericano",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Dene"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_alaska",
+   "name": "Popoli dell'Alaska (yupik, inupiat, aleuti, athabaska, tlingit)",
+   "macroregion": "north_america",
+   "subregion": "artico_nordamericano",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Alaska Natives"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "beothuk",
+   "name": "Beothuk",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Beothuk"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "innu",
+   "name": "Innu",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Innu"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mikmaq",
+   "name": "Mi'kmaq",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mi'kmaq"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "irochesi_san_lorenzo",
+   "name": "Irochesi del San Lorenzo (Stadacona, Hochelaga)",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "St. Lawrence Iroquoians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "cree",
+   "name": "Cree",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Cree"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "wendat",
+   "name": "Wendat (uroni)",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Wyandot people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "anishinaabe",
+   "name": "Anishinaabe",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Anishinaabe"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_pianure",
+   "name": "Popoli delle Grandi Pianure",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Plains Indians"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "popoli_costa_nordovest",
+   "name": "Popoli della costa nord-occidentale",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples of the Pacific Northwest Coast"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "irochesi",
+   "name": "Popoli irochesi dei Finger Lakes e del Susquehanna",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Iroquois"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "algonchini_costieri",
+   "name": "Algonchini della costa atlantica",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Eastern Algonquian languages"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "fort_ancient",
+   "name": "Cultura Fort Ancient",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Fort Ancient"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "oneota",
+   "name": "Cultura Oneota",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Oneota"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mississippiani",
+   "name": "Società mississippiane",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mississippian culture"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_florida",
+   "name": "Popoli della Florida (calusa, timucua, apalachee)",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Calusa"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "caddo",
+   "name": "Caddo",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Caddo"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "pueblo",
+   "name": "Popoli pueblo",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Puebloans"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "oodham",
+   "name": "O'odham",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "O'odham"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "grande_bacino",
+   "name": "Popoli del Grande Bacino",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples of the Great Basin"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_california",
+   "name": "Popoli della California",
+   "macroregion": "north_america",
+   "subregion": "nord_america",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples of California"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_nordovest_messico",
+   "name": "Popoli del Messico nord-occidentale (yaqui, mayo, tarahumara, cochimí)",
+   "macroregion": "north_america",
+   "subregion": "messico_settentrionale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Oasisamerica"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "chichimechi",
+   "name": "Chichimechi",
+   "macroregion": "north_america",
+   "subregion": "messico_settentrionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chichimeca"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "otomi",
+   "name": "Otomí",
+   "macroregion": "mesoamerica",
+   "subregion": "messico_centrale_meridionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Otomi"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_guerrero",
+   "name": "Popoli del Guerrero (yope, tlapanechi, cuitlateca)",
+   "macroregion": "mesoamerica",
+   "subregion": "messico_centrale_meridionale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples of Mexico"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_occidente_messico",
+   "name": "Popoli del Messico occidentale",
+   "macroregion": "mesoamerica",
+   "subregion": "messico_centrale_meridionale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples of Mexico"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "totonachi",
+   "name": "Totonachi",
+   "macroregion": "mesoamerica",
+   "subregion": "messico_centrale_meridionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Totonac"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "huastechi",
+   "name": "Huastechi",
+   "macroregion": "mesoamerica",
+   "subregion": "messico_centrale_meridionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Huastec people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chontal_maya",
+   "name": "Maya chontal",
+   "macroregion": "mesoamerica",
+   "subregion": "messico_centrale_meridionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chontal Maya"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "maya_chiapas",
+   "name": "Popoli del Chiapas (chiapanechi, tzotzil, tzeltal)",
+   "macroregion": "mesoamerica",
+   "subregion": "messico_centrale_meridionale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chiapanec people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "maya_yucatan",
+   "name": "Maya yucatechi",
+   "macroregion": "mesoamerica",
+   "subregion": "messico_centrale_meridionale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Yucatec Maya people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mam",
+   "name": "Mam",
+   "macroregion": "mesoamerica",
+   "subregion": "america_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mam people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "qeqchi",
+   "name": "Q'eqchi'",
+   "macroregion": "mesoamerica",
+   "subregion": "america_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Q'eqchi'"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chorti_xinca",
+   "name": "Ch'orti' e xinca",
+   "macroregion": "mesoamerica",
+   "subregion": "america_centrale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ch'orti' people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "pipil",
+   "name": "Pipil",
+   "macroregion": "mesoamerica",
+   "subregion": "america_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Pipil people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lenca",
+   "name": "Lenca",
+   "macroregion": "mesoamerica",
+   "subregion": "america_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lenca people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "pech",
+   "name": "Pech",
+   "macroregion": "mesoamerica",
+   "subregion": "america_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Pech people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chorotega_nicarao",
+   "name": "Chorotega e nicarao",
+   "macroregion": "mesoamerica",
+   "subregion": "america_centrale",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chorotega people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_caraibici_centroamerica",
+   "name": "Popoli della costa caraibica centroamericana (mayangna, rama)",
+   "macroregion": "mesoamerica",
+   "subregion": "america_centrale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mayangna"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "huetar",
+   "name": "Huetar e popoli del Costa Rica",
+   "macroregion": "mesoamerica",
+   "subregion": "america_centrale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Huetar people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "cueva_ngabe",
+   "name": "Cueva, ngäbe e guna",
+   "macroregion": "mesoamerica",
+   "subregion": "america_centrale",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Cueva people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "taino",
+   "name": "Taíno",
+   "macroregion": "mesoamerica",
+   "subregion": "caraibi",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Taíno"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "guanahatabey",
+   "name": "Guanahatabey",
+   "macroregion": "mesoamerica",
+   "subregion": "caraibi",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Guanahatabey"
+    }
+   ],
+   "notes": "Esistenza come gruppo distinto discussa."
+  },
+  {
+   "id": "lucayani",
+   "name": "Lucayani",
+   "macroregion": "mesoamerica",
+   "subregion": "caraibi",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lucayan people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "kalinago",
+   "name": "Kalinago (caribi insulari)",
+   "macroregion": "mesoamerica",
+   "subregion": "caraibi",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kalinago"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_cajamarca",
+   "name": "Popoli di Cajamarca",
+   "macroregion": "south_america",
+   "subregion": "ande",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Cajamarca"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chanka",
+   "name": "Chanka",
+   "macroregion": "south_america",
+   "subregion": "ande",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chanka"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "aymara_meridionali",
+   "name": "Popoli aymara e costieri del Perù meridionale",
+   "macroregion": "south_america",
+   "subregion": "ande",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Aymara people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "wanka",
+   "name": "Wanka e popoli della sierra centrale",
+   "macroregion": "south_america",
+   "subregion": "ande",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Wanka people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_ancash",
+   "name": "Popoli di Ancash (huaylas, conchucos)",
+   "macroregion": "south_america",
+   "subregion": "ande",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Huaylas"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "amazzonici_occidentali",
+   "name": "Popoli dell'Amazzonia occidentale",
+   "macroregion": "south_america",
+   "subregion": "ande",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples in Peru"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "charcas_qaraqara",
+   "name": "Confederazione Charcas-Qaraqara",
+   "macroregion": "south_america",
+   "subregion": "ande",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Aymara kingdoms"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_ecuador",
+   "name": "Popoli della sierra ecuadoriana (puruhá, panzaleo)",
+   "macroregion": "south_america",
+   "subregion": "ande",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Puruhá"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "manteno_huancavilca",
+   "name": "Manteño-huancavilca",
+   "macroregion": "south_america",
+   "subregion": "ande",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Manteño-Huancavilca"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_colombia",
+   "name": "Popoli della Colombia (quimbaya, calima, pijao, popoli amazzonici e dei llanos)",
+   "macroregion": "south_america",
+   "subregion": "caraibi_continentali",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples in Colombia"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "pasto",
+   "name": "Pasto",
+   "macroregion": "south_america",
+   "subregion": "caraibi_continentali",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples in Colombia"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_venezuela",
+   "name": "Popoli del Venezuela (caribi, arawak, warao, yanomami)",
+   "macroregion": "south_america",
+   "subregion": "caraibi_continentali",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples in Venezuela"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "timoto_cuica",
+   "name": "Timoto-cuica",
+   "macroregion": "south_america",
+   "subregion": "caraibi_continentali",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Timoto–Cuica people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_guiane",
+   "name": "Popoli delle Guiane (lokono, kalina, wayana)",
+   "macroregion": "south_america",
+   "subregion": "caraibi_continentali",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lokono"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "je",
+   "name": "Popoli jê dell'interno brasiliano",
+   "macroregion": "south_america",
+   "subregion": "amazzonia_plata",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Gê peoples"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tupi_costieri",
+   "name": "Tupi della costa (tupinambá, tupiniquim, potiguara)",
+   "macroregion": "south_america",
+   "subregion": "amazzonia_plata",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tupi people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "guarani",
+   "name": "Guaraní",
+   "macroregion": "south_america",
+   "subregion": "amazzonia_plata",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Guaraní people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "amazzonici_orientali",
+   "name": "Popoli dell'Amazzonia brasiliana",
+   "macroregion": "south_america",
+   "subregion": "amazzonia_plata",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Indigenous peoples in Brazil"
+    }
+   ],
+   "notes": "Raggruppamento."
+  },
+  {
+   "id": "popoli_chaco",
+   "name": "Popoli del Gran Chaco (guaycurú, wichí)",
+   "macroregion": "south_america",
+   "subregion": "amazzonia_plata",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Gran Chaco"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "charrua",
+   "name": "Charrúa",
+   "macroregion": "south_america",
+   "subregion": "amazzonia_plata",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Charrúa"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_pampa",
+   "name": "Popoli della pampa (querandí)",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Querandí"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "diaguita",
+   "name": "Diaguita",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Diaguita"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "omaguaca",
+   "name": "Omaguaca",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Omaguaca"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "comechingones",
+   "name": "Comechingones",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Comechingones"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "huarpe",
+   "name": "Huarpe",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Huarpe"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mapuche",
+   "name": "Mapuche",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mapuche"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tehuelche",
+   "name": "Tehuelche",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tehuelche people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "selknam_yaghan",
+   "name": "Selk'nam e yaghan",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Selk'nam people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "atacameni",
+   "name": "Atacameños (lickanantay) e changos",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Atacama people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "picunche",
+   "name": "Picunche",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Picunche"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "popoli_canali_patagonici",
+   "name": "Popoli dei canali patagonici (chono, kawésqar)",
+   "macroregion": "south_america",
+   "subregion": "cono_sud",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kawésqar"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "polinesiani_occidentali",
+   "name": "Polinesiani occidentali",
+   "macroregion": "oceania",
+   "subregion": "polinesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Polynesians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "samoani",
+   "name": "Samoani",
+   "macroregion": "oceania",
+   "subregion": "polinesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Samoans"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "polinesiani_orientali",
+   "name": "Polinesiani orientali (tahitiani, marchesiani, maori delle Cook)",
+   "macroregion": "oceania",
+   "subregion": "polinesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tahitians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "hawaiani",
+   "name": "Hawaiani",
+   "macroregion": "oceania",
+   "subregion": "polinesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Native Hawaiians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "maori",
+   "name": "Māori (iwi)",
+   "macroregion": "oceania",
+   "subregion": "polinesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Māori people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "moriori",
+   "name": "Moriori",
+   "macroregion": "oceania",
+   "subregion": "polinesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Moriori"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "figiani",
+   "name": "Figiani",
+   "macroregion": "oceania",
+   "subregion": "melanesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Fijians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "papuani",
+   "name": "Popoli papuani",
+   "macroregion": "oceania",
+   "subregion": "melanesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Papuan people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "melanesiani_insulari",
+   "name": "Melanesiani delle isole",
+   "macroregion": "oceania",
+   "subregion": "melanesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Melanesians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "kanak",
+   "name": "Kanak",
+   "macroregion": "oceania",
+   "subregion": "melanesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kanak people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "micronesiani",
+   "name": "Micronesiani",
+   "macroregion": "oceania",
+   "subregion": "micronesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Micronesians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chamorro",
+   "name": "Chamorro",
+   "macroregion": "oceania",
+   "subregion": "micronesia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chamorro people"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "aborigeni",
+   "name": "Nazioni aborigene australiane",
+   "macroregion": "oceania",
+   "subregion": "australia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Aboriginal Australians"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "isolani_torres",
+   "name": "Isolani dello Stretto di Torres",
+   "macroregion": "oceania",
+   "subregion": "australia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Torres Strait Islanders"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "palawa",
+   "name": "Palawa (aborigeni della Tasmania)",
+   "macroregion": "oceania",
+   "subregion": "australia",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Aboriginal Tasmanians"
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

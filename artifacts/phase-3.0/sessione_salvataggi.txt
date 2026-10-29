@@ -1,0 +1,13 @@
+scene menu
+menu open new_game
+menu nation OTT
+menu start
+advance 500
+save prova
+advance 300
+shot build/shots32/01_dopo_800_giorni.bmp
+scene menu
+menu open load
+shot build/shots32/02_carica_partita.bmp
+menu activate
+shot build/shots32/03_caricata.bmp

@@ -1,0 +1,66 @@
+{
+	"$comment": "Rules of the economy (docs/economy.md). Game design choices, not historical data: the 1444 dataset has no population or revenue figures. Money is counted in ducats; the simulation stores thousandths. Income and upkeep per development point come from the milestone-1 prototype (prototype/godot/data/rules/economy.json). Balanced in Macrophase 3, phase 3.1 against the study in docs/reports/economy/ (baseline-60-mesi vs dopo-60-mesi).",
+	"development": {
+		"base": 3,
+		"coastal_bonus": 1,
+		"capital_bonus": 2,
+		"max": 20
+	},
+	"income": {
+		"tax_per_development_yearly": 1.0,
+		"production_per_development_yearly": 0.5,
+		"coastal_production_bonus": 0.25
+	},
+	"tax_levels": [
+		{ "id": "low", "name": "Basse", "income_factor": 0.75, "stability_monthly": 0.05 },
+		{ "id": "normal", "name": "Normali", "income_factor": 1.0, "stability_monthly": 0.0 },
+		{ "id": "high", "name": "Alte", "income_factor": 1.3, "stability_monthly": -0.08 }
+	],
+	"expenses": {
+		"court_per_development_monthly": 0.02,
+		"administration_per_province_monthly": 0.05,
+		"administration_growth_per_province": 0.01
+	},
+	"stability": {
+		"$comment": "income_per_point was 0.05: high taxes then paid more than normal ones even at the minimum stability (1.3 x 0.85), and low taxes never paid (study 2026-10-27). At 0.10 high taxes are a gain that turns into a loss, low taxes a loss that turns into a gain.",
+		"min": -3.0,
+		"max": 3.0,
+		"income_per_point": 0.10,
+		"drift_to_zero_monthly": 0.02
+	},
+	"investment": {
+		"$comment": "The cost is what the point brings back: the monthly gain of one more development point in that province (normal taxes, zero stability: the same formula as the accounts) times a payback time that grows with development. 25 ducats x development paid back in 60-120 years and every investment lost money (study 2026-10-27).",
+		"payback_months_at_base": 144,
+		"payback_growth_per_point": 0.5
+	},
+	"loans": {
+		"$comment": "minimum was 50 ducats: 125 months of income of a one-province state, which made its loans unpayable and bankruptcy a way to keep what they bought. credit_ban_months: after a bankruptcy no banker lends; the treasury no longer resets while it lasts.",
+		"size_in_months_of_income": 12.0,
+		"minimum": 1.0,
+		"interest_yearly": 0.05,
+		"max_loans": 5,
+		"bankruptcy_stability": -3.0,
+		"credit_ban_months": 60
+	},
+	"start": {
+		"treasury_in_months_of_income": 6.0
+	},
+	"military": {
+		"$comment": "Costs of the land forces (docs/military.md). Design choices measured on the 1444 states: Venice (balance +5.6 a month) pays 10 ducats for a regiment of infantry, almost two months of surplus, and its limit of 5 regiments would cost 2.5 a month in infantry, close to half of it; a one-province state may raise one regiment, whose upkeep exceeds its surplus (0.3). Cavalry costs about two and a half times as much (horses, armour, pay). There is no population or manpower in the data: the limit is one regiment per 10 development points, at least one, regiments in training included.",
+		"regiments_per_development": 0.1,
+		"units": {
+			"infantry": { "recruit_cost": 10.0, "upkeep_monthly": 0.5 },
+			"cavalry": { "recruit_cost": 25.0, "upkeep_monthly": 1.2 },
+			"artillery": { "recruit_cost": 30.0, "upkeep_monthly": 1.0 }
+		},
+		"reinforcement": {
+			"$comment": "Every month a regiment standing in a province its state holds and controls, not in battle, gets back up to this share of its full strength; the men cost their share of the recruitment price (factor 1). It is paid with the monthly accounts, only when the treasury can afford it.",
+			"monthly_share": 0.1,
+			"cost_factor": 1.0
+		},
+		"$comment_refund": "A training cancelled before its end returns this share of what it cost.",
+		"recruitment_refund": 0.5,
+		"commander_hire_cost": 15.0,
+		"commander_upkeep_monthly": 0.2
+	}
+}

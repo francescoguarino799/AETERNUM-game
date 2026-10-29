@@ -1,0 +1,28 @@
+{
+  "_doc": "Politica commerciale (docs/trade_policy.md, fase commerciale 5). TUTTI I VALORI SONO PARAMETRI DI PROGETTO, non aliquote storiche verificate. Dazi in frazione del valore: d'esportazione sul valore alla partenza (prezzo dell'esportatore), d'importazione sul valore d'arrivo (prezzo dell'esportatore piu' trasporto); li pagano i mercanti alla frontiera tra due Stati.",
+  "tariffs": {
+    "max": 0.5,
+    "levels": [0.0, 0.05, 0.1, 0.25, 0.5]
+  },
+  "treaties": {
+    "_doc": "trade_exemption: nessun dazio tra le due parti; tariff_reduction: i dazi tra le due parti ridotti di reduction. Durate possibili in mesi.",
+    "reduction": 0.5,
+    "months": [60, 120]
+  },
+  "concessions": {
+    "_doc": "Privilegio a una compagnia o gilda su una merce nelle province del concedente in un mercato: solo il beneficiario la commercia con quelle province, senza i dazi del concedente. Canone pagato una volta dal beneficiario al concedente: fee_per_year d.c. per anno di durata.",
+    "months": 120,
+    "months_max": 240,
+    "fee_per_year": 1.0
+  },
+  "ai": {
+    "_doc": "Ogni gennaio uno Stato IA mette un dazio d'importazione di revenue_tariff se il tesoro vale meno di low_treasury_months mesi di entrate e lo toglie sopra high_treasury_months; i beni essenziali restano esenti. Accetta un'esenzione solo se non riscuote dazi d'importazione, una riduzione solo se il tesoro non ne ha bisogno.",
+    "low_treasury_months": 6,
+    "high_treasury_months": 24,
+    "revenue_tariff": 0.1,
+    "_protection_doc": "Fase 6: uno Stato IA che nell'anno ha importato piu' di deficit_ratio volte cio' che ha esportato (merci non essenziali, ai prezzi base, almeno minimum_imports_dc d.c.) mette un dazio d'importazione di protective_tariff; lo toglie quando le esportazioni raggiungono le importazioni e il tesoro supera high_treasury_months.",
+    "protective_tariff": 0.1,
+    "deficit_ratio": 1.5,
+    "minimum_imports_dc": 1.0
+  }
+}

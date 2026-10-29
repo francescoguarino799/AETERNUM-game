@@ -1,0 +1,25 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+pick 12.33 45.44
+action recruit:venezia
+close
+army select last
+army route milano
+army route grc_kriti
+army route bergamo
+view 11.4 45.4 260
+shot build/shots_military/01_percorso_proposto.bmp
+army confirm
+advance 3
+army where
+shot build/shots_military/02_in_marcia.bmp
+save marcia
+load marcia
+army select last
+army where
+advance 30
+army where
+journal on
+shot build/shots_military/03_arrivato_registro.bmp

@@ -1,0 +1,12 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+tab 1
+shot build/shots32/e1_economia_inizio.bmp
+action tax:2
+action invest:venezia
+action invest:padova
+action loan
+advance 31
+shot build/shots32/e2_dopo_un_mese.bmp

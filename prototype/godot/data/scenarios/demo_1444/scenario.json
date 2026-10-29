@@ -1,0 +1,7 @@
+{
+	"id": "demo_1444",
+	"name": "La Penisola, 1444",
+	"description": "Scenario dimostrativo ridotto: una penisola stilizzata con una selezione semplificata degli Stati italiani del 1444. Confini, valori e forme sono approssimativi e servono solo a provare il motore.",
+	"start_date": "1444-01-01",
+	"map": "demo_peninsula"
+}

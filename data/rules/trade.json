@@ -1,0 +1,25 @@
+{
+  "_doc": "Rete commerciale tra i mercati regionali (docs/trade.md, fase commerciale 3). Costi moltiplicati per 20 nella fase 6 con i prezzi delle merci (docs/economy_integration.md), cosi' il rapporto tra trasporto e prezzo resta quello della fase 3. TUTTI I VALORI SONO PARAMETRI DI PROGETTO, non dati storici: nessuna fonte verificata e' stata usata per costi, capacita' o velocita' del trasporto nel XV secolo. Costi reali in ducati di conto per tonnellata; capacita' in tonnellate al mese per collegamento. Il mare costa molto meno della terra per chilometro (scelta di progetto); il mare aperto (categoria 'ocean') non e' navigato in questa fase: solo cabotaggio tra zone costiere, mari, golfi e stretti. Strade, fiumi, porti e terreno non sono nei dati: la terra costa uguale ovunque.",
+  "land": {
+    "cost_per_tonne_per_100km": 0.03,
+    "cost_per_tonne_per_link": 0.0,
+    "capacity_tonnes_monthly": 150
+  },
+  "sea": {
+    "cost_per_tonne_per_100km": 0.002,
+    "cost_per_tonne_per_link": 0.006,
+    "capacity_tonnes_monthly": 800,
+    "zone_hops": 1,
+    "unsailed_categories": ["ocean"]
+  },
+  "routes": {
+    "_doc": "Da ogni mercato si tengono i percorsi piu' economici fino a max_destinations mercati e fino a max_cost_per_tonne.",
+    "max_cost_per_tonne": 1.0,
+    "max_destinations": 24
+  },
+  "war": {
+    "_doc": "Un collegamento tra mercati i cui Stati principali sono in guerra e' chiuso; un collegamento per mare e' chiuso se una sua zona e' bloccata da un nemico di uno dei due Stati. Gli Stati in guerra non commerciano tra loro neppure per vie indirette. Non esistono flotte: i blocchi navali si impostano solo da scenario o test.",
+    "closes_links_between_enemies": true,
+    "blockade_closes_sea_links": true
+  }
+}

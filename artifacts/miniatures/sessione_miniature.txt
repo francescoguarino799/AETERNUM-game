@@ -1,0 +1,33 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+gallery on
+shot build/shots_3d/00_galleria.bmp
+gallery off
+action recruit:venezia:infantry
+action recruit:venezia:infantry
+action recruit:venezia:infantry
+action recruit:venezia:cavalry
+advance 92
+view 12.33 45.44 260
+shot build/shots_3d/01_vicino.bmp
+view 12.33 45.44 70
+shot build/shots_3d/02_medio.bmp
+view 12.33 45.44 20
+shot build/shots_3d/03_lontano.bmp
+army select 1
+army split
+army where
+view 12.33 45.44 400
+shot build/shots_3d/04_due_eserciti_selezione.bmp
+army select 1
+army route verona
+army confirm
+advance 3
+army where
+view 11.5 45.42 300
+shot build/shots_3d/05_in_marcia.bmp
+armies 2d
+shot build/shots_3d/06_stessa_vista_2d.bmp
+armies 3d

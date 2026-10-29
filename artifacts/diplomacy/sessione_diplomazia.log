@@ -1,0 +1,104 @@
+OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+movement graph: 2934 land provinces, 7103 land links
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_dip
+script> scene menu
+menu opened (game in progress)
+script> menu open new_game
+start screen opened: 300 nations, 259 playable
+script> menu nation VEN
+script> menu start
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 as VEN
+script> advance 31
+  simulated 31 days, now 1444-02-01
+  notice: 1444-02-01 conti del mese: entrate 7,5, uscite 1,9, saldo 5,6; tesoro 50,7 ducati
+  notice: 1444-02-01 Ducato di Bretagna e Regno di Francia stringono un'alleanza
+  notice: 1444-02-01 Impero del Mali e Timbuctù sotto i tuareg (Akil) fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1444-02-01 Impero timuride e Regno di Hormuz stringono un'alleanza
+script> pick 9.19 45.46
+  state: MIL
+script> tab 6
+script> shot build/shots_dip/01_diplomazia_milano.bmp
+script> action gift:MIL
+  ok: dono di 10,0 ducati a Ducato di Milano: la sua opinione migliora di 20
+script> action ally:MIL
+  ok: Repubblica di Venezia e Ducato di Milano stringono un'alleanza
+script> action war:MIL
+  refused: c'è un legame (alleanza, vassallaggio o unione personale) tra i due Stati
+script> tab 6
+script> shot build/shots_dip/02_alleanza_con_milano.bmp
+script> pick 10.79 45.16
+  state: MAN
+script> action war:MAN
+  ok: Repubblica di Venezia dichiara guerra a Marchesato di Mantova
+script> tab 5
+script> shot build/shots_dip/03_guerra_a_mantova.bmp
+script> advance 61
+  simulated 61 days, now 1444-04-02
+  notice: 1444-03-01 conti del mese: entrate 6,8, uscite 1,9, saldo 4,8; tesoro 45,5 ducati
+  notice: 1444-03-01 Regno di Bornu (Sayfawa) e Regno dei Bulala (Kanem) fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1444-03-01 Regno di Bosnia e Terre di Stefano Vukčić Kosača (Hum) stringono un'alleanza
+  notice: 1444-03-01 Regno di Francia e Regno d'Inghilterra fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1444-03-01 Città e repubblica di Zurigo e Confederazione elvetica (otto cantoni) fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1444-04-01 conti del mese: entrate 6,8, uscite 1,9, saldo 4,9; tesoro 50,4 ducati
+  notice: 1444-04-01 Sultanato di Adal e Impero etiopico fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1444-04-01 Impero etiopico e Medri Bahri stringono un'alleanza
+script> action peace:MAN
+  ok: Repubblica di Venezia e Marchesato di Mantova fanno pace bianca: le province occupate tornano ai proprietari
+script> journal on
+script> close
+script> shot build/shots_dip/04_registro.bmp
+script> journal off
+script> save diplomazia
+saved build/saves_dip/diplomazia.json (1444-04-02)
+script> load diplomazia
+loaded build/saves_dip/diplomazia.json
+script> pick 10.79 45.16
+  state: MAN
+script> tab 6
+script> shot build/shots_dip/05_mantova_dopo_caricamento.bmp
+script> advance 365
+  simulated 365 days, now 1445-04-02
+  notice: 1444-05-01 conti del mese: entrate 6,8, uscite 1,9, saldo 4,9; tesoro 55,3 ducati
+  notice: 1444-05-01 Regno di Georgia e Atabegato di Samtskhe stringono un'alleanza
+  notice: 1444-05-01 Kaabu e Impero del Mali stringono un'alleanza
+  notice: 1444-06-01 conti del mese: entrate 6,8, uscite 1,9, saldo 4,9; tesoro 60,2 ducati
+  notice: 1444-06-01 Granducato di Lituania e Regno di Polonia stringono un'alleanza
+  notice: 1444-06-01 Sultanato mamelucco e Sharifato della Mecca stringono un'alleanza
+  notice: 1444-06-01 Regno di Norvegia dichiara guerra a Repubblica di Novgorod
+  notice: 1444-07-01 conti del mese: entrate 6,8, uscite 1,9, saldo 4,9; tesoro 65,1 ducati
+  notice: 1444-07-01 Stato borgognone e Regno di Francia stringono un'alleanza
+  notice: 1444-07-01 Contea di Holstein e ducato di Schleswig e Regno di Danimarca stringono un'alleanza
+  notice: 1444-07-01 Regno di Polonia e Regno d'Ungheria stringono un'alleanza
+  notice: 1444-08-01 conti del mese: entrate 6,8, uscite 1,9, saldo 4,9; tesoro 70,0 ducati
+  notice: 1444-09-01 conti del mese: entrate 6,9, uscite 1,9, saldo 4,9; tesoro 74,9 ducati
+  notice: 1444-09-01 Sultanato mamelucco e Beilicato di Dulkadir stringono un'alleanza
+  notice: 1444-09-01 Sultanato mamelucco dichiara guerra a Regno di Dotawo (Nubia)
+  notice: 1444-10-01 conti del mese: entrate 6,9, uscite 1,9, saldo 4,9; tesoro 79,9 ducati
+  notice: 1444-11-01 conti del mese: entrate 6,9, uscite 1,9, saldo 5,0; tesoro 84,8 ducati
+  notice: 1444-11-01 Repubblica di Ragusa e Regno d'Ungheria stringono un'alleanza
+  notice: 1444-12-01 conti del mese: entrate 6,9, uscite 1,9, saldo 5,0; tesoro 89,8 ducati
+  notice: 1445-01-01 Sultanato di Malacca: fine del regno di Muhammad Shah di Malacca nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Marchesato di Mantova: fine del regno di Gianfrancesco Gonzaga nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Impero ottomano: fine del regno di Murad II nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Regno di Polonia: fine del regno di Ladislao III di Polonia (Ladislao I d'Ungheria) nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Regno di Ryukyu: fine del regno di Shō Shitatsu nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Regno d'Ungheria: fine del regno di Ladislao III di Polonia (Ladislao I d'Ungheria) nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 Ducato di Urbino: fine del regno di Oddantonio da Montefeltro nel 1444 (giorno non nei dati, applicato il 1 gennaio 1445); successore non presente nei dati
+  notice: 1445-01-01 conti del mese: entrate 6,9, uscite 1,9, saldo 5,0; tesoro 94,8 ducati
+  notice: 1445-01-01 Regno di Ayutthaya e Regno di Lan Na fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1445-01-01 Corona di Castiglia dichiara guerra a Emirato di Granada
+  notice: 1445-02-01 conti del mese: entrate 6,9, uscite 1,9, saldo 5,0; tesoro 99,8 ducati
+  notice: 1445-02-01 Ducato di Masovia e Regno di Polonia stringono un'alleanza
+  notice: 1445-02-01 Oirati (Esen Taishi) e Impero Ming fanno pace bianca: le province occupate tornano ai proprietari
+  notice: 1445-03-01 conti del mese: entrate 6,9, uscite 1,9, saldo 5,0; tesoro 104,8 ducati
+  notice: 1445-03-01 Impero Ming dichiara guerra a Regno di Lan Xang
+  notice: 1445-03-01 Beilicato dei Ramadanidi e Sultanato mamelucco stringono un'alleanza
+  notice: 1445-04-01 conti del mese: entrate 7,0, uscite 1,9, saldo 5,0; tesoro 109,9 ducati
+script> close
+script> shot build/shots_dip/06_un_anno_dopo.bmp
+campaign: 1445-04-02 after 457 simulated days (clock paused, speed 3)
+frames: 2, average frame 10.79 ms (92.6 fps), draw submission 2.26 ms

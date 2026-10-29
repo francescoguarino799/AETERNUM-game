@@ -1,0 +1,239 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sources:
+    name: Sources, provenance and verified boundaries (blocking)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache pinned dependency archives
+        uses: actions/cache@v4
+        with:
+          path: .deps
+          key: deps-${{ hashFiles('cmake/AeternumDependencies.cmake') }}
+      - name: Build the validator only (no SDL, no tests)
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ninja-build
+          cmake -S . -B build/validate -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DAETERNUM_BUILD_APP=OFF -DAETERNUM_BUILD_TESTS=OFF
+          cmake --build build/validate --target aeternum_validate aeternum_provinces_cli
+      # Errors block the pull request; warnings appear as annotations for a
+      # human reviewer (unverified licences, missing citations, disagreements).
+      - name: Validate registry and provenance
+        run: build/validate/bin/aeternum_validate --root . --github
+      # No land data needed: protects verified boundaries on every pull request.
+      - name: Verified province geometries have not been modified
+        run: build/validate/bin/aeternum_provinces check-verified --root . --github
+      - name: Attribution of sources in use
+        run: build/validate/bin/aeternum_validate --root . --credits
+
+  release-gate:
+    name: Release gate (tags only)
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache pinned dependency archives
+        uses: actions/cache@v4
+        with:
+          path: .deps
+          key: deps-${{ hashFiles('cmake/AeternumDependencies.cmake') }}
+      - name: Build the validator
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ninja-build
+          cmake -S . -B build/validate -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DAETERNUM_BUILD_APP=OFF -DAETERNUM_BUILD_TESTS=OFF
+          cmake --build build/validate --target aeternum_validate
+      # Fails unless every source in use is approved by a person and every
+      # official dataset is fully verified. Official packages must not be
+      # built from a tag that fails here.
+      - name: Every shipped source and claim is approved
+        run: build/validate/bin/aeternum_validate --root . --release --github
+
+  engine-linux:
+    name: Engine (Linux, GCC) - build, import, tests, render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies (SDL3 build, Mesa for headless OpenGL)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build xvfb \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev \
+            libxtst-dev libxkbcommon-dev libwayland-dev libdecor-0-dev libegl1-mesa-dev libgl1-mesa-dev \
+            libgles2-mesa-dev libdrm-dev libgbm-dev libgl1-mesa-dri
+
+      - name: Cache Natural Earth downloads
+        uses: actions/cache@v4
+        with:
+          path: data/geo/raw
+          key: natural-earth-${{ hashFiles('data/geo/sources.json', 'data/geo/rasters.json') }}
+
+      # Pinned dependency archives (Boost 1.89.0, ~102 MB): CMake checks their SHA-256 on every use.
+      - name: Cache pinned dependency archives
+        uses: actions/cache@v4
+        with:
+          path: .deps
+          key: deps-${{ hashFiles('cmake/AeternumDependencies.cmake') }}
+
+      - name: Build, fetch data, import, test
+        run: SKIP_SMOKE=1 VALIDATE_FLAGS=--github scripts/build.sh release
+
+      - name: Render smoke test (Mesa llvmpipe under Xvfb)
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          mkdir -p build/shots
+          xvfb-run -a -s "-screen 0 1920x1080x24" \
+            build/release/bin/aeternum --root . --size 1600x900 --screenshot build/shots/menu.bmp
+          xvfb-run -a -s "-screen 0 1920x1080x24" \
+            build/release/bin/aeternum --root . --size 1600x900 --skip-menu --screenshot build/shots/world.bmp
+          xvfb-run -a -s "-screen 0 1920x1080x24" \
+            build/release/bin/aeternum --root . --size 1600x900 --view 12.3,42.3,95 --select 12.25,45.45 \
+            --screenshot build/shots/italy.bmp
+
+      - name: Upload screenshots and import report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeternum-linux
+          path: |
+            build/shots/*.bmp
+            data/geo/build/import_report.txt
+            build/reports/provinces/*.txt
+
+  # The reference platform: the official procedure scripts\build.ps1, with the
+  # "ci" preset (warnings are errors). It builds, validates sources and
+  # provenance, fetches and verifies Natural Earth, imports, validates the
+  # provinces, checks the historical dataset, rebuilds world_1444 and compares
+  # it with the versioned files (nothing is written), checks heraldry and the
+  # sea network, then runs every test.
+  engine-windows:
+    name: Engine (Windows, Clang/llvm-mingw) - build, validators, world_1444, tests
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # Both caches hold downloads that the scripts verify with SHA-256 anyway.
+      - name: Cache portable toolchain
+        uses: actions/cache@v4
+        with:
+          path: .toolchain
+          key: toolchain-windows-${{ hashFiles('scripts/setup_toolchain.ps1') }}
+
+      - name: Cache Natural Earth downloads
+        uses: actions/cache@v4
+        with:
+          path: data/geo/raw
+          key: natural-earth-${{ hashFiles('data/geo/sources.json', 'data/geo/rasters.json') }}
+
+      # Pinned dependency archives (Boost 1.89.0, ~102 MB): CMake checks their SHA-256 on every use.
+      - name: Cache pinned dependency archives
+        uses: actions/cache@v4
+        with:
+          path: .deps
+          key: deps-${{ hashFiles('cmake/AeternumDependencies.cmake') }}
+
+      - name: Portable toolchain (checksum verified)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}  # read-only job token, only against the API rate limit
+        run: powershell -ExecutionPolicy Bypass -File scripts\setup_toolchain.ps1
+
+      # Hosted Windows runners have no OpenGL 3.3 driver, so no render test here
+      # (the Linux job renders with Mesa).
+      - name: Official build procedure (build, validators, world_1444, tests)
+        shell: pwsh
+        # The runner starts pwsh with ErrorActionPreference=Stop: compiler and
+        # tool messages on stderr must be logged, not abort the step. The exit
+        # code of build.ps1 decides the result.
+        run: |
+          $ErrorActionPreference = 'Continue'
+          powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -Preset ci -SkipSmoke 2>&1 | Tee-Object -FilePath build-log.txt
+          exit $LASTEXITCODE
+
+      - name: Report
+        if: always()
+        shell: pwsh
+        run: |
+          $log = if (Test-Path build-log.txt) { Get-Content build-log.txt } else { @() }
+          $summary = $env:GITHUB_STEP_SUMMARY
+          $steps = $log | Select-String -Pattern '^== ' | ForEach-Object { $_.Line.Substring(3) }
+          $fence = '`' * 3
+          if ($env:JOB_STATUS -eq 'success') {
+            "## Windows build: passed" | Out-File $summary -Append
+          } else {
+            "## Windows build: FAILED at step: $($steps | Select-Object -Last 1)" | Out-File $summary -Append
+            "Last lines of the log:" | Out-File $summary -Append
+            $fence | Out-File $summary -Append
+            $log | Select-Object -Last 80 | Out-File $summary -Append
+            $fence | Out-File $summary -Append
+          }
+          "Steps run: $($steps -join ' / ')" | Out-File $summary -Append
+          "Key results:" | Out-File $summary -Append
+          $log | Select-String -Pattern 'tests passed|tests failed|validation:|errors,|world_1444|differ|same |checksum|nations' |
+            Select-Object -Last 25 | ForEach-Object { "- $($_.Line.Trim())" } | Out-File $summary -Append
+        env:
+          JOB_STATUS: ${{ job.status }}
+
+      - name: Upload log and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeternum-windows-reports
+          if-no-files-found: ignore
+          path: |
+            build-log.txt
+            build/reports/
+            build/ci/Testing/Temporary/LastTest*.log
+            data/geo/build/import_report.txt
+
+  data:
+    name: Data files are well formed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse every JSON file
+        run: |
+          status=0
+          while IFS= read -r file; do
+            python3 -m json.tool "$file" > /dev/null || { echo "::error file=$file::invalid JSON"; status=1; }
+          done < <(git ls-files '*.json')
+          exit $status
+
+  godot-prototype:
+    name: Godot prototype (milestone 1, kept for reference)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: prototype/godot
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache pinned Godot
+        uses: actions/cache@v4
+        with:
+          path: prototype/godot/.godot-bin
+          key: godot-linux-${{ hashFiles('prototype/godot/tools/godot_version.txt') }}
+      - run: tools/setup_godot.sh
+      - run: tools/check.sh

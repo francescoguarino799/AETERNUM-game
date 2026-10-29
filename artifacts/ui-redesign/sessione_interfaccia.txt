@@ -1,0 +1,36 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+advance 40
+shot build/shots_ui/01_mappa_libera.bmp
+pick 12.33 45.44
+shot build/shots_ui/02_pannello_venezia.bmp
+click 640 700
+shot build/shots_ui/03_chiuso_clic_sul_mare.bmp
+pick 12.33 45.44
+tab 4
+wheel 1300 600 -4
+shot build/shots_ui/04_economia_scorrimento.bmp
+pick 11.88 45.41
+shot build/shots_ui/05_provincia_padova.bmp
+pick 9.19 45.46
+shot build/shots_ui/06_altra_nazione_milano.bmp
+click 1574 80
+shot build/shots_ui/07_chiuso_con_pulsante.bmp
+click 34 210
+shot build/shots_ui/08_barra_sinistra_economia.bmp
+click 34 372
+shot build/shots_ui/09_registro.bmp
+click 34 372
+mouse 520 26
+shot build/shots_ui/10_tooltip_indicatore.bmp
+click 163 745
+shot build/shots_ui/11_minimappa_europa.bmp
+window 1366 768
+pick 12.33 45.44
+shot build/shots_ui/12_1366x768.bmp
+window 1920 1080
+shot build/shots_ui/13_1920x1080.bmp
+window 1600 900
+close

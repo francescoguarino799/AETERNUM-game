@@ -1,0 +1,23 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+pick 12.33 45.44
+action recruit:venezia:infantry
+action recruit:venezia:infantry
+action recruit:venezia:infantry
+advance 20
+tab 1
+shot build/shots_land/09_scheda_economia_addestramento.bmp
+advance 75
+action war:MIL
+action hire_commander
+close
+army select 1
+army commander
+army route cremona
+army confirm
+advance 12
+view 10.8 45.4 300
+journal on
+shot build/shots_land/10_pannello_sotto_registro.bmp

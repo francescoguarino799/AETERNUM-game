@@ -1,0 +1,14 @@
+scene menu
+menu open new_game
+menu nation VEN
+shot build/shots_her/01_menu_venezia.bmp
+menu nation MEN
+shot build/shots_her/02_menu_senza_simbolo.bmp
+menu nation VEN
+menu start
+view -4.7 41.6 60
+pick -4.72 41.65
+tab 4
+shot build/shots_her/03_castiglia_scheda_simbolo.bmp
+tab 3
+shot build/shots_her/04_castiglia_scheda_tab3.bmp

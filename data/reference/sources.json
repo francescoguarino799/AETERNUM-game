@@ -1,0 +1,18 @@
+{
+	"$comment": "Reference datasets for drawing provinces (not game data). Licence, version and review live in data/sources/registry.json. scripts/fetch_istat downloads, verifies and converts them; nothing here is committed except this manifest.",
+	"datasets": [
+		{
+			"id": "istat_2026_g",
+			"source": "istat_confini_2026_g",
+			"url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+			"sha256": "b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6",
+			"bytes": 10450609,
+			"crs": "EPSG:32632 (WGS84 UTM 32N), from the .prj files",
+			"layers": [
+				{ "id": "regioni", "shp": "Reg01012026_g/Reg01012026_g_WGS84.shp", "id_field": "COD_REG", "name_field": "DEN_REG" },
+				{ "id": "province", "shp": "ProvCM01012026_g/ProvCM01012026_g_WGS84.shp", "id_field": "COD_UTS", "name_field": "DEN_UTS" },
+				{ "id": "comuni", "shp": "Com01012026_g/Com01012026_g_WGS84.shp", "id_field": "PRO_COM_T", "name_field": "COMUNE" }
+			]
+		}
+	]
+}

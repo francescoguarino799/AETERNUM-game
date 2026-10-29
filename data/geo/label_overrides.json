@@ -1,0 +1,17 @@
+{
+	"$comment": "Corrections of Natural Earth label names used by the importer (map labels only; geometries are never changed). Key: the Natural Earth NAME of the feature in ne_10m_geography_regions_polys or ne_10m_geography_marine_polys. Every entry says why.",
+	"overrides": [
+		{
+			"dataset": "regions_10m",
+			"name": "APPENNINI",
+			"label": "Appennini",
+			"reason": "Natural Earth 5.1.2 gives NAME_IT 'Appennino ligure' to the polygon of the whole Apennine chain (8.9-16.2 E, 39.9-45.1 N); the Ligurian Apennines are only its northern end. Checked 2026-10-23."
+		},
+		{
+			"dataset": "regions_10m",
+			"name": "Calabria",
+			"label": "Appennino calabro",
+			"reason": "The Range/mtn polygon named 'Calabria' covers the mountains of the whole region (Pollino to Aspromonte, 15.6-17.2 E); NAME_IT 'Catena Costiera' is one range inside it. Checked 2026-10-23."
+		}
+	]
+}

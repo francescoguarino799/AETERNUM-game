@@ -1,0 +1,337 @@
+{
+ "schema": "aeternum-history-religions/1",
+ "start_date": "1444-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "religions": [
+  {
+   "id": "cattolicesimo",
+   "name": "Cristianesimo latino (Chiesa cattolica)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Latin Church"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ortodossia",
+   "name": "Cristianesimo ortodosso orientale",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Eastern Orthodox Church"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "utraquismo",
+   "name": "Utraquismo (hussiti)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Utraquism"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chiesa_copta",
+   "name": "Chiesa copta",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Coptic Orthodox Church"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chiesa_etiope",
+   "name": "Chiesa ortodossa Tewahedo d'Etiopia",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ethiopian Orthodox Tewahedo Church"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chiesa_armena",
+   "name": "Chiesa apostolica armena",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Armenian Apostolic Church"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "chiesa_d_oriente",
+   "name": "Chiesa d'Oriente",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Church of the East"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "islam_sunnita",
+   "name": "Islam sunnita",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sunni Islam"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "islam_sciita",
+   "name": "Islam sciita duodecimano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Twelver Shi'ism"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "islam_zaydita",
+   "name": "Islam zaydita",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Zaidiyyah"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "islam_ibadita",
+   "name": "Islam ibadita",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ibadi Islam"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "ebraismo",
+   "name": "Ebraismo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Judaism"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "induismo",
+   "name": "Induismo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Hinduism"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "giainismo",
+   "name": "Giainismo",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Jainism"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "buddhismo_theravada",
+   "name": "Buddhismo Theravada",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Theravada"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "buddhismo_mahayana",
+   "name": "Buddhismo Mahayana",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mahayana"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "buddhismo_tibetano",
+   "name": "Buddhismo tibetano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tibetan Buddhism"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "confucianesimo",
+   "name": "Confucianesimo e religione cinese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Confucianism"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "shinto",
+   "name": "Shintō (culto dei kami) e buddhismo giapponese",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Shinto"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tengrismo",
+   "name": "Tengrismo e sciamanesimo delle steppe",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tengrism"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "religioni_africane",
+   "name": "Religioni tradizionali africane (molte e distinte)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Traditional African religions"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "religione_mesoamericana",
+   "name": "Religione mesoamericana",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mesoamerican religion"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "religione_andina",
+   "name": "Religioni andine",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Inca religion"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "religioni_nordamericane",
+   "name": "Religioni dei popoli nativi del Nord America",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Native American religions"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "religioni_austronesiane",
+   "name": "Religioni austronesiane e polinesiane",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Polynesian mythology"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "spiritualita_aborigena",
+   "name": "Spiritualità aborigena australiana",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Australian Aboriginal religion and mythology"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "religione_sami",
+   "name": "Religione tradizionale sami",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sámi shamanism"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "sciamanesimo_siberiano",
+   "name": "Sciamanesimo siberiano",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Shamanism in Siberia"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "bon",
+   "name": "Bön",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bon"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "sikhismo",
+   "name": "Sikhismo (non ancora formato nel 1444)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sikhism"
+    }
+   ],
+   "notes": "Guru Nanak nasce nel 1469: registrato solo per evitare attribuzioni anacronistiche; nessuna entità del 1444 lo usa."
+  }
+ ]
+}

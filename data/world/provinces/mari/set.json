@@ -1,0 +1,2145 @@
+{
+	"schema": "aeternum-province-set/2",
+	"id": "mari",
+	"name": "Mari: zone marittime provvisorie",
+	"purpose": "provisional",
+	"description": "Zone marittime di tutto il mondo (docs/seas.md): l'acqua di Natural Earth 1:10m divisa secondo i poligoni marini di Natural Earth; i grandi oceani sono suddivisi per semi (convenzione di gioco documentata, non limiti ufficiali). Le zone sono aree di navigazione, non territori politici.",
+	"coverage": "partial",
+	"continent_id": "",
+	"extent": [
+		[
+			-180,
+			-90
+		],
+		[
+			180,
+			-90
+		],
+		[
+			180,
+			90
+		],
+		[
+			-180,
+			90
+		]
+	],
+	"adjacency": "shared_edges",
+	"regions": [
+		{
+			"id": "atlantico",
+			"name": "Oceano Atlantico"
+		},
+		{
+			"id": "mediterraneo",
+			"name": "Mediterraneo e Mar Nero"
+		},
+		{
+			"id": "indiano",
+			"name": "Oceano Indiano"
+		},
+		{
+			"id": "pacifico",
+			"name": "Oceano Pacifico"
+		},
+		{
+			"id": "artico",
+			"name": "Oceano Artico"
+		},
+		{
+			"id": "australe",
+			"name": "Oceano Australe"
+		},
+		{
+			"id": "interni",
+			"name": "Mari interni"
+		}
+	],
+	"generation": {
+		"method": "sea_zones",
+		"dataset": "marine_10m",
+		"zones": [
+			{
+				"id": "atlantico_nordoccidentale",
+				"name": "Atlantico nordoccidentale",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"North Atlantic Ocean"
+				],
+				"seed": [
+					-64,
+					40
+				]
+			},
+			{
+				"id": "atlantico_centrale",
+				"name": "Atlantico centrale",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"North Atlantic Ocean"
+				],
+				"seed": [
+					-42,
+					42
+				]
+			},
+			{
+				"id": "acque_delle_azzorre",
+				"name": "Acque delle Azzorre",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"North Atlantic Ocean"
+				],
+				"seed": [
+					-27,
+					37
+				]
+			},
+			{
+				"id": "atlantico_iberico",
+				"name": "Atlantico iberico",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"North Atlantic Ocean"
+				],
+				"seed": [
+					-13,
+					40
+				]
+			},
+			{
+				"id": "acque_delle_canarie",
+				"name": "Acque delle Canarie",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"North Atlantic Ocean"
+				],
+				"seed": [
+					-20,
+					26
+				]
+			},
+			{
+				"id": "atlantico_delle_antille",
+				"name": "Atlantico delle Antille",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"North Atlantic Ocean"
+				],
+				"seed": [
+					-55,
+					18
+				]
+			},
+			{
+				"id": "atlantico_equatoriale_nord",
+				"name": "Atlantico equatoriale settentrionale",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"North Atlantic Ocean"
+				],
+				"seed": [
+					-30,
+					7
+				]
+			},
+			{
+				"id": "atlantico_subpolare",
+				"name": "Atlantico subpolare",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"North Atlantic Ocean"
+				],
+				"seed": [
+					-35,
+					57
+				]
+			},
+			{
+				"id": "approcci_occidentali",
+				"name": "Approcci occidentali",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"North Atlantic Ocean"
+				],
+				"seed": [
+					-14,
+					51
+				]
+			},
+			{
+				"id": "atlantico_equatoriale_sud",
+				"name": "Atlantico equatoriale meridionale",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"South Atlantic Ocean"
+				],
+				"seed": [
+					-14,
+					-4
+				]
+			},
+			{
+				"id": "atlantico_brasiliano",
+				"name": "Atlantico brasiliano",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"South Atlantic Ocean"
+				],
+				"seed": [
+					-30,
+					-15
+				]
+			},
+			{
+				"id": "atlantico_angolano",
+				"name": "Atlantico angolano",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"South Atlantic Ocean"
+				],
+				"seed": [
+					5,
+					-16
+				]
+			},
+			{
+				"id": "atlantico_meridionale",
+				"name": "Atlantico meridionale",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"South Atlantic Ocean"
+				],
+				"seed": [
+					-20,
+					-35
+				]
+			},
+			{
+				"id": "atlantico_argentino",
+				"name": "Atlantico argentino",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"South Atlantic Ocean"
+				],
+				"seed": [
+					-50,
+					-45
+				]
+			},
+			{
+				"id": "acque_del_capo",
+				"name": "Acque del Capo",
+				"category": "ocean",
+				"region": "atlantico",
+				"features": [
+					"South Atlantic Ocean"
+				],
+				"seed": [
+					10,
+					-38
+				]
+			},
+			{
+				"id": "mare_dei_sargassi",
+				"name": "Mare dei Sargassi",
+				"name_en": "Sargasso Sea",
+				"category": "sea",
+				"region": "atlantico",
+				"features": [
+					"Sargasso Sea"
+				]
+			},
+			{
+				"id": "caraibi_occidentali",
+				"name": "Mar dei Caraibi occidentale",
+				"category": "sea",
+				"region": "atlantico",
+				"features": [
+					"Caribbean Sea"
+				],
+				"seed": [
+					-80,
+					15
+				]
+			},
+			{
+				"id": "caraibi_orientali",
+				"name": "Mar dei Caraibi orientale",
+				"category": "sea",
+				"region": "atlantico",
+				"features": [
+					"Caribbean Sea"
+				],
+				"seed": [
+					-68,
+					15
+				]
+			},
+			{
+				"id": "golfo_del_messico",
+				"name": "Golfo del Messico",
+				"name_en": "Gulf of Mexico",
+				"category": "gulf",
+				"region": "atlantico",
+				"features": [
+					"Gulf of Mexico",
+					"Bahía de Campeche"
+				]
+			},
+			{
+				"id": "stretti_della_florida",
+				"name": "Stretti della Florida",
+				"name_en": "Straits of Florida",
+				"category": "strait",
+				"region": "atlantico",
+				"features": [
+					"Straits of Florida"
+				]
+			},
+			{
+				"id": "mare_del_labrador",
+				"name": "Mare del Labrador",
+				"name_en": "Labrador Sea",
+				"category": "sea",
+				"region": "atlantico",
+				"features": [
+					"Labrador Sea"
+				]
+			},
+			{
+				"id": "baia_di_hudson",
+				"name": "Baia di Hudson",
+				"name_en": "Hudson Bay",
+				"category": "gulf",
+				"region": "atlantico",
+				"features": [
+					"Hudson Bay",
+					"James Bay"
+				]
+			},
+			{
+				"id": "stretto_di_hudson",
+				"name": "Stretto di Hudson",
+				"name_en": "Hudson Strait",
+				"category": "strait",
+				"region": "atlantico",
+				"features": [
+					"Hudson Strait"
+				]
+			},
+			{
+				"id": "golfo_di_san_lorenzo",
+				"name": "Golfo di San Lorenzo",
+				"name_en": "Gulf of Saint Lawrence",
+				"category": "gulf",
+				"region": "atlantico",
+				"features": [
+					"Gulf of Saint Lawrence"
+				]
+			},
+			{
+				"id": "golfo_di_biscaglia",
+				"name": "Golfo di Biscaglia",
+				"name_en": "Bay of Biscay",
+				"category": "gulf",
+				"region": "atlantico",
+				"features": [
+					"Bay of Biscay"
+				]
+			},
+			{
+				"id": "la_manica",
+				"name": "La Manica",
+				"name_en": "English Channel",
+				"category": "strait",
+				"region": "atlantico",
+				"features": [
+					"English Channel"
+				]
+			},
+			{
+				"id": "mare_d_irlanda",
+				"name": "Mare d'Irlanda",
+				"name_en": "Irish Sea",
+				"category": "sea",
+				"region": "atlantico",
+				"features": [
+					"Irish Sea"
+				]
+			},
+			{
+				"id": "mare_del_nord",
+				"name": "Mare del Nord",
+				"name_en": "North Sea",
+				"category": "sea",
+				"region": "atlantico",
+				"features": [
+					"North Sea"
+				]
+			},
+			{
+				"id": "mare_di_norvegia",
+				"name": "Mare di Norvegia",
+				"name_en": "Norwegian Sea",
+				"category": "sea",
+				"region": "atlantico",
+				"features": [
+					"Norwegian Sea"
+				]
+			},
+			{
+				"id": "skagerrak_kattegat",
+				"name": "Skagerrak e Kattegat",
+				"name_en": "Skagerrak and Kattegat",
+				"category": "strait",
+				"region": "atlantico",
+				"features": [
+					"Skagerrak",
+					"Kattegat"
+				]
+			},
+			{
+				"id": "mar_baltico",
+				"name": "Mar Baltico",
+				"name_en": "Baltic Sea",
+				"category": "sea",
+				"region": "atlantico",
+				"features": [
+					"Baltic Sea"
+				]
+			},
+			{
+				"id": "golfo_di_botnia",
+				"name": "Golfo di Botnia",
+				"name_en": "Gulf of Bothnia",
+				"category": "gulf",
+				"region": "atlantico",
+				"features": [
+					"Gulf of Bothnia"
+				]
+			},
+			{
+				"id": "golfo_di_finlandia",
+				"name": "Golfo di Finlandia",
+				"name_en": "Gulf of Finland",
+				"category": "gulf",
+				"region": "atlantico",
+				"features": [
+					"Gulf of Finland"
+				]
+			},
+			{
+				"id": "golfo_di_guinea",
+				"name": "Golfo di Guinea",
+				"name_en": "Gulf of Guinea",
+				"category": "gulf",
+				"region": "atlantico",
+				"features": [
+					"Gulf of Guinea"
+				]
+			},
+			{
+				"id": "canale_di_drake",
+				"name": "Canale di Drake",
+				"name_en": "Drake Passage",
+				"category": "strait",
+				"region": "atlantico",
+				"features": [
+					"Drake Passage"
+				]
+			},
+			{
+				"id": "mare_di_alboran",
+				"name": "Mare di Alborán",
+				"name_en": "Alboran Sea",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Alboran Sea",
+					"Strait of Gibraltar"
+				]
+			},
+			{
+				"id": "mediterraneo_occidentale",
+				"name": "Mediterraneo occidentale",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Mediterranean Sea"
+				],
+				"seed": [
+					4.5,
+					38.3
+				]
+			},
+			{
+				"id": "canale_di_sicilia",
+				"name": "Canale di Sicilia",
+				"category": "strait",
+				"region": "mediterraneo",
+				"features": [
+					"Mediterranean Sea"
+				],
+				"seed": [
+					12.3,
+					36.6
+				]
+			},
+			{
+				"id": "mar_libico",
+				"name": "Mar Libico",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Mediterranean Sea"
+				],
+				"seed": [
+					20,
+					33.5
+				]
+			},
+			{
+				"id": "mar_di_levante",
+				"name": "Mar di Levante",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Mediterranean Sea"
+				],
+				"seed": [
+					31,
+					33.5
+				]
+			},
+			{
+				"id": "mare_delle_baleari",
+				"name": "Mare delle Baleari e Golfo del Leone",
+				"name_en": "Balearic Sea",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Balearic Sea",
+					"Golfe du Lion"
+				]
+			},
+			{
+				"id": "mar_ligure",
+				"name": "Mar Ligure",
+				"name_en": "Ligurian Sea",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Ligurian Sea"
+				]
+			},
+			{
+				"id": "mar_tirreno",
+				"name": "Mar Tirreno",
+				"name_en": "Tyrrhenian Sea",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Tyrrhenian Sea"
+				]
+			},
+			{
+				"id": "mare_adriatico",
+				"name": "Mare Adriatico",
+				"name_en": "Adriatic Sea",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Adriatic Sea"
+				]
+			},
+			{
+				"id": "mar_ionio",
+				"name": "Mar Ionio",
+				"name_en": "Ionian Sea",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Ionian Sea"
+				]
+			},
+			{
+				"id": "mar_egeo",
+				"name": "Mar Egeo",
+				"name_en": "Aegean Sea",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Aegean Sea"
+				]
+			},
+			{
+				"id": "mare_di_creta",
+				"name": "Mare di Creta",
+				"name_en": "Sea of Crete",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Sea of Crete"
+				]
+			},
+			{
+				"id": "mar_di_marmara",
+				"name": "Mar di Marmara",
+				"name_en": "Sea of Marmara",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Sea of Marmara"
+				]
+			},
+			{
+				"id": "mar_nero_occidentale",
+				"name": "Mar Nero occidentale",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Black Sea"
+				],
+				"seed": [
+					31,
+					43.5
+				]
+			},
+			{
+				"id": "mar_nero_orientale",
+				"name": "Mar Nero orientale",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Black Sea"
+				],
+				"seed": [
+					37.5,
+					43
+				]
+			},
+			{
+				"id": "mare_di_azov",
+				"name": "Mare d'Azov",
+				"name_en": "Sea of Azov",
+				"category": "sea",
+				"region": "mediterraneo",
+				"features": [
+					"Sea of Azov"
+				]
+			},
+			{
+				"id": "indiano_occidentale",
+				"name": "Oceano Indiano occidentale",
+				"category": "ocean",
+				"region": "indiano",
+				"features": [
+					"INDIAN OCEAN"
+				],
+				"seed": [
+					55,
+					-5
+				]
+			},
+			{
+				"id": "acque_delle_mascarene",
+				"name": "Acque delle Mascarene",
+				"category": "ocean",
+				"region": "indiano",
+				"features": [
+					"INDIAN OCEAN"
+				],
+				"seed": [
+					60,
+					-22
+				]
+			},
+			{
+				"id": "indiano_centrale",
+				"name": "Oceano Indiano centrale",
+				"category": "ocean",
+				"region": "indiano",
+				"features": [
+					"INDIAN OCEAN"
+				],
+				"seed": [
+					78,
+					-10
+				]
+			},
+			{
+				"id": "indiano_orientale",
+				"name": "Oceano Indiano orientale",
+				"category": "ocean",
+				"region": "indiano",
+				"features": [
+					"INDIAN OCEAN"
+				],
+				"seed": [
+					95,
+					-12
+				]
+			},
+			{
+				"id": "indiano_meridionale",
+				"name": "Oceano Indiano meridionale",
+				"category": "ocean",
+				"region": "indiano",
+				"features": [
+					"INDIAN OCEAN"
+				],
+				"seed": [
+					75,
+					-38
+				]
+			},
+			{
+				"id": "indiano_sudoccidentale",
+				"name": "Oceano Indiano sudoccidentale",
+				"category": "ocean",
+				"region": "indiano",
+				"features": [
+					"INDIAN OCEAN"
+				],
+				"seed": [
+					40,
+					-38
+				]
+			},
+			{
+				"id": "indiano_australiano",
+				"name": "Oceano Indiano australiano",
+				"category": "ocean",
+				"region": "indiano",
+				"features": [
+					"INDIAN OCEAN"
+				],
+				"seed": [
+					108,
+					-28
+				]
+			},
+			{
+				"id": "indiano_sudorientale",
+				"name": "Oceano Indiano sudorientale",
+				"category": "ocean",
+				"region": "indiano",
+				"features": [
+					"INDIAN OCEAN"
+				],
+				"seed": [
+					140,
+					-45
+				]
+			},
+			{
+				"id": "mar_arabico",
+				"name": "Mar Arabico",
+				"name_en": "Arabian Sea",
+				"category": "sea",
+				"region": "indiano",
+				"features": [
+					"Arabian Sea"
+				]
+			},
+			{
+				"id": "mar_delle_laccadive",
+				"name": "Mar delle Laccadive",
+				"name_en": "Laccadive Sea",
+				"category": "sea",
+				"region": "indiano",
+				"features": [
+					"Laccadive Sea"
+				]
+			},
+			{
+				"id": "golfo_di_aden",
+				"name": "Golfo di Aden",
+				"name_en": "Gulf of Aden",
+				"category": "gulf",
+				"region": "indiano",
+				"features": [
+					"Gulf of Aden"
+				]
+			},
+			{
+				"id": "mar_rosso_settentrionale",
+				"name": "Mar Rosso settentrionale",
+				"category": "sea",
+				"region": "indiano",
+				"features": [
+					"Red Sea"
+				],
+				"seed": [
+					36,
+					24
+				]
+			},
+			{
+				"id": "mar_rosso_meridionale",
+				"name": "Mar Rosso meridionale",
+				"category": "sea",
+				"region": "indiano",
+				"features": [
+					"Red Sea"
+				],
+				"seed": [
+					40.5,
+					17
+				]
+			},
+			{
+				"id": "golfo_persico",
+				"name": "Golfo Persico",
+				"name_en": "Persian Gulf",
+				"category": "gulf",
+				"region": "indiano",
+				"features": [
+					"Persian Gulf"
+				]
+			},
+			{
+				"id": "golfo_di_oman",
+				"name": "Golfo di Oman",
+				"name_en": "Gulf of Oman",
+				"category": "gulf",
+				"region": "indiano",
+				"features": [
+					"Gulf of Oman"
+				]
+			},
+			{
+				"id": "golfo_del_bengala_occidentale",
+				"name": "Golfo del Bengala occidentale",
+				"category": "gulf",
+				"region": "indiano",
+				"features": [
+					"Bay of Bengal"
+				],
+				"seed": [
+					84,
+					15
+				]
+			},
+			{
+				"id": "golfo_del_bengala_orientale",
+				"name": "Golfo del Bengala orientale",
+				"category": "gulf",
+				"region": "indiano",
+				"features": [
+					"Bay of Bengal"
+				],
+				"seed": [
+					90,
+					15
+				]
+			},
+			{
+				"id": "mare_delle_andamane",
+				"name": "Mare delle Andamane e Stretto di Malacca",
+				"name_en": "Andaman Sea and Strait of Malacca",
+				"category": "sea",
+				"region": "indiano",
+				"features": [
+					"Andaman Sea",
+					"Strait of Malacca",
+					"Strait of Singapore"
+				]
+			},
+			{
+				"id": "canale_del_mozambico",
+				"name": "Canale del Mozambico",
+				"name_en": "Mozambique Channel",
+				"category": "strait",
+				"region": "indiano",
+				"features": [
+					"Mozambique Channel"
+				]
+			},
+			{
+				"id": "grande_baia_australiana",
+				"name": "Grande Baia Australiana",
+				"name_en": "Great Australian Bight",
+				"category": "gulf",
+				"region": "indiano",
+				"features": [
+					"Great Australian Bight"
+				]
+			},
+			{
+				"id": "pacifico_giapponese",
+				"name": "Pacifico del Giappone",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					148,
+					33
+				]
+			},
+			{
+				"id": "pacifico_nordoccidentale",
+				"name": "Pacifico nordoccidentale",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					165,
+					46
+				]
+			},
+			{
+				"id": "pacifico_delle_aleutine",
+				"name": "Pacifico delle Aleutine",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					-172,
+					49
+				]
+			},
+			{
+				"id": "pacifico_nordorientale",
+				"name": "Pacifico nordorientale",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					-142,
+					46
+				]
+			},
+			{
+				"id": "pacifico_californiano",
+				"name": "Pacifico californiano",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					-125,
+					30
+				]
+			},
+			{
+				"id": "pacifico_messicano",
+				"name": "Pacifico messicano",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					-108,
+					15
+				]
+			},
+			{
+				"id": "pacifico_centroamericano",
+				"name": "Pacifico centroamericano",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					-90,
+					6
+				]
+			},
+			{
+				"id": "acque_delle_hawaii",
+				"name": "Acque delle Hawaii",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					-155,
+					20
+				]
+			},
+			{
+				"id": "acque_della_micronesia",
+				"name": "Acque della Micronesia",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					150,
+					12
+				]
+			},
+			{
+				"id": "acque_delle_marshall",
+				"name": "Acque delle Marshall",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					172,
+					16
+				]
+			},
+			{
+				"id": "pacifico_equatoriale_occidentale",
+				"name": "Pacifico equatoriale occidentale",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					165,
+					2
+				]
+			},
+			{
+				"id": "pacifico_equatoriale_orientale",
+				"name": "Pacifico equatoriale orientale",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"North Pacific Ocean"
+				],
+				"seed": [
+					-130,
+					5
+				]
+			},
+			{
+				"id": "acque_della_polinesia",
+				"name": "Acque della Polinesia",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"South Pacific Ocean"
+				],
+				"seed": [
+					-145,
+					-17
+				]
+			},
+			{
+				"id": "pacifico_peruviano",
+				"name": "Pacifico peruviano",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"South Pacific Ocean"
+				],
+				"seed": [
+					-88,
+					-12
+				]
+			},
+			{
+				"id": "pacifico_cileno",
+				"name": "Pacifico cileno",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"South Pacific Ocean"
+				],
+				"seed": [
+					-82,
+					-35
+				]
+			},
+			{
+				"id": "pacifico_meridionale",
+				"name": "Pacifico meridionale",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"South Pacific Ocean"
+				],
+				"seed": [
+					-125,
+					-45
+				]
+			},
+			{
+				"id": "acque_delle_figi",
+				"name": "Acque delle Figi",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"South Pacific Ocean"
+				],
+				"seed": [
+					178,
+					-18
+				]
+			},
+			{
+				"id": "acque_della_nuova_zelanda",
+				"name": "Acque della Nuova Zelanda",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"South Pacific Ocean"
+				],
+				"seed": [
+					-178,
+					-45
+				]
+			},
+			{
+				"id": "pacifico_equatoriale_sud",
+				"name": "Pacifico equatoriale meridionale",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"South Pacific Ocean"
+				],
+				"seed": [
+					-110,
+					-8
+				]
+			},
+			{
+				"id": "acque_di_samoa",
+				"name": "Acque di Samoa e Tonga",
+				"category": "ocean",
+				"region": "pacifico",
+				"features": [
+					"South Pacific Ocean"
+				],
+				"seed": [
+					-168,
+					-12
+				]
+			},
+			{
+				"id": "mar_delle_filippine_nord",
+				"name": "Mar delle Filippine settentrionale",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Philippine Sea"
+				],
+				"seed": [
+					133,
+					25
+				]
+			},
+			{
+				"id": "mar_delle_filippine_sud",
+				"name": "Mar delle Filippine meridionale",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Philippine Sea"
+				],
+				"seed": [
+					132,
+					12
+				]
+			},
+			{
+				"id": "mar_cinese_meridionale_nord",
+				"name": "Mar Cinese Meridionale settentrionale",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"South China Sea"
+				],
+				"seed": [
+					116,
+					18
+				]
+			},
+			{
+				"id": "mar_cinese_meridionale_sud",
+				"name": "Mar Cinese Meridionale meridionale",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"South China Sea"
+				],
+				"seed": [
+					111,
+					8
+				]
+			},
+			{
+				"id": "golfo_di_thailandia",
+				"name": "Golfo di Thailandia",
+				"name_en": "Gulf of Thailand",
+				"category": "gulf",
+				"region": "pacifico",
+				"features": [
+					"Gulf of Thailand"
+				]
+			},
+			{
+				"id": "golfo_del_tonchino",
+				"name": "Golfo del Tonchino",
+				"name_en": "Gulf of Tonkin",
+				"category": "gulf",
+				"region": "pacifico",
+				"features": [
+					"Gulf of Tonkin"
+				]
+			},
+			{
+				"id": "mar_cinese_orientale",
+				"name": "Mar Cinese Orientale",
+				"name_en": "East China Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"East China Sea",
+					"Taiwan Strait"
+				]
+			},
+			{
+				"id": "mar_giallo",
+				"name": "Mar Giallo e Bohai",
+				"name_en": "Yellow Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Yellow Sea",
+					"Bo Hai"
+				]
+			},
+			{
+				"id": "mar_del_giappone",
+				"name": "Mar del Giappone",
+				"name_en": "Sea of Japan",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Sea of Japan",
+					"Korea Strait"
+				]
+			},
+			{
+				"id": "mare_di_ochotsk",
+				"name": "Mare di Ochotsk",
+				"name_en": "Sea of Okhotsk",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Sea of Okhotsk"
+				]
+			},
+			{
+				"id": "mare_di_bering_occidentale",
+				"name": "Mare di Bering occidentale",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Bering Sea"
+				],
+				"seed": [
+					175,
+					58
+				]
+			},
+			{
+				"id": "mare_di_bering_orientale",
+				"name": "Mare di Bering orientale",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Bering Sea"
+				],
+				"seed": [
+					-170,
+					58
+				]
+			},
+			{
+				"id": "golfo_dell_alaska",
+				"name": "Golfo dell'Alaska",
+				"name_en": "Gulf of Alaska",
+				"category": "gulf",
+				"region": "pacifico",
+				"features": [
+					"Gulf of Alaska"
+				]
+			},
+			{
+				"id": "mare_di_celebes",
+				"name": "Mare di Celebes",
+				"name_en": "Celebes Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Celebes Sea"
+				]
+			},
+			{
+				"id": "mare_di_sulu",
+				"name": "Mare di Sulu",
+				"name_en": "Sulu Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Sulu Sea"
+				]
+			},
+			{
+				"id": "mar_di_giava",
+				"name": "Mar di Giava",
+				"name_en": "Java Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Java Sea"
+				]
+			},
+			{
+				"id": "mar_di_banda",
+				"name": "Mar di Banda",
+				"name_en": "Banda Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Banda Sea"
+				]
+			},
+			{
+				"id": "stretto_di_makassar",
+				"name": "Stretto di Makassar",
+				"name_en": "Makassar Strait",
+				"category": "strait",
+				"region": "pacifico",
+				"features": [
+					"Makassar Strait"
+				]
+			},
+			{
+				"id": "mar_di_timor",
+				"name": "Mar di Timor",
+				"name_en": "Timor Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Timor Sea"
+				]
+			},
+			{
+				"id": "mare_di_arafura",
+				"name": "Mare di Arafura",
+				"name_en": "Arafura Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Arafura Sea"
+				]
+			},
+			{
+				"id": "mar_dei_coralli_nord",
+				"name": "Mar dei Coralli settentrionale",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Coral Sea"
+				],
+				"seed": [
+					151,
+					-14
+				]
+			},
+			{
+				"id": "mar_dei_coralli_sud",
+				"name": "Mar dei Coralli meridionale",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Coral Sea"
+				],
+				"seed": [
+					158,
+					-24
+				]
+			},
+			{
+				"id": "mar_di_tasman",
+				"name": "Mar di Tasman",
+				"name_en": "Tasman Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Tasman Sea"
+				]
+			},
+			{
+				"id": "mare_delle_salomone",
+				"name": "Mare delle Salomone",
+				"name_en": "Solomon Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Solomon Sea"
+				]
+			},
+			{
+				"id": "mare_di_bismarck",
+				"name": "Mare di Bismarck",
+				"name_en": "Bismarck Sea",
+				"category": "sea",
+				"region": "pacifico",
+				"features": [
+					"Bismarck Sea"
+				]
+			},
+			{
+				"id": "golfo_di_carpentaria",
+				"name": "Golfo di Carpentaria",
+				"name_en": "Gulf of Carpentaria",
+				"category": "gulf",
+				"region": "pacifico",
+				"features": [
+					"Gulf of Carpentaria"
+				]
+			},
+			{
+				"id": "stretto_di_bass",
+				"name": "Stretto di Bass",
+				"name_en": "Bass Strait",
+				"category": "strait",
+				"region": "pacifico",
+				"features": [
+					"Bass Strait"
+				]
+			},
+			{
+				"id": "golfo_di_california",
+				"name": "Golfo di California",
+				"name_en": "Gulf of California",
+				"category": "gulf",
+				"region": "pacifico",
+				"features": [
+					"Golfo de California"
+				]
+			},
+			{
+				"id": "artico_eurasiatico",
+				"name": "Artico eurasiatico",
+				"category": "ocean",
+				"region": "artico",
+				"features": [
+					"Arctic Ocean"
+				],
+				"seed": [
+					60,
+					84
+				]
+			},
+			{
+				"id": "artico_siberiano",
+				"name": "Artico siberiano",
+				"category": "ocean",
+				"region": "artico",
+				"features": [
+					"Arctic Ocean"
+				],
+				"seed": [
+					165,
+					82
+				]
+			},
+			{
+				"id": "artico_americano",
+				"name": "Artico americano",
+				"category": "ocean",
+				"region": "artico",
+				"features": [
+					"Arctic Ocean"
+				],
+				"seed": [
+					-95,
+					84
+				]
+			},
+			{
+				"id": "mare_di_barents",
+				"name": "Mare di Barents",
+				"name_en": "Barents Sea",
+				"category": "sea",
+				"region": "artico",
+				"features": [
+					"Barents Sea"
+				]
+			},
+			{
+				"id": "mare_di_kara",
+				"name": "Mare di Kara",
+				"name_en": "Kara Sea",
+				"category": "sea",
+				"region": "artico",
+				"features": [
+					"Kara Sea"
+				]
+			},
+			{
+				"id": "mare_di_laptev",
+				"name": "Mare di Laptev",
+				"name_en": "Laptev Sea",
+				"category": "sea",
+				"region": "artico",
+				"features": [
+					"Laptev Sea"
+				]
+			},
+			{
+				"id": "mare_della_siberia_orientale",
+				"name": "Mare della Siberia Orientale",
+				"name_en": "East Siberian Sea",
+				"category": "sea",
+				"region": "artico",
+				"features": [
+					"East Siberian Sea"
+				]
+			},
+			{
+				"id": "mare_dei_ciukci",
+				"name": "Mare dei Ciukci",
+				"name_en": "Chukchi Sea",
+				"category": "sea",
+				"region": "artico",
+				"features": [
+					"Chukchi Sea"
+				]
+			},
+			{
+				"id": "mare_di_beaufort",
+				"name": "Mare di Beaufort",
+				"name_en": "Beaufort Sea",
+				"category": "sea",
+				"region": "artico",
+				"features": [
+					"Beaufort Sea"
+				]
+			},
+			{
+				"id": "mare_di_groenlandia",
+				"name": "Mare di Groenlandia",
+				"name_en": "Greenland Sea",
+				"category": "sea",
+				"region": "artico",
+				"features": [
+					"Greenland Sea"
+				]
+			},
+			{
+				"id": "mar_bianco",
+				"name": "Mar Bianco",
+				"name_en": "White Sea",
+				"category": "sea",
+				"region": "artico",
+				"features": [
+					"White Sea"
+				]
+			},
+			{
+				"id": "baia_di_baffin",
+				"name": "Baia di Baffin",
+				"name_en": "Baffin Bay",
+				"category": "gulf",
+				"region": "artico",
+				"features": [
+					"Baffin Bay"
+				]
+			},
+			{
+				"id": "stretto_di_davis",
+				"name": "Stretto di Davis",
+				"name_en": "Davis Strait",
+				"category": "strait",
+				"region": "artico",
+				"features": [
+					"Davis Strait"
+				]
+			},
+			{
+				"id": "passaggio_a_nordovest",
+				"name": "Passaggio a nord-ovest",
+				"name_en": "Northwest Passages",
+				"category": "strait",
+				"region": "artico",
+				"features": [
+					"The North Western Passages"
+				]
+			},
+			{
+				"id": "australe_del_pacifico",
+				"name": "Oceano Australe pacifico",
+				"category": "ocean",
+				"region": "australe",
+				"features": [
+					"SOUTHERN OCEAN"
+				],
+				"seed": [
+					-150,
+					-64
+				]
+			},
+			{
+				"id": "australe_di_bellingshausen",
+				"name": "Oceano Australe di Bellingshausen",
+				"category": "ocean",
+				"region": "australe",
+				"features": [
+					"SOUTHERN OCEAN"
+				],
+				"seed": [
+					-90,
+					-64
+				]
+			},
+			{
+				"id": "australe_atlantico",
+				"name": "Oceano Australe atlantico",
+				"category": "ocean",
+				"region": "australe",
+				"features": [
+					"SOUTHERN OCEAN"
+				],
+				"seed": [
+					-30,
+					-60
+				]
+			},
+			{
+				"id": "australe_africano",
+				"name": "Oceano Australe africano",
+				"category": "ocean",
+				"region": "australe",
+				"features": [
+					"SOUTHERN OCEAN"
+				],
+				"seed": [
+					40,
+					-62
+				]
+			},
+			{
+				"id": "australe_indiano",
+				"name": "Oceano Australe indiano",
+				"category": "ocean",
+				"region": "australe",
+				"features": [
+					"SOUTHERN OCEAN"
+				],
+				"seed": [
+					100,
+					-62
+				]
+			},
+			{
+				"id": "australe_della_tasmania",
+				"name": "Oceano Australe della Tasmania",
+				"category": "ocean",
+				"region": "australe",
+				"features": [
+					"SOUTHERN OCEAN"
+				],
+				"seed": [
+					160,
+					-64
+				]
+			},
+			{
+				"id": "mare_di_weddell",
+				"name": "Mare di Weddell",
+				"name_en": "Weddell Sea",
+				"category": "sea",
+				"region": "australe",
+				"features": [
+					"Weddell Sea"
+				]
+			},
+			{
+				"id": "mare_di_ross",
+				"name": "Mare di Ross",
+				"name_en": "Ross Sea",
+				"category": "sea",
+				"region": "australe",
+				"features": [
+					"Ross Sea"
+				]
+			},
+			{
+				"id": "mare_di_bellingshausen",
+				"name": "Mare di Bellingshausen",
+				"name_en": "Bellingshausen Sea",
+				"category": "sea",
+				"region": "australe",
+				"features": [
+					"Bellingshausen Sea"
+				]
+			},
+			{
+				"id": "mare_di_amundsen",
+				"name": "Mare di Amundsen",
+				"name_en": "Amundsen Sea",
+				"category": "sea",
+				"region": "australe",
+				"features": [
+					"Amundsen Sea"
+				]
+			},
+			{
+				"id": "mar_caspio",
+				"name": "Mar Caspio",
+				"name_en": "Caspian Sea",
+				"category": "inland_sea",
+				"region": "interni",
+				"features": [
+					"Caspian Sea"
+				],
+				"isolated": true,
+				"note": "Bacino endoreico: nessun collegamento navigabile con l'oceano (isolato per geografia, non per errore)."
+			}
+		]
+	},
+	"straits": [
+		{
+			"id": "stretto_di_gibilterra",
+			"name": "Stretto di Gibilterra",
+			"name_en": "Strait of Gibraltar",
+			"at": [
+				-5.55,
+				35.96
+			],
+			"position_source": "manual",
+			"zones": [
+				"atlantico_iberico",
+				"mare_di_alboran"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Punto medio della strettoia, inserito a mano: il poligono Natural Earth è una piccola area di etichetta vicino a una costa."
+		},
+		{
+			"id": "bosforo",
+			"name": "Bosforo",
+			"name_en": "Bosporus",
+			"at": [
+				29.1066,
+				41.1943
+			],
+			"position_source": "ne:Bosporus",
+			"zones": [
+				"mar_di_marmara",
+				"mar_nero_occidentale"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "dardanelli",
+			"name": "Dardanelli",
+			"name_en": "Dardanelles",
+			"at": [
+				26.6755,
+				40.361
+			],
+			"position_source": "ne:Dardanelles",
+			"zones": [
+				"mar_egeo",
+				"mar_di_marmara"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "passo_di_calais",
+			"name": "Passo di Calais",
+			"name_en": "Strait of Dover",
+			"at": [
+				1.45,
+				51
+			],
+			"position_source": "manual",
+			"zones": [
+				"la_manica",
+				"mare_del_nord"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Accesso orientale della Manica."
+		},
+		{
+			"id": "oresund",
+			"name": "Øresund",
+			"name_en": "Øresund",
+			"at": [
+				12.5772,
+				55.4386
+			],
+			"position_source": "ne:Øresund",
+			"zones": [
+				"skagerrak_kattegat",
+				"mar_baltico"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Accesso al Baltico."
+		},
+		{
+			"id": "grande_belt",
+			"name": "Grande Belt",
+			"name_en": "Great Belt",
+			"at": [
+				11,
+				55.35
+			],
+			"position_source": "manual",
+			"zones": [
+				"skagerrak_kattegat",
+				"mar_baltico"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Accesso al Baltico."
+		},
+		{
+			"id": "stretto_di_hormuz",
+			"name": "Stretto di Hormuz",
+			"name_en": "Strait of Hormuz",
+			"at": [
+				56.45,
+				26.55
+			],
+			"position_source": "manual",
+			"zones": [
+				"golfo_persico",
+				"golfo_di_oman"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Natural Earth non ha un poligono per Hormuz: posizione inserita a mano."
+		},
+		{
+			"id": "bab_el_mandeb",
+			"name": "Bab el-Mandeb",
+			"name_en": "Bab el Mandeb",
+			"at": [
+				43.5651,
+				12.7255
+			],
+			"position_source": "ne:Bab el Mandeb",
+			"zones": [
+				"mar_rosso_meridionale",
+				"golfo_di_aden"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "stretto_di_malacca",
+			"name": "Stretto di Malacca e di Singapore",
+			"name_en": "Strait of Malacca and Singapore Strait",
+			"at": [
+				103.5839,
+				1.0771
+			],
+			"position_source": "ne:Strait of Singapore",
+			"zones": [
+				"mare_delle_andamane",
+				"mar_cinese_meridionale_sud"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Il canale di Malacca fa parte della zona del Mare delle Andamane; il passaggio verso il Mar Cinese Meridionale è a Singapore."
+		},
+		{
+			"id": "stretto_di_formosa",
+			"name": "Stretto di Formosa",
+			"name_en": "Taiwan Strait",
+			"at": [
+				118.496,
+				23.553
+			],
+			"position_source": "ne:Taiwan Strait",
+			"zones": [
+				"mar_cinese_orientale",
+				"mar_cinese_meridionale_nord"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "stretto_di_bering",
+			"name": "Stretto di Bering",
+			"name_en": "Bering Strait",
+			"at": [
+				-168.9,
+				65.8
+			],
+			"position_source": "manual",
+			"zones": [
+				"mare_di_bering_orientale",
+				"mare_dei_ciukci"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Natural Earth non ha un poligono per lo Stretto di Bering: posizione inserita a mano."
+		},
+		{
+			"id": "stretto_di_messina",
+			"name": "Stretto di Messina",
+			"name_en": "Strait of Messina",
+			"at": [
+				15.63,
+				38.25
+			],
+			"position_source": "manual",
+			"zones": [
+				"mar_tirreno",
+				"mar_ionio"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "canale_d_otranto",
+			"name": "Canale d'Otranto",
+			"name_en": "Strait of Otranto",
+			"at": [
+				18.9,
+				40.1
+			],
+			"position_source": "manual",
+			"zones": [
+				"mare_adriatico",
+				"mar_ionio"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "stretto_di_kerch",
+			"name": "Stretto di Kerch",
+			"name_en": "Kerch Strait",
+			"at": [
+				36.6,
+				45.3
+			],
+			"position_source": "manual",
+			"zones": [
+				"mar_nero_orientale",
+				"mare_di_azov"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "stretto_di_bonifacio",
+			"name": "Bocche di Bonifacio",
+			"name_en": "Strait of Bonifacio",
+			"at": [
+				9.25,
+				41.33
+			],
+			"position_source": "manual",
+			"zones": [
+				"mar_tirreno",
+				"mediterraneo_occidentale"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "stretto_di_corea",
+			"name": "Stretto di Corea",
+			"name_en": "Korea Strait",
+			"at": [
+				127.9105,
+				33.3512
+			],
+			"position_source": "ne:Korea Strait",
+			"zones": [
+				"mar_del_giappone",
+				"mar_cinese_orientale"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "stretto_di_tsugaru",
+			"name": "Stretto di Tsugaru",
+			"name_en": "Tsugaru Strait",
+			"at": [
+				140.5917,
+				41.3968
+			],
+			"position_source": "ne:Tsugaru Strait",
+			"zones": [
+				"mar_del_giappone",
+				"pacifico_giapponese"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "stretto_di_la_perouse",
+			"name": "Stretto di La Pérouse",
+			"name_en": "La Pérouse Strait",
+			"at": [
+				141.95,
+				45.71
+			],
+			"position_source": "manual",
+			"zones": [
+				"mar_del_giappone",
+				"mare_di_ochotsk"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Punto medio della strettoia, inserito a mano: il poligono Natural Earth è una piccola area di etichetta vicino a una costa."
+		},
+		{
+			"id": "stretto_di_luzon",
+			"name": "Stretto di Luzon",
+			"name_en": "Luzon Strait",
+			"at": [
+				121.2,
+				20.8
+			],
+			"position_source": "manual",
+			"zones": [
+				"mar_cinese_meridionale_nord",
+				"mar_delle_filippine_nord"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Il poligono Natural Earth dello stretto è minuscolo e cade sulla terra a 1:10m: posizione inserita a mano nel canale di Bashi."
+		},
+		{
+			"id": "stretto_della_sonda",
+			"name": "Stretto della Sonda",
+			"name_en": "Sunda Strait",
+			"at": [
+				105.8,
+				-6
+			],
+			"position_source": "manual",
+			"zones": [
+				"mar_di_giava",
+				"indiano_orientale"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "stretto_di_torres",
+			"name": "Stretto di Torres",
+			"name_en": "Torres Strait",
+			"at": [
+				141.6631,
+				-9.7499
+			],
+			"position_source": "ne:Torres Strait",
+			"zones": [
+				"mare_di_arafura",
+				"mar_dei_coralli_nord"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "stretto_di_magellano",
+			"name": "Stretto di Magellano",
+			"name_en": "Strait of Magellan",
+			"at": [
+				-68.8,
+				-52.5
+			],
+			"position_source": "manual",
+			"zones": [
+				"atlantico_argentino",
+				"pacifico_cileno"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Sbocco atlantico, dove il canale (nella zona del Pacifico cileno) incontra l'Atlantico argentino; la Primera Angostura è chiusa alla scala 1:10m."
+		},
+		{
+			"id": "canale_dello_yucatan",
+			"name": "Canale dello Yucatán",
+			"name_en": "Yucatan Channel",
+			"at": [
+				-85.95,
+				21.75
+			],
+			"position_source": "manual",
+			"zones": [
+				"golfo_del_messico",
+				"caraibi_occidentali"
+			],
+			"crossing": "open",
+			"status": "draft",
+			"note": "Punto medio della strettoia, inserito a mano: il poligono Natural Earth è una piccola area di etichetta vicino a una costa."
+		},
+		{
+			"id": "canale_della_mona",
+			"name": "Canale della Mona",
+			"name_en": "Mona Passage",
+			"at": [
+				-67.9,
+				18.2
+			],
+			"position_source": "manual",
+			"zones": [
+				"caraibi_orientali",
+				"atlantico_delle_antille"
+			],
+			"crossing": "open",
+			"status": "draft"
+		},
+		{
+			"id": "passo_sopravento",
+			"name": "Passo Sopravento",
+			"name_en": "Windward Passage",
+			"at": [
+				-73.9,
+				20
+			],
+			"position_source": "manual",
+			"zones": [
+				"caraibi_occidentali",
+				"atlantico_delle_antille"
+			],
+			"crossing": "open",
+			"status": "draft"
+		}
+	]
+}

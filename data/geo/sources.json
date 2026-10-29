@@ -1,0 +1,25 @@
+{
+	"$comment": "Download manifest of the Natural Earth files and their git blob hashes at the pinned tag. Licence, version and review of the source live in data/sources/registry.json (entry named by source).",
+	"source": "natural_earth_5_1_2",
+	"provider": "Natural Earth",
+	"version": "5.1.2",
+	"repository": "https://github.com/nvkelso/natural-earth-vector",
+	"base_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/",
+	"datasets": [
+		{ "id": "land_10m", "file": "ne_10m_land.geojson", "git_blob_sha1": "2d76878175b8054acd9c5a52917ee9ea59a36fc5", "layer": "physical", "use": "Land polygons and coastlines, highest detail" },
+		{ "id": "minor_islands_10m", "file": "ne_10m_minor_islands.geojson", "git_blob_sha1": "0b0f8adeb4fba6f5fd94b1e0881f48b363de2c3e", "layer": "physical", "use": "Small islands missing from land_10m" },
+		{ "id": "land_50m", "file": "ne_50m_land.geojson", "git_blob_sha1": "c412c52b5286ba727dcb7047ecd6080bcbeb8298", "layer": "physical", "use": "Land, medium zoom" },
+		{ "id": "land_110m", "file": "ne_110m_land.geojson", "git_blob_sha1": "04811d72fff2701ec67587e30ad8942675b511e3", "layer": "physical", "use": "Land, world view" },
+		{ "id": "lakes_10m", "file": "ne_10m_lakes.geojson", "git_blob_sha1": "e48ec603e0943b62f8c81960fb990bb6bab4a4a8", "layer": "physical", "use": "Lakes, close zoom" },
+		{ "id": "lakes_50m", "file": "ne_50m_lakes.geojson", "git_blob_sha1": "5ddced58279ea13ae5023929f135bb7ecfd12d95", "layer": "physical", "use": "Lakes, far zoom" },
+		{ "id": "rivers_10m", "file": "ne_10m_rivers_lake_centerlines.geojson", "git_blob_sha1": "61a0d7137a6ff1113cc259525e7479c63d5fec86", "layer": "physical", "use": "Rivers, close zoom" },
+		{ "id": "rivers_50m", "file": "ne_50m_rivers_lake_centerlines.geojson", "git_blob_sha1": "6f9d88ea3498448c7f29f458ce42a771a36bd6be", "layer": "physical", "use": "Rivers, far zoom" },
+		{ "id": "marine_10m", "file": "ne_10m_geography_marine_polys.geojson", "git_blob_sha1": "bea6b3567d415123ca75123c2aa1619076bf2250", "layer": "physical", "use": "Named oceans, seas, gulfs (picking over water)" },
+		{ "id": "boundaries_10m", "file": "ne_10m_admin_0_boundary_lines_land.geojson", "git_blob_sha1": "a4e4090820e0d95c23d55aefa6b5f1721552cc71", "layer": "modern_reference", "use": "Modern land borders, optional overlay. Never used as historical borders." },
+		{ "id": "countries_50m", "file": "ne_50m_admin_0_countries.geojson", "git_blob_sha1": "9d99f26dc470fcdbd08b062c813005acbdf73ccb", "layer": "modern_reference", "use": "Continent attribute lookup and orientation label. Never used for ownership." },
+		{ "id": "admin1_10m", "file": "ne_10m_admin_1_states_provinces.geojson", "git_blob_sha1": "4a8438f98ac7dfec7dc1739b1eaf91398ad33f22", "layer": "modern_reference", "use": "Modern first-level administrative units: geometric basis of the provisional world provinces (modern_reference, never historical)" },
+		{ "id": "regions_10m", "file": "ne_10m_geography_regions_polys.geojson", "git_blob_sha1": "b0af6a56d56c7903c9aa40df5b01813bb4334c94", "layer": "physical", "use": "Physical regions (mountain ranges, deserts, plains): relief shading and map labels" },
+		{ "id": "region_points_10m", "file": "ne_10m_geography_regions_points.geojson", "git_blob_sha1": "75e2a7192111dee3464e90296d31cf5ad5cd7d1c", "layer": "physical", "use": "Physical region label points (peaks are not used)" },
+		{ "id": "places_10m", "file": "ne_10m_populated_places_simple.geojson", "git_blob_sha1": "4da9c6b27b5cd41d7c930ea9cd0c1f84548b65fb", "layer": "modern_reference", "use": "Coordinate lookup for province seeds (aeternum_import places)" }
+	]
+}

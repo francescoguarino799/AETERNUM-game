@@ -1,0 +1,94 @@
+OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+movement graph: 2934 land provinces, 7103 land links
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_rml
+script> scene menu
+menu opened (game in progress)
+script> menu open new_game
+script> menu nation VEN
+script> menu start
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 as VEN
+script> view 11.5 45.0 120
+script> rml status
+  rml: off; over ui no; clock paused, speed 3; card VEN; zoom 120
+Loaded font face 'IM FELL English' [regular] from 'C:/Users/Francesco/Desktop/aeternum/assets/fonts/IMFeENrm28P.ttf'.
+Loaded font face 'IM FELL English SC' [regular] from 'C:/Users/Francesco/Desktop/aeternum/assets/fonts/IMFeENsc28P.ttf'.
+script> shot build/shots_rml/00_interfaccia_nativa.bmp
+script> rml on
+RmlUi 6.3: prototype on (Loaded OpenGL 3.3.)
+  rml: on, 1600 x 900 px, dp 1.00, last frame 0.000 ms, 0 images loaded, tab economy, tooltip ""; over ui no; clock paused, speed 3; card VEN; zoom 120
+script> shot build/shots_rml/01_prototipo_barra.bmp
+script> pick 12.33 45.44
+  state: VEN
+script> rml status
+  rml: on, 1600 x 900 px, dp 1.00, last frame 0.384 ms, 1 images loaded, tab economy, tooltip ""; over ui no; clock paused, speed 3; card VEN; zoom 120
+script> shot build/shots_rml/02_pannello_venezia.bmp
+script> rml move-at .res
+  .res at 396, 27
+  rml: on, 1600 x 900 px, dp 1.00, last frame 1.644 ms, 1 images loaded, tab economy, tooltip "45,1 ducati. Saldo previsto alla chiusur"; over ui yes; clock paused, speed 3; card VEN; zoom 120
+script> shot build/shots_rml/03_tooltip_tesoro.bmp
+script> rml click-at #pause
+  #pause at 1459.5, 28
+  rml: on, 1600 x 900 px, dp 1.00, last frame 1.955 ms, 1 images loaded, tab economy, tooltip "Il calendario avanza a velocità 3 di 5 "; over ui yes; clock running, speed 3; card VEN; zoom 120
+script> rml move-at #pause
+  #pause at 1459, 28
+  rml: on, 1600 x 900 px, dp 1.00, last frame 0.113 ms, 1 images loaded, tab economy, tooltip "Il calendario avanza a velocità 3 di 5 "; over ui yes; clock running, speed 3; card VEN; zoom 120
+script> shot build/shots_rml/04_tooltip_pausa.bmp
+script> rml click-at #pause
+  #pause at 1459, 28
+  rml: on, 1600 x 900 px, dp 1.00, last frame 0.897 ms, 1 images loaded, tab economy, tooltip "Clic o Spazio: il calendario riprende a "; over ui yes; clock paused, speed 3; card VEN; zoom 120
+script> rml click-at #speed4
+  #speed4 at 1558.5, 28
+  rml: on, 1600 x 900 px, dp 1.00, last frame 1.710 ms, 1 images loaded, tab economy, tooltip "Ora velocità 4 di 5 («Rapida», 20 gio"; over ui yes; clock paused, speed 4; card VEN; zoom 120
+script> rml wheel-at #panel
+  #panel at 1373, 431
+  rml: on, 1600 x 900 px, dp 1.00, last frame 0.762 ms, 1 images loaded, tab economy, tooltip ""; over ui yes; clock paused, speed 4; card VEN; zoom 120
+script> rml wheel 500 450
+  rml: on, 1600 x 900 px, dp 1.00, last frame 0.095 ms, 1 images loaded, tab economy, tooltip ""; over ui no; clock paused, speed 4; card VEN; zoom 144
+script> rml click 500 450
+  rml: on, 1600 x 900 px, dp 1.00, last frame 3.524 ms, 2 images loaded, tab economy, tooltip ""; over ui no; clock paused, speed 4; card MIL; zoom 144
+script> pick 12.33 45.44
+  state: VEN
+script> advance 31
+  simulated 31 days, now 1444-02-01
+  notice: 1444-02-01 conti del mese: entrate 7,5, uscite 1,9, saldo 5,6; tesoro 50,7 ducati
+script> rml status
+  rml: on, 1600 x 900 px, dp 1.00, last frame 3.524 ms, 2 images loaded, tab economy, tooltip ""; over ui no; clock paused, speed 4; card VEN; zoom 144
+script> shot build/shots_rml/05_dopo_un_mese.bmp
+script> pick 9.19 45.46
+  state: MIL
+script> rml click-at #tab-army
+  #tab-army at 1304.5, 271
+  rml: on, 1600 x 900 px, dp 1.00, last frame 1.919 ms, 2 images loaded, tab army, tooltip ""; over ui yes; clock paused, speed 4; card MIL; zoom 144
+script> rml status
+  rml: on, 1600 x 900 px, dp 1.00, last frame 1.919 ms, 2 images loaded, tab army, tooltip ""; over ui yes; clock paused, speed 4; card MIL; zoom 144
+script> shot build/shots_rml/06_milano_esercito.bmp
+script> window 1366 768
+  window 1366 x 768 px
+script> rml status
+  rml: on, 1366 x 768 px, dp 1.00, last frame 0.166 ms, 2 images loaded, tab army, tooltip ""; over ui yes; clock paused, speed 4; card MIL; zoom 144
+script> shot build/shots_rml/07_finestra_1366.bmp
+script> window 1920 1080
+  window 1920 x 1080 px
+script> rml status
+  rml: on, 1920 x 1080 px, dp 1.00, last frame 0.432 ms, 2 images loaded, tab army, tooltip ""; over ui yes; clock paused, speed 4; card MIL; zoom 144
+script> shot build/shots_rml/08_finestra_1920.bmp
+script> window 1600 900
+  window 1600 x 900 px
+script> rml click-at #close
+  #close at 1556, 85
+  rml: on, 1600 x 900 px, dp 1.00, last frame 2.711 ms, 2 images loaded, tab army, tooltip ""; over ui yes; clock paused, speed 4; card closed; zoom 144
+script> rml off
+RmlUi: prototype off
+  rml: off; over ui no; clock paused, speed 4; card closed; zoom 144
+Loaded font face 'IM FELL English' [regular] from 'C:/Users/Francesco/Desktop/aeternum/assets/fonts/IMFeENrm28P.ttf'.
+Loaded font face 'IM FELL English SC' [regular] from 'C:/Users/Francesco/Desktop/aeternum/assets/fonts/IMFeENsc28P.ttf'.
+script> shot build/shots_rml/09_nativa_dopo_spegnimento.bmp
+script> rml on
+RmlUi 6.3: prototype on (Loaded OpenGL 3.3.)
+  rml: on, 1600 x 900 px, dp 1.00, last frame 0.000 ms, 0 images loaded, tab economy, tooltip ""; over ui no; clock paused, speed 4; card closed; zoom 144
+script> rml status
+  rml: on, 1600 x 900 px, dp 1.00, last frame 0.000 ms, 0 images loaded, tab economy, tooltip ""; over ui no; clock paused, speed 4; card closed; zoom 144

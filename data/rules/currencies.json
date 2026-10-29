@@ -1,0 +1,91 @@
+{
+  "_doc": "Valute nazionali (docs/currency.md, fase commerciale 1). Il cambio di una valuta e' quanti milionesimi di ducato di conto vale una sua unita'. Solo l'oro con contenuto documentato prende il cambio dal metallo; ogni altra valuta vale per convenzione un ducato di conto ed e' detta tale (valuation: conventional). Gli Stati senza valuta verificata ricevono una moneta di conto di ripiego (status: fallback).",
+  "reference": {
+    "name": "ducato di conto",
+    "plural": "ducati di conto",
+    "symbol": "d.c.",
+    "fine_gold_mg": 3526,
+    "_doc": "L'unita' dell'economia del gioco: tanto oro fino quanto il ducato veneziano (3,545 g a 99,47%)."
+  },
+  "credibility": {
+    "_doc": "Credibilita' dell'emittente in millesimi (0-1000): parte da start; ogni anno tende a start + stabilita' x per_stability_point - debito (per_year_of_income_in_debt per anno di entrate, al massimo debt_penalty_max) - credit_suspended se il credito e' chiuso dopo una bancarotta - arrears se il tesoro e' negativo, e copre un terzo della distanza. Il cambio varia di rate_effect_permille per mille di variazione rispetto all'inizio.",
+    "start": 700,
+    "per_stability_point": 40,
+    "per_year_of_income_in_debt": 120,
+    "debt_penalty_max": 360,
+    "credit_suspended": 300,
+    "arrears": 100,
+    "rate_effect_permille": 500
+  },
+  "history_years": 24,
+  "price_level": {
+    "_doc": "Livello dei prezzi in millesimi (potere d'acquisto = 1000 / livello). Ogni anno copre un terzo della distanza da 1000 x valore intrinseco / cambio: i prezzi interni di una valuta che perde valore salgono, con ritardo. Regola di progetto, non un dato storico. Effetti: prezzi nominali dei mercati (docs/goods.md).",
+    "follows_rate": true,
+    "min": 250,
+    "max": 4000
+  },
+  "metal_ratios": [],
+  "_metal_ratios_doc": "Rapporti oro/argento documentati: { silver_per_gold, from_year, to_year, area: [tag], context, source, licence }. Vuoto: nessuna fonte verificabile per il 1444 e' stata trovata (docs/currency.md, 'Rapporto oro/argento'). Una valuta d'argento con valuation 'metal' resta convenzionale finche' un rapporto non copre il suo Stato e l'anno.",
+  "fallback": {
+    "name": "moneta di conto di {nation}",
+    "plural": "monete di conto di {nation}"
+  },
+  "catalog": [
+    {
+      "tag": "VEN", "id": "cur_VEN",
+      "name": "ducato", "plural": "ducati", "symbol": "duc.",
+      "unit": "moneta d'oro", "standard": "gold", "metal": "gold", "fine_mg": 3526,
+      "valuation": "metal",
+      "notes": "3,545 g d'oro al 99,47% (circa 3526 mg fini); peso stabile dal 1284, non un dato specifico del 1444.",
+      "sources": ["https://en.wikipedia.org/wiki/Ducat"]
+    },
+    {
+      "tag": "FIR", "id": "cur_FIR",
+      "name": "fiorino", "plural": "fiorini", "symbol": "fior.",
+      "unit": "moneta d'oro", "standard": "gold", "metal": "gold", "fine_mg": 3499,
+      "valuation": "metal",
+      "notes": "54 grani, 3,499 g d'oro fino; peso stabile dal 1252.",
+      "sources": ["https://en.wikipedia.org/wiki/Florentine_florin"]
+    },
+    {
+      "tag": "UNG", "id": "cur_UNG",
+      "name": "fiorino ungherese", "plural": "fiorini ungheresi", "symbol": "fior.ung.",
+      "unit": "moneta d'oro", "standard": "gold", "metal": "gold", "fine_mg": 3482,
+      "valuation": "metal",
+      "notes": "Ducato ungherese: 3,53133 g d'oro al 98,6% (circa 3482 mg fini); la fonte non data il contenuto al 1444.",
+      "sources": ["https://en.wikipedia.org/wiki/Hungarian_ducat"]
+    },
+    {
+      "tag": "OTT", "id": "cur_OTT",
+      "name": "akçe", "plural": "akçe", "symbol": "akç.",
+      "unit": "moneta d'argento", "standard": "silver", "metal": "silver", "fine_mg": 850,
+      "valuation": "conventional",
+      "notes": "Circa 0,85 g d'argento nel 1450-60 (il periodo documentato piu' vicino). Nessuna fonte verificata per il rapporto oro/argento del XV secolo: il cambio e' convenzionale, un ducato di conto.",
+      "sources": ["https://en.wikipedia.org/wiki/Akçe"]
+    },
+    {
+      "tag": "FRA", "id": "cur_FRA",
+      "name": "lira tornese", "plural": "lire tornesi", "symbol": "l.t.",
+      "unit": "moneta di conto", "standard": "money_of_account",
+      "valuation": "conventional",
+      "notes": "La livre tournois era la moneta di conto del regno; il suo valore nel 1444 non e' documentato nei dati: cambio convenzionale.",
+      "sources": ["https://en.wikipedia.org/wiki/French_livre"]
+    },
+    {
+      "tag": "ING", "id": "cur_ING",
+      "name": "lira sterlina", "plural": "lire sterline", "symbol": "£",
+      "unit": "moneta di conto", "standard": "money_of_account",
+      "valuation": "conventional",
+      "notes": "Lira di 240 penny d'argento, moneta di conto; nessun dato del 1444 nei dati: cambio convenzionale.",
+      "sources": ["https://en.wikipedia.org/wiki/Pound_sterling"]
+    },
+    {
+      "tag": "CAS", "id": "cur_CAS",
+      "name": "maravedí", "plural": "maravedí", "symbol": "mrs.",
+      "unit": "moneta di conto", "standard": "money_of_account",
+      "valuation": "conventional",
+      "notes": "Nel XV secolo il maravedí era una moneta di conto castigliana; valore nel 1444 non documentato nei dati: cambio convenzionale.",
+      "sources": ["https://en.wikipedia.org/wiki/Maravedí"]
+    }
+  ]
+}

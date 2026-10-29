@@ -1,0 +1,465 @@
+{
+	"$comment": "Central registry of every data source used or evaluated by AETERNUM. Schema and rules: docs/data-sources-and-licensing.md. Licence checks recorded by 'assistant:*' are research notes, not legal advice: a maintainer approves sources through 'review'.",
+	"schema": "aeternum-sources/1",
+	"sources": [
+		{
+			"id": "natural_earth_5_1_2",
+			"title": "Natural Earth vector data",
+			"creator": "Natural Earth",
+			"publisher": "Natural Earth",
+			"url": "https://www.naturalearthdata.com/",
+			"dataset_version": "5.1.2",
+			"accessed_at": "2026-10-23",
+			"publication_date": "2022-05-13",
+			"license": {
+				"name": "Public domain",
+				"spdx": "",
+				"url": "https://www.naturalearthdata.com/about/terms-of-use/",
+				"status": "verified_compatible",
+				"attribution_required": "no",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "no",
+				"attribution_text": "Made with Natural Earth.",
+				"conditions": "Credit is optional. The terms note that some third-party inputs (The Washington Post, EC JRC, XNR Productions, International Mapping Associates) were granted 'for the sole purpose of creating a world base map'; AETERNUM uses the data as a world base map, which matches that purpose. Name data from Wikidata is CC0.",
+				"evidence": [
+					{
+						"url": "https://www.naturalearthdata.com/about/terms-of-use/",
+						"quote": "All versions of Natural Earth raster + vector map data found on this website are in the public domain.",
+						"checked_at": "2026-10-23",
+						"checked_by": "assistant:claude"
+					},
+					{
+						"url": "https://www.naturalearthdata.com/about/terms-of-use/",
+						"quote": "Crediting the authors is unnecessary.",
+						"checked_at": "2026-10-23",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": ["physical_geography", "modern_administrative_reference", "populated_places"],
+			"historical_period": { "from": "", "to": "", "note": "Contemporary geography; not a historical source. Modern borders are used only as reference." },
+			"geographic_coverage": "global",
+			"checksums_in": "data/geo/sources.json",
+			"notes": "Release tag v5.1.2 published on GitHub 2022-05-13. Twelve GeoJSON files are used; each is verified against its git blob SHA-1 at the tag (data/geo/sources.json). Release v5.1.2 of the GitHub repository; the website may serve newer versions.",
+			"usage": "in_use",
+			"review": {
+				"status": "in_review",
+				"history": [
+					{ "from": "draft", "to": "in_review", "by": "assistant:claude", "at": "2026-10-23", "note": "Licence text quoted from the official terms page. Needs a maintainer's approval before the release gate passes." }
+				]
+			}
+		},
+		{
+			"id": "wikidata",
+			"title": "Wikidata (structured data: Item, Property and Lexeme namespaces)",
+			"creator": "Wikidata contributors",
+			"publisher": "Wikimedia Foundation",
+			"url": "https://www.wikidata.org/",
+			"dataset_version": "",
+			"accessed_at": "2026-10-28",
+			"publication_date": "",
+			"license": {
+				"name": "CC0 1.0 (structured data); CC BY-SA 4.0 for text in other namespaces",
+				"spdx": "CC0-1.0",
+				"url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+				"status": "verified_compatible",
+				"attribution_required": "no",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "no",
+				"attribution_text": "",
+				"conditions": "Only structured data (statements) is CC0. Descriptions or text copied from other namespaces are CC BY-SA 4.0 and must not be imported under this entry.",
+				"evidence": [
+					{
+						"url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+						"quote": "released into the public domain under Creative Commons Zero",
+						"checked_at": "2026-10-23",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": ["entity_identifiers", "historical_entities", "place_names", "rulers"],
+			"historical_period": { "from": "", "to": "", "note": "All periods; coverage of 1444-1821 polities is uneven." },
+			"geographic_coverage": "global",
+			"notes": "Crowd-sourced: statements are only as good as their references. Use for stable identifiers (Q-ids) and as a pointer to the references cited in the statements, not as the only evidence for a contested historical fact. Record the Q-id and the statement in the citation.",
+			"usage": "in_use",
+			"review": { "status": "draft", "history": [] }
+		},
+		{
+			"id": "openhistoricalmap",
+			"title": "OpenHistoricalMap",
+			"creator": "OpenHistoricalMap contributors",
+			"publisher": "OpenHistoricalMap",
+			"url": "https://www.openhistoricalmap.org/",
+			"dataset_version": "",
+			"accessed_at": "2026-10-23",
+			"publication_date": "",
+			"license": {
+				"name": "CC0 1.0 except where otherwise noted (per-feature license tags; some CC BY / CC BY-SA)",
+				"spdx": "",
+				"url": "https://www.openhistoricalmap.org/copyright",
+				"status": "pending_review",
+				"attribution_required": "conditional",
+				"redistribution_allowed": "conditional",
+				"share_alike_required": "conditional",
+				"attribution_text": "",
+				"conditions": "Licence depends on each element's license=* tag. Coastline, water body and stream data is credited to OpenStreetMap contributors under CC BY-SA 2.0. Any extraction must filter or record the licence of every feature used.",
+				"evidence": [
+					{
+						"url": "https://www.openhistoricalmap.org/copyright",
+						"quote": "OpenHistoricalMap data is dedicated to the public domain under a Creative Commons CC0 dedication",
+						"checked_at": "2026-10-23",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": ["historical_borders", "historical_places"],
+			"historical_period": { "from": "", "to": "", "note": "Any period; coverage depends on contributors and is very uneven for 1444-1821." },
+			"geographic_coverage": "global (uneven)",
+			"notes": "Promising for historical borders, but completeness and sourcing vary by feature. Before use: pick a dated extract, keep only CC0 features (or record their licences), and check each feature's own source tags.",
+			"usage": "candidate",
+			"review": { "status": "draft", "history": [] }
+		},
+		{
+			"id": "historical_basemaps_ourednik",
+			"title": "historical-basemaps (world polity outlines by year)",
+			"creator": "A. Ourednik (GitHub user aourednik, cited in the README as \"Ourednik, A.\") and contributors",
+			"publisher": "",
+			"url": "https://github.com/aourednik/historical-basemaps",
+			"dataset_version": "",
+			"accessed_at": "2026-10-23",
+			"publication_date": "",
+			"license": {
+				"name": "GPL-3.0 file in the repository; whether it covers the GeoJSON data is not stated",
+				"spdx": "",
+				"url": "https://github.com/aourednik/historical-basemaps/blob/master/LICENSE",
+				"status": "pending_review",
+				"attribution_required": "unknown",
+				"redistribution_allowed": "unknown",
+				"share_alike_required": "unknown",
+				"attribution_text": "",
+				"conditions": "The README states the maps were 'collected, adapted and converted from diverse sources', some only available through the Wayback Machine, and credits a ThinkQuest student team. The rights of those upstream sources are not documented, so the GPL-3.0 notice alone does not establish that the data may be redistributed.",
+				"evidence": [
+					{
+						"url": "https://github.com/aourednik/historical-basemaps/blob/master/LICENSE",
+						"quote": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
+						"checked_at": "2026-10-23",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": ["historical_borders"],
+			"historical_period": { "from": "1400", "to": "1815", "note": "Snapshots in range listed in index.json on 2026-10-23: 1400, 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800, 1815 (the repository also has earlier and later years)." },
+			"geographic_coverage": "global",
+			"notes": "Self-described work in progress: 'verify the maps by comparison to other sources before using in academic work'. Border precision is an ordinal 1-3 attribute (approximate .. determined by international law). At most a cross-check, never the only evidence, until upstream provenance is clarified.",
+			"usage": "candidate",
+			"review": { "status": "draft", "history": [] }
+		},
+		{
+			"id": "seshat_global_history_databank",
+			"title": "Seshat: Global History Databank (Public Data)",
+			"creator": "Seshat: Global History Databank project",
+			"publisher": "",
+			"url": "https://seshat-db.com/",
+			"dataset_version": "",
+			"accessed_at": "2026-10-23",
+			"publication_date": "",
+			"license": {
+				"name": "CC BY-SA 4.0 (Public Data only)",
+				"spdx": "CC-BY-SA-4.0",
+				"url": "https://seshat-db.com/terms/current/",
+				"status": "pending_review",
+				"attribution_required": "yes",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "yes",
+				"attribution_text": "",
+				"conditions": "Share-alike: data derived from Seshat must be distributed under CC BY-SA 4.0 (or a compatible licence). The project has not yet decided whether official data packages may contain share-alike data, so the status stays pending. Private Data must not be shared. The terms carry no version or effective date ('Current Terms').",
+				"evidence": [
+					{
+						"url": "https://seshat-db.com/terms/current/",
+						"quote": "Creative Commons Attribution–ShareAlike 4.0 International License (CC BY-SA 4.0)",
+						"checked_at": "2026-10-23",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": ["polity_attributes", "social_complexity_variables"],
+			"historical_period": { "from": "", "to": "1922", "note": "Polities listed from about 3500 BCE to 1922 CE (BCE years are not expressible in this field)." },
+			"geographic_coverage": "47 world regions in 10 macro-regions (not global coverage of every polity)",
+			"notes": "Polity-level coded variables with expert sourcing; not a map dataset. Useful for capitals, governments and estimates, each with its own references.",
+			"usage": "candidate",
+			"review": { "status": "draft", "history": [] }
+		},
+		{
+			"id": "world_historical_gazetteer",
+			"title": "World Historical Gazetteer",
+			"creator": "World Historical Gazetteer staff and users (per the About page: content comes from contributions of users and by WHG staff)",
+			"publisher": "",
+			"url": "https://whgazetteer.org/",
+			"dataset_version": "",
+			"accessed_at": "2026-10-23",
+			"publication_date": "",
+			"license": {
+				"name": "not established",
+				"spdx": "",
+				"url": "",
+				"status": "unknown",
+				"attribution_required": "unknown",
+				"redistribution_allowed": "unknown",
+				"share_alike_required": "unknown",
+				"attribution_text": "",
+				"conditions": "The About page links to a 'Data licences' page that could not be read on 2026-10-23. Contributed datasets may carry their own licences.",
+				"evidence": []
+			},
+			"data_type": ["historical_place_names", "gazetteer"],
+			"historical_period": { "from": "", "to": "", "note": "Multiple periods; not verified." },
+			"geographic_coverage": "global (not verified)",
+			"notes": "Linked historical place data from users and project staff. Producing organisation and licences must be established before any use.",
+			"usage": "candidate",
+			"review": { "status": "draft", "history": [] }
+		},
+		{
+			"id": "euratlas_periodis",
+			"title": "Euratlas Periodis georeferenced historical vector data",
+			"creator": "Christos Nüssli",
+			"publisher": "Euratlas-Nüssli",
+			"url": "https://www.euratlas.net/",
+			"dataset_version": "",
+			"accessed_at": "2026-10-23",
+			"publication_date": "",
+			"license": {
+				"name": "Proprietary (Simple License for Euratlas Georeferenced Historical Vector Data, document dated 05.08.2019)",
+				"spdx": "",
+				"url": "https://www.euratlas.net/shop/licences/licence_gis_gb.pdf",
+				"status": "verified_incompatible",
+				"attribution_required": "yes",
+				"redistribution_allowed": "no",
+				"share_alike_required": "no",
+				"attribution_text": "",
+				"conditions": "Commercial licence for a single computer; the vector data itself may never be disseminated and derived works may not substantially reconstitute the atlas.",
+				"evidence": [
+					{
+						"url": "https://www.euratlas.net/shop/licences/licence_gis_gb.pdf",
+						"quote": "only representations as indicated under clauses 3 and 4 above, may be disseminated and in no case the vector data themselves.",
+						"checked_at": "2026-10-23",
+						"checked_by": "assistant:claude"
+					},
+					{
+						"url": "https://www.euratlas.net/shop/licences/licence_gis_gb.pdf",
+						"quote": "nor sell, loan, lease, distribute, transfer or sublicense the Data or otherwise assign any rights under this Agreement to any third party without the prior written consent of the Licensor.",
+						"checked_at": "2026-10-23",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": ["historical_borders"],
+			"historical_period": { "from": "", "to": "", "note": "Historical atlas of Europe; exact years not verified here." },
+			"geographic_coverage": "Europe",
+			"notes": "Recorded so contributors know it cannot be used: no Euratlas geometry or data may enter the repository. Whether its maps may be consulted as a secondary reference is a separate question that needs review.",
+			"usage": "excluded",
+			"review": { "status": "draft", "history": [] }
+		},
+		{
+			"id": "istat_confini_2026_g",
+			"title": "Confini delle unità amministrative a fini statistici al 1° gennaio 2026 (versione generalizzata)",
+			"creator": "Istat - Istituto nazionale di statistica",
+			"publisher": "Istat",
+			"url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+			"dataset_version": "2026-01-01 generalizzata",
+			"accessed_at": "2026-10-23",
+			"publication_date": "2026-03-06",
+			"license": {
+				"name": "Creative Commons Attribuzione 4.0 Internazionale",
+				"spdx": "CC-BY-4.0",
+				"url": "https://www.istat.it/note-legali/",
+				"status": "verified_compatible",
+				"attribution_required": "yes",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "no",
+				"attribution_text": "Confini amministrativi: Istat, Confini delle unità amministrative a fini statistici al 1° gennaio 2026 (versione generalizzata), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; geometrie modificate per AETERNUM.",
+				"conditions": "Attribution with a link to the licence and a statement of changes. Derived province geometries must say they were modified. The download page (2018 version of the notice) carries no licence text of its own; the licence comes from the site-wide legal notes, whose heading links the 3.0 IT page while the text says 4.0: a maintainer should confirm which version applies.",
+				"evidence": [
+					{
+						"url": "https://www.istat.it/note-legali/",
+						"quote": "Creative Commons – Attribuzione – versione 4.0",
+						"checked_at": "2026-10-23",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"modern_administrative_reference"
+			],
+			"historical_period": {
+				"from": "2026-01-01",
+				"to": "2026-01-01",
+				"note": "Modern administrative boundaries at 1 January 2026. Not a historical source for 1444."
+			},
+			"geographic_coverage": "Italy",
+			"checksum": {
+				"algorithm": "sha256",
+				"value": "b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6"
+			},
+			"notes": "Shapefiles in WGS84 UTM zone 32N (EPSG:32632, read from the .prj). Layers: RipGeo, Reg, ProvCM, Com. Used only as a geometric reference in the editor and for province geometries marked modern_reference. Downloaded by scripts/fetch_istat; derived WGS84 copies in data/reference/build (not committed). Historical ISTAT boundaries 1861-1981 exist at https://www.istat.it/notizia/confini-statistico-amministrativi-analisi-storica/ (not used).",
+			"usage": "in_use",
+			"review": {
+				"status": "in_review",
+				"history": [
+					{
+						"from": "draft",
+						"to": "in_review",
+						"by": "assistant:claude",
+						"at": "2026-10-23",
+						"note": "Download verified (HTTP 200, 10450609 bytes, sha256 recorded), coordinate system from the .prj, licence quoted from the legal notes. A maintainer must confirm the licence version and approve."
+					}
+				]
+			}
+		},
+		{
+			"id": "wikipedia_en",
+			"title": "Wikipedia in lingua inglese (articoli usati come riferimento bibliografico)",
+			"creator": "Wikipedia contributors",
+			"publisher": "Wikimedia Foundation",
+			"url": "https://en.wikipedia.org/",
+			"dataset_version": "",
+			"accessed_at": "2026-10-26",
+			"publication_date": "",
+			"license": {
+				"name": "CC BY-SA 4.0 (testo); i fatti e le informazioni non sono oggetto di copyright",
+				"spdx": "CC-BY-SA-4.0",
+				"url": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights",
+				"status": "verified_compatible",
+				"attribution_required": "conditional",
+				"redistribution_allowed": "conditional",
+				"share_alike_required": "conditional",
+				"attribution_text": "",
+				"conditions": "Usata solo come riferimento bibliografico: AETERNUM registra titolo e identificativi degli articoli e riformula i fatti (date, titolari, sovrani) senza copiarne il testo. Attribuzione e share-alike diventerebbero obbligatori solo se si copiasse testo: non è consentito con questa voce.",
+				"evidence": [
+					{
+						"url": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights",
+						"quote": "Most of Wikipedia's text and many of its images are co-licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA)",
+						"checked_at": "2026-10-26",
+						"checked_by": "assistant:claude"
+					},
+					{
+						"url": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights",
+						"quote": "Note that copyright law governs the creative expression of ideas, not the ideas or information themselves.",
+						"checked_at": "2026-10-26",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"historical_entities",
+				"rulers",
+				"political_relations",
+				"bibliographic_reference"
+			],
+			"historical_period": {
+				"from": "",
+				"to": "",
+				"note": "Tutti i periodi; per il 1444 la qualità degli articoli è molto disomogenea e varia per regione."
+			},
+			"geographic_coverage": "global",
+			"checksums_in": "data/history/1444/citations.json",
+			"notes": "Enciclopedia collaborativa: fonte terziaria. Ogni articolo citato in data/history/1444 è stato verificato con l'API MediaWiki (esistenza, pageid, ultima revisione: citations.json), ma il contenuto degli articoli non è stato confrontato affermazione per affermazione. Per questo ogni dato che si appoggia solo su questa fonte resta in bozza e va rivisto su fonti secondarie (le opere indicate come review_sources in regions.json).",
+			"usage": "in_use",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "wikimedia_commons",
+			"title": "Wikimedia Commons (immagini di stemmi, bandiere, sigilli e insegne)",
+			"creator": "Wikimedia Commons contributors",
+			"publisher": "Wikimedia Foundation",
+			"url": "https://commons.wikimedia.org/",
+			"dataset_version": "",
+			"accessed_at": "2026-10-26",
+			"publication_date": "",
+			"license": {
+				"name": "Licenza propria di ogni file: solo contenuti liberi (pubblico dominio, CC0, CC BY, CC BY-SA, Attribution)",
+				"spdx": "LicenseRef-Commons-per-file",
+				"url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+				"status": "verified_compatible",
+				"attribution_required": "conditional",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "conditional",
+				"attribution_text": "Autore, fonte e licenza di ogni immagine: assets/heraldry/ATTRIBUTION.md",
+				"conditions": "La licenza vale file per file: scripts/heraldry/build.js registra per ogni immagine la licenza dichiarata da Commons e scarta quelle non libere; aeternum_heraldry check rifiuta licenze NC, ND o assenti. CC BY e CC BY-SA richiedono attribuzione (ATTRIBUTION.md); le miniature dei file CC BY-SA restano sotto CC BY-SA.",
+				"evidence": [
+					{
+						"url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+						"quote": "Wikimedia Commons only accepts free content, that is, images and other media files that are not subject to copyright restrictions which would prevent them being used by anyone, anytime, for any purpose.",
+						"checked_at": "2026-10-26",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"heraldry",
+				"flags",
+				"seals"
+			],
+			"historical_period": {
+				"from": "",
+				"to": "",
+				"note": "Immagini di ogni epoca: la data di ciò che un'immagine documenta è rivista simbolo per simbolo (scripts/heraldry/review.js)."
+			},
+			"geographic_coverage": "global",
+			"checksums_in": "data/heraldry/heraldry.json",
+			"notes": "Archivio collaborativo: molte immagini sono ricostruzioni moderne. Un file entra in AETERNUM solo se la descrizione su Commons o la voce che lo usa permette di collegarlo al periodo del 1444; la revisione è di un assistente e ogni simbolo resta candidato finché una persona non lo verifica (docs/heraldry.md).",
+			"usage": "in_use",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "flags_repository",
+			"title": "Flags Repository (metadati di bandiere storiche e attuali)",
+			"creator": "Fredrik Niemelä and contributors",
+			"publisher": "GitHub: niemela/flags",
+			"url": "https://github.com/niemela/flags",
+			"dataset_version": "commit 4fdac218c62f3b0b46611cfe09d85ad42c7476a0 (28 settembre 2026)",
+			"accessed_at": "2026-10-27",
+			"publication_date": "",
+			"license": {
+				"name": "Metadati e database: CC BY-SA 4.0; codice: MIT; immagini: licenza propria di ogni file di terzi",
+				"spdx": "CC-BY-SA-4.0",
+				"url": "https://github.com/niemela/flags/blob/4fdac218c62f3b0b46611cfe09d85ad42c7476a0/LICENSE",
+				"status": "verified_compatible",
+				"attribution_required": "yes",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "yes",
+				"attribution_text": "Flags Repository, Copyright (c) 2026 Fredrik Niemelä, CC BY-SA 4.0 (https://github.com/niemela/flags)",
+				"conditions": "Usato solo come strumento di ricerca: data/heraldry/flags_repository.json è un database derivato dai suoi metadati e resta sotto CC BY-SA 4.0 con la citazione. Nessuna immagine del repository è usata: le immagini vengono dal file di Wikimedia Commons indicato nelle sue fonti, con la licenza di quel file; le voci senza file d'origine sono scartate.",
+				"evidence": [
+					{
+						"url": "https://github.com/niemela/flags/blob/4fdac218c62f3b0b46611cfe09d85ad42c7476a0/LICENSE",
+						"quote": "The per-flag metadata (the `data/*.json` files), the aggregated index (`data/flags.json`), and the structured collection as a whole — including the schema, the curation, and the descriptive text — are licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)",
+						"checked_at": "2026-10-27",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"flags",
+				"heraldry"
+			],
+			"historical_period": {
+				"from": "",
+				"to": "",
+				"note": "Bandiere di ogni epoca; i periodi del repository spesso coincidono con la durata dello Stato e non con l'uso del disegno: ogni candidato è rivisto sul file d'origine (scripts/heraldry/review.js)."
+			},
+			"geographic_coverage": "global",
+			"checksums_in": "data/heraldry/flags_repository.json",
+			"notes": "Indice data/flags.json fissato con SHA-256 eba09cd29583b6c146de54e8f5366002530028fc3d3e148456cb3e89342d7586 in scripts/heraldry/flags_repository.js; voci associate alle entità solo tramite l'elemento Wikidata (data/heraldry/external_ids.json).",
+			"usage": "in_use",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		}
+	]
+}

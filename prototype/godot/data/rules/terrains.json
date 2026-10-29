@@ -1,0 +1,7 @@
+{
+	"plains": { "name": "Pianura" },
+	"hills": { "name": "Colline" },
+	"mountains": { "name": "Montagne" },
+	"coastal": { "name": "Costa" },
+	"marsh": { "name": "Paludi" }
+}

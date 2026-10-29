@@ -1,0 +1,31 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+pick 12.33 45.44
+action recruit:venezia:infantry
+action recruit:venezia:infantry
+action recruit:venezia:cavalry
+advance 92
+action war:MIL
+action hire_commander
+close
+army select 1
+army commander
+army route cremona
+army confirm
+advance 50
+army where
+view 10.6 45.4 260
+shot build/shots_arm/01_miniature_occupazione.bmp
+mouse 760 470
+shot build/shots_arm/02_tooltip.bmp
+view 10.6 45.4 70
+shot build/shots_arm/03_zoom_medio.bmp
+view 10.6 45.4 20
+shot build/shots_arm/04_zoom_lontano_segnalini.bmp
+save eserciti
+load eserciti
+view 10.6 45.4 260
+shot build/shots_arm/05_dopo_caricamento.bmp
+army where

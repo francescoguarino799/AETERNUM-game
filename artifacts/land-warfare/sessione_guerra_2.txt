@@ -1,0 +1,15 @@
+scene menu
+load guerra
+army select 1
+advance 60
+army where
+advance 30
+army where
+advance 30
+army where
+advance 30
+army where
+view 10.8 45.4 300
+shot build/shots_land/07_dopo_mesi.bmp
+journal on
+shot build/shots_land/08_registro_mesi.bmp

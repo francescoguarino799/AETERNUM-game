@@ -1,0 +1,14 @@
+{
+	"$comment": "Time controls of the campaign (docs/simulation.md). Speeds are days of the campaign per real second: they change how fast the calendar runs, never the rules. The milestone-1 prototype used the same five speeds.",
+	"speeds": [
+		{ "name": "Molto lenta", "days_per_second": 1 },
+		{ "name": "Lenta", "days_per_second": 3 },
+		{ "name": "Normale", "days_per_second": 8 },
+		{ "name": "Rapida", "days_per_second": 20 },
+		{ "name": "Molto rapida", "days_per_second": 50 }
+	],
+	"default_speed": 3,
+	"max_days_per_frame": 10,
+	"max_frame_seconds": 0.25,
+	"end_date": "1821-12-31"
+}

@@ -1,0 +1,55 @@
+{
+	"$comment": "3D miniatures of the armies (docs/miniatures.md). One glTF/GLB model per category of figure. The four models here are the project's own: procedural geometry written by `aeternum_models` (src/game/miniatures.cpp), part of AETERNUM's code. Another model with a verified licence can take a category's place: give its file, the height in metres it is scaled to (height 0 = the file is already in metres), the yaw that makes it face +z, author, source and licence (required), and record it in ASSETS_LICENSES.md.",
+	"formation": {
+		"$comment": "Figures besides the standard bearer at each zoom (pixels per degree: far < 9, mid < 40, near), metres between figures and ranks, screen height of a man in pixels: from min (continents in view), growing by per_doubling each time the zoom doubles, up to max (about 30 % smaller than the first version: 20, 66, 9). Below symbols_from_ppd the figures fade into small standards, alone below symbols_to_ppd; standards of one state closer than group_radius pixels become one with the number of armies. banner_scale shrinks the standard bearer's cloth. A figure is a picture of the army, not a number of men.",
+		"far_figures": 1,
+		"mid_figures": 4,
+		"near_figures": 6,
+		"infantry_spacing": 0.85,
+		"infantry_rank": 1.0,
+		"cavalry_spacing": 1.35,
+		"cavalry_rank": 2.9,
+		"figure_pixels_min": 14,
+		"figure_pixels_max": 44,
+		"figure_pixels_per_doubling": 6.5,
+		"symbols_from_ppd": 7.5,
+		"symbols_to_ppd": 5.0,
+		"group_radius": 26,
+		"banner_scale": 0.8
+	},
+	"models": [
+		{
+			"category": "infantry",
+			"file": "infantry.glb",
+			"author": "AETERNUM (generato da aeternum_models)",
+			"source": "src/game/miniatures.cpp",
+			"license": "come il codice di AETERNUM",
+			"notes": "fante con lancia, cappello d'arme, maglia, giubbone nel colore dello Stato, scudo a mandorla"
+		},
+		{
+			"category": "cavalry",
+			"file": "cavalry.glb",
+			"author": "AETERNUM (generato da aeternum_models)",
+			"source": "src/game/miniatures.cpp",
+			"license": "come il codice di AETERNUM",
+			"notes": "uomo d'arme in armatura, celata, lancia con pennone, cavallo con gualdrappa nel colore dello Stato"
+		},
+		{
+			"category": "standard_bearer",
+			"file": "standard_bearer.glb",
+			"author": "AETERNUM (generato da aeternum_models)",
+			"source": "src/game/miniatures.cpp",
+			"license": "come il codice di AETERNUM",
+			"notes": "alfiere: il drappo è disegnato dal gioco con il simbolo dello Stato"
+		},
+		{
+			"category": "artillery",
+			"file": "artillery.glb",
+			"playable": false,
+			"author": "AETERNUM (generato da aeternum_models)",
+			"source": "src/game/miniatures.cpp",
+			"license": "come il codice di AETERNUM",
+			"notes": "bombarda su affusto con un servente; nessun esercito la usa: l'artiglieria non è reclutabile (data/rules/military.json)"
+		}
+	]
+}

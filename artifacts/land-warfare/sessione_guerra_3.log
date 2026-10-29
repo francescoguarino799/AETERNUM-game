@@ -1,0 +1,37 @@
+OpenGL 3.3.0 - Build 32.0.101.7084 | Intel(R) UHD Graphics 770
+world map: load checks passed (2934 provinces)
+movement graph: 2934 land provinces, 7103 land links
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+heraldry: 304 records
+saves: build/saves_land
+script> scene menu
+menu opened (game in progress)
+script> menu open new_game
+script> menu nation VEN
+script> menu start
+campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
+campaign started: world_1444 as VEN
+script> pick 12.33 45.44
+  state: VEN
+script> action recruit:venezia:infantry
+  ok: addestramento di Fanteria a venezia: 10,0 ducati, pronta tra 60 giorni
+script> action recruit:venezia:infantry
+  ok: addestramento di Fanteria a venezia: 10,0 ducati, pronta tra 60 giorni
+script> action recruit:venezia:infantry
+  ok: addestramento di Fanteria a venezia: 10,0 ducati, pronta tra 60 giorni
+script> advance 20
+  simulated 20 days, now 1444-01-21
+script> tab 1
+script> shot build/shots_land/09_scheda_economia_addestramento.bmp
+script> advance 75
+  simulated 75 days, now 1444-04-05
+  notice: 1444-02-01 conti del mese: entrate 7,5, uscite 1,9, saldo 5,6; tesoro 20,7 ducati
+  notice: 1444-03-01 Fanteria pronta a venezia: si unisce all'esercito 1
+  notice: 1444-03-01 Fanteria pronta a venezia: si unisce all'esercito 1
+  notice: 1444-03-01 Fanteria pronta a venezia: si unisce all'esercito 1
+  notice: 1444-03-01 conti del mese: entrate 7,5, uscite 3,4, saldo 4,1; tesoro 24,8 ducati
+  notice: 1444-04-01 conti del mese: entrate 7,5, uscite 3,4, saldo 4,1; tesoro 28,9 ducati
+script> action war:MIL
+  ok: Repubblica di Venezia dichiara guerra a Ducato di Milano
+script> action hire_commander
+  ok: Capitano n. 8 (Repubblica di Venezia, generato) al servizio per 15,0 ducati: abilità 0

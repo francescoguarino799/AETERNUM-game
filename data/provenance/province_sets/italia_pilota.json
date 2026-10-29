@@ -1,0 +1,1894 @@
+{
+	"$comment": "Provenance of the province set italia_pilota (set.json + provinces.geojson). Geometries are unions of modern administrative units (Natural Earth admin-1 1:10m) assigned to the 46 pilot provinces; the assignment approximates the states of 1444 for gameplay and is not a historical reconstruction. The boundary review of each geometry is tracked in provinces.geojson.",
+	"schema": "aeternum-provenance/1",
+	"dataset": "province_set:italia_pilota",
+	"target": "data/world/provinces/italia_pilota/set.json",
+	"distribution": "development",
+	"defaults": {
+		"kind": "design_choice",
+		"rationale": "Province names, regions and the choice of 46 provinces are design decisions for the pilot region, taken from the milestone-1 prototype. They have not been researched against historical sources.",
+		"review": {
+			"status": "draft",
+			"history": []
+		}
+	},
+	"claims": [
+		{
+			"id": "italia_pilota.set.extent",
+			"subject": "set",
+			"field": "extent",
+			"kind": "design_choice",
+			"rationale": "The extent is the union of the pilot provinces (\"extent\": \"provinces\"). It replaces the earlier hand-drawn outline, which cut across Switzerland, Austria and Slovenia and gave Swiss and Slovenian land to Italian provinces.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.savoia.seed",
+			"subject": "province:savoia",
+			"field": "seed",
+			"value": [
+				5.92,
+				45.57
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Chambéry (not in ne_10m_populated_places_simple)",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.aosta.seed",
+			"subject": "province:aosta",
+			"field": "seed",
+			"value": [
+				7.315,
+				45.737
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Aosta\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.torino.seed",
+			"subject": "province:torino",
+			"field": "seed",
+			"value": [
+				7.668,
+				45.0723
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Turin\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.nizza.seed",
+			"subject": "province:nizza",
+			"field": "seed",
+			"value": [
+				7.2631,
+				43.717
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Nice\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.monferrato.seed",
+			"subject": "province:monferrato",
+			"field": "seed",
+			"value": [
+				8.45,
+				45.13
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Casale Monferrato",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.como.seed",
+			"subject": "province:como",
+			"field": "seed",
+			"value": [
+				9.08,
+				45.81
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Como\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.milano.seed",
+			"subject": "province:milano",
+			"field": "seed",
+			"value": [
+				9.2031,
+				45.4719
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Milan\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.cremona.seed",
+			"subject": "province:cremona",
+			"field": "seed",
+			"value": [
+				10.02,
+				45.13
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Cremona",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.parma.seed",
+			"subject": "province:parma",
+			"field": "seed",
+			"value": [
+				10.32,
+				44.8104
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Parma\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.mantova.seed",
+			"subject": "province:mantova",
+			"field": "seed",
+			"value": [
+				10.79,
+				45.16
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Mantova",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.bergamo.seed",
+			"subject": "province:bergamo",
+			"field": "seed",
+			"value": [
+				9.67,
+				45.7004
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Bergamo\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.verona.seed",
+			"subject": "province:verona",
+			"field": "seed",
+			"value": [
+				10.99,
+				45.4404
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Verona\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.padova.seed",
+			"subject": "province:padova",
+			"field": "seed",
+			"value": [
+				11.88,
+				45.41
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Padova",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.venezia.seed",
+			"subject": "province:venezia",
+			"field": "seed",
+			"value": [
+				12.24,
+				45.49
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Mestre, mainland next to Venice (ne_10m_populated_places_simple 'Venice' at 12.335,45.4387 lies in the lagoon at 1:10m; the lagoon islands are attached to this province by proximity)",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.friuli.seed",
+			"subject": "province:friuli",
+			"field": "seed",
+			"value": [
+				13.24,
+				46.07
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Udine\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.ferrara.seed",
+			"subject": "province:ferrara",
+			"field": "seed",
+			"value": [
+				11.6099,
+				44.8504
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Ferrara\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.modena.seed",
+			"subject": "province:modena",
+			"field": "seed",
+			"value": [
+				10.92,
+				44.65
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Modena\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.genova.seed",
+			"subject": "province:genova",
+			"field": "seed",
+			"value": [
+				8.93,
+				44.41
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Genoa\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.ponente.seed",
+			"subject": "province:ponente",
+			"field": "seed",
+			"value": [
+				8.44,
+				44.34
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Savona, moved ~4 km inland (the city falls just offshore at 1:10m)",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.corsica.seed",
+			"subject": "province:corsica",
+			"field": "seed",
+			"value": [
+				9.45,
+				42.7032
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Bastia\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.lucca.seed",
+			"subject": "province:lucca",
+			"field": "seed",
+			"value": [
+				10.5,
+				43.84
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Lucca",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.firenze.seed",
+			"subject": "province:firenze",
+			"field": "seed",
+			"value": [
+				11.25,
+				43.78
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Florence\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.pisa.seed",
+			"subject": "province:pisa",
+			"field": "seed",
+			"value": [
+				10.4,
+				43.7205
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Pisa\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.arezzo.seed",
+			"subject": "province:arezzo",
+			"field": "seed",
+			"value": [
+				11.875,
+				43.4617
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Arezzo\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.siena.seed",
+			"subject": "province:siena",
+			"field": "seed",
+			"value": [
+				11.35,
+				43.317
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Siena\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.bologna.seed",
+			"subject": "province:bologna",
+			"field": "seed",
+			"value": [
+				11.34,
+				44.5004
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Bologna\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.romagna.seed",
+			"subject": "province:romagna",
+			"field": "seed",
+			"value": [
+				12.22,
+				44.4204
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Ravenna\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.urbino.seed",
+			"subject": "province:urbino",
+			"field": "seed",
+			"value": [
+				12.64,
+				43.73
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Urbino",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.marche.seed",
+			"subject": "province:marche",
+			"field": "seed",
+			"value": [
+				13.4999,
+				43.6004
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Ancona\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.perugia.seed",
+			"subject": "province:perugia",
+			"field": "seed",
+			"value": [
+				12.39,
+				43.1104
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Perugia\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.patrimonio.seed",
+			"subject": "province:patrimonio",
+			"field": "seed",
+			"value": [
+				12.11,
+				42.42
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Viterbo",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.roma.seed",
+			"subject": "province:roma",
+			"field": "seed",
+			"value": [
+				12.4813,
+				41.8979
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Rome\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.abruzzo.seed",
+			"subject": "province:abruzzo",
+			"field": "seed",
+			"value": [
+				13.39,
+				42.3504
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"L'Aquila\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.terra_di_lavoro.seed",
+			"subject": "province:terra_di_lavoro",
+			"field": "seed",
+			"value": [
+				14.3374,
+				41.06
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Caserta\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.napoli.seed",
+			"subject": "province:napoli",
+			"field": "seed",
+			"value": [
+				14.2431,
+				40.842
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Naples\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.capitanata.seed",
+			"subject": "province:capitanata",
+			"field": "seed",
+			"value": [
+				15.56,
+				41.4605
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Foggia\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.bari.seed",
+			"subject": "province:bari",
+			"field": "seed",
+			"value": [
+				16.8728,
+				41.1142
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Bari\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.otranto.seed",
+			"subject": "province:otranto",
+			"field": "seed",
+			"value": [
+				18.15,
+				40.3604
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Lecce\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.basilicata.seed",
+			"subject": "province:basilicata",
+			"field": "seed",
+			"value": [
+				15.799,
+				40.642
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Potenza\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.calabria_citra.seed",
+			"subject": "province:calabria_citra",
+			"field": "seed",
+			"value": [
+				16.25,
+				39.3
+			],
+			"kind": "design_choice",
+			"rationale": "Seed entered by hand: Cosenza",
+			"notes": "Not taken from a registered source; coordinates should be checked against a gazetteer before review.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.calabria_ultra.seed",
+			"subject": "province:calabria_ultra",
+			"field": "seed",
+			"value": [
+				15.6414,
+				38.115
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Reggio di Calabria\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.val_di_mazara.seed",
+			"subject": "province:val_di_mazara",
+			"field": "seed",
+			"value": [
+				13.3481,
+				38.127
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Palermo\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.val_demone.seed",
+			"subject": "province:val_demone",
+			"field": "seed",
+			"value": [
+				15.55,
+				38.2005
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Messina\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.val_di_noto.seed",
+			"subject": "province:val_di_noto",
+			"field": "seed",
+			"value": [
+				15.29,
+				37.0704
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Siracusa\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.logudoro.seed",
+			"subject": "province:logudoro",
+			"field": "seed",
+			"value": [
+				8.57,
+				40.73
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Sassari\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.cagliari.seed",
+			"subject": "province:cagliari",
+			"field": "seed",
+			"value": [
+				9.104,
+				39.2224
+			],
+			"kind": "attested",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_populated_places_simple.geojson, feature name \"Cagliari\" (longitude, latitude)",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"notes": "Coordinates of the modern city as given by Natural Earth, used as the province seed. The choice of this city as seed is a design decision.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.savoia.geometry",
+			"subject": "province:savoia",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Savoie (FRA-5341), Haute-Savoie (FRA-5302). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: FRA-5341, FRA-5302",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.aosta.geometry",
+			"subject": "province:aosta",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Aoste (ITA-5442). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5442",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "italia_pilota.torino.geometry",
+			"subject": "province:torino",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Turin (ITA-5434), Cuneo (ITA-5441), Vercelli (ITA-5436), Biella (ITA-5435). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5434, ITA-5441, ITA-5436, ITA-5435",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.nizza.geometry",
+			"subject": "province:nizza",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Alpes-Maritimes (FRA-5266). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: FRA-5266",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.monferrato.geometry",
+			"subject": "province:monferrato",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Asti (ITA-5440), Alessandria (ITA-5439). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5440, ITA-5439",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.como.geometry",
+			"subject": "province:como",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Como (ITA-5452), Varese (ITA-5451), Sondrio (ITA-5444), Lecco (ITA-5453), Verbano-Cusio-Ossola (ITA-5437). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5452, ITA-5451, ITA-5444, ITA-5453, ITA-5437",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.milano.geometry",
+			"subject": "province:milano",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Milano (ITA-5450), Monza e Brianza (ITA-5454), Lodi (ITA-5448), Pavia (ITA-5449), Novara (ITA-5438). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5450, ITA-5454, ITA-5448, ITA-5449, ITA-5438",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.cremona.geometry",
+			"subject": "province:cremona",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Cremona (ITA-5447), Piacenza (ITA-5361). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5447, ITA-5361",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.parma.geometry",
+			"subject": "province:parma",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Parma (ITA-5360). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5360",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.mantova.geometry",
+			"subject": "province:mantova",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Mantova (ITA-5446). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5446",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.bergamo.geometry",
+			"subject": "province:bergamo",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Bergamo (ITA-5443), Brescia (ITA-5445). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5443, ITA-5445",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.verona.geometry",
+			"subject": "province:verona",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Verona (ITA-5464), Trento (ITA-5460), Bozen (ITA-5459). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5464, ITA-5460, ITA-5459",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.padova.geometry",
+			"subject": "province:padova",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Padova (ITA-5463), Vicenza (ITA-5465). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5463, ITA-5465",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.venezia.geometry",
+			"subject": "province:venezia",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Venezia (ITA-5461), Treviso (ITA-5466), Belluno (ITA-5467). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5461, ITA-5466, ITA-5467",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.friuli.geometry",
+			"subject": "province:friuli",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Udine (ITA-5455), Pordenone (ITA-5456), Gorizia (ITA-5457), Trieste (ITA-5458). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5455, ITA-5456, ITA-5457, ITA-5458",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.ferrara.geometry",
+			"subject": "province:ferrara",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Ferrara (ITA-5363), Rovigo (ITA-5462). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5363, ITA-5462",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.modena.geometry",
+			"subject": "province:modena",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Modena (ITA-5358), Reggio Emilia (ITA-5359). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5358, ITA-5359",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.genova.geometry",
+			"subject": "province:genova",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Genova (ITA-5367), La Spezia (ITA-5370). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5367, ITA-5370",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.ponente.geometry",
+			"subject": "province:ponente",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Imperia (ITA-5369), Savona (ITA-5368). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5369, ITA-5368",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.corsica.geometry",
+			"subject": "province:corsica",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Haute-Corse (FRA-5297), Corse-du-Sud (FRA-5281). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: FRA-5297, FRA-5281",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.lucca.geometry",
+			"subject": "province:lucca",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Lucca (ITA-5383), Massa-Carrara (ITA-5382). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5383, ITA-5382",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.firenze.geometry",
+			"subject": "province:firenze",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Firenze (ITA-5386), Prato (ITA-5385), Pistoia (ITA-5384). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5386, ITA-5385, ITA-5384",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.pisa.geometry",
+			"subject": "province:pisa",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Pisa (ITA-5381), Livorno (ITA-5380). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5381, ITA-5380",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.arezzo.geometry",
+			"subject": "province:arezzo",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Arezzo (ITA-5387). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5387",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.siena.geometry",
+			"subject": "province:siena",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Siena (ITA-5388), Grosseto (ITA-5379). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5388, ITA-5379",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.bologna.geometry",
+			"subject": "province:bologna",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Bologna (ITA-5362). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5362",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.romagna.geometry",
+			"subject": "province:romagna",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Ravenna (ITA-5364), Forlì-Cesena (ITA-5365), Rimini (ITA-5366). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5364, ITA-5365, ITA-5366",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.urbino.geometry",
+			"subject": "province:urbino",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Pesaro e Urbino (ITA-5428). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5428",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.marche.geometry",
+			"subject": "province:marche",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Ancona (ITA-5427), Macerata (ITA-5429), Fermo (ITA-5430), Ascoli Piceno (ITA-5431). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5427, ITA-5429, ITA-5430, ITA-5431",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.perugia.geometry",
+			"subject": "province:perugia",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Perugia (ITA-5432), Terni (ITA-5433). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5432, ITA-5433",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.patrimonio.geometry",
+			"subject": "province:patrimonio",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Viterbo (ITA-5423), Rieti (ITA-5424). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5423, ITA-5424",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.roma.geometry",
+			"subject": "province:roma",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Roma (ITA-5422), Latina (ITA-5426). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5422, ITA-5426",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.abruzzo.geometry",
+			"subject": "province:abruzzo",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): L'Aquila (ITA-5420), Teramo (ITA-5419), Pescara (ITA-5418), Chieti (ITA-5421). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5420, ITA-5419, ITA-5418, ITA-5421",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.terra_di_lavoro.geometry",
+			"subject": "province:terra_di_lavoro",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Caserta (ITA-5396), Frosinone (ITA-5425). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5396, ITA-5425",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.napoli.geometry",
+			"subject": "province:napoli",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Napoli (ITA-5397), Salerno (ITA-5400), Avellino (ITA-5399), Benevento (ITA-5398). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5397, ITA-5400, ITA-5399, ITA-5398",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.capitanata.geometry",
+			"subject": "province:capitanata",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Foggia (ITA-5404), Campobasso (ITA-5401), Isernia (ITA-5402). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5404, ITA-5401, ITA-5402",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.bari.geometry",
+			"subject": "province:bari",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Bari (ITA-5403), Barletta-Andria Trani (ITA-5405). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5403, ITA-5405",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.otranto.geometry",
+			"subject": "province:otranto",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Lecce (ITA-5407), Brindisi (ITA-5406), Taranto (ITA-5408). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5407, ITA-5406, ITA-5408",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.basilicata.geometry",
+			"subject": "province:basilicata",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Potenza (ITA-5390), Matera (ITA-5389). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5390, ITA-5389",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.calabria_citra.geometry",
+			"subject": "province:calabria_citra",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Cosenza (ITA-5391), Crotene (ITA-5392). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5391, ITA-5392",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.calabria_ultra.geometry",
+			"subject": "province:calabria_ultra",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Catanzaro (ITA-5393), Vibo Valentia (ITA-5394), Reggio Calabria (ITA-5395). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5393, ITA-5394, ITA-5395",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.val_di_mazara.geometry",
+			"subject": "province:val_di_mazara",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Palermo (ITA-5410), Trapani (ITA-5409), Agrigento (ITA-5417), Caltanissetta (ITA-5416). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5410, ITA-5409, ITA-5417, ITA-5416",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.val_demone.geometry",
+			"subject": "province:val_demone",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Messina (ITA-5411), Enna (ITA-5412). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5411, ITA-5412",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.val_di_noto.geometry",
+			"subject": "province:val_di_noto",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Catania (ITA-5413), Siracusa (ITA-5414), Ragusa (ITA-5415). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5413, ITA-5414, ITA-5415",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.logudoro.geometry",
+			"subject": "province:logudoro",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Sassari (ITA-5374), Olbia-Tempio (ITA-5375), Nuoro (ITA-5376), Ogliastra (ITA-5377). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5374, ITA-5375, ITA-5376, ITA-5377",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		},
+		{
+			"id": "italia_pilota.cagliari.geometry",
+			"subject": "province:cagliari",
+			"field": "geometry",
+			"kind": "design_choice",
+			"rationale": "Union of modern administrative units (Natural Earth admin-1 1:10m): Cagliari (ITA-5378), Oristrano (ITA-5373), Medio Campidano (ITA-5372), Carbonia-Iglesias (ITA-5371). The choice of units approximates the territory of the 1444 entity for gameplay; the unit boundaries are modern (provinces and departments) and only roughly follow the historical limits.",
+			"sources": [
+				{
+					"source": "natural_earth_5_1_2",
+					"citation": "ne_10m_admin_1_states_provinces.geojson: ITA-5378, ITA-5373, ITA-5372, ITA-5371",
+					"accessed_at": "2026-10-23"
+				}
+			],
+			"review": {
+				"status": "draft",
+				"history": []
+			},
+			"confidence": "low",
+			"notes": "Historical limits to be checked against sources (e.g. Trento and Bolzano were prince-bishoprics, not Venetian; Trieste was Habsburg; Frosinone was partly papal). Replaces the Voronoi draft of the previous phases."
+		}
+	]
+}

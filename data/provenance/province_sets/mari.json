@@ -1,0 +1,56 @@
+{
+	"$comment": "Provenance of the sea set mari (docs/seas.md). Zone geometries are the water of Natural Earth 1:10m (world minus land and minor islands) divided by the Natural Earth marine polygons; per-zone detail (features, seeds) is in set.json and in the source_refs and notes of provinces.geojson. Straits are listed in set.json with the origin of each position.",
+	"schema": "aeternum-provenance/1",
+	"dataset": "province_set:mari",
+	"target": "data/world/provinces/mari/set.json",
+	"distribution": "development",
+	"defaults": {
+		"kind": "design_choice",
+		"rationale": "Provisional sea zones for navigation: each zone is the water of one or more Natural Earth marine features (oceans, seas, gulfs, straits). The large oceans are split among several zones by Voronoi cells of seeds chosen in set.json: a gameplay convention, not an official or historical limit. Limits between seas are conventional and differ between sources; neither territorial waters nor exclusive economic zones are used. Zone names are Italian names chosen for the game; English names are the Natural Earth names.",
+		"sources": [
+			{
+				"source": "natural_earth_5_1_2",
+				"citation": "ne_10m_geography_marine_polys.geojson (name, featurecla), ne_10m_land.geojson and ne_10m_minor_islands.geojson (coasts)"
+			}
+		],
+		"review": {
+			"status": "draft",
+			"history": []
+		}
+	},
+	"claims": [
+		{
+			"id": "mari.set.extent",
+			"subject": "set",
+			"field": "extent",
+			"kind": "design_choice",
+			"rationale": "The whole world: sea zones cover the water, land sets cover the land; the two never compete for the same area.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "mari.set.ocean_seeds",
+			"subject": "set",
+			"field": "generation",
+			"kind": "design_choice",
+			"rationale": "Seeds that split the open oceans (and the Mediterranean, Black Sea, Red Sea, Caribbean, South China Sea, Philippine Sea, Bering Sea, Coral Sea and Bay of Bengal) into zones of a few million km2, placed by hand near recognisable water bodies (archipelagos, basins). Chosen for game scale; to be reviewed by a person.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		},
+		{
+			"id": "mari.set.straits",
+			"subject": "set",
+			"field": "straits",
+			"kind": "design_choice",
+			"rationale": "Straits and strategic passages. Positions marked ne:<feature> are the representative point of a Natural Earth marine feature; positions marked manual were entered by hand and only checked automatically (in the water, near the passage between the two zones). Widths are measured on Natural Earth 1:10m coasts and are approximate.",
+			"review": {
+				"status": "draft",
+				"history": []
+			}
+		}
+	]
+}

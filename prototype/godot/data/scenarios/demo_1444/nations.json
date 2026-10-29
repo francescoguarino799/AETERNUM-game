@@ -1,0 +1,17 @@
+{
+	"nations": [
+		{ "tag": "SAV", "name": "Ducato di Savoia", "short_name": "Savoia", "color": "#9a6b7b", "government": "monarchy", "capital": "savoia", "treasury": 45 },
+		{ "tag": "MON", "name": "Marchesato del Monferrato", "short_name": "Monferrato", "color": "#b89c5c", "government": "monarchy", "capital": "monferrato", "treasury": 20 },
+		{ "tag": "MIL", "name": "Ducato di Milano", "short_name": "Milano", "color": "#b0664c", "government": "monarchy", "capital": "milano", "treasury": 90 },
+		{ "tag": "MAN", "name": "Marchesato di Mantova", "short_name": "Mantova", "color": "#6f918b", "government": "monarchy", "capital": "mantova", "treasury": 25 },
+		{ "tag": "VEN", "name": "Repubblica di Venezia", "short_name": "Venezia", "color": "#4a7282", "government": "republic", "capital": "venezia", "treasury": 120 },
+		{ "tag": "FER", "name": "Marchesato d'Este", "short_name": "Este", "color": "#a5a15c", "government": "monarchy", "capital": "ferrara", "treasury": 30 },
+		{ "tag": "GEN", "name": "Repubblica di Genova", "short_name": "Genova", "color": "#8c8cab", "government": "republic", "capital": "genova", "treasury": 60 },
+		{ "tag": "LUC", "name": "Repubblica di Lucca", "short_name": "Lucca", "color": "#c28b86", "government": "republic", "capital": "lucca", "treasury": 18 },
+		{ "tag": "FIR", "name": "Repubblica di Firenze", "short_name": "Firenze", "color": "#6c5079", "government": "republic", "capital": "firenze", "treasury": 100 },
+		{ "tag": "SIE", "name": "Repubblica di Siena", "short_name": "Siena", "color": "#8b7a62", "government": "republic", "capital": "siena", "treasury": 30 },
+		{ "tag": "PAP", "name": "Stato della Chiesa", "short_name": "Stato della Chiesa", "color": "#e3d9b4", "government": "theocracy", "capital": "roma", "treasury": 70 },
+		{ "tag": "NAP", "name": "Regno di Napoli", "short_name": "Napoli", "color": "#5f8550", "government": "monarchy", "capital": "napoli", "treasury": 80 },
+		{ "tag": "ARA", "name": "Corona d'Aragona", "short_name": "Aragona", "color": "#cfa94e", "government": "monarchy", "capital": "val_di_mazara", "treasury": 75 }
+	]
+}

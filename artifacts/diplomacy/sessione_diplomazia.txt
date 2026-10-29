@@ -1,0 +1,31 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+advance 31
+pick 9.19 45.46
+tab 6
+shot build/shots_dip/01_diplomazia_milano.bmp
+action gift:MIL
+action ally:MIL
+action war:MIL
+tab 6
+shot build/shots_dip/02_alleanza_con_milano.bmp
+pick 10.79 45.16
+action war:MAN
+tab 5
+shot build/shots_dip/03_guerra_a_mantova.bmp
+advance 61
+action peace:MAN
+journal on
+close
+shot build/shots_dip/04_registro.bmp
+journal off
+save diplomazia
+load diplomazia
+pick 10.79 45.16
+tab 6
+shot build/shots_dip/05_mantova_dopo_caricamento.bmp
+advance 365
+close
+shot build/shots_dip/06_un_anno_dopo.bmp

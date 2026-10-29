@@ -1,0 +1,6 @@
+{
+	"tax_income_per_base_tax_yearly": 1.0,
+	"production_income_per_base_production_yearly": 0.5,
+	"court_upkeep_monthly": 0.5,
+	"administration_upkeep_per_province_monthly": 0.05
+}

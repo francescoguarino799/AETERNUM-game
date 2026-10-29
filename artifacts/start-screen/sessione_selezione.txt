@@ -1,0 +1,45 @@
+scene menu
+menu open new_game
+start status
+shot build/shots_start/01_schermata.bmp
+start type venezia
+start status
+start list 0
+start status
+shot build/shots_start/02_ricerca_venezia.bmp
+start clear
+start pick 9.19 45.46
+start status
+start move 600 450
+shot build/shots_start/03_milano_dalla_mappa.bmp
+start type ordine teut
+start status
+start clear
+start type Saluzzo
+start list 0
+start play
+start status
+shot build/shots_start/04_senza_territorio.bmp
+start clear
+start recommended 0
+start status
+start random
+start status
+start tab 0
+shot build/shots_start/05_scenari.bmp
+start tab 2
+shot build/shots_start/06_salvataggi.bmp
+start tab 1
+start type venezia
+start list 0
+window 1366 768
+shot build/shots_start/08_1366x768.bmp
+window 1920 1080
+shot build/shots_start/09_1920x1080.bmp
+window 1600 900
+start clear
+menu nation VEN
+start play
+start status
+advance 5
+shot build/shots_start/07_campagna_avviata.bmp

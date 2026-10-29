@@ -1,0 +1,5234 @@
+{
+ "schema": "aeternum-history-rulers/1",
+ "start_date": "1444-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "rulers": [
+  {
+   "id": "ludovico_savoia",
+   "name": "Ludovico di Savoia",
+   "entity_id": "savoia",
+   "title": "duca",
+   "reign_start": "1440",
+   "reign_end": "1465",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Louis, Duke of Savoy"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q451408"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q451408",
+   "short_name": "Ludovico di Savoia",
+   "wikidata_rev": 2553968382,
+   "birth": "1413-02-24",
+   "birth_calendar": "julian",
+   "death": "1465-01-29",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Duca di Savoia (1440–1465)"
+   }
+  },
+  {
+   "id": "gian_giacomo_paleologo",
+   "name": "Gian Giacomo Paleologo",
+   "entity_id": "monferrato",
+   "title": "marchese",
+   "reign_start": "1418",
+   "reign_end": "1445",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "List of rulers of Montferrat"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q589230"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q589230",
+   "short_name": "Gian Giacomo Paleologo",
+   "wikidata_rev": 2553968475,
+   "label_it": "Giovanni Giacomo del Monferrato",
+   "birth": "1395-03-23",
+   "birth_calendar": "julian",
+   "death": "1445-03-12",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "filippo_maria_visconti",
+   "name": "Filippo Maria Visconti",
+   "entity_id": "milano",
+   "title": "duca",
+   "reign_start": "1412",
+   "reign_end": "1447",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Filippo Maria Visconti"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q289285"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q289285",
+   "short_name": "Filippo Maria Visconti",
+   "wikidata_rev": 2560659683,
+   "birth": "1392-09-03",
+   "birth_calendar": "julian",
+   "death": "1447-08-13",
+   "death_calendar": "julian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "duca di Milano (1412-05-16–1447-08-13); capo di Stato (1412–1447)"
+   }
+  },
+  {
+   "id": "gianfrancesco_gonzaga",
+   "name": "Gianfrancesco Gonzaga",
+   "entity_id": "mantova",
+   "title": "marchese",
+   "reign_start": "1407",
+   "reign_end": "1444",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Gianfrancesco I Gonzaga"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q430565"
+    }
+   ],
+   "notes": "Muore nel settembre 1444.",
+   "wikidata": "Q430565",
+   "short_name": "Gianfrancesco Gonzaga",
+   "wikidata_rev": 2537947780,
+   "birth": "1395",
+   "birth_calendar": "gregorian",
+   "death": "1444-09-23",
+   "death_calendar": "julian",
+   "religion": "cristianesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "francesco_foscari",
+   "name": "Francesco Foscari",
+   "entity_id": "venezia",
+   "title": "doge",
+   "reign_start": "1423",
+   "reign_end": "1457",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Francesco Foscari"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q503874"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q503874",
+   "short_name": "Francesco Foscari",
+   "wikidata_rev": 2522316368,
+   "birth": "1373-06-19",
+   "birth_calendar": "gregorian",
+   "death": "1457-11-01",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Doge della Repubblica di Venezia (1423-04-15–1457-10-22)"
+   }
+  },
+  {
+   "id": "leonello_este",
+   "name": "Leonello d'Este",
+   "entity_id": "ferrara",
+   "title": "marchese",
+   "reign_start": "1441",
+   "reign_end": "1450",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Leonello d'Este"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1379797"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1379797",
+   "short_name": "Leonello d'Este",
+   "wikidata_rev": 2557678422,
+   "birth": "1407-09-21",
+   "birth_calendar": "julian",
+   "death": "1450-10-01",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "raffaele_adorno",
+   "name": "Raffaele Adorno",
+   "entity_id": "genova",
+   "title": "doge",
+   "reign_start": "1443",
+   "reign_end": "1447",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Raffaele Adorno"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q3928996"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q3928996",
+   "short_name": "Raffaele Adorno",
+   "wikidata_rev": 2508344774,
+   "birth": "1375",
+   "birth_calendar": "gregorian",
+   "death": "1458-07",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Doge della Repubblica di Genova (1443-01-28–1447-01-04)"
+   }
+  },
+  {
+   "id": "eugenio_iv",
+   "name": "Eugenio IV",
+   "entity_id": "stato_chiesa",
+   "title": "papa",
+   "reign_start": "1431",
+   "reign_end": "1447",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Pope Eugene IV"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q167561"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q167561",
+   "short_name": "Eugenio IV",
+   "wikidata_rev": 2557875420,
+   "label_it": "papa Eugenio IV",
+   "birth": "1383",
+   "birth_calendar": "julian",
+   "death": "1447-02-23",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "papa (1431-03-12–1447-02-23)"
+   }
+  },
+  {
+   "id": "oddantonio_montefeltro",
+   "name": "Oddantonio da Montefeltro",
+   "entity_id": "urbino",
+   "title": "duca",
+   "reign_start": "1443",
+   "reign_end": "1444",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Oddantonio da Montefeltro"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1347628"
+    }
+   ],
+   "notes": "Ucciso nel luglio 1444.",
+   "wikidata": "Q1347628",
+   "short_name": "Oddantonio da Montefeltro",
+   "wikidata_rev": 2545459458,
+   "label_it": "Oddantonio II da Montefeltro",
+   "birth": "1428-01-18",
+   "birth_calendar": "gregorian",
+   "death": "1444-07-22",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "alfonso_v",
+   "name": "Alfonso V d'Aragona (Alfonso I di Napoli)",
+   "entity_id": "corona_aragona",
+   "title": "re",
+   "reign_start": "1416",
+   "reign_end": "1458",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Alfonso V of Aragon"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q312304"
+    }
+   ],
+   "notes": "Re di Napoli dal 1442: unione personale.",
+   "wikidata": "Q312304",
+   "short_name": "Alfonso V",
+   "wikidata_rev": 2557658989,
+   "label_it": "Alfonso V d'Aragona",
+   "birth": "1396-02-24",
+   "birth_calendar": "julian",
+   "death": "1458-06-27",
+   "death_calendar": "julian",
+   "religion": "cristianesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Monarca d'Aragona (1416-04-02–1458-06-27); King of Aragon"
+   }
+  },
+  {
+   "id": "giovanni_ii_castiglia",
+   "name": "Giovanni II di Castiglia",
+   "entity_id": "castiglia",
+   "title": "re",
+   "reign_start": "1406",
+   "reign_end": "1454",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "John II of Castile"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q297278"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q297278",
+   "short_name": "Giovanni II",
+   "wikidata_rev": 2550496707,
+   "birth": "1405-03-06",
+   "birth_calendar": "julian",
+   "death": "1454-07-21",
+   "death_calendar": "julian",
+   "religion": "cristianesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Re di Castiglia e León (1406-12-25–1454-07-21); King of Castile"
+   }
+  },
+  {
+   "id": "giovanni_ii_aragona",
+   "name": "Giovanni II d'Aragona e di Navarra",
+   "entity_id": "navarra",
+   "title": "re di Navarra",
+   "reign_start": "1425",
+   "reign_end": "1479",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "John II of Aragon"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q312328"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q312328",
+   "short_name": "Giovanni II",
+   "wikidata_rev": 2561164580,
+   "label_it": "Giovanni II d'Aragona",
+   "birth": "1398-06-29",
+   "birth_calendar": "julian",
+   "death": "1479-01-20",
+   "death_calendar": "julian",
+   "religion": "cristianesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "re di Navarra (1464–1479-01-20); reggente (1441–1464); King of Navarre"
+   }
+  },
+  {
+   "id": "alfonso_v_portogallo",
+   "name": "Alfonso V del Portogallo",
+   "entity_id": "portogallo",
+   "title": "re",
+   "reign_start": "1438",
+   "reign_end": "1481",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Afonso V of Portugal"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q299119"
+    }
+   ],
+   "notes": "Minorenne: reggente Pietro, duca di Coimbra.",
+   "wikidata": "Q299119",
+   "short_name": "Alfonso V",
+   "wikidata_rev": 2557658953,
+   "birth": "1432-01-15",
+   "birth_calendar": "julian",
+   "death": "1481-08-28",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "monarca del Portogallo (1438-09-13–1481-08-28); King of Portugal and the Algarves"
+   }
+  },
+  {
+   "id": "muhammad_ix_granada",
+   "name": "Muhammad IX di Granada",
+   "entity_id": "granada",
+   "title": "emiro",
+   "reign_start": "1430",
+   "reign_end": "1445",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Muhammad IX of Granada"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q559406"
+    }
+   ],
+   "notes": "Regni interrotti e contesi: data di fine discordante tra le fonti.",
+   "wikidata": "Q559406",
+   "short_name": "Muhammad IX",
+   "wikidata_rev": 2553831439,
+   "birth": "1384",
+   "birth_calendar": "julian",
+   "death": "1453-07-01",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "carlo_vii",
+   "name": "Carlo VII di Francia",
+   "entity_id": "francia",
+   "title": "re",
+   "reign_start": "1422",
+   "reign_end": "1461",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Charles VII of France"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q133372"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q133372",
+   "short_name": "Carlo VII",
+   "wikidata_rev": 2558072253,
+   "birth": "1403-02-22",
+   "birth_calendar": "julian",
+   "death": "1461-07-22",
+   "death_calendar": "julian",
+   "religion": "cristianesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "re di Francia (1422-10-30–1461-07-31); re di Francia"
+   }
+  },
+  {
+   "id": "enrico_vi",
+   "name": "Enrico VI d'Inghilterra",
+   "entity_id": "inghilterra",
+   "title": "re",
+   "reign_start": "1422",
+   "reign_end": "1461",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Henry VI of England"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q160337"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q160337",
+   "short_name": "Enrico VI",
+   "wikidata_rev": 2557917801,
+   "birth": "1421-12-06",
+   "birth_calendar": "julian",
+   "death": "1471-05-21",
+   "death_calendar": "julian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Monarch of England (1422-08-31–1461-03-04); Monarch of England (1470-10-03–1471-04-04); Monarch of England"
+   }
+  },
+  {
+   "id": "filippo_il_buono",
+   "name": "Filippo il Buono",
+   "entity_id": "borgogna",
+   "title": "duca",
+   "reign_start": "1419",
+   "reign_end": "1467",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Philip the Good"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q239337"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q239337",
+   "short_name": "Filippo il Buono",
+   "wikidata_rev": 2557879749,
+   "label_it": "Filippo III di Borgogna",
+   "birth": "1396-07-31",
+   "birth_calendar": "julian",
+   "death": "1467-06-15",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "francesco_i_bretagna",
+   "name": "Francesco I di Bretagna",
+   "entity_id": "bretagna",
+   "title": "duca",
+   "reign_start": "1442",
+   "reign_end": "1450",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Francis I, Duke of Brittany"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q472719"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q472719",
+   "short_name": "Francesco I",
+   "wikidata_rev": 2526917665,
+   "birth": "1414-05-11",
+   "birth_calendar": "julian",
+   "death": "1450-07-17",
+   "death_calendar": "julian",
+   "religion": "cristianesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "nascita: Wikidata ha valori discordanti (1414-05-11, 1414-05-14); usato 1414-05-11, il più preciso"
+   ]
+  },
+  {
+   "id": "renato_angio",
+   "name": "Renato d'Angiò",
+   "entity_id": "provenza",
+   "title": "conte di Provenza, duca d'Angiò e di Lorena (iure uxoris)",
+   "reign_start": "1434",
+   "reign_end": "1480",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "René of Anjou"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q170353"
+    }
+   ],
+   "notes": "Ha perso Napoli nel 1442 ma ne mantiene il titolo.",
+   "wikidata": "Q170353",
+   "short_name": "Renato d'Angiò",
+   "wikidata_rev": 2559054991,
+   "birth": "1409-01-16",
+   "birth_calendar": "julian",
+   "death": "1480-07-10",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "carlo_i_borbone",
+   "name": "Carlo I di Borbone",
+   "entity_id": "borbone",
+   "title": "duca",
+   "reign_start": "1434",
+   "reign_end": "1456",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Charles I, Duke of Bourbon"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q692291"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q692291",
+   "short_name": "Carlo I",
+   "wikidata_rev": 2553978579,
+   "birth": "1401",
+   "birth_calendar": "julian",
+   "death": "1456-12-04",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "carlo_orleans",
+   "name": "Carlo d'Orléans",
+   "entity_id": "orleans",
+   "title": "duca",
+   "reign_start": "1407",
+   "reign_end": "1465",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Charles, Duke of Orléans"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q310146"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q310146",
+   "short_name": "Carlo d'Orléans",
+   "wikidata_rev": 2557271986,
+   "label_it": "Carlo di Valois-Orléans",
+   "birth": "1394-11-24",
+   "birth_calendar": "julian",
+   "death": "1465-01-05",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "morte: Wikidata ha valori discordanti (1465-01-05, 1465-01-04); usato 1465-01-05, il più preciso"
+   ]
+  },
+  {
+   "id": "giovanni_iv_armagnac",
+   "name": "Giovanni IV d'Armagnac",
+   "entity_id": "armagnac",
+   "title": "conte",
+   "reign_start": "1418",
+   "reign_end": "1450",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "John IV, Count of Armagnac"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1392926"
+    }
+   ],
+   "notes": "Imprigionato da Carlo VII nel 1443–1445.",
+   "wikidata": "Q1392926",
+   "short_name": "Giovanni IV",
+   "wikidata_rev": 2560454618,
+   "label_it": "Giovanni V d'Armagnac",
+   "birth": "1396-10-15",
+   "birth_calendar": "gregorian",
+   "death": "1450-11-05",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "count of Armagnac and Fezensac (1418–1450)"
+   }
+  },
+  {
+   "id": "gastone_iv_foix",
+   "name": "Gastone IV di Foix",
+   "entity_id": "foix_bearn",
+   "title": "conte",
+   "reign_start": "1436",
+   "reign_end": "1472",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Gaston IV, Count of Foix"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q372977"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q372977",
+   "short_name": "Gastone IV",
+   "wikidata_rev": 2552710429,
+   "birth": "1423-02-26",
+   "birth_calendar": "julian",
+   "death": "1472-07-10",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "conte di Foix (1436–1472)"
+   }
+  },
+  {
+   "id": "giacomo_ii_scozia",
+   "name": "Giacomo II di Scozia",
+   "entity_id": "scozia",
+   "title": "re",
+   "reign_start": "1437",
+   "reign_end": "1460",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "James II of Scotland"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q272864"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q272864",
+   "short_name": "Giacomo II",
+   "wikidata_rev": 2557945058,
+   "birth": "1430-10-16",
+   "birth_calendar": "julian",
+   "death": "1460-08-03",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica / cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Monarch of Scotland (1437-02-21–1460-08-03); Monarch of Scotland (1437-02-21–1460-08-03); capo di Stato (1437-02-21–1460-08-03)"
+   }
+  },
+  {
+   "id": "alessandro_isole",
+   "name": "Alessandro di Islay",
+   "entity_id": "signoria_isole",
+   "title": "signore delle Isole",
+   "reign_start": "1423",
+   "reign_end": "1449",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Alexander of Islay, Earl of Ross"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2833745"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q2833745",
+   "short_name": "Alessandro di Islay",
+   "wikidata_rev": 2476719643,
+   "label_it": "Alexander di Islay, Conte di Ross",
+   "birth": "1390",
+   "birth_calendar": "gregorian",
+   "death": "1449-05-07",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "federico_iii",
+   "name": "Federico III d'Asburgo",
+   "entity_id": "sacro_romano_impero",
+   "title": "re dei Romani",
+   "reign_start": "1440",
+   "reign_end": "1493",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Frederick III, Holy Roman Emperor"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q150966"
+    }
+   ],
+   "notes": "Incoronato imperatore nel 1452.",
+   "wikidata": "Q150966",
+   "short_name": "Federico III",
+   "wikidata_rev": 2560191890,
+   "birth": "1415-09-21",
+   "birth_calendar": "julian",
+   "religion": "cristianesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "imperatore del Sacro Romano Impero (1452-03-19–1493-08-19); re dei Romani (1440-02-02–1493-08-19)"
+   },
+   "checks": [
+    "morte: Wikidata ha valori discordanti (1493-08-19, 1493-08-18); data lasciata sconosciuta"
+   ]
+  },
+  {
+   "id": "ladislao_postumo",
+   "name": "Ladislao il Postumo",
+   "entity_id": "austria",
+   "title": "duca d'Austria",
+   "reign_start": "1440",
+   "reign_end": "1457",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ladislaus the Posthumous"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q116382"
+    }
+   ],
+   "notes": "Bambino: rivendica anche Ungheria e Boemia.",
+   "wikidata": "Q116382",
+   "short_name": "Ladislao il Postumo",
+   "wikidata_rev": 2558141997,
+   "birth": "1440-02-22",
+   "birth_calendar": "gregorian",
+   "death": "1457-11-23",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "sigismondo_tirolo",
+   "name": "Sigismondo d'Austria",
+   "entity_id": "tirolo",
+   "title": "conte del Tirolo",
+   "reign_start": "1439",
+   "reign_end": "1490",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sigismund, Archduke of Austria"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q438375"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q438375",
+   "short_name": "Sigismondo d'Austria",
+   "wikidata_rev": 2560191905,
+   "birth": "1427-10-26",
+   "birth_calendar": "julian",
+   "death": "1496-03-04",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "alberto_iii_baviera",
+   "name": "Alberto III di Baviera",
+   "entity_id": "baviera_monaco",
+   "title": "duca",
+   "reign_start": "1438",
+   "reign_end": "1460",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Albert III, Duke of Bavaria"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q61796"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q61796",
+   "short_name": "Alberto III",
+   "wikidata_rev": 2553821902,
+   "birth": "1401-03-27",
+   "birth_calendar": "julian",
+   "death": "1460-02-29",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "federico_ii_sassonia",
+   "name": "Federico II di Sassonia",
+   "entity_id": "sassonia",
+   "title": "elettore",
+   "reign_start": "1428",
+   "reign_end": "1464",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Frederick II, Elector of Saxony"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q702602"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q702602",
+   "short_name": "Federico II",
+   "wikidata_rev": 2550608928,
+   "birth": "1412-08-22",
+   "birth_calendar": "julian",
+   "death": "1464-09-07",
+   "death_calendar": "julian",
+   "religion": "cristianesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "federico_ii_brandeburgo",
+   "name": "Federico II di Brandeburgo",
+   "entity_id": "brandeburgo",
+   "title": "elettore",
+   "reign_start": "1440",
+   "reign_end": "1470",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Frederick II, Elector of Brandenburg"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q701736"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q701736",
+   "short_name": "Federico II",
+   "wikidata_rev": 2553821516,
+   "birth": "1413-11-19",
+   "birth_calendar": "julian",
+   "death": "1471-02-10",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ludovico_i_assia",
+   "name": "Ludovico I d'Assia",
+   "entity_id": "assia",
+   "title": "langravio",
+   "reign_start": "1413",
+   "reign_end": "1458",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Louis I, Landgrave of Hesse"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q469397"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q469397",
+   "short_name": "Ludovico I",
+   "wikidata_rev": 2553955475,
+   "label_it": "Luigi I, langravio d'Assia",
+   "birth": "1402-02-06",
+   "birth_calendar": "julian",
+   "death": "1458-01-17",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "langravio (1413–1458)"
+   }
+  },
+  {
+   "id": "adolfo_viii_holstein",
+   "name": "Adolfo VIII di Holstein",
+   "entity_id": "holstein",
+   "title": "conte e duca di Schleswig",
+   "reign_start": "1427",
+   "reign_end": "1459",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Adolphus VIII of Holstein"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q364431"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q364431",
+   "short_name": "Adolfo VIII",
+   "wikidata_rev": 2553829779,
+   "label_it": "Adolfo VIII di Schaumburg",
+   "birth": "1401",
+   "birth_calendar": "gregorian",
+   "death": "1459-12-04",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "cristoforo_baviera",
+   "name": "Cristoforo di Baviera",
+   "entity_id": "unione_kalmar",
+   "title": "re di Danimarca, Svezia e Norvegia",
+   "reign_start": "1440",
+   "reign_end": "1448",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Christopher of Bavaria"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q58056"
+    }
+   ],
+   "notes": "Danimarca dal 1440, Svezia dal 1441, Norvegia dal 1442.",
+   "wikidata": "Q58056",
+   "short_name": "Cristoforo di Baviera",
+   "wikidata_rev": 2557843997,
+   "birth": "1416-02-26",
+   "birth_calendar": "gregorian",
+   "religion": "cristianesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "nascita: Wikidata ha valori discordanti (1416-02-26, 1418); usato 1416-02-26, il più preciso",
+    "morte: Wikidata ha valori discordanti (1448-01-06, 1448-01-05); data lasciata sconosciuta"
+   ]
+  },
+  {
+   "id": "ladislao_iii",
+   "name": "Ladislao III di Polonia (Ladislao I d'Ungheria)",
+   "entity_id": "polonia",
+   "title": "re di Polonia e d'Ungheria",
+   "reign_start": "1434",
+   "reign_end": "1444",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Władysław III of Poland"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q54053"
+    }
+   ],
+   "notes": "Muore a Varna il 10 novembre 1444.",
+   "wikidata": "Q54053",
+   "short_name": "Ladislao III",
+   "wikidata_rev": 2558274987,
+   "label_it": "Ladislao III di Polonia",
+   "birth": "1424-10-31",
+   "birth_calendar": "gregorian",
+   "death": "1444-11-10",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "King of Poland (1434-07-25–1444-11-10)"
+   }
+  },
+  {
+   "id": "konrad_erlichshausen",
+   "name": "Konrad von Erlichshausen",
+   "entity_id": "ordine_teutonico",
+   "title": "gran maestro",
+   "reign_start": "1441",
+   "reign_end": "1449",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Konrad von Erlichshausen"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q65425"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q65425",
+   "short_name": "Konrad von Erlichshausen",
+   "wikidata_rev": 2552972187,
+   "birth": "1390",
+   "birth_calendar": "gregorian",
+   "death": "1449-11-07",
+   "death_calendar": "julian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "conflict",
+    "detail": "gran maestro dell'Ordine teutonico (1450–1467): non in carica il 1° gennaio 1444 secondo Wikidata"
+   }
+  },
+  {
+   "id": "casimiro_iv",
+   "name": "Casimiro IV Jagellone",
+   "entity_id": "lituania",
+   "title": "granduca",
+   "reign_start": "1440",
+   "reign_end": "1492",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Casimir IV Jagiellon"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q53459"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q53459",
+   "short_name": "Casimiro IV Jagellone",
+   "wikidata_rev": 2558080230,
+   "label_it": "Casimiro IV di Polonia",
+   "birth": "1427-11-30",
+   "birth_calendar": "gregorian",
+   "death": "1492-06-07",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Grand Duke of Lithuania (1440–1492-06-07); Grand Duke of Lithuania"
+   }
+  },
+  {
+   "id": "giovanni_viii",
+   "name": "Giovanni VIII Paleologo",
+   "entity_id": "bizantino",
+   "title": "imperatore",
+   "reign_start": "1425",
+   "reign_end": "1448",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "John VIII Palaiologos"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q37062"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q37062",
+   "short_name": "Giovanni VIII Paleologo",
+   "wikidata_rev": 2559451072,
+   "label_it": "Giovanni VIII di Bisanzio",
+   "birth": "1392-12-18",
+   "birth_calendar": "julian",
+   "death": "1448-10-31",
+   "death_calendar": "julian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "costantino_paleologo",
+   "name": "Costantino Paleologo",
+   "entity_id": "morea",
+   "title": "despota",
+   "reign_start": "1443",
+   "reign_end": "1449",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Constantine XI Palaiologos"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q37142"
+    }
+   ],
+   "notes": "Despota a Mistrà dal 1443 (con Tommaso); ultimo imperatore dal 1449.",
+   "wikidata": "Q37142",
+   "short_name": "Costantino Paleologo",
+   "wikidata_rev": 2559451083,
+   "label_it": "Costantino XI Paleologo",
+   "birth": "1404-02-08",
+   "birth_calendar": "julian",
+   "death": "1453-05-29",
+   "death_calendar": "julian",
+   "religion": "cristianesimo ortodosso / cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "nascita: Wikidata ha valori discordanti (1404-02-08, 1405-02-08); usato 1404-02-08, il più preciso"
+   ]
+  },
+  {
+   "id": "murad_ii",
+   "name": "Murad II",
+   "entity_id": "ottomano",
+   "title": "sultano",
+   "reign_start": "1421",
+   "reign_end": "1444",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Murad II"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q131394"
+    }
+   ],
+   "notes": "Abdica nel 1444 e regna di nuovo dal 1446 al 1451.",
+   "wikidata": "Q131394",
+   "short_name": "Murad II",
+   "wikidata_rev": 2558176494,
+   "birth": "1404-06",
+   "birth_calendar": "julian",
+   "death": "1451-02-03",
+   "death_calendar": "julian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "sultano dell'Impero ottomano (1421-06-04–1444-08-01); sultano dell'Impero ottomano (1446-09-01–1451-02-12)"
+   },
+   "checks": [
+    "nascita: Wikidata ha valori discordanti (1404-06, 1403); usato 1404-06, il più preciso"
+   ]
+  },
+  {
+   "id": "durad_brankovic",
+   "name": "Đurađ Branković",
+   "entity_id": "serbia",
+   "title": "despota",
+   "reign_start": "1427",
+   "reign_end": "1456",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Đurađ Branković"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q342130"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q342130",
+   "short_name": "Đurađ Branković",
+   "wikidata_rev": 2521454841,
+   "birth": "1377-02",
+   "birth_calendar": "julian",
+   "death": "1457-01-02",
+   "death_calendar": "julian",
+   "religion": "Chiesa ortodossa serba",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "morte: Wikidata ha valori discordanti (1457-01-02, 1456); usato 1457-01-02, il più preciso"
+   ]
+  },
+  {
+   "id": "stefano_tommaso",
+   "name": "Stefano Tommaso",
+   "entity_id": "bosnia",
+   "title": "re",
+   "reign_start": "1443",
+   "reign_end": "1461",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Stephen Thomas of Bosnia"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q560010"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q560010",
+   "short_name": "Stefano Tommaso",
+   "wikidata_rev": 2527299185,
+   "birth": "1412",
+   "birth_calendar": "julian",
+   "death": "1461-07-10",
+   "death_calendar": "julian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "scanderbeg",
+   "name": "Giorgio Castriota Scanderbeg",
+   "entity_id": "kastrioti",
+   "title": "signore",
+   "reign_start": "1443",
+   "reign_end": "1468",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Skanderbeg"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q160614"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q160614",
+   "short_name": "Scanderbeg",
+   "wikidata_rev": 2558238902,
+   "label_it": "Scanderbeg",
+   "birth": "1405-05-06",
+   "birth_calendar": "gregorian",
+   "death": "1468-01-17",
+   "death_calendar": "gregorian",
+   "religion": "Chiese cattoliche di rito orientale",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "vlad_ii",
+   "name": "Vlad II Dracul",
+   "entity_id": "valacchia",
+   "title": "voivoda",
+   "reign_start": "1443",
+   "reign_end": "1447",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Vlad II Dracul"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q380330"
+    }
+   ],
+   "notes": "Secondo regno (1443–1447).",
+   "wikidata": "Q380330",
+   "short_name": "Vlad II Dracul",
+   "wikidata_rev": 2548537483,
+   "birth": "1395-08-30",
+   "birth_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "nascita: Wikidata ha valori discordanti (1395-08-30, 1392, 1394); usato 1395-08-30, il più preciso",
+    "morte: Wikidata ha valori discordanti (1447-12-04, 1447-12-07); data lasciata sconosciuta"
+   ]
+  },
+  {
+   "id": "stefano_ii_moldavia",
+   "name": "Stefano II di Moldavia",
+   "entity_id": "moldavia",
+   "title": "voivoda",
+   "reign_start": "1433",
+   "reign_end": "1447",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Stephen II of Moldavia"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1040397"
+    }
+   ],
+   "notes": "Regno condiviso e conteso con il fratello Iliaș.",
+   "wikidata": "Q1040397",
+   "short_name": "Stefano II",
+   "wikidata_rev": 2514084390,
+   "association": {
+    "status": "confirmed",
+    "detail": "principe di Moldavia (1434-09–1447-07); principe di Moldavia (1433–1435)"
+   },
+   "checks": [
+    "morte: Wikidata ha valori discordanti (1447-07-22, 1447-07-13); data lasciata sconosciuta"
+   ]
+  },
+  {
+   "id": "nerio_ii",
+   "name": "Nerio II Acciaioli",
+   "entity_id": "atene",
+   "title": "duca",
+   "reign_start": "1439",
+   "reign_end": "1451",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nerio II Acciaioli"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q608409"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q608409",
+   "short_name": "Nerio II Acciaioli",
+   "wikidata_rev": 2554027022,
+   "label_it": "Neri II Acciaiuoli",
+   "birth": "1416",
+   "birth_calendar": "julian",
+   "death": "1451",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "duke of Athens (1435–1439); duke of Athens (1441–1451)"
+   }
+  },
+  {
+   "id": "carlo_ii_tocco",
+   "name": "Carlo II Tocco",
+   "entity_id": "epiro",
+   "title": "despota",
+   "reign_start": "1429",
+   "reign_end": "1448",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Carlo II Tocco"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q888476"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q888476",
+   "short_name": "Carlo II Tocco",
+   "wikidata_rev": 2360734748,
+   "death": "1448",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Despoti d'Epiro"
+   }
+  },
+  {
+   "id": "jean_de_lastic",
+   "name": "Jean de Lastic",
+   "entity_id": "cavalieri_rodi",
+   "title": "gran maestro",
+   "reign_start": "1437",
+   "reign_end": "1454",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Jean de Lastic"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1379150"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1379150",
+   "short_name": "Jean de Lastic",
+   "wikidata_rev": 2522233804,
+   "birth": "1371",
+   "birth_calendar": "gregorian",
+   "death": "1454-05-19",
+   "death_calendar": "gregorian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "giovanni_ii_cipro",
+   "name": "Giovanni II di Cipro",
+   "entity_id": "cipro",
+   "title": "re",
+   "reign_start": "1432",
+   "reign_end": "1458",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "John II of Cyprus"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q878962"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q878962",
+   "short_name": "Giovanni II",
+   "wikidata_rev": 2553922946,
+   "birth": "1418-05-16",
+   "birth_calendar": "gregorian",
+   "death": "1458-07-28",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "re di Cipro (1432-06-29–1458-07-28); re di Cipro (1432-06-28–1458-07-26)"
+   }
+  },
+  {
+   "id": "vasilij_ii",
+   "name": "Vasilij II",
+   "entity_id": "moscovia",
+   "title": "gran principe",
+   "reign_start": "1425",
+   "reign_end": "1462",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Vasily II of Moscow"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q210359"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q210359",
+   "short_name": "Vasilij II",
+   "wikidata_rev": 2558268735,
+   "label_it": "Basilio II di Russia",
+   "birth": "1415-03-10",
+   "birth_calendar": "julian",
+   "death": "1462-03-27",
+   "death_calendar": "julian",
+   "religion": "Chiesa ortodossa",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Prince of Moscow (1425-02-27–1433-04-25); Prince of Moscow (1433-09-28–1434-03-31); Prince of Moscow (1434-07–1445-07-07); Prince of Moscow (1445-10-26–1446-02-12)"
+   }
+  },
+  {
+   "id": "boris_tver",
+   "name": "Boris Aleksandrovič",
+   "entity_id": "tver",
+   "title": "gran principe",
+   "reign_start": "1425",
+   "reign_end": "1461",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Boris of Tver"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q4093742"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q4093742",
+   "short_name": "Boris Aleksandrovič",
+   "wikidata_rev": 2526855970,
+   "birth": "1400",
+   "birth_calendar": "gregorian",
+   "death": "1461-02-10",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "kuchuk_muhammad",
+   "name": "Küchük Muhammad",
+   "entity_id": "orda_grande",
+   "title": "khan",
+   "reign_start": "1435",
+   "reign_end": "1459",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Küchük Muhammad"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q4222578"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q4222578",
+   "short_name": "Küchük Muhammad",
+   "wikidata_rev": 2555599095,
+   "birth": "1391",
+   "birth_calendar": "gregorian",
+   "death": "1459",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ulugh_muhammad",
+   "name": "Ulugh Muhammad",
+   "entity_id": "kazan",
+   "title": "khan",
+   "reign_start": "1438",
+   "reign_end": "1445",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ulugh Muhammad"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2039445"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q2039445",
+   "short_name": "Ulugh Muhammad",
+   "wikidata_rev": 2555601763,
+   "label_it": "Uluğ Muhammad",
+   "birth": "1405",
+   "birth_calendar": "julian",
+   "death": "1445",
+   "death_calendar": "gregorian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "haci_giray",
+   "name": "Hacı I Giray",
+   "entity_id": "crimea_khanato",
+   "title": "khan",
+   "reign_start": "1441",
+   "reign_end": "1466",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Hacı I Giray"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q379718"
+    }
+   ],
+   "notes": "Regno interrotto e conteso.",
+   "wikidata": "Q379718",
+   "short_name": "Hacı I Giray",
+   "wikidata_rev": 2555601393,
+   "birth": "1397-11-30",
+   "birth_calendar": "julian",
+   "death": "1466-08",
+   "death_calendar": "julian",
+   "religion": "sunnismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Khan of Crimea (1456–1466); Khan of Crimea (1441–1456); Khan of Crimea (1441–1466)"
+   }
+  },
+  {
+   "id": "abd_al_haqq_ii",
+   "name": "Abd al-Haqq II",
+   "entity_id": "marinidi",
+   "title": "sultano",
+   "reign_start": "1420",
+   "reign_end": "1465",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Abd al-Haqq II"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q307564"
+    }
+   ],
+   "notes": "Minorenne all'ascesa; reggenza wattaside.",
+   "wikidata": "Q307564",
+   "short_name": "Abd al-Haqq II",
+   "wikidata_rev": 2553831453,
+   "label_it": "Abu Muhammad Abd al-Haqq II",
+   "birth": "1419",
+   "birth_calendar": "julian",
+   "death": "1465-08-14",
+   "death_calendar": "julian",
+   "religion": "sunnismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "sultano (1420-10–1465-08-14)"
+   }
+  },
+  {
+   "id": "abu_al_abbas_ahmad",
+   "name": "Abu al-Abbas Ahmad",
+   "entity_id": "zayyanidi",
+   "title": "sultano",
+   "reign_start": "1430",
+   "reign_end": "1462",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Tlemcen"
+    }
+   ],
+   "notes": "Elenco dei sovrani zayyanidi non uniforme tra le fonti.",
+   "wikidata": null,
+   "short_name": "Abu al-Abbas Ahmad",
+   "association": {
+    "status": "no_item",
+    "detail": "nessun elemento Wikidata identificato per la persona"
+   }
+  },
+  {
+   "id": "abu_umar_uthman",
+   "name": "Abu Umar Uthman",
+   "entity_id": "hafsidi",
+   "title": "sultano",
+   "reign_start": "1435",
+   "reign_end": "1488",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Abu 'Amr 'Uthman"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q705556"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q705556",
+   "short_name": "Abu Umar Uthman",
+   "wikidata_rev": 2553916212,
+   "birth": "1418-10-28",
+   "birth_calendar": "julian",
+   "death": "1488-09",
+   "death_calendar": "julian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "jaqmaq",
+   "name": "al-Zahir Jaqmaq",
+   "entity_id": "mamelucchi",
+   "title": "sultano",
+   "reign_start": "1438",
+   "reign_end": "1453",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Jaqmaq"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q647942"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q647942",
+   "short_name": "al-Zahir Jaqmaq",
+   "wikidata_rev": 2548247709,
+   "birth": "1373",
+   "birth_calendar": "gregorian",
+   "death": "1453-02-13",
+   "death_calendar": "julian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "zara_yaqob",
+   "name": "Zara Yaqob",
+   "entity_id": "etiopia",
+   "title": "negus negast",
+   "reign_start": "1434",
+   "reign_end": "1468",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Zara Yaqob"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q147677"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q147677",
+   "short_name": "Zara Yaqob",
+   "wikidata_rev": 2555716227,
+   "birth": "1399",
+   "birth_calendar": "gregorian",
+   "death": "1468-08-26",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Imperatore d'Etiopia (1434-06-19–1468-08-26)"
+   }
+  },
+  {
+   "id": "badlay",
+   "name": "Badlay ibn Sa'ad ad-Din",
+   "entity_id": "adal",
+   "title": "sultano",
+   "reign_start": "1433",
+   "reign_end": "1445",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Badlay ibn Sa'ad ad-Din"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q4841010"
+    }
+   ],
+   "notes": "Ucciso nella battaglia di Gomit (1445).",
+   "wikidata": "Q4841010",
+   "short_name": "Badlay",
+   "wikidata_rev": 2367611769,
+   "death": "1445",
+   "death_calendar": "julian",
+   "religion": "islam",
+   "religion_source": "office",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "abdullahi_burja",
+   "name": "Abdullahi Burja",
+   "entity_id": "kano",
+   "title": "sarki",
+   "reign_start": "1438",
+   "reign_end": "1452",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Abdullahi Burja"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q96338224"
+    }
+   ],
+   "notes": "Cronologia della Cronaca di Kano.",
+   "wikidata": "Q96338224",
+   "short_name": "Abdullahi Burja",
+   "wikidata_rev": 1850944534,
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ewuare",
+   "name": "Ewuare il Grande",
+   "entity_id": "benin",
+   "title": "oba",
+   "reign_start": "1440",
+   "reign_end": "1473",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ewuare"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q376898"
+    }
+   ],
+   "notes": "Le date del regno derivano dalla tradizione orale.",
+   "wikidata": "Q376898",
+   "short_name": "Ewuare",
+   "wikidata_rev": 2555924800,
+   "label_it": "Ewuare",
+   "death": "1473",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Oba of Benin (1440–1473)"
+   }
+  },
+  {
+   "id": "nyatsimba_mutota",
+   "name": "Nyatsimba Mutota",
+   "entity_id": "mutapa",
+   "title": "mwenemutapa",
+   "reign_start": "1430",
+   "reign_end": "1450",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nyatsimba Mutota"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q17635890"
+    }
+   ],
+   "notes": "Date tradizionali e approssimate.",
+   "wikidata": "Q17635890",
+   "short_name": "Nyatsimba Mutota",
+   "wikidata_rev": 2351609455,
+   "birth": "1400",
+   "birth_calendar": "julian",
+   "death": "1450",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "re"
+   }
+  },
+  {
+   "id": "ibrahim_karaman",
+   "name": "Ibrahim II di Karaman",
+   "entity_id": "karaman",
+   "title": "bey",
+   "reign_start": "1424",
+   "reign_end": "1464",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "İbrahim II of Karaman"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q6011506"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q6011506",
+   "short_name": "Ibrahim II",
+   "wikidata_rev": 2559235838,
+   "death": "1464",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Bey of Karaman"
+   }
+  },
+  {
+   "id": "ismail_candar",
+   "name": "Kemaleddin Ismail",
+   "entity_id": "candar",
+   "title": "bey",
+   "reign_start": "1443",
+   "reign_end": "1461",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Isfendiyarids"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q16200357"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q16200357",
+   "short_name": "Kemaleddin Ismail",
+   "wikidata_rev": 2529108238,
+   "birth": "1419-06",
+   "birth_calendar": "julian",
+   "death": "1479",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "nascita: Wikidata ha valori discordanti (1419-06, 1420); usato 1419-06, il più preciso"
+   ]
+  },
+  {
+   "id": "giovanni_iv_trebisonda",
+   "name": "Giovanni IV Comneno",
+   "entity_id": "trebisonda",
+   "title": "imperatore",
+   "reign_start": "1429",
+   "reign_end": "1459",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "John IV of Trebizond"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q536820"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q536820",
+   "short_name": "Giovanni IV Comneno",
+   "wikidata_rev": 2553951603,
+   "label_it": "Giovanni IV di Trebisonda",
+   "birth": "1404",
+   "birth_calendar": "julian",
+   "death": "1460-04",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "jahan_shah",
+   "name": "Jahan Shah",
+   "entity_id": "qara_qoyunlu",
+   "title": "sovrano",
+   "reign_start": "1438",
+   "reign_end": "1467",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Jahan Shah"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q561219"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q561219",
+   "short_name": "Jahan Shah",
+   "wikidata_rev": 2519302744,
+   "birth": "1397",
+   "birth_calendar": "julian",
+   "death": "1467-11-11",
+   "death_calendar": "julian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "barakat_mecca",
+   "name": "Barakat ibn Hasan",
+   "entity_id": "sharifato_mecca",
+   "title": "sharif",
+   "reign_start": "1426",
+   "reign_end": "1455",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Barakat ibn Hasan"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q6728409"
+    }
+   ],
+   "notes": "Deposto e reintegrato più volte.",
+   "wikidata": "Q6728409",
+   "short_name": "Barakat ibn Hasan",
+   "wikidata_rev": 2556242109,
+   "birth": "1399",
+   "birth_calendar": "gregorian",
+   "death": "1455",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "alessandro_i_georgia",
+   "name": "Alessandro I di Georgia",
+   "entity_id": "georgia",
+   "title": "re",
+   "reign_start": "1412",
+   "reign_end": "1442",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Alexander I of Georgia"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2180153"
+    }
+   ],
+   "notes": "Fine del regno discussa: 1442, 1443 o 1446 secondo le fonti.",
+   "wikidata": "Q2180153",
+   "short_name": "Alessandro I",
+   "wikidata_rev": 2526837136,
+   "birth": "1390",
+   "birth_calendar": "julian",
+   "death": "1445-08-26",
+   "death_calendar": "julian",
+   "religion": "Chiesa ortodossa georgiana",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "morte: Wikidata ha valori discordanti (1445-08-26, 1442); usato 1445-08-26, il più preciso"
+   ]
+  },
+  {
+   "id": "khalilullah",
+   "name": "Khalilullah I",
+   "entity_id": "shirvan",
+   "title": "shirvanshah",
+   "reign_start": "1417",
+   "reign_end": "1465",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Khalilullah I"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2002222"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q2002222",
+   "short_name": "Khalilullah I",
+   "wikidata_rev": 2553732568,
+   "death": "1465",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "shah_rukh",
+   "name": "Shah Rukh",
+   "entity_id": "timuridi",
+   "title": "sovrano",
+   "reign_start": "1405",
+   "reign_end": "1447",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Shah Rukh"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q553204"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q553204",
+   "short_name": "Shah Rukh",
+   "wikidata_rev": 2549086054,
+   "birth": "1377-08-20",
+   "birth_calendar": "julian",
+   "death": "1447-03-13",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "abul_khayr",
+   "name": "Abu'l-Khayr",
+   "entity_id": "khanato_uzbeko",
+   "title": "khan",
+   "reign_start": "1428",
+   "reign_end": "1468",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Abu'l-Khayr Khan"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1149056"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1149056",
+   "short_name": "Abu'l-Khayr",
+   "wikidata_rev": 2554507829,
+   "label_it": "Abu al-Khayr Khan",
+   "birth": "1412",
+   "birth_calendar": "julian",
+   "death": "1468",
+   "death_calendar": "julian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "esen_buqa",
+   "name": "Esen Buqa II",
+   "entity_id": "moghulistan",
+   "title": "khan",
+   "reign_start": "1429",
+   "reign_end": "1462",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Esen Buqa II"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q987896"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q987896",
+   "short_name": "Esen Buqa II",
+   "wikidata_rev": 2478762751,
+   "death": "1462",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "zain_ul_abidin",
+   "name": "Zain-ul-Abidin",
+   "entity_id": "kashmir",
+   "title": "sultano",
+   "reign_start": "1418",
+   "reign_end": "1470",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Zain-ul-Abidin"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q3029922"
+    }
+   ],
+   "notes": "Breve interruzione nel 1419–1420.",
+   "wikidata": "Q3029922",
+   "short_name": "Zain-ul-Abidin",
+   "wikidata_rev": 2556110698,
+   "birth": "1401",
+   "birth_calendar": "julian",
+   "death": "1470-05-12",
+   "death_calendar": "julian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "muhammad_shah_sayyid",
+   "name": "Muhammad Shah",
+   "entity_id": "delhi",
+   "title": "sultano",
+   "reign_start": "1434",
+   "reign_end": "1445",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Muhammad Shah (Sayyid dynasty)"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q11947897"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q11947897",
+   "short_name": "Muhammad Shah",
+   "wikidata_rev": 2558411220,
+   "birth": "1397",
+   "birth_calendar": "julian",
+   "death": "1445-01-01",
+   "death_calendar": "julian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "mahmud_shah_sharqi",
+   "name": "Mahmud Shah of Jaunpur",
+   "entity_id": "jaunpur",
+   "title": "sultano",
+   "reign_start": "1440",
+   "reign_end": "1457",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mahmud Shah of Jaunpur"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q121362185"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q121362185",
+   "short_name": "Mahmud Shah of Jaunpur",
+   "wikidata_rev": 2492067349,
+   "death": "1457",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "nasiruddin_mahmud",
+   "name": "Nasiruddin Mahmud Shah",
+   "entity_id": "bengala",
+   "title": "sultano",
+   "reign_start": "1435",
+   "reign_end": "1459",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Nasiruddin Mahmud Shah"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q6734507"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q6734507",
+   "short_name": "Nasiruddin Mahmud Shah",
+   "wikidata_rev": 2541734671,
+   "death": "1459",
+   "death_calendar": "gregorian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "muhammad_shah_ii_gujarat",
+   "name": "Muhammad Shah II",
+   "entity_id": "gujarat",
+   "title": "sultano",
+   "reign_start": "1442",
+   "reign_end": "1451",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Gujarat Sultanate"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q31040989"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q31040989",
+   "short_name": "Muhammad Shah II",
+   "wikidata_rev": 2532275211,
+   "death": "1451",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "mahmud_khalji",
+   "name": "Mahmud Khalji",
+   "entity_id": "malwa",
+   "title": "sultano",
+   "reign_start": "1436",
+   "reign_end": "1469",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Mahmud Khalji"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q19893536"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q19893536",
+   "short_name": "Mahmud Khalji",
+   "wikidata_rev": 2478731720,
+   "birth": "1436",
+   "birth_calendar": "gregorian",
+   "death": "1469",
+   "death_calendar": "gregorian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ala_ud_din_ahmad_ii",
+   "name": "Ala-ud-Din Ahmad Shah II",
+   "entity_id": "bahmanidi",
+   "title": "sultano",
+   "reign_start": "1436",
+   "reign_end": "1458",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Alau'd-din Ahmad Shah"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q121189946"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q121189946",
+   "short_name": "Ala-ud-Din Ahmad Shah II",
+   "wikidata_rev": 2541568313,
+   "death": "1458",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "deva_raya_ii",
+   "name": "Deva Raya II",
+   "entity_id": "vijayanagara",
+   "title": "raya",
+   "reign_start": "1424",
+   "reign_end": "1446",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Deva Raya II"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2336381"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q2336381",
+   "short_name": "Deva Raya II",
+   "wikidata_rev": 2526815119,
+   "death": "1446",
+   "death_calendar": "julian",
+   "religion": "induismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "kapilendra_deva",
+   "name": "Kapilendra Deva",
+   "entity_id": "gajapati",
+   "title": "gajapati",
+   "reign_start": "1434",
+   "reign_end": "1467",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kapilendra Deva"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q6366651"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q6366651",
+   "short_name": "Kapilendra Deva",
+   "wikidata_rev": 2553126636,
+   "death": "1466-11-25",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "rana_kumbha",
+   "name": "Rana Kumbha",
+   "entity_id": "mewar",
+   "title": "rana",
+   "reign_start": "1433",
+   "reign_end": "1468",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Rana Kumbha"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q6443727"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q6443727",
+   "short_name": "Rana Kumbha",
+   "wikidata_rev": 2490920965,
+   "death": "1468",
+   "death_calendar": "julian",
+   "religion": "induismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Maharana of Mewar (1433–1468)"
+   }
+  },
+  {
+   "id": "yaksha_malla",
+   "name": "Yaksha Malla",
+   "entity_id": "malla_nepal",
+   "title": "re",
+   "reign_start": "1428",
+   "reign_end": "1482",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Yaksha Malla"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q6167707"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q6167707",
+   "short_name": "Yaksha Malla",
+   "wikidata_rev": 2443601016,
+   "label_it": "Jayayakshya Malla",
+   "death": "1482",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "re (1428–1482)"
+   }
+  },
+  {
+   "id": "parakramabahu_vi",
+   "name": "Parakramabahu VI",
+   "entity_id": "kotte",
+   "title": "re",
+   "reign_start": "1412",
+   "reign_end": "1467",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Parakramabahu VI"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q7134858"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q7134858",
+   "short_name": "Parakramabahu VI",
+   "wikidata_rev": 2554643108,
+   "birth": "1412",
+   "birth_calendar": "gregorian",
+   "death": "1467",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "King of Kotte (1410–1467)"
+   }
+  },
+  {
+   "id": "zhengtong",
+   "name": "Imperatore Zhengtong (Zhu Qizhen)",
+   "entity_id": "ming",
+   "title": "imperatore",
+   "reign_start": "1435",
+   "reign_end": "1449",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Emperor Yingzong of Ming"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q9983"
+    }
+   ],
+   "notes": "Catturato dagli oirati a Tumu (1449); regna di nuovo dal 1457.",
+   "wikidata": "Q9983",
+   "short_name": "Zhengtong",
+   "wikidata_rev": 2553933145,
+   "label_it": "Zhengtong",
+   "birth": "1427-11-29",
+   "birth_calendar": "gregorian",
+   "death": "1464-02-23",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Imperatore della Cina (1435-01-31–1449-09-22); Imperatore della Cina (1457-02-11–1464-02-23)"
+   }
+  },
+  {
+   "id": "esen_taishi",
+   "name": "Esen Taishi",
+   "entity_id": "oirati",
+   "title": "taishi",
+   "reign_start": "1438",
+   "reign_end": "1454",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Esen Taishi"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q9263"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q9263",
+   "short_name": "Esen Taishi",
+   "wikidata_rev": 2560514477,
+   "label_it": "Esen Tayisi",
+   "birth": "1407",
+   "birth_calendar": "julian",
+   "death": "1454",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "taisun_khan",
+   "name": "Taisun Khan (Toghtoa Bukha)",
+   "entity_id": "yuan_settentrionali",
+   "title": "khan",
+   "reign_start": "1433",
+   "reign_end": "1452",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Taisun Khan"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q9250"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q9250",
+   "short_name": "Taisun Khan",
+   "wikidata_rev": 2553489391,
+   "label_it": "Tayisung Khan",
+   "association": {
+    "status": "confirmed",
+    "detail": "khaghan (1438–1452)"
+   },
+   "checks": [
+    "nascita: Wikidata ha valori discordanti (1416, 1422); data lasciata sconosciuta",
+    "morte: Wikidata ha valori discordanti (1452, 1453); data lasciata sconosciuta"
+   ]
+  },
+  {
+   "id": "sejong",
+   "name": "Sejong il Grande",
+   "entity_id": "joseon",
+   "title": "re",
+   "reign_start": "1418",
+   "reign_end": "1450",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sejong the Great"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q37682"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q37682",
+   "short_name": "Sejong",
+   "wikidata_rev": 2556905449,
+   "birth": "1397-04-10",
+   "birth_calendar": "julian",
+   "death": "1450-02-17",
+   "death_calendar": "julian",
+   "religion": "confucianesimo / neo-confucianesimo / buddismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "king of Joseon Dynasty (1418-08-10–1450-02-17); re"
+   },
+   "checks": [
+    "nascita: Wikidata ha valori discordanti (1397-04-10, 1397-05-15); usato 1397-04-10, il più preciso",
+    "morte: Wikidata ha valori discordanti (1450-02-17, 1450-03-30); usato 1450-02-17, il più preciso"
+   ]
+  },
+  {
+   "id": "ashikaga_yoshimasa",
+   "name": "Ashikaga Yoshimasa",
+   "entity_id": "ashikaga",
+   "title": "erede dello shogunato (bambino)",
+   "reign_start": "1443",
+   "reign_end": "1473",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ashikaga Yoshimasa"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q447034"
+    }
+   ],
+   "notes": "Capo della casa dal 1443, shōgun formalmente dal 1449.",
+   "wikidata": "Q447034",
+   "short_name": "Ashikaga Yoshimasa",
+   "wikidata_rev": 2556299502,
+   "death": "1490-01-27",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "nascita: Wikidata ha valori discordanti (1435-01-20, 1436-01-20); data lasciata sconosciuta"
+   ]
+  },
+  {
+   "id": "sho_shitatsu",
+   "name": "Shō Shitatsu",
+   "entity_id": "ryukyu",
+   "title": "re",
+   "reign_start": "1439",
+   "reign_end": "1444",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Shō Shitatsu"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1060278"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1060278",
+   "short_name": "Shō Shitatsu",
+   "wikidata_rev": 2492196265,
+   "birth": "1408",
+   "birth_calendar": "gregorian",
+   "death": "1449-10-29",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "le_nhan_tong",
+   "name": "Lê Nhân Tông",
+   "entity_id": "dai_viet",
+   "title": "imperatore",
+   "reign_start": "1442",
+   "reign_end": "1459",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lê Nhân Tông"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2988059"
+    }
+   ],
+   "notes": "Bambino: reggenza della madre.",
+   "wikidata": "Q2988059",
+   "short_name": "Lê Nhân Tông",
+   "wikidata_rev": 2526815497,
+   "birth": "1441-05-28",
+   "birth_calendar": "julian",
+   "death": "1459-10-25",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "maha_vijaya",
+   "name": "Maha Vijaya",
+   "entity_id": "champa",
+   "title": "re",
+   "reign_start": "1441",
+   "reign_end": "1446",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Maha Vijaya"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q11078491"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q11078491",
+   "short_name": "Maha Vijaya",
+   "wikidata_rev": 2319433223,
+   "association": {
+    "status": "confirmed",
+    "detail": "re (1442–1446)"
+   }
+  },
+  {
+   "id": "borommarachathirat_ii",
+   "name": "Borommarachathirat II",
+   "entity_id": "ayutthaya",
+   "title": "re",
+   "reign_start": "1424",
+   "reign_end": "1448",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Borommarachathirat II"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q889067"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q889067",
+   "short_name": "Borommarachathirat II",
+   "wikidata_rev": 2552843955,
+   "label_it": "Borommaracha II",
+   "birth": "1389",
+   "birth_calendar": "gregorian",
+   "death": "1448",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "tilokaraj",
+   "name": "Tilokaraj",
+   "entity_id": "lan_na",
+   "title": "re",
+   "reign_start": "1441",
+   "reign_end": "1487",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Tilokaraj"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q586326"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q586326",
+   "short_name": "Tilokaraj",
+   "wikidata_rev": 2554021160,
+   "birth": "1409",
+   "birth_calendar": "gregorian",
+   "death": "1487-05-27",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "king of Lan Na (1441–1487)"
+   }
+  },
+  {
+   "id": "narapati_i",
+   "name": "Narapati I",
+   "entity_id": "ava",
+   "title": "re",
+   "reign_start": "1442",
+   "reign_end": "1468",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Narapati I of Ava"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q3336022"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q3336022",
+   "short_name": "Narapati I",
+   "wikidata_rev": 2545069124,
+   "birth": "1413-06-07",
+   "birth_calendar": "gregorian",
+   "death": "1468-07-24",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "King of Burma (1442-04-25–1468-07-24)"
+   }
+  },
+  {
+   "id": "binnya_ran_i",
+   "name": "Binnya Ran I",
+   "entity_id": "hanthawaddy",
+   "title": "re",
+   "reign_start": "1424",
+   "reign_end": "1446",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Binnya Ran I"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2903966"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q2903966",
+   "short_name": "Binnya Ran I",
+   "wikidata_rev": 2337444756,
+   "birth": "1395",
+   "birth_calendar": "gregorian",
+   "death": "1446",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "min_khayi",
+   "name": "Min Khayi",
+   "entity_id": "mrauk_u",
+   "title": "re",
+   "reign_start": "1433",
+   "reign_end": "1459",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Min Khayi"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q6862552"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q6862552",
+   "short_name": "Min Khayi",
+   "wikidata_rev": 2399962182,
+   "birth": "1392",
+   "birth_calendar": "gregorian",
+   "death": "1459",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "King of Arakan (1433-05-09–1459-01)"
+   }
+  },
+  {
+   "id": "muhammad_shah_malacca",
+   "name": "Muhammad Shah di Malacca",
+   "entity_id": "malacca",
+   "title": "sultano",
+   "reign_start": "1424",
+   "reign_end": "1444",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Muhammad Shah of Malacca"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q4260752"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q4260752",
+   "short_name": "Muhammad Shah",
+   "wikidata_rev": 2023346580,
+   "death": "1444",
+   "death_calendar": "julian",
+   "religion": "induismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "suhita",
+   "name": "Suhita",
+   "entity_id": "majapahit",
+   "title": "regina",
+   "reign_start": "1429",
+   "reign_end": "1447",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Suhita"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q4128812"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q4128812",
+   "short_name": "Suhita",
+   "wikidata_rev": 2386068661,
+   "sex": "f",
+   "death": "1447",
+   "death_calendar": "gregorian",
+   "religion": "induismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "niskala_wastu_kancana",
+   "name": "Niskala Wastu Kancana",
+   "entity_id": "sunda",
+   "title": "re",
+   "reign_start": "1371",
+   "reign_end": "1475",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Niskala Wastu Kancana"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q23907566"
+    }
+   ],
+   "notes": "Regno lunghissimo secondo le iscrizioni: date discusse.",
+   "wikidata": "Q23907566",
+   "short_name": "Niskala Wastu Kancana",
+   "wikidata_rev": 2437411417,
+   "birth": "1348",
+   "birth_calendar": "julian",
+   "religion": "induismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "moctezuma_i",
+   "name": "Moctezuma I (Ilhuicamina)",
+   "entity_id": "triplice_alleanza",
+   "title": "huey tlatoani di Tenochtitlan",
+   "reign_start": "1440",
+   "reign_end": "1469",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Moctezuma I"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q13702"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q13702",
+   "short_name": "Moctezuma I",
+   "wikidata_rev": 2558173561,
+   "label_it": "Motecuhzoma I",
+   "birth": "1398",
+   "birth_calendar": "julian",
+   "death": "1469",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "kiqab",
+   "name": "Kʼiqʼab",
+   "entity_id": "kiche",
+   "title": "ajpop",
+   "reign_start": "1425",
+   "reign_end": "1475",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kʼicheʼ kingdom of Qʼumarkaj"
+    }
+   ],
+   "notes": "Date approssimate dalle cronache indigene. Nome corretto: la voce citata è quella del regno.",
+   "wikidata": null,
+   "short_name": "Kʼiqʼab",
+   "association": {
+    "status": "no_item",
+    "detail": "nessun elemento Wikidata identificato per la persona"
+   }
+  },
+  {
+   "id": "pachacuti",
+   "name": "Pachacuti Inca Yupanqui",
+   "entity_id": "inca",
+   "title": "Sapa Inca",
+   "reign_start": "1438",
+   "reign_end": "1471",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Pachacuti"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q213758"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q213758",
+   "short_name": "Pachacuti",
+   "wikidata_rev": 2521005343,
+   "label_it": "Pachacútec",
+   "birth": "1391",
+   "birth_calendar": "julian",
+   "death": "1471",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Qhapaq Inca (1438–1471); capo di Stato (1438–1471)"
+   }
+  },
+  {
+   "id": "ludovico_i_saluzzo",
+   "name": "Ludovico I di Saluzzo",
+   "entity_id": "saluzzo",
+   "title": "marchese",
+   "reign_start": "1416",
+   "reign_end": "1475",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ludovico I of Saluzzo"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q3839126"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q3839126",
+   "short_name": "Ludovico I",
+   "wikidata_rev": 2554648324,
+   "birth": "1405",
+   "birth_calendar": "julian",
+   "death": "1475-04-15",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "cosimo_medici",
+   "name": "Cosimo de' Medici",
+   "entity_id": "firenze",
+   "title": "capo di fatto della Repubblica (nessuna carica sovrana)",
+   "reign_start": "1434",
+   "reign_end": "1464",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Cosimo de' Medici"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q48544"
+    }
+   ],
+   "notes": "Firenze resta una repubblica: la Signoria, presieduta dal gonfaloniere di giustizia, si rinnova ogni due mesi. Dal ritorno dall'esilio (1434) Cosimo controlla l'elezione delle magistrature senza ricoprire una carica sovrana.",
+   "wikidata": "Q48544",
+   "short_name": "Cosimo de' Medici",
+   "full_name": "Cosimo di Giovanni de' Medici",
+   "de_facto": true,
+   "wikidata_rev": 2557847642,
+   "birth": "1389-09-27",
+   "birth_calendar": "julian",
+   "death": "1464-08-01",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "francesco_sforza",
+   "name": "Francesco Sforza",
+   "entity_id": "sforza_marca",
+   "title": "signore della Marca (vicario e gonfaloniere della Chiesa)",
+   "reign_start": "1434",
+   "reign_end": "1447",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Francesco I Sforza"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q310536"
+    }
+   ],
+   "notes": "Condottiero; nel 1443–1444 papa Eugenio IV e Alfonso V gli contendono la Marca.",
+   "wikidata": "Q310536",
+   "short_name": "Francesco Sforza",
+   "wikidata_rev": 2557881753,
+   "birth": "1401-07-23",
+   "birth_calendar": "julian",
+   "death": "1466-03-08",
+   "death_calendar": "julian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "sigismondo_malatesta",
+   "name": "Sigismondo Pandolfo Malatesta",
+   "entity_id": "rimini",
+   "title": "signore di Rimini (vicario papale)",
+   "reign_start": "1432",
+   "reign_end": "1468",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sigismondo Pandolfo Malatesta"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q506640"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q506640",
+   "short_name": "Sigismondo Malatesta",
+   "wikidata_rev": 2521418092,
+   "birth": "1417-06-19",
+   "birth_calendar": "julian",
+   "death": "1468-10-07",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "annibale_bentivoglio",
+   "name": "Annibale I Bentivoglio",
+   "entity_id": "bologna",
+   "title": "capo di fatto del comune",
+   "reign_start": "1443",
+   "reign_end": "1445",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Annibale I Bentivoglio"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2298669"
+    }
+   ],
+   "notes": "Bologna resta sotto la sovranità papale con le sue magistrature comunali; Annibale vi domina dal 1443 ed è ucciso il 24 giugno 1445.",
+   "wikidata": "Q2298669",
+   "short_name": "Annibale I Bentivoglio",
+   "de_facto": true,
+   "wikidata_rev": 2545463940,
+   "birth": "1413",
+   "birth_calendar": "julian",
+   "death": "1445-06-24",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "giovanni_i_monaco",
+   "name": "Giovanni I Grimaldi",
+   "entity_id": "monaco",
+   "title": "signore di Monaco",
+   "reign_start": "1419",
+   "reign_end": "1454",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q343273"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q343273",
+   "short_name": "Giovanni I Grimaldi",
+   "wikidata_rev": 2556604048,
+   "label_it": "Giovanni I di Monaco",
+   "birth": "1382",
+   "birth_calendar": "gregorian",
+   "death": "1454-05-08",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "principe di Monaco"
+   }
+  },
+  {
+   "id": "alessandro_masovia",
+   "name": "Alessandro di Masovia",
+   "entity_id": "trento",
+   "title": "principe vescovo di Trento",
+   "reign_start": "1423",
+   "reign_end": "1444",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Alexander of Masovia"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q708141"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q708141",
+   "short_name": "Alessandro di Masovia",
+   "wikidata_rev": 2553932144,
+   "birth": "1400",
+   "birth_calendar": "julian",
+   "death": "1444-06-02",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "paola_colonna",
+   "name": "Paola Colonna",
+   "entity_id": "piombino",
+   "title": "signora di Piombino",
+   "reign_start": "1441",
+   "reign_end": "1445",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Paola Colonna"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q3893550"
+    }
+   ],
+   "notes": "Le succede nel 1445 la figlia Caterina Appiani.",
+   "wikidata": "Q3893550",
+   "short_name": "Paola Colonna",
+   "sex": "f",
+   "wikidata_rev": 2545461887,
+   "birth": "1378",
+   "birth_calendar": "gregorian",
+   "death": "1450-11-03",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "pierre_de_foix",
+   "name": "Pierre de Foix il Vecchio",
+   "entity_id": "avignone",
+   "title": "cardinale legato di Avignone",
+   "reign_start": "1433",
+   "reign_end": "1464",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q2453490"
+    }
+   ],
+   "notes": "Avignone e il Contado Venassino sono governati per il papa da un legato.",
+   "wikidata": "Q2453490",
+   "short_name": "Pierre de Foix",
+   "wikidata_rev": 2543917626,
+   "label_it": "Pietro di Foix",
+   "birth": "1386",
+   "birth_calendar": "julian",
+   "death": "1464-12-13",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "carlo_i_nevers",
+   "name": "Carlo I di Nevers",
+   "entity_id": "nevers",
+   "title": "conte di Nevers",
+   "reign_start": "1415",
+   "reign_end": "1464",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Charles I, Count of Nevers"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q659967"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q659967",
+   "short_name": "Carlo I",
+   "wikidata_rev": 2557694574,
+   "birth": "1414",
+   "birth_calendar": "julian",
+   "death": "1464-05-25",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "james_fitzgerald_desmond",
+   "name": "James FitzGerald",
+   "entity_id": "desmond",
+   "title": "conte di Desmond",
+   "reign_start": "1420",
+   "reign_end": "1463",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "James FitzGerald, 6th Earl of Desmond"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q6133926"
+    }
+   ],
+   "notes": "La numerazione dei conti varia tra le fonti (VI o VII conte).",
+   "wikidata": "Q6133926",
+   "short_name": "James FitzGerald",
+   "wikidata_rev": 2486429449,
+   "birth": "1380-07-20",
+   "birth_calendar": "julian",
+   "death": "1463",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "james_butler_ormond",
+   "name": "James Butler",
+   "entity_id": "ormond",
+   "title": "conte di Ormond",
+   "reign_start": "1405",
+   "reign_end": "1452",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "James Butler, 4th Earl of Ormond"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q6130592"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q6130592",
+   "short_name": "James Butler",
+   "full_name": "James Butler, IV conte di Ormond",
+   "wikidata_rev": 2538868659,
+   "birth": "1393-05-23",
+   "birth_calendar": "gregorian",
+   "death": "1452-08-22",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "eoghan_o_neill",
+   "name": "Eoghan Ó Néill",
+   "entity_id": "tir_eoghain",
+   "title": "re di Tír Eoghain",
+   "reign_start": "1432",
+   "reign_end": "1455",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q18756691"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q18756691",
+   "short_name": "Eoghan Ó Néill",
+   "wikidata_rev": 2520024817,
+   "death": "1456",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ulick_ruadh_burke",
+   "name": "Ulick Ruadh Burke",
+   "entity_id": "clanricarde",
+   "title": "signore di Clanricarde",
+   "reign_start": "1430",
+   "reign_end": "1485",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ulick Ruadh Burke"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q16206080"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q16206080",
+   "short_name": "Ulick Ruadh Burke",
+   "wikidata_rev": 2521614043,
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "morte: Wikidata ha valori discordanti (1485, 1467); data lasciata sconosciuta"
+   ]
+  },
+  {
+   "id": "thomas_stanley",
+   "name": "Thomas Stanley",
+   "entity_id": "mann",
+   "title": "re di Mann",
+   "reign_start": "1432",
+   "reign_end": "1459",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Thomas Stanley, 1st Baron Stanley"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q456361"
+    }
+   ],
+   "notes": "Signore di Mann sotto la corona inglese; barone Stanley dal 1456.",
+   "wikidata": "Q456361",
+   "short_name": "Thomas Stanley",
+   "wikidata_rev": 2528541934,
+   "birth": "1406-08-02",
+   "birth_calendar": "julian",
+   "death": "1459-02-11",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "jean_heinsberg",
+   "name": "Giovanni di Heinsberg",
+   "entity_id": "liegi",
+   "title": "principe vescovo di Liegi",
+   "reign_start": "1419",
+   "reign_end": "1455",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "John of Heinsberg"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q318070"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q318070",
+   "short_name": "Giovanni di Heinsberg",
+   "wikidata_rev": 2547837673,
+   "label_it": "Jean de Heinsberg",
+   "birth": "1396",
+   "birth_calendar": "julian",
+   "death": "1459-10-19",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "rudolf_diepholt",
+   "name": "Rodolfo di Diepholt",
+   "entity_id": "utrecht",
+   "title": "principe vescovo di Utrecht",
+   "reign_start": "1432",
+   "reign_end": "1455",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Rudolf van Diepholt"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q86391"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q86391",
+   "short_name": "Rodolfo di Diepholt",
+   "wikidata_rev": 2561209932,
+   "label_it": "Rudolf von Diepholz",
+   "birth": "1400",
+   "birth_calendar": "julian",
+   "death": "1455-03-24",
+   "death_calendar": "gregorian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "vescovo di Utrecht (1432–1455)"
+   }
+  },
+  {
+   "id": "arnoldo_egmond",
+   "name": "Arnoldo d'Egmond",
+   "entity_id": "gheldria",
+   "title": "duca di Gheldria",
+   "reign_start": "1423",
+   "reign_end": "1465",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Arnold, Duke of Guelders"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q464362"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q464362",
+   "short_name": "Arnoldo d'Egmond",
+   "wikidata_rev": 2551035120,
+   "label_it": "Arnoldo di Egmond",
+   "birth": "1410-07-14",
+   "birth_calendar": "gregorian",
+   "death": "1473-02-23",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "federico_emmerberg",
+   "name": "Federico IV di Emmerberg",
+   "entity_id": "salisburgo",
+   "title": "principe arcivescovo di Salisburgo",
+   "reign_start": "1441",
+   "reign_end": "1452",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q1229540"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1229540",
+   "short_name": "Federico IV",
+   "wikidata_rev": 2543421491,
+   "death": "1452-03-03",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "federico_ii_cilli",
+   "name": "Federico II di Celje",
+   "entity_id": "cilli",
+   "title": "principe conte di Celje",
+   "reign_start": "1435",
+   "reign_end": "1454",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Frederick II, Count of Celje"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q372579"
+    }
+   ],
+   "notes": "Governa con il figlio Ulrico II.",
+   "wikidata": "Q372579",
+   "short_name": "Federico II",
+   "wikidata_rev": 2554633874,
+   "birth": "1379-01-17",
+   "birth_calendar": "gregorian",
+   "death": "1454-07-20",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "enrico_vi_gorizia",
+   "name": "Enrico VI di Gorizia",
+   "entity_id": "gorizia",
+   "title": "conte di Gorizia",
+   "reign_start": "1385",
+   "reign_end": "1454",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Henry VI, Count of Gorizia"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1599115"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1599115",
+   "short_name": "Enrico VI",
+   "wikidata_rev": 2536896529,
+   "label_it": "Enrico VI",
+   "birth": "1376",
+   "birth_calendar": "gregorian",
+   "death": "1454",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "enrico_xvi_baviera",
+   "name": "Enrico XVI di Baviera-Landshut",
+   "entity_id": "baviera_landshut",
+   "title": "duca",
+   "reign_start": "1393",
+   "reign_end": "1450",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Henry XVI, Duke of Bavaria"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q62216"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q62216",
+   "short_name": "Enrico XVI",
+   "full_name": "Enrico XVI il Ricco, duca di Baviera-Landshut",
+   "wikidata_rev": 2551166317,
+   "birth": "1386",
+   "birth_calendar": "julian",
+   "death": "1450-07-30",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ludovico_iv_palatinato",
+   "name": "Ludovico IV del Palatinato",
+   "entity_id": "palatinato",
+   "title": "principe elettore palatino",
+   "reign_start": "1436",
+   "reign_end": "1449",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Louis IV, Elector Palatine"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q66918"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q66918",
+   "short_name": "Ludovico IV",
+   "wikidata_rev": 2553824076,
+   "birth": "1424-01-01",
+   "birth_calendar": "julian",
+   "death": "1449-08-13",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Elector Palatine"
+   }
+  },
+  {
+   "id": "jakob_sierck",
+   "name": "Giacomo di Sierck",
+   "entity_id": "treviri",
+   "title": "principe arcivescovo elettore di Treviri",
+   "reign_start": "1439",
+   "reign_end": "1456",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q101682"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q101682",
+   "short_name": "Giacomo di Sierck",
+   "wikidata_rev": 2553978964,
+   "label_it": "Jakob I. von Sierck",
+   "birth": "1398",
+   "birth_calendar": "julian",
+   "death": "1456-05-28",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "dietrich_moers",
+   "name": "Teodorico II di Moers",
+   "entity_id": "colonia",
+   "title": "principe arcivescovo elettore di Colonia",
+   "reign_start": "1414",
+   "reign_end": "1463",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q658788"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q658788",
+   "short_name": "Teodorico II",
+   "wikidata_rev": 2553827554,
+   "label_it": "Dietrich II von Moers",
+   "birth": "1385",
+   "birth_calendar": "julian",
+   "death": "1463-02-14",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "arcivescovo di Colonia (1415-02-03–1446-01-24)"
+   }
+  },
+  {
+   "id": "dietrich_erbach",
+   "name": "Teodorico Schenk di Erbach",
+   "entity_id": "magonza",
+   "title": "principe arcivescovo elettore di Magonza",
+   "reign_start": "1434",
+   "reign_end": "1459",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Dietrich Schenk von Erbach"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q114689"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q114689",
+   "short_name": "Teodorico Schenk di Erbach",
+   "wikidata_rev": 2553941270,
+   "label_it": "Dietrich Schenk von Erbach",
+   "birth": "1390",
+   "birth_calendar": "julian",
+   "death": "1459-05-06",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "arcivescovo di Magonza (1434–1459)"
+   }
+  },
+  {
+   "id": "ulrico_v_wurttemberg",
+   "name": "Ulrico V di Württemberg",
+   "entity_id": "wurttemberg",
+   "title": "conte di Württemberg (Stoccarda)",
+   "reign_start": "1433",
+   "reign_end": "1480",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ulrich V, Count of Württemberg"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q247209"
+    }
+   ],
+   "notes": "Dal 1442 la contea è divisa: Ludovico I regna a Urach, Ulrico V a Stoccarda.",
+   "wikidata": "Q247209",
+   "short_name": "Ulrico V",
+   "wikidata_rev": 2553927488,
+   "birth": "1413",
+   "birth_calendar": "gregorian",
+   "death": "1480-09-01",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "enrico_iv_meclemburgo",
+   "name": "Enrico IV di Meclemburgo",
+   "entity_id": "meclemburgo",
+   "title": "duca di Meclemburgo-Schwerin",
+   "reign_start": "1422",
+   "reign_end": "1477",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Henry IV, Duke of Mecklenburg"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q65051"
+    }
+   ],
+   "notes": "Il Meclemburgo-Stargard ha un proprio duca.",
+   "wikidata": "Q65051",
+   "short_name": "Enrico IV",
+   "wikidata_rev": 2553974306,
+   "label_it": "Enrico IV di Meclemburgo-Schwerin",
+   "birth": "1417",
+   "birth_calendar": "julian",
+   "death": "1477-03-09",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "wartislaw_ix",
+   "name": "Vartislao IX di Pomerania",
+   "entity_id": "pomerania",
+   "title": "duca di Pomerania-Wolgast",
+   "reign_start": "1415",
+   "reign_end": "1457",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Wartislaw IX, Duke of Pomerania"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q326198"
+    }
+   ],
+   "notes": "La Pomerania-Stolp ha un proprio duca.",
+   "wikidata": "Q326198",
+   "short_name": "Vartislao IX",
+   "wikidata_rev": 2556898502,
+   "death": "1457-04-17",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "gunther_schwarzburg",
+   "name": "Gunther di Schwarzburg",
+   "entity_id": "magdeburgo",
+   "title": "principe arcivescovo di Magdeburgo",
+   "reign_start": "1403",
+   "reign_end": "1445",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q1561546"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1561546",
+   "short_name": "Gunther di Schwarzburg",
+   "wikidata_rev": 2543437546,
+   "label_it": "Günther II. von Schwarzburg",
+   "birth": "1382",
+   "birth_calendar": "julian",
+   "death": "1445-03-23",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Roman Catholic Archbishop of Magdeburg (1404-07-13–…)"
+   }
+  },
+  {
+   "id": "giovanni_ii_nassau",
+   "name": "Giovanni II di Nassau-Saarbrücken",
+   "entity_id": "saarbruecken",
+   "title": "conte",
+   "reign_start": "1429",
+   "reign_end": "1472",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "John II, Count of Nassau-Saarbrücken"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q819814"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q819814",
+   "short_name": "Giovanni II di Nassau",
+   "wikidata_rev": 2554130050,
+   "birth": "1423-04-04",
+   "birth_calendar": "julian",
+   "death": "1472-07-25",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "wilhelm_raron",
+   "name": "Guglielmo di Raron",
+   "entity_id": "vallese",
+   "title": "principe vescovo di Sion",
+   "reign_start": "1437",
+   "reign_end": "1451",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q15854434"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q15854434",
+   "short_name": "Guglielmo di Raron",
+   "wikidata_rev": 2558544112,
+   "label_it": "Wilhelm (III.) von Raron",
+   "death": "1451-01-11",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "kaspar_breitenlandenberg",
+   "name": "Kaspar von Breitenlandenberg",
+   "entity_id": "san_gallo",
+   "title": "principe abate di San Gallo",
+   "reign_start": "1442",
+   "reign_end": "1463",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kaspar von Breitenlandenberg"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1686341"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1686341",
+   "short_name": "Kaspar von Breitenlandenberg",
+   "wikidata_rev": 2556250625,
+   "death": "1463-04-24",
+   "death_calendar": "gregorian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "boleslao_iv_varsavia",
+   "name": "Boleslao IV di Varsavia",
+   "entity_id": "masovia",
+   "title": "duca di Masovia (Varsavia)",
+   "reign_start": "1429",
+   "reign_end": "1454",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bolesław IV of Warsaw"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2349138"
+    }
+   ],
+   "notes": "Altri rami dei Piast di Masovia governano Płock e Rawa.",
+   "wikidata": "Q2349138",
+   "short_name": "Boleslao IV",
+   "wikidata_rev": 2526920559,
+   "birth": "1421",
+   "birth_calendar": "gregorian",
+   "death": "1454-09-10",
+   "death_calendar": "julian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "jan_jiskra",
+   "name": "Giovanni Jiskra di Brandýs",
+   "entity_id": "jiskra",
+   "title": "capitano dell'Alta Ungheria (per Ladislao il Postumo)",
+   "reign_start": "1440",
+   "reign_end": "1462",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "John Jiskra of Brandýs"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1073614"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1073614",
+   "short_name": "Giovanni Jiskra",
+   "wikidata_rev": 2549130174,
+   "birth": "1400",
+   "birth_calendar": "gregorian",
+   "death": "1469",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ladislao_postumo_moravia",
+   "name": "Ladislao il Postumo",
+   "entity_id": "moravia",
+   "title": "margravio di Moravia (bambino)",
+   "reign_start": "1440",
+   "reign_end": "1457",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ladislaus the Posthumous"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q116382"
+    }
+   ],
+   "notes": "La stessa persona è duca d'Austria; il margraviato è amministrato in suo nome.",
+   "wikidata": "Q116382",
+   "short_name": "Ladislao il Postumo",
+   "wikidata_rev": 2558141997,
+   "birth": "1440-02-22",
+   "birth_calendar": "gregorian",
+   "death": "1457-11-23",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "franz_kuhschmalz",
+   "name": "Francesco Kuhschmalz",
+   "entity_id": "varmia",
+   "title": "principe vescovo di Varmia",
+   "reign_start": "1424",
+   "reign_end": "1457",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q110828"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q110828",
+   "short_name": "Francesco Kuhschmalz",
+   "wikidata_rev": 2557123659,
+   "label_it": "Franciszek Kuhschmalz",
+   "death": "1457-06-10",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Roman Catholic bishop of Warmia (1424-04-14–1457)"
+   }
+  },
+  {
+   "id": "heidenreich_vincke",
+   "name": "Heidenreich Vincke von Overberg",
+   "entity_id": "ordine_livoniano",
+   "title": "maestro dell'Ordine livoniano",
+   "reign_start": "1438",
+   "reign_end": "1450",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q2350500"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q2350500",
+   "short_name": "Heidenreich Vincke",
+   "wikidata_rev": 2466758211,
+   "death": "1450-06-29",
+   "death_calendar": "julian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "henning_scharpenberg",
+   "name": "Henning Scharpenberg",
+   "entity_id": "riga_arcivescovato",
+   "title": "arcivescovo di Riga",
+   "reign_start": "1424",
+   "reign_end": "1448",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q826191"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q826191",
+   "short_name": "Henning Scharpenberg",
+   "wikidata_rev": 2543652270,
+   "death": "1448-04-05",
+   "death_calendar": "gregorian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "bartholomaus_savijerwe",
+   "name": "Bartolomeo Savijerwe",
+   "entity_id": "dorpat",
+   "title": "principe vescovo di Dorpat",
+   "reign_start": "1441",
+   "reign_end": "1459",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q55088899"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q55088899",
+   "short_name": "Bartolomeo Savijerwe",
+   "wikidata_rev": 2543546718,
+   "death": "1459",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "stefano_vukcic",
+   "name": "Stefano Vukčić Kosača",
+   "entity_id": "kosaca",
+   "title": "gran voivoda di Bosnia, signore di Hum",
+   "reign_start": "1435",
+   "reign_end": "1466",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Stjepan Vukčić Kosača"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1312266"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1312266",
+   "short_name": "Stefano Vukčić Kosača",
+   "wikidata_rev": 2553169550,
+   "birth": "1404",
+   "birth_calendar": "gregorian",
+   "death": "1466-05-22",
+   "death_calendar": "gregorian",
+   "religion": "Chiesa bosniaca",
+   "religion_source": "wikidata",
+   "culture": "Bosnians",
+   "culture_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "giacomo_ii_crispo",
+   "name": "Giacomo II Crispo",
+   "entity_id": "nasso",
+   "title": "duca dell'Arcipelago",
+   "reign_start": "1437",
+   "reign_end": "1447",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Giacomo II Crispo"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2759331"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q2759331",
+   "short_name": "Giacomo II Crispo",
+   "wikidata_rev": 2545461435,
+   "death": "1447",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "dorino_gattilusio",
+   "name": "Dorino I Gattilusio",
+   "entity_id": "gattilusi",
+   "title": "signore di Lesbo",
+   "reign_start": "1428",
+   "reign_end": "1455",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Dorino I Gattilusio"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1152695"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1152695",
+   "short_name": "Dorino I Gattilusio",
+   "wikidata_rev": 2447518538,
+   "death": "1455-06-30",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ivan_iii_ryazan",
+   "name": "Ivan Fëdorovič",
+   "entity_id": "ryazan",
+   "title": "gran principe di Rjazan'",
+   "reign_start": "1427",
+   "reign_end": "1456",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q4195651"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q4195651",
+   "short_name": "Ivan Fëdorovič",
+   "wikidata_rev": 2385656968,
+   "birth": "1395",
+   "birth_calendar": "gregorian",
+   "death": "1456",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "alessio_i_teodoro",
+   "name": "Alessio I di Teodoro",
+   "entity_id": "teodoro",
+   "title": "principe di Teodoro",
+   "reign_start": null,
+   "reign_end": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q20028150"
+    }
+   ],
+   "notes": "Date del regno discordanti nelle fonti (la morte è posta nel 1444 o nel 1447).",
+   "wikidata": "Q20028150",
+   "short_name": "Alessio I",
+   "wikidata_rev": 2457761110,
+   "association": {
+    "status": "confirmed",
+    "detail": "regnante"
+   }
+  },
+  {
+   "id": "vakhtang_iv",
+   "name": "Vakhtang IV di Georgia",
+   "entity_id": "georgia",
+   "title": "re",
+   "reign_start": "1442",
+   "reign_end": "1446",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Vakhtang IV of Georgia"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1944912"
+    }
+   ],
+   "notes": "Il padre Alessandro I abdica nel 1442 (o nel 1443 secondo altre fonti).",
+   "wikidata": "Q1944912",
+   "short_name": "Vakhtang IV",
+   "wikidata_rev": 2514921055,
+   "birth": "1413",
+   "birth_calendar": "julian",
+   "death": "1446",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ivane_ii_jaqeli",
+   "name": "Ivane II Jaqeli",
+   "entity_id": "samtskhe",
+   "title": "atabeg di Samtskhe",
+   "reign_start": null,
+   "reign_end": "1444",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q12840659"
+    }
+   ],
+   "notes": "Muore nel 1444; gli succede Aghbugha II. Le fonti divergono sulle date.",
+   "wikidata": "Q12840659",
+   "short_name": "Ivane II Jaqeli",
+   "wikidata_rev": 2398675673,
+   "birth": "1370",
+   "birth_calendar": "gregorian",
+   "death": "1444",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "suleyman_dulkadir",
+   "name": "Süleyman Bey",
+   "entity_id": "dulkadir",
+   "title": "bey di Dulkadir",
+   "reign_start": "1442",
+   "reign_end": "1454",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q12846061"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q12846061",
+   "short_name": "Süleyman Bey",
+   "wikidata_rev": 2411761917,
+   "death": "1454",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "muhammad_ibn_falah",
+   "name": "Muhammad ibn Falah",
+   "entity_id": "mushasha",
+   "title": "capo del movimento musha'sha'",
+   "reign_start": null,
+   "reign_end": "1461",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q6932870"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q6932870",
+   "short_name": "Muhammad ibn Falah",
+   "de_facto": true,
+   "wikidata_rev": 2396216124,
+   "birth": "1400",
+   "birth_calendar": "gregorian",
+   "death": "1461",
+   "death_calendar": "gregorian",
+   "religion": "sciismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "bahlul_lodi",
+   "name": "Bahlul Lodi",
+   "entity_id": "lodi_punjab",
+   "title": "governatore di Sirhind (di fatto autonomo)",
+   "reign_start": null,
+   "reign_end": "1451",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Bahlul Lodi"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2747189"
+    }
+   ],
+   "notes": "Sultano di Delhi dal 1451.",
+   "wikidata": "Q2747189",
+   "short_name": "Bahlul Lodi",
+   "de_facto": true,
+   "wikidata_rev": 2559769802,
+   "death": "1489-07-12",
+   "death_calendar": "julian",
+   "religion": "islam",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "mubarak_khan_khandesh",
+   "name": "Miran Mubarak Khan I",
+   "entity_id": "khandesh",
+   "title": "sultano",
+   "reign_start": "1441",
+   "reign_end": "1457",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikidata",
+     "citation": "Q11937018"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q11937018",
+   "short_name": "Mubarak Khan",
+   "wikidata_rev": 1736544629,
+   "death": "1457",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "susenphaa",
+   "name": "Susenphaa",
+   "entity_id": "ahom",
+   "title": "re",
+   "reign_start": "1439",
+   "reign_end": "1488",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Susenphaa"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q7648863"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q7648863",
+   "short_name": "Susenphaa",
+   "wikidata_rev": 2305760589,
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "dharma_manikya",
+   "name": "Dharma Manikya I",
+   "entity_id": "tripura",
+   "title": "re",
+   "reign_start": "1431",
+   "reign_end": "1462",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Dharma Manikya I"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q85756713"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q85756713",
+   "short_name": "Dharma Manikya I",
+   "wikidata_rev": 2343770909,
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "kanakasooriya",
+   "name": "Kanakasooriya Cinkaiariyan",
+   "entity_id": "jaffna",
+   "title": "re di Jaffna",
+   "reign_start": "1440",
+   "reign_end": "1450",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kanakasooriya Cinkaiariyan"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q12982381"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q12982381",
+   "short_name": "Kanakasooriya Cinkaiariyan",
+   "wikidata_rev": 1313460146,
+   "death": "1478",
+   "death_calendar": "julian",
+   "religion": "induismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "King of Jaffna (1440–1450); King of Jaffna (1467–1478)"
+   }
+  },
+  {
+   "id": "drakpa_jungne",
+   "name": "Drakpa Jungne",
+   "entity_id": "phagmodrupa",
+   "title": "sovrano (desi)",
+   "reign_start": "1432",
+   "reign_end": "1445",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Drakpa Jungne"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q2180323"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q2180323",
+   "short_name": "Drakpa Jungne",
+   "wikidata_rev": 2446020442,
+   "birth": "1414",
+   "birth_calendar": "gregorian",
+   "religion": "buddismo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "morte: Wikidata ha valori discordanti (1445, 1446); data lasciata sconosciuta"
+   ]
+  },
+  {
+   "id": "ponhea_yat",
+   "name": "Ponhea Yat",
+   "entity_id": "khmer",
+   "title": "re",
+   "reign_start": "1421",
+   "reign_end": null,
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ponhea Yat"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1385871"
+    }
+   ],
+   "notes": "Date del regno discusse.",
+   "wikidata": "Q1385871",
+   "short_name": "Ponhea Yat",
+   "wikidata_rev": 2556603800,
+   "birth": "1393",
+   "birth_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "morte: Wikidata ha valori discordanti (1463, 1432); data lasciata sconosciuta"
+   ]
+  },
+  {
+   "id": "chakkaphat",
+   "name": "Chakkaphat Phaen Phaeo",
+   "entity_id": "lan_xang",
+   "title": "re",
+   "reign_start": "1442",
+   "reign_end": "1480",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Chakkaphat Phaen Phaeo"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q460302"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q460302",
+   "short_name": "Chakkaphat Phaen Phaeo",
+   "wikidata_rev": 2554066771,
+   "label_it": "Sai Tia Kaphut",
+   "birth": "1415",
+   "birth_calendar": "gregorian",
+   "death": "1481",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "king of Lan Xang (1442–1480)"
+   }
+  },
+  {
+   "id": "sulaiman_brunei",
+   "name": "Sulaiman",
+   "entity_id": "brunei",
+   "title": "sultano",
+   "reign_start": "1432",
+   "reign_end": "1485",
+   "status": "draft",
+   "confidence": "low",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Sulaiman of Brunei"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q31888"
+    }
+   ],
+   "notes": "Date del regno e della vita discordanti nelle fonti.",
+   "wikidata": "Q31888",
+   "short_name": "Sulaiman",
+   "wikidata_rev": 2561591378,
+   "birth": "1400",
+   "birth_calendar": "gregorian",
+   "religion": "islam",
+   "religion_source": "office",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   },
+   "checks": [
+    "morte: Wikidata ha valori discordanti (1511, 1501); data lasciata sconosciuta"
+   ]
+  }
+ ]
+}

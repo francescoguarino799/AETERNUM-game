@@ -1,0 +1,6 @@
+{
+	"$comment": "Links shown in the bottom right corner of the main menu (docs/main-menu.md). Only http(s) addresses; an empty value hides the button. No official channel exists yet: fill these in when it does, never with a placeholder.",
+	"discord": "",
+	"github": "",
+	"website": ""
+}

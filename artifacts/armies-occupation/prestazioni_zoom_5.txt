@@ -1,0 +1,6 @@
+scene menu
+menu open new_game
+menu nation VEN
+menu start
+advance 730
+view 12 47 5

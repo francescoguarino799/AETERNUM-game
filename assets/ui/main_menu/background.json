@@ -1,0 +1,10 @@
+{
+	"$comment": "Background of the main menu (docs/main-menu.md). Format: JPEG or PNG, any size; drawn at full window height, anchored right, never stretched. Keep the left fifth dark: it fades into the wall behind the menu.",
+	"file": "background.jpg",
+	"derived_from": "Reference image supplied by the user for phase 2.9 (1672x941 PNG, SHA-256 208374c24be4a64c5e837fa75366f80265598b254ddc75832157e7272fdea412)",
+	"processing": "crop x 565-1672, y 0-848 (only the panorama and the table: the menu, logo, footer and icons drawn in the reference are left out), JPEG quality 92",
+	"author": "",
+	"license": "",
+	"status": "to_confirm",
+	"credit": "Immagine di riferimento fornita per la Fase 2.9 (ritaglio del panorama). Autore e licenza non dichiarati: da confermare prima di distribuire il gioco."
+}
