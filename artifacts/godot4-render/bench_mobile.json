@@ -20,7 +20,7 @@
       "ms_p50": 18.5185185185185,
       "ms_p95": 26.827,
       "primitives": 577082.0,
-      "screenshot": "C:/Users/Francesco/Desktop/aeternum/prototype/godot4-render/../../artifacts/godot4-render/mobile_continente.png",
+      "screenshot": "<repo>/prototype/godot4-render/../../artifacts/godot4-render/mobile_continente.png",
       "stage": "continente",
       "static_mem_mb": 173.562553405762,
       "video_mem_mb": 647.529907226563
@@ -36,7 +36,7 @@
       "ms_p50": 16.6666666666667,
       "ms_p95": 19.6969696969697,
       "primitives": 765532.0,
-      "screenshot": "C:/Users/Francesco/Desktop/aeternum/prototype/godot4-render/../../artifacts/godot4-render/mobile_italia.png",
+      "screenshot": "<repo>/prototype/godot4-render/../../artifacts/godot4-render/mobile_italia.png",
       "stage": "italia",
       "static_mem_mb": 173.639247894287,
       "video_mem_mb": 651.543518066406
@@ -52,7 +52,7 @@
       "ms_p50": 12.5,
       "ms_p95": 18.237,
       "primitives": 684744.0,
-      "screenshot": "C:/Users/Francesco/Desktop/aeternum/prototype/godot4-render/../../artifacts/godot4-render/mobile_alpi_rilievo.png",
+      "screenshot": "<repo>/prototype/godot4-render/../../artifacts/godot4-render/mobile_alpi_rilievo.png",
       "stage": "alpi_rilievo",
       "static_mem_mb": 173.708438873291,
       "video_mem_mb": 693.440368652344
@@ -68,7 +68,7 @@
       "ms_p50": 10.6060606060606,
       "ms_p95": 16.6666666666667,
       "primitives": 740036.0,
-      "screenshot": "C:/Users/Francesco/Desktop/aeternum/prototype/godot4-render/../../artifacts/godot4-render/mobile_esercito.png",
+      "screenshot": "<repo>/prototype/godot4-render/../../artifacts/godot4-render/mobile_esercito.png",
       "stage": "esercito",
       "static_mem_mb": 173.815017700195,
       "video_mem_mb": 693.440368652344
@@ -84,7 +84,7 @@
       "ms_p50": 12.895,
       "ms_p95": 16.505,
       "primitives": 545750.0,
-      "screenshot": "C:/Users/Francesco/Desktop/aeternum/prototype/godot4-render/../../artifacts/godot4-render/mobile_economia.png",
+      "screenshot": "<repo>/prototype/godot4-render/../../artifacts/godot4-render/mobile_economia.png",
       "stage": "economia",
       "static_mem_mb": 174.029991149902,
       "video_mem_mb": 693.453979492188
@@ -100,7 +100,7 @@
       "ms_p50": 16.519,
       "ms_p95": 17.175,
       "primitives": 573462.0,
-      "screenshot": "C:/Users/Francesco/Desktop/aeternum/prototype/godot4-render/../../artifacts/godot4-render/mobile_religione.png",
+      "screenshot": "<repo>/prototype/godot4-render/../../artifacts/godot4-render/mobile_religione.png",
       "stage": "religione",
       "static_mem_mb": 174.008918762207,
       "video_mem_mb": 693.453979492188

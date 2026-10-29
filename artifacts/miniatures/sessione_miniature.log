@@ -13,7 +13,7 @@ script> menu start
 campaign world_1444: 112 dated events scheduled, 112 of them known only to the year or month (applied after that period), seed 1444
 campaign started: world_1444 as VEN
 script> gallery on
-miniatures: 4 models loaded from C:/Users/Francesco/Desktop/aeternum/assets/armies/models
+miniatures: 4 models loaded from <repo>/assets/armies/models
   miniatures: 4 models, armies 3d, gallery on
 script> shot build/shots_3d/00_galleria.bmp
 script> gallery off

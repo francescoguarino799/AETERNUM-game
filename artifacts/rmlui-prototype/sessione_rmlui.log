@@ -14,8 +14,8 @@ campaign started: world_1444 as VEN
 script> view 11.5 45.0 120
 script> rml status
   rml: off; over ui no; clock paused, speed 3; card VEN; zoom 120
-Loaded font face 'IM FELL English' [regular] from 'C:/Users/Francesco/Desktop/aeternum/assets/fonts/IMFeENrm28P.ttf'.
-Loaded font face 'IM FELL English SC' [regular] from 'C:/Users/Francesco/Desktop/aeternum/assets/fonts/IMFeENsc28P.ttf'.
+Loaded font face 'IM FELL English' [regular] from '<repo>/assets/fonts/IMFeENrm28P.ttf'.
+Loaded font face 'IM FELL English SC' [regular] from '<repo>/assets/fonts/IMFeENsc28P.ttf'.
 script> shot build/shots_rml/00_interfaccia_nativa.bmp
 script> rml on
 RmlUi 6.3: prototype on (Loaded OpenGL 3.3.)
@@ -84,8 +84,8 @@ script> rml click-at #close
 script> rml off
 RmlUi: prototype off
   rml: off; over ui no; clock paused, speed 4; card closed; zoom 144
-Loaded font face 'IM FELL English' [regular] from 'C:/Users/Francesco/Desktop/aeternum/assets/fonts/IMFeENrm28P.ttf'.
-Loaded font face 'IM FELL English SC' [regular] from 'C:/Users/Francesco/Desktop/aeternum/assets/fonts/IMFeENsc28P.ttf'.
+Loaded font face 'IM FELL English' [regular] from '<repo>/assets/fonts/IMFeENrm28P.ttf'.
+Loaded font face 'IM FELL English SC' [regular] from '<repo>/assets/fonts/IMFeENsc28P.ttf'.
 script> shot build/shots_rml/09_nativa_dopo_spegnimento.bmp
 script> rml on
 RmlUi 6.3: prototype on (Loaded OpenGL 3.3.)
