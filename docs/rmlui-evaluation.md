@@ -1,5 +1,11 @@
 # Valutazione di RmlUi (fase UI-1)
 
+> **Stato dopo la fase 2.2b (9 novembre 2026).** La fase 2.2 ha scelto i componenti nativi
+> ([PHASE_2_2_ARCHITECTURE_DECISION.md](reports/gui/PHASE_2_2_ARCHITECTURE_DECISION.md)); il prototipo resta come
+> riferimento, non rimosso. `AETERNUM_WITH_RMLUI` è **spento per impostazione predefinita** (le cartelle di build già
+> configurate tengono il valore della loro cache); quando è acceso, `--rmlui` e il tasto **F7** funzionano solo con
+> `--developer`. Il comando di script `rml` resta disponibile per le prove automatiche.
+
 Prova tecnica controllata, 27 ottobre 2026: un prototipo di interfaccia con
 [RmlUi](https://github.com/mikke89/RmlUi) dentro AETERNUM, sulla stessa
 finestra SDL3 e sullo stesso contesto OpenGL 3.3, **spento per impostazione

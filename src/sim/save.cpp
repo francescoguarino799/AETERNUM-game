@@ -1,12 +1,25 @@
 #include "sim/save.hpp"
+#include "sim/war_save.hpp"
 
 #include <algorithm>
+#include <cerrno>
 #include <chrono>
+#include <cstdio>
+#include <cstring>
 #include <ctime>
 #include <fstream>
 #include <sstream>
 
+#if defined(_WIN32)
+#include <io.h>  // _commit
+#else
+#include <unistd.h>  // fsync
+#endif
+
 #include <nlohmann/json.hpp>
+
+#include "provinces/sha256.hpp"
+#include "sim/invariants.hpp"
 
 namespace aeternum::sim {
 
@@ -15,7 +28,13 @@ namespace {
 using nlohmann::json;
 namespace fs = std::filesystem;
 
-constexpr const char* kFormatName = "aeternum-save";
+constexpr const char* kFormatName = kSaveFormatName;
+
+// A path as UTF-8 text, for messages: a folder with letters outside the system's code page never throws.
+std::string utf8(const fs::path& p) {
+    const std::u8string s = p.generic_u8string();
+    return std::string(s.begin(), s.end());
+}
 
 std::string now_utc() {
     const std::time_t t = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
@@ -241,7 +260,8 @@ std::string hex(std::uint64_t v) {
 json meta_json(const SaveMeta& m) {
     return {{"format", m.format},         {"game_version", m.game_version}, {"scenario", m.scenario}, {"scenario_sha256", m.scenario_sha256},
             {"player", m.player},         {"player_name", m.player_name},   {"game_date", m.game_date}, {"saved_at", m.saved_at},
-            {"label", m.label},           {"seed", std::to_string(m.seed)},  {"checksum", hex(m.checksum)}};
+            {"label", m.label},           {"seed", std::to_string(m.seed)},  {"checksum", hex(m.checksum)},
+            {"kind", m.kind},             {"name", m.name},                 {"play_seconds", m.play_seconds}, {"integrity", m.integrity}};
 }
 
 SaveMeta meta_from(const json& j) {
@@ -257,6 +277,10 @@ SaveMeta meta_from(const json& j) {
     m.label = j.value("label", "");
     m.seed = std::stoull(j.value("seed", std::string("0")));
     m.checksum = std::stoull(j.value("checksum", std::string("0")), nullptr, 16);
+    m.kind = j.value("kind", std::string("manual"));
+    m.name = j.value("name", std::string());
+    m.play_seconds = j.value("play_seconds", std::int64_t{-1});
+    m.integrity = j.value("integrity", std::string());
     return m;
 }
 
@@ -660,32 +684,323 @@ bool migrate(json& root, int& format, std::string& error) {
         format = 15;
         root["meta"]["format"] = 15;
     }
+    if (format == 15) {
+        // 15 -> 16 (P0.3, docs/audit/ECONOMY_REBALANCING_REPORT.md): last month's accounts gain the
+        // collection of the taxes and the upkeep of the development. Absent here: read as 0, the
+        // next month's accounts compute them. The states' private economies (P0.3.2) are absent
+        // too: install_goods starts them from the treasuries, once, as for a new game.
+        format = 16;
+        root["meta"]["format"] = 16;
+    }
+    if (format == 16) {
+        // 16 -> 17 (P1.1, docs/military.md): sieges of the capitals, the armies' supply, the starting
+        // armies of the scenario. Such a save has no siege (capitals could not be besieged), its
+        // armies are supplied until the next close of the month, and its armies are its own: the
+        // starting armies count as raised (state.starting_armies_raised absent = true), never again.
+        format = 17;
+        root["meta"]["format"] = 17;
+    }
+    if (format == 17) {
+        // 17 -> 18 (P1.2.1, docs/military.md "Pace e occupazioni"): whom a province controlled in play
+        // was taken from, read from its last change of control in the province history (to its
+        // controller: from that holder, from the owner when ""). Without such a change the control is
+        // the scenario's (or its record was lost): none, as for the data. What the peaces of a format
+        // 17 game left without a war (a third state's province kept by the enemy of its occupier, a
+        // liberation going on after the peace) is ended once here, as the peace now ends it.
+        json& st = root["state"];
+        const auto at_war_json = [&](const std::string& x, const std::string& y) {
+            if (x.empty() || y.empty() || x == y || !st.contains("relations")) return false;
+            for (const json& r : st["relations"])
+                if (r.value("type", "") == "war" && ((r.value("a", "") == x && r.value("b", "") == y) || (r.value("a", "") == y && r.value("b", "") == x)))
+                    return true;
+            return false;
+        };
+        json taken = json::object();
+        if (st.contains("provinces") && st["provinces"].is_object())
+            for (auto& [id, p] : st["provinces"].items()) {
+                const std::string controller = p.value("controller", ""), owner = p.value("owner", "");
+                if (controller.empty() || controller == owner || !st.contains("province_history") || !st["province_history"].contains(id)) continue;
+                const json changes = st["province_history"][id].value("changes", json::array());
+                for (auto c = changes.rbegin(); c != changes.rend(); ++c) {
+                    if (c->value("kind", "") != "controller") continue;
+                    if (c->value("to", "") == controller) {
+                        const std::string from = c->value("from", "").empty() ? owner : c->value("from", "");
+                        if (at_war_json(controller, owner) || at_war_json(controller, from)) taken[id] = from;
+                        else p["controller"] = "";  // kept by the old peace with no war: back to its owner
+                    }
+                    break;
+                }
+            }
+        st["taken_from"] = taken;
+        if (st.contains("occupations") && st["occupations"].is_object() && st.contains("provinces")) {
+            json kept = json::object();
+            for (const auto& [id, o] : st["occupations"].items()) {
+                if (!st["provinces"].contains(id)) continue;
+                const json& p = st["provinces"][id];
+                const std::string tag = o.value("tag", ""), owner = p.value("owner", ""), controller = p.value("controller", "");
+                const std::string holder = controller.empty() ? owner : controller;
+                const bool occupation = holder != tag && at_war_json(tag, holder);
+                const bool liberation = owner == tag && !controller.empty() && controller != tag && at_war_json(tag, controller);
+                if (!owner.empty() && (occupation || liberation)) kept[id] = o;
+            }
+            st["occupations"] = kept;
+        }
+        format = 18;
+        root["meta"]["format"] = 18;
+    }
+    if (format == 18) {
+        // 18 -> 19 (P1.2.4, docs/military.md "Liberazione"): an owner freeing its own capital besieged
+        // it until now. Such a siege becomes the liberation it is: no garrison, no progress; its days
+        // stay (the 30 days of a liberation count from its start).
+        json& st = root["state"];
+        if (st.contains("occupations") && st["occupations"].is_object() && st.contains("provinces"))
+            for (auto& [id, o] : st["occupations"].items())
+                if (o.value("fortified", false) && st["provinces"].contains(id) && st["provinces"][id].value("owner", "") == o.value("tag", "")) {
+                    o["fortified"] = false;
+                    o["progress"] = 0;
+                }
+        format = 19;
+        root["meta"]["format"] = 19;
+    }
+    if (format == 19) {
+        // 19 -> 20 (E4.1): the share of a leg done. Absent means none: the march counts its days as before.
+        format = 20;
+        root["meta"]["format"] = 20;
+    }
+    if (format == 20) {
+        // 20 -> 21 (E4.2): the fatigue of an army and the pace of its order. Absent means none: fresh, at the ordinary pace.
+        format = 21;
+        root["meta"]["format"] = 21;
+    }
+    if (format == 21) {
+        // 21 -> 22 (E4.3): exposure of an army and losses by cause. Absent means none: an army out of the cold.
+        format = 22;
+        root["meta"]["format"] = 22;
+    }
+    if (format == 22) {
+        // 22 -> 23 (E4.4): quarters and preparation of an army, what the states owe for their campaigns. Absent means none.
+        format = 23;
+        root["meta"]["format"] = 23;
+    }
+    if (format == 23) {
+        // 23 -> 24 (E4.4.1): the day of an army's last preparation. Absent means none.
+        format = 24;
+        root["meta"]["format"] = 24;
+    }
+    if (format == 24) {
+        // 24 -> 25 (E4.5): why wars were begun, treaties at work, the armies of peace, hurt cities, crowns and prisoners. Absent means none.
+        format = 25;
+        root["meta"]["format"] = 25;
+    }
+    if (format == 25) {
+        // 25 -> 26 (E4.5.1): how far each war has worn its sides, unions of crowns, contested thrones. Absent means none.
+        format = 26;
+        root["meta"]["format"] = 26;
+    }
+    if (format == 26) {
+        // 26 -> 27 (GUI phase 2.13): the kind of save and its name come from the label the file already has ("automatico",
+        // "script", "manuale", or a name given by a script); the time played was not recorded (-1). The integrity field
+        // stays empty: a file written before it existed cannot be checked, and is not refused for that.
+        json& m = root["meta"];
+        const std::string label = m.value("label", std::string());
+        m["kind"] = label == "automatico" ? "auto" : label == "script" ? "script" : "manual";
+        m["name"] = (label == "automatico" || label == "manuale" || label == "script") ? std::string() : label;
+        m["play_seconds"] = -1;
+        m["integrity"] = "";
+        format = 27;
+        m["format"] = 27;
+    }
     if (format == kSaveFormat) return true;
     error = "formato " + std::to_string(format) + (format > kSaveFormat ? ": scritto da una versione più recente di AETERNUM" : ": non riconosciuto");
     return false;
 }
 
-std::optional<json> read_json(const fs::path& file, std::string& error) {
+// SHA-256 of the save's content with the integrity field empty: the same text whether computed on the state about to
+// be written or on the file read back (the JSON is compact, keys sorted, numbers in their shortest exact form).
+std::string content_digest(json root) {
+    root["meta"]["integrity"] = "";
+    return provinces::sha256_hex(root.dump());
+}
+
+struct Opened {
+    json root;
+    SaveMeta meta;
+};
+
+// Opens a save and checks it as far as it can be checked without rebuilding the world, in this order: readable, JSON,
+// a save, a known format, its integrity (format 27 on), migrated in memory to the current format, the fields every
+// save has, and (with `root_dir`) its scenario. The file is only read.
+std::optional<Opened> open_save(const fs::path& file, const fs::path& root_dir, SaveProblem& problem, std::string& detail) {
     std::ifstream in(file, std::ios::binary);
     if (!in) {
-        error = "file non leggibile";
+        problem = SaveProblem::Unreadable;
         return std::nullopt;
     }
-    json root = json::parse(in, nullptr, false);
+    std::ostringstream buffer;
+    buffer << in.rdbuf();
+    json root = json::parse(buffer.str(), nullptr, false);
     if (root.is_discarded() || !root.is_object()) {
-        error = "file danneggiato: non è un JSON completo";
+        problem = SaveProblem::Damaged;
         return std::nullopt;
     }
-    if (root.value("$format", std::string{}) != kFormatName || !root.contains("meta") || !root.contains("state")) {
-        error = "non è un salvataggio di AETERNUM";
+    if (root.value("$format", std::string{}) != kFormatName || !root.contains("meta") || !root["meta"].is_object() || !root.contains("state") ||
+        !root["state"].is_object()) {
+        problem = SaveProblem::NotASave;
         return std::nullopt;
     }
-    return root;
+    const json& m = root["meta"];
+    if (!m.contains("format") || !m["format"].is_number_integer()) {
+        problem = SaveProblem::MissingFields;
+        detail = "manca la versione del formato";
+        return std::nullopt;
+    }
+    int format = m["format"].get<int>();
+    const int original = format;
+    if (format > kSaveFormat) {
+        problem = SaveProblem::NewerFormat;
+        detail = "formato " + std::to_string(format) + ", questa versione legge fino al " + std::to_string(kSaveFormat);
+        return std::nullopt;
+    }
+    if (format < 1) {
+        problem = SaveProblem::UnknownFormat;
+        detail = "formato " + std::to_string(format);
+        return std::nullopt;
+    }
+    if (format >= 27) {
+        const std::string stored = m.value("integrity", std::string());
+        if (stored.empty()) {
+            problem = SaveProblem::IntegrityFailed;
+            detail = "manca il codice di controllo";
+            return std::nullopt;
+        }
+        if (content_digest(root) != stored) {
+            problem = SaveProblem::IntegrityFailed;
+            return std::nullopt;
+        }
+    }
+    std::string error;
+    if (!migrate(root, format, error)) {
+        problem = SaveProblem::UnknownFormat;
+        detail = error;
+        return std::nullopt;
+    }
+    Opened out;
+    try {
+        out.meta = meta_from(root["meta"]);
+    } catch (const std::exception&) {
+        problem = SaveProblem::MissingFields;
+        detail = "metadati danneggiati";
+        return std::nullopt;
+    }
+    out.meta.migrated_from = original != kSaveFormat ? original : 0;
+    if (out.meta.scenario.empty() || !parse_date(out.meta.game_date)) {
+        problem = SaveProblem::MissingFields;
+        detail = out.meta.scenario.empty() ? "manca lo scenario" : "manca la data di gioco";
+        return std::nullopt;
+    }
+    if (!root_dir.empty() && !fs::exists(root_dir / "data/campaigns" / out.meta.scenario / "campaign.json")) {
+        problem = SaveProblem::MissingScenario;
+        detail = "scenario «" + out.meta.scenario + "»";
+        return std::nullopt;
+    }
+    out.root = std::move(root);
+    problem = SaveProblem::None;
+    return out;
+}
+
+std::string problem_text(SaveProblem problem, const std::string& detail) {
+    return describe_problem(problem) + (detail.empty() ? std::string() : " (" + detail + ")");
+}
+
+save_testing::Fault g_fault = save_testing::Fault::None;
+
+std::FILE* open_for_writing(const fs::path& p) {
+#if defined(_WIN32)
+    return _wfopen(p.c_str(), L"wb");
+#else
+    return std::fopen(p.c_str(), "wb");
+#endif
+}
+
+bool flush_to_disk(std::FILE* f) {
+    if (std::fflush(f) != 0) return false;
+#if defined(_WIN32)
+    return _commit(_fileno(f)) == 0;
+#else
+    return fsync(fileno(f)) == 0;
+#endif
+}
+
+// The atomic, verified write (save.hpp). Every failure says what happened and removes the temporary file; the file in
+// place, if any, is not touched before the last step.
+bool write_text_atomic(const fs::path& file, const std::string& text, std::string& error) {
+    const save_testing::Fault fault = g_fault;
+    g_fault = save_testing::Fault::None;
+    std::error_code ec;
+    const fs::path dir = file.parent_path().empty() ? fs::path(".") : file.parent_path();
+    fs::create_directories(dir, ec);
+    if (!fs::is_directory(dir)) {
+        error = "la cartella dei salvataggi non è accessibile: " + utf8(dir) + (ec ? " (" + ec.message() + ")" : std::string());
+        return false;
+    }
+    fs::path tmp = file;
+    tmp += ".tmp";
+    errno = 0;
+    std::FILE* out = nullptr;
+    if (fault == save_testing::Fault::Denied) errno = EACCES;
+    else out = open_for_writing(tmp);
+    if (out == nullptr) {
+        const int e = errno;
+        error = e == EACCES || e == EPERM ? "permessi insufficienti per scrivere nella cartella dei salvataggi (" + utf8(dir) + ")"
+                : e == ENOSPC             ? std::string("spazio insufficiente sul disco")
+                                          : "impossibile creare " + utf8(tmp) + " (" + std::strerror(e) + ")";
+        return false;
+    }
+    const std::size_t want = fault == save_testing::Fault::DiskFull ? text.size() / 2 : text.size();
+    bool ok = std::fwrite(text.data(), 1, want, out) == text.size();
+    int e = errno;
+    if (fault == save_testing::Fault::DiskFull) e = ENOSPC;
+    if (fault == save_testing::Fault::Interrupted) ok = false, e = EIO;
+    if (ok && !flush_to_disk(out)) ok = false, e = errno;
+    if (std::fclose(out) != 0 && ok) ok = false, e = errno;
+    if (!ok) {
+        fs::remove(tmp, ec);
+        error = e == ENOSPC ? std::string("spazio insufficiente sul disco: la partita non è stata salvata")
+                            : std::string("scrittura interrotta (") + std::strerror(e) + "): la partita non è stata salvata";
+        return false;
+    }
+    // Read back what the disk holds before anything replaces the previous save.
+    {
+        std::ifstream back(tmp, std::ios::binary);
+        std::ostringstream read;
+        read << back.rdbuf();
+        if (!back || read.str() != text) {
+            back.close();
+            fs::remove(tmp, ec);
+            error = "verifica non riuscita: il file scritto non coincide con la partita, che non è stata salvata";
+            return false;
+        }
+    }
+    if (fs::exists(file)) {
+        fs::path bak = file;
+        bak += ".bak";
+        fs::copy_file(file, bak, fs::copy_options::overwrite_existing, ec);  // the previous save survives as .bak
+    }
+    ec.clear();
+    if (fault == save_testing::Fault::Rename) ec = std::make_error_code(std::errc::permission_denied);
+    else fs::rename(tmp, file, ec);
+    if (ec) {
+        std::error_code ignored;
+        fs::remove(tmp, ignored);
+        error = "impossibile sostituire " + utf8(file.filename()) + " (" + ec.message() + "): il salvataggio precedente non è stato toccato";
+        return false;
+    }
+    return true;
 }
 
 }  // namespace
 
-bool write_save(const Simulation& simulation, SaveMeta meta, const fs::path& file, std::string& error) {
+std::optional<std::string> save_text(const Simulation& simulation, SaveMeta meta, std::string& error) {
     const GameState& s = simulation.state();
     meta.format = kSaveFormat;
     meta.scenario = s.scenario;
@@ -699,7 +1014,13 @@ bool write_save(const Simulation& simulation, SaveMeta meta, const fs::path& fil
     json provinces = json::object();
     for (const auto& [id, p] : s.campaign.provinces) provinces[id] = {{"owner", p.owner}, {"controller", p.controller}};
     json nations = json::object();
-    for (const world::Nation& n : s.campaign.nations) nations[n.tag] = {{"ruler", n.ruler}, {"head", head_json(n.head)}};
+    for (const world::Nation& n : s.campaign.nations) {
+        nations[n.tag] = {{"ruler", n.ruler}, {"head", head_json(n.head)}};
+        // Phase 1.2: a treaty can move a capital (war_peace.cpp). Absent in older saves of this format: the scenario's stays.
+        nations[n.tag]["capital"] = n.capital;
+        nations[n.tag]["capital_name"] = n.capital_name;
+        nations[n.tag]["capital_note"] = n.capital_note;
+    }
     json relations = json::array();
     for (const world::Relation& r : s.campaign.relations)
         relations.push_back({{"type", r.type}, {"a", r.a}, {"b", r.b}, {"since", r.since}, {"status", r.status}, {"confidence", r.confidence}, {"notes", r.notes}});
@@ -741,13 +1062,15 @@ bool write_save(const Simulation& simulation, SaveMeta meta, const fs::path& fil
                           {"stability", c.stability},
                           {"bankruptcies", c.bankruptcies},
                           {"credit_until", c.credit_until},
-                          {"last_month", {l.tax, l.production, l.court, l.administration, l.interest, l.military, l.reinforcement}},
+                          {"last_month", {l.tax, l.production, l.court, l.administration, l.interest, l.military, l.reinforcement, l.collection, l.upkeep, l.uncollected, l.campaign, l.war}},
                           {"history", history},
                           {"trade_balance", c.trade_balance},
                           {"customs", c.customs},
                           {"customs_base", c.customs_base},
                           {"imports_year", c.imports_year},
-                          {"exports_year", c.exports_year}};
+                          {"exports_year", c.exports_year},
+                          {"private_money", c.private_money},
+                          {"private_start", c.private_start}};
     }
     // Land forces (format 4, docs/military.md): the route of an order is derived
     // and rebuilt on the first day after loading.
@@ -771,11 +1094,44 @@ bool write_save(const Simulation& simulation, SaveMeta meta, const fs::path& fil
                           {"destination", a.order.destination},
                           {"next", a.order.next},
                           {"days_marched", a.order.days_marched},
+                          {"leg_progress", a.order.leg_progress},
+                          {"pace", static_cast<int>(a.order.pace)},
+                          {"fatigue", a.fatigue.level},
+                          {"march_days", a.fatigue.march_days},
+                          {"rest_days", a.fatigue.rest_days},
+                          {"exposure", {{"cold", a.exposure.cold},
+                                        {"heat", a.exposure.heat},
+                                        {"cold_rest", a.exposure.cold_rest},
+                                        {"heat_rest", a.exposure.heat_rest},
+                                        {"month_ppm", a.exposure.month_ppm},
+                                        {"month_men", a.exposure.month_men},
+                                        {"last_loss_day", a.exposure.last_loss_day}}},
+                          {"campaign", {{"quarters", a.campaign.quarters},
+                                        {"quarters_since", a.campaign.quarters_since},
+                                        {"prepared_cold", a.campaign.prepared_cold},
+                                        {"prepared_heat", a.campaign.prepared_heat},
+                                        {"prepared_on", a.campaign.prepared_on},
+                                        {"provisions", a.campaign.provisions},
+                                        {"provided", a.campaign.provided},
+                                        {"wood", a.campaign.wood},
+                                        {"cloth", a.campaign.cloth},
+                                        {"fodder", a.campaign.fodder},
+                                        {"ration_moved", a.campaign.ration_moved},
+                                        {"water", a.campaign.water},
+                                        {"lodging", a.campaign.lodging}}},
                           {"commander", a.commander},
                           {"battle", a.battle},
                           {"retreating", a.retreating},
-                          {"arrived", a.arrived}});
+                          {"arrived", a.arrived},
+                          {"supply", a.supply_permille}});
     }
+    const auto costs_of = [](const std::map<std::string, CampaignCosts>& all) {  // E4.4
+        json out = json::object();
+        for (const auto& [tag, c] : all) out[tag] = {{"fodder", c.fodder}, {"fuel", c.fuel}, {"clothing", c.clothing}, {"water", c.water}, {"logistics", c.logistics}, {"lodging", c.lodging}, {"preparation", c.preparation}};
+        return out;
+    };
+    json losses_by_cause = json::object();
+    for (const auto& [tag, l] : s.losses_by_cause) losses_by_cause[tag] = {{"battle", l.battle}, {"supply", l.supply}, {"cold", l.cold}, {"heat", l.heat}};
     json recruitments = json::array();
     for (const auto& [id, r] : s.recruitments)
         recruitments.push_back({{"id", r.id}, {"owner", r.owner}, {"province", r.province}, {"type", r.type}, {"days_left", r.days_left}, {"paid", r.paid}});
@@ -799,9 +1155,20 @@ bool write_save(const Simulation& simulation, SaveMeta meta, const fs::path& fil
                            {"start_day", b.start_day},
                            {"days", b.days},
                            {"attacker_losses", b.attacker_losses},
-                           {"defender_losses", b.defender_losses}});
+                           {"defender_losses", b.defender_losses},
+                           {"attacker_engaged", b.attacker_engaged},
+                           {"defender_engaged", b.defender_engaged}});
     json occupations = json::object();
-    for (const auto& [p, o] : s.occupations) occupations[p] = {{"tag", o.tag}, {"days", o.days}};
+    for (const auto& [p, o] : s.occupations) {
+        occupations[p] = {{"tag", o.tag}, {"days", o.days}, {"fortified", o.fortified}, {"progress", o.progress}};
+        // P1.3.2 (optional: a save without them has none of a siege's wear yet).
+        if (o.progress_rest != 0) occupations[p]["progress_rest"] = o.progress_rest;
+        if (o.garrison_losses != 0) occupations[p]["garrison_losses"] = o.garrison_losses;
+        if (o.blockade_days != 0) occupations[p]["blockade_days"] = o.blockade_days;
+        if (o.pace != 1000) occupations[p]["pace"] = o.pace;  // E4.5
+        if (o.famine) occupations[p]["famine"] = true;
+        if (o.wear != 1000) occupations[p]["wear"] = o.wear;
+    }
     json truces = json::array();
     for (const Truce& t : s.truces) truces.push_back({{"a", t.a}, {"b", t.b}, {"until", format_iso(from_serial(t.until))}});
     json opinion_events = json::object();
@@ -834,7 +1201,7 @@ bool write_save(const Simulation& simulation, SaveMeta meta, const fs::path& fil
             changes.push_back({{"day", day(c.day)}, {"kind", c.kind}, {"before", c.before}, {"after", c.after}, {"from", c.from}, {"to", c.to}});
         province_history[id] = {{"initial_development", t.initial_development}, {"changes", changes}};
     }
-    const json root = {{"$format", kFormatName},
+    json root = {{"$format", kFormatName},
                        {"meta", meta_json(meta)},
                        {"state",
                         {{"start", format_iso(from_serial(s.start_day))},
@@ -849,18 +1216,24 @@ bool write_save(const Simulation& simulation, SaveMeta meta, const fs::path& fil
                          {"relations", relations},
                          {"schedule", schedule},
                          {"log", log},
-                         {"economy", {{"provinces", econ_provinces}, {"countries", countries}, {"currencies", currencies}}},
+                         {"economy", {{"provinces", econ_provinces}, {"countries", countries}, {"currencies", currencies}, {"private_economy", s.private_economy}}},
                          {"goods", goods_json(s)},
                          {"armies", armies},
+                         {"losses_by_cause", losses_by_cause},
+                         {"war", json::parse(war_state_dump(s))},
+                         {"campaign_due", costs_of(s.campaign_due)},
+                         {"campaign_paid", costs_of(s.campaign_paid)},
                          {"next_army_id", s.next_army_id},
                          {"next_regiment_id", s.next_regiment_id},
                          {"recruitments", recruitments},
                          {"next_recruitment_id", s.next_recruitment_id},
                          {"commanders", commanders},
                          {"next_commander_id", s.next_commander_id},
+                         {"starting_armies_raised", s.starting_armies_raised},
                          {"battles", battles},
                          {"next_battle_id", s.next_battle_id},
                          {"occupations", occupations},
+                         {"taken_from", s.taken_from},
                          {"truces", truces},
                          {"opinion_events", opinion_events},
                          {"courts", courts},
@@ -875,66 +1248,73 @@ bool write_save(const Simulation& simulation, SaveMeta meta, const fs::path& fil
                          {"province_history", province_history},
                          {"politics", politics_json(s)}}}};
 
-    std::error_code ec;
-    fs::create_directories(file.parent_path(), ec);
-    const fs::path tmp = file.string() + ".tmp";
-    {
-        std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
-        if (!out) {
-            error = "impossibile scrivere " + tmp.generic_string();
-            return false;
-        }
-        out << root.dump(1) << "\n";
-        out.flush();
-        if (!out) {
-            error = "scrittura interrotta: " + tmp.generic_string();
-            out.close();
-            fs::remove(tmp, ec);
-            return false;
-        }
+    // Phase 1.2: a string that is not valid UTF-8 is an error to report, not an exception that takes the game down.
+    std::string text;
+    try {
+        root["meta"]["integrity"] = content_digest(root);
+        text = root.dump(1);
+    } catch (const std::exception& e) {
+        error = std::string("salvataggio non scritto: ") + e.what();
+        return std::nullopt;
     }
-    if (fs::exists(file)) {
-        fs::copy_file(file, file.string() + ".bak", fs::copy_options::overwrite_existing, ec);  // the previous save survives
-    }
-    fs::rename(tmp, file, ec);
-    if (ec) {
-        error = "impossibile sostituire " + file.generic_string() + ": " + ec.message();
-        fs::remove(tmp, ec);
-        return false;
-    }
-    return true;
+    return text + "\n";
 }
 
-SaveInfo read_save_info(const fs::path& file) {
+bool write_save_text(const std::string& text, const fs::path& file, std::string& error) { return write_text_atomic(file, text, error); }
+
+bool write_save(const Simulation& simulation, SaveMeta meta, const fs::path& file, std::string& error) {
+    const auto text = save_text(simulation, std::move(meta), error);
+    return text && write_text_atomic(file, *text, error);
+}
+
+std::string describe_problem(SaveProblem problem) {
+    switch (problem) {
+        case SaveProblem::None: return "";
+        case SaveProblem::Unreadable: return "Il file non si può aprire";
+        case SaveProblem::Damaged: return "File danneggiato o incompleto: non è un JSON completo, forse la scrittura è stata interrotta";
+        case SaveProblem::NotASave: return "Non è un salvataggio di AETERNUM";
+        case SaveProblem::MissingFields: return "Mancano dati obbligatori del salvataggio";
+        case SaveProblem::NewerFormat: return "Scritto da una versione più recente di AETERNUM: questa versione non lo apre";
+        case SaveProblem::UnknownFormat: return "Versione del formato non riconosciuta";
+        case SaveProblem::IntegrityFailed:
+            return "Il contenuto non corrisponde al codice di controllo: il file è stato modificato o danneggiato dopo il salvataggio";
+        case SaveProblem::MissingScenario: return "Lo scenario della partita non è disponibile";
+    }
+    return "";
+}
+
+SaveInfo read_save_info(const fs::path& file, const fs::path& root_dir) {
     SaveInfo info;
     info.path = file;
-    std::string error;
-    auto root = read_json(file, error);
-    if (!root) {
-        info.problem = error;
+    std::string detail;
+    SaveProblem problem = SaveProblem::None;
+    auto opened = open_save(file, root_dir, problem, detail);
+    if (!opened) {
+        info.kind = problem;
+        info.problem = problem_text(problem, detail);
+        // What can still be read of a file that cannot be loaded (a newer format, a missing scenario) helps to recognise it.
+        std::ifstream in(file, std::ios::binary);
+        const json root = json::parse(in, nullptr, false);
+        if (root.is_object() && root.contains("meta") && root["meta"].is_object()) {
+            try {
+                info.meta = meta_from(root["meta"]);
+            } catch (const std::exception&) {
+                info.meta = SaveMeta{};
+            }
+        }
         return info;
     }
-    try {
-        info.meta = meta_from((*root)["meta"]);
-    } catch (const std::exception&) {
-        info.problem = "metadati danneggiati";
-        return info;
-    }
-    int format = info.meta.format;
-    if (!migrate(*root, format, error)) {
-        info.problem = error;
-        return info;
-    }
+    info.meta = opened->meta;
     info.loadable = true;
     return info;
 }
 
-std::vector<SaveInfo> list_saves(const fs::path& dir) {
+std::vector<SaveInfo> list_saves(const fs::path& dir, const fs::path& root_dir) {
     std::vector<SaveInfo> out;
     std::error_code ec;
     for (fs::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec)) {
-        if (it->path().extension() != ".json") continue;
-        out.push_back(read_save_info(it->path()));
+        if (it->path().extension() != ".json" || !it->is_regular_file(ec)) continue;
+        out.push_back(read_save_info(it->path(), root_dir));
     }
     std::sort(out.begin(), out.end(), [](const SaveInfo& a, const SaveInfo& b) {
         return a.meta.saved_at != b.meta.saved_at ? a.meta.saved_at > b.meta.saved_at : a.path < b.path;
@@ -944,18 +1324,21 @@ std::vector<SaveInfo> list_saves(const fs::path& dir) {
 
 std::optional<Simulation> load_save(const fs::path& file, const fs::path& root_dir, std::string& error, std::vector<std::string>& warnings,
                                     SaveMeta* meta_out) {
-    auto root = read_json(file, error);
-    if (!root) return std::nullopt;
+    SaveProblem problem = SaveProblem::None;
+    std::string detail;
+    auto opened = open_save(file, root_dir, problem, detail);
+    if (!opened) {
+        error = problem_text(problem, detail);
+        return std::nullopt;
+    }
     try {
-        SaveMeta meta = meta_from((*root)["meta"]);
-        int format = meta.format;
-        const int original_format = format;
-        if (!migrate(*root, format, error)) return std::nullopt;
-        const json& st = (*root)["state"];
+        const SaveMeta meta = opened->meta;
+        const int original_format = meta.migrated_from != 0 ? meta.migrated_from : kSaveFormat;
+        const json& st = opened->root["state"];
         geo::IssueLog log;
         auto campaign = world::load_campaign(root_dir / "data/campaigns" / meta.scenario / "campaign.json", log);
         if (!campaign || log.has_errors()) {
-            error = "lo scenario " + meta.scenario + " del salvataggio non si carica";
+            error = "lo scenario «" + meta.scenario + "» del salvataggio non si carica";
             return std::nullopt;
         }
         Setup setup;
@@ -1000,6 +1383,11 @@ std::optional<Simulation> load_save(const fs::path& file, const fs::path& root_d
             }
             nation->ruler = n.value("ruler", "");
             head_from(n["head"], nation->head);
+            if (n.contains("capital")) {
+                nation->capital = n.value("capital", "");
+                nation->capital_name = n.value("capital_name", "");
+                nation->capital_note = n.value("capital_note", "");
+            }
         }
         s.campaign.relations.clear();
         for (const json& r : st["relations"])
@@ -1013,6 +1401,8 @@ std::optional<Simulation> load_save(const fs::path& file, const fs::path& root_d
         for (const json& l : st["log"]) s.log.push_back({l.value("day", 0), l.value("kind", ""), l.value("subject", ""), l.value("text", "")});
         if (st.contains("economy")) {
             const json& e = st["economy"];
+            // Absent before format 16: install_goods starts the private economies of such a save.
+            s.private_economy = e.value("private_economy", false);
             for (const auto& [id, p] : e["provinces"].items()) s.provinces[id] = ProvinceEconomy{p.at(0).get<int>(), p.at(1).get<bool>(), p.size() > 2 ? p.at(2).get<int>() : 1000};  // supply: format 11
             for (const auto& [tag, cj] : e["countries"].items()) {
                 CountryEconomy& ce = s.countries[tag];
@@ -1028,10 +1418,17 @@ std::optional<Simulation> load_save(const fs::path& file, const fs::path& root_d
                 ce.customs_base = cj.value("customs_base", Money{0});
                 ce.imports_year = cj.value("imports_year", Money{0});  // absent before format 15
                 ce.exports_year = cj.value("exports_year", Money{0});
+                ce.private_money = cj.value("private_money", Money{0});  // absent before format 16 (P0.3.2)
+                ce.private_start = cj.value("private_start", Money{0});
                 const json& l = cj["last_month"];
                 ce.last_month = Ledger{l.at(0).get<Money>(), l.at(1).get<Money>(), l.at(2).get<Money>(), l.at(3).get<Money>(), l.at(4).get<Money>(),
                                        l.size() > 5 ? l.at(5).get<Money>() : Money{0},   // military upkeep: absent before format 3
-                                       l.size() > 6 ? l.at(6).get<Money>() : Money{0}};  // reinforcements: absent before format 4
+                                       l.size() > 6 ? l.at(6).get<Money>() : Money{0},   // reinforcements: absent before format 4
+                                       l.size() > 7 ? l.at(7).get<Money>() : Money{0},   // collection: absent before format 16
+                                       l.size() > 8 ? l.at(8).get<Money>() : Money{0},   // upkeep: absent before format 16
+                                       l.size() > 9 ? l.at(9).get<Money>() : Money{0}};
+                if (l.size() > 10) ce.last_month.campaign = l.at(10).get<Money>();  // E4.4: absent before format 23
+                if (l.size() > 11) ce.last_month.war = l.at(11).get<Money>();       // E4.5: absent before format 25  // taxes uncollected (P0.3.3): absent before format 16
                 for (const json& m : cj["history"]) ce.history.push_back({m.at(0).get<int>(), m.at(1).get<Money>(), m.at(2).get<Money>(), m.at(3).get<Money>()});
             }
             s.currencies.clear();
@@ -1052,7 +1449,9 @@ std::optional<Simulation> load_save(const fs::path& file, const fs::path& root_d
                 cur.sources = cj.value("sources", std::vector<std::string>{});
                 cur.notes = cj.value("notes", "");
                 cur.intrinsic_micro = cj.value("intrinsic_micro", std::int64_t{1'000'000});
-                cur.rate_micro = std::max<std::int64_t>(1, cj.value("rate_micro", std::int64_t{1'000'000}));
+                // P0.3.5: read as saved; a rate that is not positive is refused by check_invariants,
+                // no longer raised to 1 without a word.
+                cur.rate_micro = cj.value("rate_micro", std::int64_t{1'000'000});
                 cur.credibility = cj.value("credibility", 700);
                 cur.credibility_start = cj.value("credibility_start", 700);
                 cur.price_level = cj.value("price_level", 1000);
@@ -1063,6 +1462,14 @@ std::optional<Simulation> load_save(const fs::path& file, const fs::path& root_d
             }
         }
         s.armies.clear();
+        if (st.contains("war")) war_state_load(st["war"].dump(), s);
+        for (const auto& [key, target] : {std::pair<const char*, std::map<std::string, CampaignCosts>*>{"campaign_due", &s.campaign_due}, {"campaign_paid", &s.campaign_paid}})
+            if (st.contains(key))
+                for (const auto& [tag, bill] : st[key].items())
+                    (*target)[tag] = {bill.value("fodder", std::int64_t{0}), bill.value("fuel", std::int64_t{0}), bill.value("clothing", std::int64_t{0}), bill.value("water", std::int64_t{0}), bill.value("logistics", std::int64_t{0}), bill.value("lodging", std::int64_t{0}), bill.value("preparation", std::int64_t{0})};
+        if (st.contains("losses_by_cause"))
+            for (const auto& [tag, l] : st["losses_by_cause"].items())
+                s.losses_by_cause[tag] = {l.value("battle", std::int64_t{0}), l.value("supply", std::int64_t{0}), l.value("cold", std::int64_t{0}), l.value("heat", std::int64_t{0})};
         for (const json& aj : st["armies"]) {
             Army a;
             a.id = aj.at("id").get<std::uint64_t>();
@@ -1084,10 +1491,42 @@ std::optional<Simulation> load_save(const fs::path& file, const fs::path& root_d
             a.order.destination = aj.value("destination", "");
             a.order.next = aj.value("next", "");
             a.order.days_marched = aj.value("days_marched", 0);
+            a.order.leg_progress = aj.value("leg_progress", std::int64_t{0});
+            a.order.pace = static_cast<MarchPace>(std::clamp(aj.value("pace", 0), 0, 2));
+            a.fatigue.level = std::clamp(aj.value("fatigue", 0), 0, kFatigueMax);
+            a.fatigue.march_days = std::max(0, aj.value("march_days", 0));
+            a.fatigue.rest_days = std::max(0, aj.value("rest_days", 0));
+            if (aj.contains("campaign")) {
+                const json& x = aj["campaign"];
+                a.campaign.quarters = x.value("quarters", false);
+                a.campaign.quarters_since = x.value("quarters_since", 0);
+                a.campaign.prepared_cold = std::clamp(x.value("prepared_cold", 0), 0, 1000);
+                a.campaign.prepared_heat = std::clamp(x.value("prepared_heat", 0), 0, 1000);
+                a.campaign.prepared_on = x.value("prepared_on", kNotPrepared);
+                a.campaign.provisions = std::max<std::int64_t>(0, x.value("provisions", std::int64_t{0}));
+                a.campaign.provided = std::clamp(x.value("provided", 1000), 0, 1000);
+                a.campaign.wood = x.value("wood", std::int64_t{0});
+                a.campaign.cloth = x.value("cloth", std::int64_t{0});
+                a.campaign.fodder = x.value("fodder", std::int64_t{0});
+                a.campaign.ration_moved = x.value("ration_moved", std::int64_t{0});
+                a.campaign.water = x.value("water", std::int64_t{0});
+                a.campaign.lodging = x.value("lodging", std::int64_t{0});
+            }
+            if (aj.contains("exposure")) {
+                const json& x = aj["exposure"];
+                a.exposure.cold = std::clamp(x.value("cold", 0), 0, kExposureMax);
+                a.exposure.heat = std::clamp(x.value("heat", 0), 0, kExposureMax);
+                a.exposure.cold_rest = std::max<std::int64_t>(0, x.value("cold_rest", std::int64_t{0}));
+                a.exposure.heat_rest = std::max<std::int64_t>(0, x.value("heat_rest", std::int64_t{0}));
+                a.exposure.month_ppm = std::max(0, x.value("month_ppm", 0));
+                a.exposure.month_men = std::max(0, x.value("month_men", 0));
+                a.exposure.last_loss_day = x.value("last_loss_day", 0);
+            }
             a.commander = aj.value("commander", std::uint64_t{0});
             a.battle = aj.value("battle", std::uint64_t{0});
             a.retreating = aj.value("retreating", false);
             a.arrived = aj.value("arrived", 0);
+            a.supply_permille = aj.value("supply", 1000);  // absent before format 17: supplied until the next close of the month
             s.armies.emplace(a.id, std::move(a));
         }
         s.next_army_id = st.value("next_army_id", std::uint64_t{1});
@@ -1128,12 +1567,33 @@ std::optional<Simulation> load_save(const fs::path& file, const fs::path& root_d
                 b.days = bj.at("days").get<int>();
                 b.attacker_losses = bj.value("attacker_losses", 0);
                 b.defender_losses = bj.value("defender_losses", 0);
+                // Men engaged (optional, after P1.2.9): a save without them gets the men of its armies
+                // now and those already lost, once the armies are read (below).
+                b.attacker_engaged = bj.value("attacker_engaged", -1);
+                b.defender_engaged = bj.value("defender_engaged", -1);
                 s.battles.emplace(b.id, std::move(b));
             }
+        for (auto& [bid, b] : s.battles) {  // the armies are read above
+            auto present = [&](const std::vector<std::uint64_t>& ids) {
+                int men = 0;
+                for (const std::uint64_t id : ids)
+                    if (const auto a = s.armies.find(id); a != s.armies.end()) men += a->second.men();
+                return men;
+            };
+            if (b.attacker_engaged < 0) b.attacker_engaged = present(b.attackers) + b.attacker_losses;
+            if (b.defender_engaged < 0) b.defender_engaged = present(b.defenders) + b.defender_losses;
+        }
         s.next_battle_id = st.value("next_battle_id", std::uint64_t{1});
         s.occupations.clear();
         if (st.contains("occupations"))
-            for (const auto& [p, oj] : st["occupations"].items()) s.occupations[p] = {oj.at("tag").get<std::string>(), oj.at("days").get<int>()};
+            for (const auto& [p, oj] : st["occupations"].items())
+                s.occupations[p] = {oj.at("tag").get<std::string>(), oj.at("days").get<int>(), oj.value("fortified", false), oj.value("progress", 0),  // sieges: format 17
+                                    oj.value("progress_rest", 0), oj.value("garrison_losses", 0), oj.value("blockade_days", 0), oj.value("pace", 1000), oj.value("famine", false), oj.value("wear", 1000)};                 // P1.3.2
+        s.taken_from.clear();  // format 18 (P1.2.1)
+        if (st.contains("taken_from") && st["taken_from"].is_object())
+            for (const auto& [p, from] : st["taken_from"].items()) s.taken_from[p] = from.get<std::string>();
+        // Format 17 (P1.1): absent before, a campaign whose armies are its own (no starting armies raised again).
+        s.starting_armies_raised = st.value("starting_armies_raised", true);
         s.truces.clear();
         if (st.contains("truces"))
             for (const json& t : st["truces"]) {
@@ -1229,6 +1689,12 @@ std::optional<Simulation> load_save(const fs::path& file, const fs::path& root_d
         politics_from(politics, s);
         const json goods = st.value("goods", json::object());
         goods_from(goods, s);
+        // P0.3.5: a save whose values break the invariants of the state (negative stocks or
+        // private money, zero rates, ids that point nowhere, ...) is refused, never repaired.
+        if (const std::vector<std::string> broken = check_invariants(s, 5); !broken.empty()) {
+            error = "salvataggio non valido: " + broken.front() + (broken.size() > 1 ? " (e altri " + std::to_string(broken.size() - 1) + ")" : "");
+            return std::nullopt;
+        }
         if (original_format != kSaveFormat)
             warnings.push_back("salvataggio convertito dal formato " + std::to_string(original_format) + " al formato " + std::to_string(kSaveFormat));
         else if (sim.checksum() != meta.checksum)
@@ -1242,3 +1708,7 @@ std::optional<Simulation> load_save(const fs::path& file, const fs::path& root_d
 }
 
 }  // namespace aeternum::sim
+
+namespace aeternum::sim::save_testing {
+void inject_write_fault(Fault fault) { g_fault = fault; }
+}  // namespace aeternum::sim::save_testing

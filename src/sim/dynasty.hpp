@@ -34,6 +34,28 @@ struct Trait {
     std::string id, name, opposite, summary;
     TraitEffects effects;
 };
+// E4.5.1: data/rules/dynasty.json, section "succession" (docs/dynasties.md). Thousandths where not said otherwise. None
+// of these numbers comes from a historical source: they are balance values, and what they weigh is the realm's own state.
+struct SuccessionRules {
+    bool enabled = false;
+    int adult_age = 16;
+    int contest_from = 600, contest_start_support = 300;
+    int pressure_crisis = 350, pressure_no_heir = 100, pressure_minor = 200;
+    int pressure_legitimacy_below = 500, pressure_legitimacy = 800;
+    int pressure_unstable = 100, pressure_occupation = 250, pressure_capital = 150, pressure_war = 150;
+    int pressure_families = 300, pressure_army_below = 600, pressure_army = 500, pressure_foreign = 100;
+    int claimant_family_power = 300;
+    int crown_legitimacy = 500, crown_army = 300, crown_stable = 200;
+    int backer_support = 100, support_divisor = 10;
+    int contest_legitimacy_monthly = 2;
+    int civil_war_from = 700, civil_war_stability = 1000, civil_war_treasury = 20, civil_war_max_months = 36;
+    int claimant_wins_at = 950, claimant_loses_at = 100;
+    int abdication_from = 900, abdication_occupation = 300, abdication_capital = 250, abdication_war = 300;
+    int abdication_legitimacy = 1000, abdication_unstable = 100, abdication_army = 500;
+    int abdication_legitimacy_cost = 100, abdication_stability_cost = 500;
+    int minor_legitimacy_cost = 30, crisis_legitimacy_cost = 80;
+};
+
 struct DynastyRules {
     std::vector<std::string> elective_kinds;
     int reign_start_min = 18, reign_start_max = 34, generated_ruler_min = 24, generated_ruler_max = 58;
@@ -45,6 +67,7 @@ struct DynastyRules {
     std::map<std::string, NameTradition> traditions;
     std::map<std::string, std::string> cultures;  // culture label of the dataset -> tradition id
     std::string fallback;
+    SuccessionRules succession;
     [[nodiscard]] const Trait* trait(const std::string& id) const;
     [[nodiscard]] const NameTradition& tradition_of(const world::Nation& nation) const;
     [[nodiscard]] bool elective(const world::Nation& nation) const;
@@ -71,7 +94,8 @@ struct DynastyRules {
 // heir is crowned; with no valid heir a hereditary state has a succession crisis
 // (a relative of the house is chosen, said so) and an elective one an election.
 // The new heir is set from the new ruler's family. Logged; returns the new ruler.
-std::uint64_t succeed(GameState& state, const DynastyRules& rules, const std::string& tag, const std::string& reason);
+// E4.5: `keep_alive`: the old ruler is not dead, only no longer on the throne (a prisoner, when the court proclaims the heir).
+std::uint64_t succeed(GameState& state, const DynastyRules& rules, const std::string& tag, const std::string& reason, bool keep_alive = false);
 
 // Courts for every state of the campaign, once (a new game, or a save older than
 // the courts); then yearly: deaths of generated characters, births of heirs,

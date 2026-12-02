@@ -9,6 +9,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "sim/numbers.hpp"
 #include "sim/military.hpp"
 
 namespace aeternum::sim {
@@ -19,7 +20,7 @@ namespace {
 
 __extension__ typedef __int128 Wide;
 
-std::int64_t micro(double v) { return static_cast<std::int64_t>(std::llround(v * 1e6)); }
+std::int64_t micro(double v) { return scaled_rule_value(v, 1e6); }
 
 // Great-circle distance between two points in thousandths of a degree, in whole km.
 int distance_km(int lat_a, int lon_a, int lat_b, int lon_b) {
@@ -318,6 +319,7 @@ TradeTotals trade_between_markets(GameState& s, const GoodsRules& goods, const T
     auto& value = o.value;
     const auto& candidates = o.candidates;
     std::map<CountryEconomy*, Money> net;  // d.c.; only applied, never iterated for order-dependent effects
+    std::map<CountryEconomy*, Money> sold_value;  // d.c.: what each one's provinces sold (market dues)
     for (const TradeCandidate& c : candidates) {
         const std::int64_t tonnes = goods.catalog[c.good].tonnes_per_unit_milli;
         Quantity q = std::min({offered[c.from][c.good], wanted[c.to][c.good], route_room(o, c, tonnes)});
@@ -360,6 +362,7 @@ TradeTotals trade_between_markets(GameState& s, const GoodsRules& goods, const T
                 out[j].flow->stock -= d.sold[j];
                 out[j].flow->exported += d.sold[j];
                 net[out[j].owner] += received[j];
+                sold_value[out[j].owner] += received[j];
             }
             paid += deal_paid;
         }
@@ -372,14 +375,30 @@ TradeTotals trade_between_markets(GameState& s, const GoodsRules& goods, const T
         s.trade_flows.push_back({goods.catalog[c.good].id, markets[c.from]->id, markets[c.to]->id, q, paid, value_of(q, c.transport),
                                  static_cast<int>(c.route->links.size())});
     }
-    // Settlement: each state's net, in d.c., converted once into its currency.
+    // Settlement: each state's net, in d.c., converted once into its currency; with private
+    // economies (P0.3.2) the people's, and the sellers' market dues to their state.
     for (const auto& [c, v] : net) {
         if (v == 0) continue;
         const auto national = convert(s, {v, ""}, c->currency);
         if (!national) continue;
-        c->treasury += national->value;
         c->trade_balance += national->value;
+        if (s.private_economy) {
+            c->private_money += national->value;
+            trace_private(s, *c, "goods_between_markets", national->value);
+        } else {
+            c->treasury += national->value;
+            trace_treasury(s, *c, "goods_between_markets", national->value);
+        }
     }
+    if (s.private_economy)
+        for (const auto& [c, v] : sold_value) {
+            const auto dues = convert(s, {v * goods.private_economy.market_dues_permille / 1000, ""}, c->currency);
+            if (!dues || dues->value <= 0) continue;
+            c->private_money -= dues->value;
+            c->treasury += dues->value;
+            trace_private(s, *c, "market_dues", -dues->value);
+            trace_treasury(s, *c, "market_dues", dues->value);
+        }
     return totals;
 }
 

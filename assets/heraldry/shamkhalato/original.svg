@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per shamkhalato: vessillo, banda all'asta, con un quadrato. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M4,4L296,4L296,196L4,196Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#835034" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L78,0L78,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M155.2,66.2L222.8,66.2L222.8,133.8L155.2,133.8Z"/>
+</svg>

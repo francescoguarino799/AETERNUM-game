@@ -3,35 +3,39 @@
 #include <algorithm>
 #include <cmath>
 #include <fstream>
+#include <map>
 #include <sstream>
 
 #include <nlohmann/json.hpp>
 
+#include "game/start_screen.hpp"
+#include "provinces/sha256.hpp"
 #include "world/campaign.hpp"
 
 namespace aeternum::game {
 
 namespace {
 
+// Phase 2.13: the order of the brief (new, load, continue, scenarios, options, quit), with the encyclopedia and the
+// credits of phase 2.3 kept before the last entry.
 constexpr std::array<MenuEntry, kMenuEntries> kEntries{{
-    {"Nuova Partita", MenuIcon::Fleur, MenuScreen::NewGame},
-    {"Carica Partita", MenuIcon::Books, MenuScreen::LoadGame},
-    {"Multigiocatore", MenuIcon::Swords, MenuScreen::Multiplayer},
-    {"Opzioni", MenuIcon::Gear, MenuScreen::Options},
-    {"Enciclopedia", MenuIcon::OpenBook, MenuScreen::Encyclopedia},
-    {"Mod", MenuIcon::Puzzle, MenuScreen::Mods},
-    {"Crediti", MenuIcon::Laurel, MenuScreen::Credits},
-    {"Esci", MenuIcon::Door, MenuScreen::QuitConfirm},
+    {"menu.new", "Nuova partita", "game.new", "Scegli lo scenario, poi la nazione, poi gioca.", MenuAction::NewGame},
+    {"menu.load", "Carica partita", "game.load", "Tutti i salvataggi, con ricerca, ordine e filtri.", MenuAction::Load},
+    {"menu.continue", "Continua", "game.continue", "Riprende il salvataggio valido più recente.", MenuAction::Continue},
+    {"menu.scenarios", "Scenari", "game.scenarios", "Gli scenari disponibili, con i loro dati e la mappa.", MenuAction::Scenarios},
+    {"menu.options", "Opzioni", "app.options", "Schermo, interfaccia e salvataggio automatico.", MenuAction::Options},
+    {"menu.encyclopedia", "Enciclopedia", "app.encyclopedia", "Gli Stati dello scenario e le fonti dei dati.", MenuAction::Encyclopedia},
+    {"menu.credits", "Crediti", "app.credits", "Licenze, dati e immagini di terzi.", MenuAction::Credits},
+    {"menu.quit", "Esci", "app.quit", "Chiude AETERNUM, dopo una conferma.", MenuAction::Quit},
 }};
 
-// Design grid (1920x1080), measured on the reference picture of phase 2.9.
-constexpr float kMarginX = 72, kLogoTop = 34, kLogoHeight = 290, kLogoWidth = 560;
-constexpr float kButtonsTop = 352, kButtonWidth = 404, kButtonHeight = 60, kButtonPitch = 70;
-constexpr float kLabelSize = 27, kIconSize = 30, kFooterSize = 15;
-
-float ease(float current, float target, double seconds, double rate) {
-    return target + (current - target) * static_cast<float>(std::exp(-rate * seconds));
-}
+constexpr std::array<PauseEntry, kPauseEntries> kPause{{
+    {"pause.resume", "Riprendi", "game.resume", "Torna alla mappa: il tempo riparte da dove si era fermato.", PauseAction::Resume},
+    {"pause.save", "Salva", "game.save", "Salva con un nome, o sostituisci un salvataggio (dopo una conferma).", PauseAction::Save},
+    {"pause.load", "Carica", "game.load", "Apri un salvataggio: la partita in corso viene sostituita, dopo una conferma.", PauseAction::Load},
+    {"pause.options", "Opzioni", "app.options", "Schermo, interfaccia e salvataggio automatico.", PauseAction::Options},
+    {"pause.abandon", "Abbandona", "game.abandon", "Torna al menu principale, dopo una conferma. I salvataggi restano.", PauseAction::Abandon},
+}};
 
 std::string strip_links(std::string cell) {
     // [text](url) -> text ; `code` -> code ; **bold** -> bold
@@ -55,107 +59,77 @@ std::string strip_links(std::string cell) {
 }  // namespace
 
 const std::array<MenuEntry, kMenuEntries>& main_menu_entries() { return kEntries; }
+const std::array<PauseEntry, kPauseEntries>& pause_menu_entries() { return kPause; }
 
-std::string_view screen_title(MenuScreen screen) {
-    switch (screen) {
-        case MenuScreen::Main: return "Menu principale";
-        case MenuScreen::NewGame: return "Nuova partita";
-        case MenuScreen::LoadGame: return "Carica partita";
-        case MenuScreen::Multiplayer: return "Multigiocatore";
-        case MenuScreen::Options: return "Opzioni";
-        case MenuScreen::Encyclopedia: return "Enciclopedia";
-        case MenuScreen::Mods: return "Mod";
-        case MenuScreen::Credits: return "Crediti";
-        case MenuScreen::QuitConfirm: return "Uscire da AETERNUM?";
-    }
-    return "";
-}
+MenuColumnLayout layout_menu_column(float width, float height, std::size_t entries, float title_width) {
+    MenuColumnLayout l;
+    // Margins of the design system: 48 units on a comfortable window, 32 on a small one.
+    const float pad_x = width >= 1200 ? 48.0f : 32.0f, pad_y = height >= 700 ? 48.0f : 32.0f;
+    // A share of the window, never narrower than the title with its margins (nor wider than the window).
+    const float column_w = std::min(std::max(std::clamp(width * 0.27f, kMenuColumnMin, kMenuColumnMax), pad_x + title_width + 32.0f), width);
+    l.column = {0, 0, column_w, height};
+    const float inner_x0 = pad_x, inner_x1 = column_w - 32.0f;
 
-MainMenuLayout layout_main_menu(float width, float height, int image_width, int image_height, std::size_t link_count) {
-    MainMenuLayout l;
-    // Readability first: below about 0.6 (e.g. 1152x648) the menu stops shrinking.
-    l.scale = std::max(std::min(width / 1920.0f, height / 1080.0f), kMinMenuLabel / kLabelSize);
-    const float s = l.scale;
-    const float x0 = kMarginX * s;
-    l.logo = {x0 - 24 * s, kLogoTop * s, x0 - 24 * s + kLogoWidth * s, (kLogoTop + kLogoHeight) * s};
-    l.logo_text_size = 92 * s;
-    l.compass_x = (l.logo.x0 + l.logo.x1) * 0.5f;
-    l.compass_y = l.logo.y0 + 132 * s;
-    l.compass_radius = 118 * s;
-    // Buttons below the logo; if the window is very short, they move up under it
-    // rather than leaving the screen.
-    float top = kButtonsTop * s;
-    const float needed = top + (kButtonPitch * (kMenuEntries - 1) + kButtonHeight) * s + 70 * s;
-    if (needed > height) top = std::max(l.logo.y1 - 40 * s, top - (needed - height));
-    for (std::size_t i = 0; i < kMenuEntries; ++i) {
-        const float y = top + kButtonPitch * s * static_cast<float>(i);
-        l.buttons.push_back({x0, y, x0 + kButtonWidth * s, y + kButtonHeight * s});
+    // Title (IM FELL, display size; one step down in a short window), then the line under it.
+    l.title_size = height >= 600 ? 48.0f : 40.0f;
+    const float title_h = l.title_size * 1.15f;
+    l.title = {inner_x0, pad_y, inner_x1, pad_y + title_h};
+    l.subtitle = height >= 520;
+    float y = l.title.y1;
+    if (l.subtitle) {
+        l.subtitle_box = {inner_x0, y + 4.0f, inner_x1, y + 4.0f + 22.0f};
+        y = l.subtitle_box.y1;
     }
-    l.label_size = std::max(kLabelSize * s, kMinMenuLabel);
-    l.icon_size = kIconSize * s;
-    l.footer_size = std::max(kFooterSize * s, 12.0f);
-    l.footer_x = x0 - 30 * s;
-    l.footer_y = height - 50 * s;
 
-    if (image_width > 0 && image_height > 0) {
-        const float w = height * static_cast<float>(image_width) / static_cast<float>(image_height);
-        l.background = {width - w, 0, width, height};
-        // The wall fades into the picture over its left 18 %, never under the buttons' text.
-        l.blend_x0 = l.background.x0;
-        l.blend_x1 = std::max(l.background.x0 + w * 0.18f, l.buttons.front().x1 + 30 * s);
-        l.blend_x1 = std::min(l.blend_x1, width);
-        if (l.blend_x0 > l.blend_x1) l.blend_x0 = l.blend_x1;
+    // Footer at the bottom of the column.
+    l.footer = {inner_x0, height - pad_y - 40.0f, inner_x1, height - pad_y};
+
+    // Entries: prominent controls when the window allows, standard or compact otherwise; a third of the way down when
+    // there is room (the title stands alone above them), right under the title when there is not.
+    const float n = static_cast<float>(entries);
+    const float top_min = y + 32.0f;
+    for (const float h : {46.0f, 38.0f, 30.0f}) {
+        l.entry_height = h;
+        const float block = n * (h + 4.0f) - (entries > 0 ? 4.0f : 0.0f);
+        const float top_max = l.footer.y0 - 24.0f - block;
+        if (top_max >= top_min || h == 30.0f) {
+            const float top = std::max(top_min, std::min(std::max(top_min, height * 0.38f), top_max));
+            l.entries.clear();
+            for (std::size_t i = 0; i < entries; ++i) {
+                const float ey = top + static_cast<float>(i) * (h + 4.0f);
+                l.entries.push_back({inner_x0 - 12.0f, ey, inner_x1 + 12.0f, ey + h});
+            }
+            break;
+        }
     }
-    const float link = 40 * s, gap = 12 * s;
-    for (std::size_t i = 0; i < link_count; ++i) {
-        const float x1 = width - 36 * s - static_cast<float>(link_count - 1 - i) * (link + gap);
-        l.links.push_back({x1 - link, height - 36 * s - link, x1, height - 36 * s});
+
+    // The page beside the column, as wide as useful; over the column when the window is too narrow for both.
+    const float px0 = column_w + 32.0f;
+    const float pw = std::min(width - px0 - pad_x, kMenuPageMax);
+    if (pw >= kMenuPageMin) {
+        l.page = {px0, pad_y, px0 + pw, height - pad_y};
+    } else {
+        l.page_covers_column = true;
+        l.page = {16.0f, 16.0f, std::max(16.0f, width - 16.0f), std::max(16.0f, height - 16.0f)};
     }
-    const float px0 = std::max(l.buttons.front().x1, l.logo.x1) + 40 * s;  // never over the title
-    l.page = {px0, 60 * s, std::min(width - 56 * s, px0 + 1180 * s), height - 110 * s};
     return l;
 }
 
-void MainMenu::move(int delta) {
-    const int n = static_cast<int>(kMenuEntries);
-    focus = ((focus + delta) % n + n) % n;
-}
-
-void MainMenu::hover(int index) {
-    if (index >= 0 && index < static_cast<int>(kMenuEntries)) focus = index;
-}
-
-void MainMenu::activate() { screen = kEntries[static_cast<std::size_t>(focus)].screen; }
-
-void MainMenu::back() {
-    // Esc on the bare menu asks before quitting; anywhere else it closes the page.
-    if (screen == MenuScreen::Main) {
-        screen = MenuScreen::QuitConfirm;
-        focus = static_cast<int>(kMenuEntries) - 1;
-    } else {
-        screen = MenuScreen::Main;
-    }
-}
-
-void MenuAnimation::advance(double seconds, int focused, bool page_open) {
+void MenuAnimation::advance(double seconds) {
     if (seconds < 0) seconds = 0;
     time += seconds;
     const float t = static_cast<float>(std::min(time / kIntroSeconds, 1.0));
     intro = t * t * (3 - 2 * t);
-    for (std::size_t i = 0; i < highlight.size(); ++i)
-        highlight[i] = ease(highlight[i], static_cast<int>(i) == focused ? 1.0f : 0.0f, seconds, 14.0);
-    page = ease(page, page_open ? 1.0f : 0.0f, seconds, 12.0);
 }
 
 float MenuAnimation::arrival(std::size_t index) const {
-    return static_cast<float>(std::clamp((time - kEntryDelay * static_cast<double>(index)) / kEntrySeconds, 0.0, 1.0));
+    const double t = std::clamp((time - kEntryDelay * static_cast<double>(index)) / kEntrySeconds, 0.0, 1.0);
+    return static_cast<float>(1.0 - (1.0 - t) * (1.0 - t));  // eases out: fast start, soft landing
 }
 
-void MenuAnimation::finish(int focused, bool page_open) {
+void MenuAnimation::finish() {
     time = std::max(time, std::max(kIntroSeconds, kSettledSeconds));
     intro = 1;
-    for (std::size_t i = 0; i < highlight.size(); ++i) highlight[i] = static_cast<int>(i) == focused ? 1.0f : 0.0f;
-    page = page_open ? 1.0f : 0.0f;
 }
 
 std::vector<ProjectLink> load_project_links(const std::filesystem::path& path, geo::IssueLog& log) {
@@ -219,22 +193,76 @@ std::vector<CreditRow> parse_markdown_tables(std::string_view markdown) {
 
 std::vector<ScenarioInfo> list_scenarios(const std::filesystem::path& root, geo::IssueLog& log) {
     std::vector<ScenarioInfo> out;
+    // The end of a campaign is a rule of the calendar, the same for every scenario (data/rules/time.json).
+    std::string end_date;
+    {
+        std::ifstream in(root / "data/rules/time.json", std::ios::binary);
+        const nlohmann::json j = nlohmann::json::parse(in, nullptr, false);
+        if (j.is_object()) end_date = j.value("end_date", std::string());
+    }
     std::error_code ec;
     for (std::filesystem::directory_iterator it(root / "data/campaigns", ec), end; !ec && it != end; it.increment(ec)) {
         const auto file = it->path() / "campaign.json";
         if (!std::filesystem::exists(file)) continue;
+        ScenarioInfo info;
+        info.id = it->path().filename().string();  // the folder name is the id --campaign and the loader use
+        info.end_date = end_date;
+        std::string text;
+        {
+            std::ifstream in(file, std::ios::binary);
+            std::ostringstream s;
+            s << in.rdbuf();
+            text = s.str();
+        }
+        info.data_version = provinces::sha256_hex(text).substr(0, 12);
         geo::IssueLog local;
-        const auto c = world::load_campaign(file, local);
+        const auto c = world::parse_campaign(text, file.generic_string(), local);
         if (!c || local.has_errors()) {
-            log.warn("scenario.unreadable", file.generic_string() + ": not listed");
+            log.warn("scenario.unreadable", file.generic_string() + ": listed as unavailable");
+            info.name = info.id;
+            info.available = false;
+            info.unavailable_reason = "il file dello scenario non si carica";
+            out.push_back(std::move(info));
             continue;
         }
-        // The folder name is the id --campaign and the loader use.
-        out.push_back({it->path().filename().string(), c->name, c->start_date, c->status, c->nations.size()});
+        info.name = c->name;
+        info.start_date = c->start_date;
+        info.status = c->status;
+        info.nations = c->nations.size();
+        info.description = c->description;
+        for (const auto& [id, p] : c->provinces)
+            if (!p.owner.empty()) ++info.provinces;
+        info.playable = NationCatalog::build(*c).playable_count();
+        std::map<std::string, std::size_t> regions;
+        for (const world::Nation& n : c->nations) {
+            if (n.region.empty()) ++info.without_region;
+            else ++regions[n.region.substr(0, n.region.find('/'))];
+        }
+        info.regions.assign(regions.begin(), regions.end());
+        std::sort(info.regions.begin(), info.regions.end(), [](const auto& a, const auto& b) { return a.second != b.second ? a.second > b.second : a.first < b.first; });
+        const nlohmann::json j = nlohmann::json::parse(text, nullptr, false);
+        if (j.is_object()) info.source_dataset = j.value("source_dataset", std::string());
+        out.push_back(std::move(info));
     }
     std::sort(out.begin(), out.end(), [](const ScenarioInfo& a, const ScenarioInfo& b) {
+        if (a.available != b.available) return a.available;
         return a.nations != b.nations ? a.nations > b.nations : a.id < b.id;  // the full world first
     });
+    return out;
+}
+
+std::string scenario_status_label(std::string_view status) {
+    if (status == "draft") return "bozza";
+    if (status == "demo") return "dimostrativo";
+    if (status == "reviewed") return "rivisto";
+    return std::string(status);
+}
+
+std::string scenario_region_label(const ScenarioInfo& s) {
+    if (s.regions.empty()) return "non indicata nei dati";
+    if (s.regions.size() == 1) return region_label(s.regions.front().first);
+    std::string out = std::to_string(s.regions.size()) + " macroregioni: ";
+    for (std::size_t i = 0; i < s.regions.size(); ++i) out += (i ? ", " : "") + region_label(s.regions[i].first) + " " + std::to_string(s.regions[i].second);
     return out;
 }
 

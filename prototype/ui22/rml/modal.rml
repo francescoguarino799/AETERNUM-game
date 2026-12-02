@@ -1,0 +1,17 @@
+<rml>
+<head>
+    <title>Conferma</title>
+    <link type="text/rcss" href="components.rcss"/>
+</head>
+<body id="modal-doc" data-model="m" data-class-plex="plex">
+    <div id="veil"></div>
+    <div id="modal-box">
+        <div class="m-title">{{t.confirm_title}}</div>
+        <div id="modal-body">{{t.confirm_body}}</div>
+        <div class="m-buttons">
+            <div id="modal-cancel" class="btn secondary" data-event-click="act('modal.cancel')">{{t.cancel}}</div>
+            <div id="modal-confirm" class="btn danger" data-event-click="act('modal.confirm')">{{t.disband}}</div>
+        </div>
+    </div>
+</body>
+</rml>

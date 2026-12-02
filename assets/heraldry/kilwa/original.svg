@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per kilwa: vessillo, tre fasce, con un quadrato. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M4,4L296,4L296,196L4,196Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#304888" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M0,66.67L300,66.67L300,133.33L0,133.33Z"/>
+  <path fill="#304888" fill-rule="evenodd" clip-path="url(#field)" d="M121.4,71.4L178.6,71.4L178.6,128.6L121.4,128.6Z"/>
+</svg>

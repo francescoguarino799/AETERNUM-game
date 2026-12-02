@@ -1,5 +1,5 @@
 {
-	"$comment": "3D miniatures of the armies (docs/miniatures.md). One glTF/GLB model per category of figure. The four models here are the project's own: procedural geometry written by `aeternum_models` (src/game/miniatures.cpp), part of AETERNUM's code. Another model with a verified licence can take a category's place: give its file, the height in metres it is scaled to (height 0 = the file is already in metres), the yaw that makes it face +z, author, source and licence (required), and record it in ASSETS_LICENSES.md.",
+	"$comment": "3D miniatures of the armies (docs/miniatures.md) and the scenery of the sieges (docs/military.md). One glTF/GLB model per category. The four models here are the project's own: procedural geometry written by `aeternum_models` (src/game/miniatures.cpp), part of AETERNUM's code. Another model with a verified licence can take a category's place: give its file, the height in metres it is scaled to (height 0 = the file is already in metres), the yaw that makes it face +z, author, source and licence (required), and record it in ASSETS_LICENSES.md.",
 	"formation": {
 		"$comment": "Figures besides the standard bearer at each zoom (pixels per degree: far < 9, mid < 40, near), metres between figures and ranks, screen height of a man in pixels: from min (continents in view), growing by per_doubling each time the zoom doubles, up to max (about 30 % smaller than the first version: 20, 66, 9). Below symbols_from_ppd the figures fade into small standards, alone below symbols_to_ppd; standards of one state closer than group_radius pixels become one with the number of armies. banner_scale shrinks the standard bearer's cloth. A figure is a picture of the army, not a number of men.",
 		"far_figures": 1,
@@ -16,6 +16,17 @@
 		"symbols_to_ppd": 5.0,
 		"group_radius": 26,
 		"banner_scale": 0.8
+	},
+	"war_scenes": {
+		"$comment": "Battles and sieges on the map (docs/military.md, game/war_scene.hpp): drawing only, the simulation does not read them. At most max_full_battles battles and max_full_sieges sieges in view get a full scene (the player's first, then the largest); the others a compact marker. structure_scale: the city and the engines against the men (a miniature diorama, not to scale). battle_gap: metres between the two lines. max_fallen: fallen figures on a field at most, in proportion to the men lost. One tent per tent_men besiegers, at most max_tents, camp_radius metres from the city's centre.",
+		"max_full_battles": 6,
+		"max_full_sieges": 6,
+		"structure_scale": 0.55,
+		"battle_gap": 3.2,
+		"max_fallen": 8,
+		"tent_men": 4000,
+		"max_tents": 5,
+		"camp_radius": 5.5
 	},
 	"models": [
 		{
@@ -50,6 +61,46 @@
 			"source": "src/game/miniatures.cpp",
 			"license": "come il codice di AETERNUM",
 			"notes": "bombarda su affusto con un servente; nessun esercito la usa: l'artiglieria non è reclutabile (data/rules/military.json)"
+		},
+		{
+			"category": "fortress",
+			"file": "fortress.glb",
+			"author": "AETERNUM (generato da aeternum_models)",
+			"source": "src/game/miniatures.cpp",
+			"license": "come il codice di AETERNUM",
+			"notes": "scenario degli assedi: città fortificata del Quattrocento (mura merlate, torri angolari con tetti conici, porta, mastio con la bandiera di chi la tiene, case)"
+		},
+		{
+			"category": "fortress_breached",
+			"file": "fortress_breached.glb",
+			"author": "AETERNUM (generato da aeternum_models)",
+			"source": "src/game/miniatures.cpp",
+			"license": "come il codice di AETERNUM",
+			"notes": "scenario degli assedi: la stessa città con il tratto di mura davanti a destra crollato, una torre mozzata e le macerie (fase della breccia)"
+		},
+		{
+			"category": "tent",
+			"file": "tent.glb",
+			"author": "AETERNUM (generato da aeternum_models)",
+			"source": "src/game/miniatures.cpp",
+			"license": "come il codice di AETERNUM",
+			"notes": "scenario degli assedi: padiglione dell'accampamento, il tetto nel colore dello Stato assediante"
+		},
+		{
+			"category": "trebuchet",
+			"file": "trebuchet.glb",
+			"author": "AETERNUM (generato da aeternum_models)",
+			"source": "src/game/miniatures.cpp",
+			"license": "come il codice di AETERNUM",
+			"notes": "scenario degli assedi: trabucco a contrappeso a riposo dopo il tiro"
+		},
+		{
+			"category": "siege_tower",
+			"file": "siege_tower.glb",
+			"author": "AETERNUM (generato da aeternum_models)",
+			"source": "src/game/miniatures.cpp",
+			"license": "come il codice di AETERNUM",
+			"notes": "scenario degli assedi: torre d'assedio a tre piani con pelli sul fronte, ruote e ponte alzato"
 		}
 	]
 }

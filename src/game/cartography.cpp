@@ -233,6 +233,7 @@ std::vector<LabelCandidate> label_candidates(const world::WorldMap& map, double 
         c.text = p.name;
         c.at = p.label_point;
         c.kind = LabelKind::Province;
+        c.province = p.id;
         c.size = static_cast<float>(std::clamp(side_px / 9.0, 11.0, 19.0));
         c.tracking = 1;
         c.priority = 100 + std::log10(p.area_km2 + 1) * 10;
@@ -259,6 +260,18 @@ std::vector<std::size_t> place_labels(const std::vector<ScreenBox>& boxes, const
         if (free) kept.push_back(i);
     }
     return kept;
+}
+
+bool label_fits(const ScreenBox& box, float view_w, float view_h, float margin, const std::vector<ScreenBox>& panels,
+                const std::vector<ScreenBox>& markers, bool state_name) {
+    if (box.x0 < margin || box.y0 < margin || box.x1 > view_w - margin || box.y1 > view_h - margin) return false;
+    const auto overlaps = [&](const ScreenBox& o) { return o.x1 > o.x0 && o.y1 > o.y0 && box.x0 < o.x1 && box.x1 > o.x0 && box.y0 < o.y1 && box.y1 > o.y0; };
+    for (const ScreenBox& p : panels)
+        if (overlaps(p)) return false;
+    if (!state_name)
+        for (const ScreenBox& m : markers)
+            if (overlaps(m)) return false;
+    return true;
 }
 
 }  // namespace aeternum::game

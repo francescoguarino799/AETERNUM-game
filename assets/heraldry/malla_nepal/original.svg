@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per malla_nepal: pennone, pennone triangolare, orlo, con un quadrato. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M5,8L282,100L5,192Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,100L0,200Z"/>
+  <path fill="#927e3a" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#927e3a" fill-rule="evenodd" clip-path="url(#field)" d="M24,20L264,100L24,180Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M69.2,79.2L110.8,79.2L110.8,120.8L69.2,120.8Z"/>
+</svg>

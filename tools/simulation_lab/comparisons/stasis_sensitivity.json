@@ -1,0 +1,242 @@
+[
+ {
+  "quiet_share": 0.1,
+  "min_quiet_categories": 2,
+  "window_years": 10,
+  "territorial": "proprietari e controllori",
+  "seeds": 0,
+  "of": 10,
+  "earliest": null,
+  "median": null
+ },
+ {
+  "quiet_share": 0.1,
+  "min_quiet_categories": 2,
+  "window_years": 10,
+  "territorial": "solo proprietari",
+  "seeds": 9,
+  "of": 10,
+  "earliest": 1480,
+  "median": 1497
+ },
+ {
+  "quiet_share": 0.1,
+  "min_quiet_categories": 2,
+  "window_years": 20,
+  "territorial": "proprietari e controllori",
+  "seeds": 0,
+  "of": 10,
+  "earliest": null,
+  "median": null
+ },
+ {
+  "quiet_share": 0.1,
+  "min_quiet_categories": 2,
+  "window_years": 20,
+  "territorial": "solo proprietari",
+  "seeds": 9,
+  "of": 10,
+  "earliest": 1486,
+  "median": 1504
+ },
+ {
+  "quiet_share": 0.1,
+  "min_quiet_categories": 3,
+  "window_years": 10,
+  "territorial": "proprietari e controllori",
+  "seeds": 0,
+  "of": 10,
+  "earliest": null,
+  "median": null
+ },
+ {
+  "quiet_share": 0.1,
+  "min_quiet_categories": 3,
+  "window_years": 10,
+  "territorial": "solo proprietari",
+  "seeds": 0,
+  "of": 10,
+  "earliest": null,
+  "median": null
+ },
+ {
+  "quiet_share": 0.1,
+  "min_quiet_categories": 3,
+  "window_years": 20,
+  "territorial": "proprietari e controllori",
+  "seeds": 0,
+  "of": 10,
+  "earliest": null,
+  "median": null
+ },
+ {
+  "quiet_share": 0.1,
+  "min_quiet_categories": 3,
+  "window_years": 20,
+  "territorial": "solo proprietari",
+  "seeds": 0,
+  "of": 10,
+  "earliest": null,
+  "median": null
+ },
+ {
+  "quiet_share": 0.25,
+  "min_quiet_categories": 2,
+  "window_years": 10,
+  "territorial": "proprietari e controllori",
+  "seeds": 5,
+  "of": 10,
+  "earliest": 1496,
+  "median": 1516
+ },
+ {
+  "quiet_share": 0.25,
+  "min_quiet_categories": 2,
+  "window_years": 10,
+  "territorial": "solo proprietari",
+  "seeds": 10,
+  "of": 10,
+  "earliest": 1474,
+  "median": 1482
+ },
+ {
+  "quiet_share": 0.25,
+  "min_quiet_categories": 2,
+  "window_years": 20,
+  "territorial": "proprietari e controllori",
+  "seeds": 1,
+  "of": 10,
+  "earliest": 1516,
+  "median": 1516
+ },
+ {
+  "quiet_share": 0.25,
+  "min_quiet_categories": 2,
+  "window_years": 20,
+  "territorial": "solo proprietari",
+  "seeds": 9,
+  "of": 10,
+  "earliest": 1474,
+  "median": 1484
+ },
+ {
+  "quiet_share": 0.25,
+  "min_quiet_categories": 3,
+  "window_years": 10,
+  "territorial": "proprietari e controllori",
+  "seeds": 0,
+  "of": 10,
+  "earliest": null,
+  "median": null
+ },
+ {
+  "quiet_share": 0.25,
+  "min_quiet_categories": 3,
+  "window_years": 10,
+  "territorial": "solo proprietari",
+  "seeds": 1,
+  "of": 10,
+  "earliest": 1516,
+  "median": 1516
+ },
+ {
+  "quiet_share": 0.25,
+  "min_quiet_categories": 3,
+  "window_years": 20,
+  "territorial": "proprietari e controllori",
+  "seeds": 0,
+  "of": 10,
+  "earliest": null,
+  "median": null
+ },
+ {
+  "quiet_share": 0.25,
+  "min_quiet_categories": 3,
+  "window_years": 20,
+  "territorial": "solo proprietari",
+  "seeds": 0,
+  "of": 10,
+  "earliest": null,
+  "median": null
+ },
+ {
+  "quiet_share": 0.5,
+  "min_quiet_categories": 2,
+  "window_years": 10,
+  "territorial": "proprietari e controllori",
+  "seeds": 8,
+  "of": 10,
+  "earliest": 1477,
+  "median": 1491
+ },
+ {
+  "quiet_share": 0.5,
+  "min_quiet_categories": 2,
+  "window_years": 10,
+  "territorial": "solo proprietari",
+  "seeds": 10,
+  "of": 10,
+  "earliest": 1468,
+  "median": 1470
+ },
+ {
+  "quiet_share": 0.5,
+  "min_quiet_categories": 2,
+  "window_years": 20,
+  "territorial": "proprietari e controllori",
+  "seeds": 6,
+  "of": 10,
+  "earliest": 1486,
+  "median": 1500
+ },
+ {
+  "quiet_share": 0.5,
+  "min_quiet_categories": 2,
+  "window_years": 20,
+  "territorial": "solo proprietari",
+  "seeds": 9,
+  "of": 10,
+  "earliest": 1468,
+  "median": 1477
+ },
+ {
+  "quiet_share": 0.5,
+  "min_quiet_categories": 3,
+  "window_years": 10,
+  "territorial": "proprietari e controllori",
+  "seeds": 4,
+  "of": 10,
+  "earliest": 1511,
+  "median": 1521
+ },
+ {
+  "quiet_share": 0.5,
+  "min_quiet_categories": 3,
+  "window_years": 10,
+  "territorial": "solo proprietari",
+  "seeds": 4,
+  "of": 10,
+  "earliest": 1505,
+  "median": 1521
+ },
+ {
+  "quiet_share": 0.5,
+  "min_quiet_categories": 3,
+  "window_years": 20,
+  "territorial": "proprietari e controllori",
+  "seeds": 2,
+  "of": 10,
+  "earliest": 1516,
+  "median": 1523
+ },
+ {
+  "quiet_share": 0.5,
+  "min_quiet_categories": 3,
+  "window_years": 20,
+  "territorial": "solo proprietari",
+  "seeds": 2,
+  "of": 10,
+  "earliest": 1516,
+  "median": 1523
+ }
+]

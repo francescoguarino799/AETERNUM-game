@@ -78,6 +78,15 @@ struct GoodsRules {
     int price_min_permille = 250, price_max_permille = 4000;  // of the base price
     int shortage_income_permille = 300;    // income lost at a total shortage of essential goods
     int market_lon_milli = 20'000, market_lat_milli = 15'000;  // cells markets are built within
+    // The private economy of each state (P0.3.2, docs/goods.md): the producers and consumers of
+    // its provinces, one account in its currency. Off without the "private_economy" section.
+    struct PrivateEconomy {
+        bool enabled = false;
+        int market_dues_permille = 0;           // of the value its provinces sell, to the state
+        int purchase_budget_permille = 500;     // of its money, the most it spends on goods in a month
+        int start_months_permille = 3000;       // starting capital: months of expected purchases...
+        int start_max_treasury_permille = 500;  // ...paid by the treasury, at most this share of it
+    } private_economy;
     [[nodiscard]] const Good* good(const std::string& id) const;
 };
 // data/rules/goods.json
@@ -122,6 +131,9 @@ struct Deal {
 // What a province would produce and consume of a good this month, from the rules.
 [[nodiscard]] Quantity production_of(const GameState& state, const GoodsRules& rules, const GoodsRules::Good& good, const std::string& province);
 [[nodiscard]] Quantity demand_of(const GameState& state, const GoodsRules& rules, const GoodsRules::Good& good, const std::string& province);
+// What the people of `tag`'s provinces would buy in a month (P0.3.2): for every province and
+// good, the demand its own production does not cover, at base prices, d.c. (thousandths).
+[[nodiscard]] Money expected_purchases(const GameState& state, const GoodsRules& rules, const std::string& tag);
 
 // Prices between real and nominal (see above); "" = ducati di conto at price level 1000.
 [[nodiscard]] std::int64_t to_nominal_micro(const GameState& state, const std::string& currency, std::int64_t real_micro);

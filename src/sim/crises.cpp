@@ -7,6 +7,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "sim/numbers.hpp"
 #include "sim/currency.hpp"
 #include "sim/diplomacy.hpp"
 #include "sim/merchants.hpp"
@@ -18,7 +19,7 @@ using json = nlohmann::json;
 
 namespace {
 
-int permille(double v) { return static_cast<int>(std::llround(v * 1000.0)); }
+int permille(double v) { return scaled_rule_int(v, 1000.0); }
 
 std::string name_of(const GameState& s, const std::string& tag) {
     const world::Nation* n = s.campaign.nation(tag);

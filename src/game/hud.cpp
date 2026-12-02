@@ -8,6 +8,7 @@
 
 #include "sim/currency.hpp"
 
+#include "game/hud_chrome.hpp"
 #include "game/politics.hpp"
 
 namespace aeternum::game {
@@ -36,11 +37,6 @@ std::string thousands(long long n) {
 std::string nation_name(const world::Campaign& c, const std::string& tag) {
     const world::Nation* n = c.nation(tag);
     return n ? n->name : tag;
-}
-
-CardRow row(std::string label, std::string value, std::string note = {}) {
-    const bool missing = value.empty();
-    return CardRow{std::move(label), missing ? std::string(kNotDocumented) : std::move(value), std::move(note), missing};
 }
 
 bool hostile(std::string_view type) { return type == "war" || type == "civil_war" || type == "ritual_war" || type == "rivalry"; }
@@ -116,60 +112,6 @@ std::vector<RelationMark> relation_marks(const world::Campaign& c, const std::st
     return out;
 }
 
-void add_province_tab(StateCard& card, const world::Campaign& c, const world::WorldMap& map, std::uint32_t index, const sim::GameState* s,
-                      const sim::MilitaryRules* military) {
-    if (index >= map.provinces.size()) return;
-    const world::ProvinceRecord& p = map.provinces[index];
-    const world::ProvinceState* st = c.state(p.id);
-    CardTab tab{"Provincia", {}, {}};
-    CardSection who{p.name, {}};
-    const std::string owner = st ? st->owner : std::string{};
-    who.rows.push_back(row("Titolare", owner.empty() ? "nessuno Stato nello scenario" : nation_name(c, owner), "proprietà legale"));
-    const bool occupied = st && !st->controller.empty() && st->controller != st->owner;
-    who.rows.push_back(row("Controllo", occupied ? nation_name(c, st->controller) : (owner.empty() ? "nessuno" : "il titolare"),
-                           occupied ? "occupata: il titolare resta lo stesso" : ""));
-    if (const world::Nation* n = owner.empty() ? nullptr : c.nation(owner); n && n->capital == p.id)
-        who.rows.push_back(row("Capitale", n->capital_name.empty() ? p.name : n->capital_name, "capitale dello Stato titolare"));
-    if (st) {
-        who.rows.push_back(row("Attribuzione", std::string(attribution_label(st->attribution)), std::string(confidence_label(st->confidence))));
-        if (!st->culture.empty()) who.rows.push_back(row("Cultura", st->culture));
-        if (!st->religion.empty()) who.rows.push_back(row("Religione", st->religion));
-        if (st->population) who.rows.push_back(row("Popolazione", thousands(*st->population)));
-        if (!st->peoples.empty()) {
-            std::string list;
-            for (const std::string& x : st->peoples) list += (list.empty() ? "" : ", ") + x;
-            who.rows.push_back(row("Popoli", list));
-        }
-    }
-    tab.sections.push_back(std::move(who));
-    if (s) {
-        CardSection now{"Nella partita", {}};
-        if (const auto e = s->provinces.find(p.id); e != s->provinces.end())
-            now.rows.push_back(row("Sviluppo", std::to_string(e->second.development), e->second.coastal ? "costiera" : "interna"));
-        if (const auto o = s->occupations.find(p.id); o != s->occupations.end()) {
-            const int need = military ? military->occupation_days : 30;
-            now.rows.push_back(row("Occupazione in corso", nation_name(c, o->second.tag),
-                                   std::to_string(o->second.days) + " giorni su " + std::to_string(need) + ": non è ancora occupata"));
-        }
-        int present = 0;
-        bool enemy_here = false;
-        for (const auto& [id, a] : s->armies) {
-            if (a.province != p.id) continue;
-            ++present;
-            enemy_here = enemy_here || (!owner.empty() && a.owner != owner);
-            now.rows.push_back(row("Esercito " + std::to_string(a.id), nation_name(c, a.owner),
-                                   std::to_string(a.regiments.size()) + " reggimenti, " + thousands(a.men()) + " uomini" +
-                                       (a.battle != 0 ? ", in battaglia" : "")));
-        }
-        if (present == 0) now.rows.push_back(row("Eserciti", "nessuno"));
-        if (enemy_here && military && s && !sim::occupiable(*s, *military, p.id))
-            now.rows.push_back(row("Assedio", "non simulato", "questa provincia si prende solo con un assedio, che il gioco non ha ancora"));
-        tab.sections.push_back(std::move(now));
-    }
-    if (st && !st->notes.empty()) tab.sections.push_back(CardSection{"Nota del dataset", {row("Nota", st->notes)}});
-    card.tabs.insert(card.tabs.begin(), std::move(tab));
-}
-
 void order_tabs(StateCard& card) {
     static const char* const order[] = {"Provincia", "Governo", "Corte", "Politica", "Società", "Economia", "Commercio", "Guerra", "Diplomazia", "Storia", "Simbolo"};
     auto rank = [](const CardTab& t) {
@@ -240,25 +182,12 @@ float PanelSlide::eased() const {
 
 bool overlaps(const ScreenBox& a, const ScreenBox& b) { return a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1; }
 
-std::vector<ScreenBox> map_lens_boxes(const HudLayout& l, float right, float h, int buttons) {
-    std::vector<ScreenBox> out;
-    if (buttons <= 0) return out;
-    const float s = l.scale, d = 38 * s, gap = 5 * s;
-    const float x1 = right - 12 * s, x0 = x1 - d;
-    const float top = l.top_bar.y1 + 16 * s, bottom = h - 150 * s;  // the compass keeps the corner below
-    const float total = static_cast<float>(buttons) * d + static_cast<float>(buttons - 1) * gap;
-    const float y = std::max(top, top + (bottom - top - total) * 0.5f);
-    for (int i = 0; i < buttons; ++i) {
-        const float y0 = y + static_cast<float>(i) * (d + gap);
-        out.push_back({x0, y0, x1, y0 + d});
-    }
-    return out;
-}
-
-HudLayout layout_hud(float w, float h, float ps, int rail_buttons, int minimap_controls, double world_aspect) {
+HudLayout layout_hud(float w, float h, float ps, int rail_buttons, int minimap_controls, double world_aspect, float chrome_scale) {
     HudLayout l;
     // The interface grows a little with the window, never below its design size.
-    const float s = ps * std::clamp(std::min(w / ps / 1600.0f, h / ps / 900.0f), 0.85f, 1.35f);
+    // Phase 2.6: with the interface components the native panels take their one scale (screen × the player's);
+    // without them, the old size from the window.
+    const float s = chrome_scale > 0 ? chrome_scale : ps * std::clamp(std::min(w / ps / 1600.0f, h / ps / 900.0f), 0.85f, 1.35f);
     l.scale = s;
     l.top_bar = {0, 0, w, 52 * s};
     const float d = 44 * s, gap = 10 * s, rx = 12 * s;
@@ -284,6 +213,19 @@ HudLayout layout_hud(float w, float h, float ps, int rail_buttons, int minimap_c
     // The rail stops above the minimap when the window is short.
     while (!l.rail.empty() && l.rail.back().y1 > l.minimap_frame.y0 - 8 * s) l.rail.pop_back();
     if (!l.rail.empty()) l.rail_box.y1 = l.rail.back().y1 + 8 * s;
+    if (chrome_scale > 0) {
+        // Phase 2.5: the frame (bar, column, minimap) from game::layout_chrome, in the interface's logical units.
+        const ChromeLayout c = layout_chrome(w / chrome_scale, h / chrome_scale, rail_buttons, minimap_controls, world_aspect);
+        const auto px = [&](const ScreenBox& b) { return ScreenBox{b.x0 * chrome_scale, b.y0 * chrome_scale, b.x1 * chrome_scale, b.y1 * chrome_scale}; };
+        l.top_bar = px(c.top_bar);
+        l.rail_box = px(c.rail);
+        l.rail.clear();
+        for (const ScreenBox& b : c.rail_buttons) l.rail.push_back(px(b));
+        l.minimap_frame = px(c.minimap_frame);
+        l.minimap = px(c.minimap);
+        l.minimap_controls.clear();
+        for (const ScreenBox& b : c.minimap_controls) l.minimap_controls.push_back(px(b));
+    }
     const float pw = std::min(std::clamp(w * 0.32f, 430 * s, 620 * s), w - l.rail_box.x1 - 40 * s);
     l.panel = {w - pw - 10 * s, l.top_bar.y1 + 8 * s, w - 10 * s, h - 10 * s};
     l.left_column = l.rail_box.x1 + 10 * s;

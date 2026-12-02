@@ -64,7 +64,7 @@ Tutte passano per `game::run_card_action` (pannello e comando di script
 | Rompi l'alleanza (`unally:TAG`) | essere alleati | relazione tolta, opinione dell'altro −60 |
 | Invia un dono (`gift:TAG`) | non in guerra, 10 ducati nel tesoro, effetto dei doni sotto +100 | −10 ducati, opinione dell'altro +20 |
 | Dichiara guerra (`war:TAG`) | i controlli di sempre (province, nessun legame, non già in guerra) più nessuna tregua in corso | stabilità −1 per chi dichiara; opinione del bersaglio −80; ogni alleato del bersaglio che può farlo entra in guerra contro l'aggressore |
-| Proponi pace bianca (`peace:TAG`) | essere in guerra; l'altro accetta (vedi sotto) | le occupazioni tornano ai proprietari, le battaglie tra i due finiscono; tregua di 60 mesi |
+| Proponi pace bianca (`peace:TAG`) | essere in guerra; l'altro accetta (vedi sotto) | tornano ai proprietari le province che la guerra aveva tolto, anche quelle di Stati terzi prese al nemico; occupazioni e liberazioni rimaste senza guerra finiscono; le battaglie tra i due finiscono; tregua di 60 mesi ([military.md](military.md), «Pace e occupazioni») |
 | Patto di non aggressione (`pact:TAG:60` o `pact:TAG:120`) | non in guerra, non alleati, nessun patto tra i due; al massimo 3 a testa | l'altro accetta con un'opinione di almeno 10 (più il `pact_opinion` del suo sovrano); nessuna guerra tra i due fino alla scadenza |
 | Rompi il patto (`unpact:TAG`) | un patto in vigore | stabilità −1 per chi rompe, opinione dell'altro −60 |
 | Matrimonio dinastico (`marry:TAG`) | due monarchie ereditarie, ognuna con un erede vivo; al massimo 2 a testa | l'altro accetta con un'opinione di almeno 25 (più l'`alliance_opinion` del suo sovrano); una guerra tra i due lo scioglie |

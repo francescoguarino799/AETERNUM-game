@@ -82,6 +82,9 @@ enum class HistoryRange { Game, TenYears, OneYear };
 [[nodiscard]] int range_start_day(const sim::GameState& state, HistoryRange range);
 [[nodiscard]] ProvinceSeries development_series(const sim::GameState& state, const world::Campaign& campaign, const std::string& province, int from_day);
 // The evolution section of the panel for one province: rows plus the series.
-void add_evolution_section(StateCard& card, const sim::GameState& state, const world::Campaign& campaign, const std::string& province, HistoryRange range);
+// Phase 2.7: the development of a province through the game, as a section (span, record notes, events) and its chart
+// (the province panel draws both, with the three spans as buttons: view:range:game|10y|1y).
+[[nodiscard]] CardSection evolution_section(const sim::GameState& state, const world::Campaign& campaign, const std::string& province, HistoryRange range,
+                                            CardChart& chart);
 
 }  // namespace aeternum::game

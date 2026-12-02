@@ -49,10 +49,17 @@ void Application::load_fonts() {
     map_font_ = std::make_unique<render::FontAtlas>();
     ui_font_ = std::make_unique<render::FontAtlas>();
     const auto dir = options_.root / "assets/fonts";
-    if (const std::string e = map_font_->load(dir / "IMFeENsc28P.ttf", 48.0f); !e.empty()) {
+    // Phase 2.11: the letters IM FELL lacks (Vietnamese names: "Đại Việt") from Source Sans 3 instead of folded to
+    // ASCII, at IM FELL's heights (render/font.hpp).
+    render::FontOptions caps;
+    caps.fallback = dir / "SourceSans3-Regular.ttf";
+    caps.small_caps = true;
+    if (const std::string e = map_font_->load(dir / "IMFeENsc28P.ttf", 48.0f, caps); !e.empty()) {
         std::cerr << "AETERNUM: " << e << " (map labels disabled)\n";
     }
-    if (const std::string e = ui_font_->load(dir / "IMFeENrm28P.ttf", 40.0f); !e.empty()) {
+    render::FontOptions roman;
+    roman.fallback = dir / "SourceSans3-Regular.ttf";
+    if (const std::string e = ui_font_->load(dir / "IMFeENrm28P.ttf", 40.0f, roman); !e.empty()) {
         std::cerr << "AETERNUM: " << e << " (debug font used)\n";
     }
 }
@@ -106,23 +113,25 @@ void Application::draw_map_labels() {
         float emblem_w = 0, emblem_h = 0;
         bool framed = false;
         std::string ruler_of{};  // the name of this state's ruler (its tooltip on hover)
+        bool state_name = false;  // armies may cover it in part, never hide it (phase 2.4)
     };
+    const Uint64 t_build = SDL_GetPerformanceCounter();
     label_boxes_.clear();
     label_priority_.clear();
+    province_label_box_.clear();  // P1: where each province's name goes, drawn or not (a besieged city keeps clear of it)
+    state_label_boxes_.clear();
     std::vector<Draw> draws;
     draws.reserve(candidates.size() + state_anchors_.size());
     const float margin = 12.0f * pixel_scale_;
-    auto blocked = [&](const game::ScreenBox& b) {
-        if (b.x0 < margin || b.x1 > w - margin || b.y0 < 58.0f * pixel_scale_ || b.y1 > h - margin) return true;
-        for (const auto& [ab, id] : army_boxes_)  // armies of the last frame: their names stay readable
-            if (b.x0 < ab.x1 && b.x1 > ab.x0 && b.y0 < ab.y1 && b.y1 > ab.y0) return true;
-        for (const game::ScreenBox& ui : label_blockers_)  // panels of the start screen
-            if (ui.x1 > ui.x0 && b.x0 < ui.x1 && b.x1 > ui.x0 && b.y0 < ui.y1 && b.y1 > ui.y0) return true;
-        for (const game::ScreenBox& ui : {card_drawn_ ? card_box_ : game::ScreenBox{0, 0, 0, 0}, legend_box_, rml_panel_box_}) {
-            if (ui.x1 > ui.x0 && b.x0 < ui.x1 && b.x1 > ui.x0 && b.y0 < ui.y1 && b.y1 > ui.y0) return true;
-        }
-        return false;
-    };
+    // Every surface of the interface (phase 2.4): the bars, panels, legends and windows drawn in the last frame, the
+    // panels of the start screen, the national panel and the prototype's; the armies are markers.
+    std::vector<game::ScreenBox> panels = frame_blockers_;
+    panels.insert(panels.end(), label_blockers_.begin(), label_blockers_.end());
+    for (const game::ScreenBox& b : {card_drawn_ ? card_box_ : game::ScreenBox{0, 0, 0, 0}, legend_box_, rml_panel_box_}) panels.push_back(b);
+    std::vector<game::ScreenBox> markers;
+    markers.reserve(army_boxes_.size());
+    for (const auto& [ab, id] : army_boxes_) markers.push_back(ab);
+    auto blocked = [&](const game::ScreenBox& b, bool state_name) { return !game::label_fits(b, w, h, margin, panels, markers, state_name); };
     auto on_screen = [&](geo::LonLat at) {
         geo::Vec2 p = to_screen(at);
         // East-west wrap: the copy of the label that is on screen.
@@ -130,14 +139,15 @@ void Application::draw_map_labels() {
         while (p.x > w && world_px > 0) p.x -= world_px;
         return p;
     };
-    auto add = [&](Draw d, double priority) {
+    auto add = [&](Draw d, double priority, const std::string& province = {}) {
         float widest = 0;
         for (const std::string& l : d.lines) widest = std::max(widest, d.font->measure(l, d.size, d.tracking));
         widest = std::max(widest, d.emblem_w);
         const float height = d.size + d.line_height * static_cast<float>(d.lines.size() - 1);
         const float above = d.emblem ? d.emblem_h + kEmblemGap * pixel_scale_ : 0.0f;
         const game::ScreenBox box{d.x_centre - widest * 0.5f, d.y_top - above, d.x_centre + widest * 0.5f, d.y_top + height};
-        if (blocked(box)) return;
+        if (!province.empty()) province_label_box_[province] = box;
+        if (blocked(box, d.state_name)) return;
         label_boxes_.push_back(box);
         label_priority_.push_back(priority);
         draws.push_back(std::move(d));
@@ -152,7 +162,7 @@ void Application::draw_map_labels() {
         const float size = c.size * pixel_scale_;
         add(Draw{font, {c.text}, static_cast<float>(p.x), static_cast<float>(p.y) - size * 0.5f, size, c.tracking * pixel_scale_, 0,
                  label_color(c.kind), on_land ? kHaloLand : render::Rgba{0, 0, 0, 0}},
-            c.priority);
+            c.priority, c.province);
     }
     if (political) {
         // Name widths depend only on the text: measured once, then scaled.
@@ -188,7 +198,7 @@ void Application::draw_map_labels() {
             const float block = height + (emblem ? fit.height + kEmblemGap * pixel_scale_ : 0.0f);
             const float name_top = static_cast<float>(p.y) - block * 0.5f + (block - height);
             add(Draw{map_font_.get(), layout.lines, static_cast<float>(p.x), name_top, size,
-                     layout.tracking * pixel_scale_, line_height, kStateLabel, kStateLabelHalo, emblem, fit.width, fit.height, framed},
+                     layout.tracking * pixel_scale_, line_height, kStateLabel, kStateLabelHalo, emblem, fit.width, fit.height, framed, {}, true},
                 layout.priority);
             // The ruler's short name under the main label, once the name is large enough to
             // carry it (docs/rulers.md). A label of its own, placed after the states' names:
@@ -205,11 +215,20 @@ void Application::draw_map_labels() {
         }
     }
     placed_label_boxes_.clear();
+    state_name_draws_.clear();
     ruler_label_boxes_.clear();
     ruler_hover_.clear();
-    for (const std::size_t k : game::place_labels(label_boxes_, label_priority_, 6.0f * pixel_scale_)) {
+    const Uint64 t_place = SDL_GetPerformanceCounter();
+    const std::vector<std::size_t> kept = game::place_labels(label_boxes_, label_priority_, 6.0f * pixel_scale_);
+    const Uint64 t_draw = SDL_GetPerformanceCounter();
+    const auto ms = [](Uint64 a, Uint64 b) { return static_cast<double>(b - a) * 1000.0 / static_cast<double>(SDL_GetPerformanceFrequency()); };
+    label_build_ms_ = ms(t_build, t_place);
+    label_place_ms_ = ms(t_place, t_draw);
+    label_count_ = kept.size();
+    for (const std::size_t k : kept) {
         const Draw& d = draws[k];
         placed_label_boxes_.push_back(label_boxes_[k]);
+        if (d.state_name) state_label_boxes_.push_back(label_boxes_[k]);  // P1: no army or city covers them
         if (!d.ruler_of.empty()) {
             const game::ScreenBox& b = label_boxes_[k];
             ruler_label_boxes_.emplace_back(b, d.ruler_of);
@@ -226,9 +245,18 @@ void Application::draw_map_labels() {
         for (std::size_t i = 0; i < d.lines.size(); ++i) {
             const float lw = d.font->measure(d.lines[i], d.size, d.tracking);
             const float baseline = d.y_top + d.size * 0.78f + d.line_height * static_cast<float>(i);
-            renderer_->overlay_font_text(*d.font, d.lines[i], d.x_centre - lw * 0.5f, baseline, d.size, d.tracking, d.color, d.halo);
+            // Phase 2.5: the names of states are written after the armies (draw_state_names), so a column of
+            // miniatures never covers a name; the other labels stay under them.
+            if (d.state_name) state_name_draws_.push_back({d.font, d.lines[i], d.x_centre - lw * 0.5f, baseline, d.size, d.tracking, d.color, d.halo});
+            else renderer_->overlay_font_text(*d.font, d.lines[i], d.x_centre - lw * 0.5f, baseline, d.size, d.tracking, d.color, d.halo);
         }
     }
+    label_draw_ms_ = ms(t_draw, SDL_GetPerformanceCounter());  // queueing the glyphs; the GPU draws them with the overlay
+}
+
+void Application::draw_state_names() {
+    for (const StateNameDraw& d : state_name_draws_) renderer_->overlay_font_text(*d.font, d.text, d.x, d.baseline, d.size, d.tracking, d.color, d.halo);
+    state_name_draws_.clear();
 }
 
 void Application::refresh_state_labels() {
@@ -241,7 +269,11 @@ void Application::refresh_state_labels() {
     capital_markers_ = game::capital_markers(*campaign_, *world_);
     for (const auto& [id, s] : campaign_->provinces) ++provinces_held_[s.owner];
     state_symbols_.clear();
-    for (const world::Nation& n : campaign_->nations) state_symbols_[n.tag] = game::card_symbol(heraldry_ ? &*heraldry_ : nullptr, n.entity_id);
+    for (const world::Nation& n : campaign_->nations) {
+        game::CardSymbol& symbol = state_symbols_[n.tag];
+        symbol = game::card_symbol(heraldry_ ? &*heraldry_ : nullptr, n.entity_id);
+        symbol.tag = n.tag;  // phase 2.12.1: the provisional mark's colour
+    }
 }
 
 void Application::draw_frame() {

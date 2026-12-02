@@ -1,0 +1,81 @@
+/* Phase 2.2, prototype B (RmlUi): the same components as the native prototype, from the same tokens.
+   RmlUi gives the focus to any element clicked: containers and the modal veil say focus: none, or a click outside the dialog
+   would take the focus from its buttons; focus is inherited, so the controls say focus: auto again. */
+body { pointer-events: none; font-family: "Source Sans 3"; font-size: ${font.md}; color: ${text.primary}; width: 100%; height: 100%; }
+body.plex { font-family: "IBM Plex Sans"; }
+div, span, button { display: block; }
+span { display: inline; }
+img { display: inline-block; }
+
+/* Top bar */
+#hud { focus: none; pointer-events: auto; position: absolute; left: 0; top: 0; right: 0; height: ${topbar.height}; background-color: ${surface.primary};
+       border-bottom: 1dp ${accent.gold}; display: flex; flex-direction: row; align-items: center; padding: 0 ${space.4}; }
+.brand { font-family: "IM FELL English"; font-size: ${font.lg}; color: ${text.gold}; margin-right: ${space.6}; }
+#hud-emblem { height: 22dp; width: 33dp; margin-right: ${space.6}; }
+.ind { margin-right: ${space.4}; padding: 0 ${space.2}; }
+.ind-label { font-size: ${font.xs}; color: ${text.secondary}; }
+.ind-value { font-size: ${font.md}; font-weight: 600; }
+.delta { font-size: ${font.xs}; font-weight: normal; color: ${status.success}; }
+.spacer { flex: 1; }
+.paused { font-size: ${font.sm}; font-weight: 600; color: ${status.warning}; margin-right: ${space.3}; }
+.date { font-weight: 600; color: ${text.gold}; background-color: ${surface.sunken}; border: 1dp ${line.subtle};
+        height: ${control.compact}; line-height: ${control.compact}; padding: 0 ${space.3}; margin-right: ${space.3}; }
+.hbtn { focus: auto; width: ${control.compact}; height: ${control.compact}; line-height: ${control.compact}; text-align: center; font-weight: 600;
+        font-size: ${font.sm}; margin-left: ${space.1}; color: ${text.secondary}; }
+.hbtn:hover { background-color: ${surface.raised}; color: ${text.primary}; }
+.hbtn.on { background-color: ${button.gold}; color: ${ink.document}; }
+#pause { background-color: ${button.secondary}; color: ${text.primary}; border: 1dp ${accent.gold}; margin-right: ${space.2}; }
+#pause.danger { background-color: ${button.danger}; border-width: 0; }
+
+/* Panel */
+#panel { focus: none; pointer-events: auto; position: absolute; right: ${space.3}; top: 64dp; bottom: ${space.3}; width: 28%; min-width: ${panel.min}; max-width: ${panel.max};
+         background-color: ${surface.primary}; border: 1dp ${accent.gold}; display: flex; flex-direction: column; }
+#panel-header { height: 92dp; padding: ${space.4}; display: flex; flex-direction: row; flex-shrink: 0; }
+#panel-emblem { width: 66dp; height: 44dp; border: 1dp ${accent.gold}; margin-right: ${space.4}; flex-shrink: 0; }
+.titles { flex: 1; }
+.state { font-family: "IM FELL English"; font-size: ${font.xl}; color: ${text.gold}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subtitle { font-size: ${font.sm}; color: ${text.secondary}; margin-top: ${space.1}; }
+#close { focus: auto; width: ${control.compact}; height: ${control.compact}; line-height: ${control.compact}; text-align: center; color: ${text.secondary}; flex-shrink: 0; }
+#close:hover { background-color: ${surface.raised}; color: ${text.primary}; }
+#tabbar { height: ${control.standard}; background-color: ${surface.secondary}; display: flex; flex-direction: row; flex-shrink: 0; margin: 0 1dp; }
+.tab { focus: auto; flex-shrink: 0; padding: 0 ${space.4}; line-height: ${control.standard}; font-size: ${font.sm}; font-weight: 600; color: ${text.secondary}; white-space: nowrap; }
+.tab:hover { background-color: ${button.secondary.hover}; }
+.tab.on { color: ${text.primary}; border-bottom: 2dp ${accent.gold}; }
+.tab.more { margin-left: auto; }
+#more-menu { pointer-events: auto; position: absolute; right: 1dp; top: 130dp; background-color: ${surface.primary}; border: 1dp ${accent.gold}; z-index: 10; }
+#more-menu .item { focus: auto; padding: 0 ${space.4}; line-height: ${control.standard}; font-size: ${font.sm}; font-weight: 600; white-space: nowrap; }
+#more-menu .item:hover { background-color: ${button.secondary.hover}; }
+#panel-body { flex: 1; padding: ${space.4}; display: flex; flex-direction: column; }
+.section { font-size: ${font.sm}; font-weight: 600; color: ${text.gold}; margin-bottom: ${space.2}; flex-shrink: 0; }
+#panel-list { flex: 1; overflow-y: auto; }
+scrollbarvertical { width: 4dp; }
+scrollbarvertical slidertrack { background-color: ${line.subtle}; }
+scrollbarvertical sliderbar { background-color: ${accent.gold}; min-height: 24dp; }
+.row { height: 28dp; line-height: 28dp; display: flex; flex-direction: row; padding: 0 ${space.2}; }
+.row:nth-child(even) { background-color: ${surface.raised}; }
+.row .label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .value { font-weight: 600; color: ${status.success}; margin-left: ${space.4}; }
+.row.neg .value { color: ${status.danger}; }
+.empty { color: ${text.secondary}; margin-bottom: ${space.4}; }
+#panel-footer { flex-shrink: 0; padding: ${space.4}; border-top: 1dp ${line.subtle}; margin: 0 ${space.4}; display: flex; flex-direction: row; }
+.btn { focus: auto; flex: 1; height: ${control.standard}; line-height: ${control.standard}; text-align: center; font-weight: 600; white-space: nowrap;
+       overflow: hidden; text-overflow: ellipsis; padding: 0 ${space.3}; tab-index: auto; }
+.btn + .btn { margin-left: ${space.4}; }
+.btn.danger { background-color: ${button.danger}; color: ${text.primary}; }
+.btn.danger:hover { background-color: ${button.danger.hover}; }
+.btn.secondary { background-color: ${button.secondary}; border: 1dp ${accent.gold}; color: ${text.primary}; }
+.btn.secondary:hover { background-color: ${button.secondary.hover}; }
+.btn.disabled { background-color: ${button.disabled}; color: ${text.disabled}; border-width: 0; }
+.btn:focus { border: ${border.focus} ${focus.ring}; }
+
+/* Tooltip */
+#tip { position: absolute; display: none; max-width: 320dp; padding: ${space.2}; font-size: ${font.sm}; background-color: ${surface.primary};
+       border: 1dp ${accent.gold}; color: ${text.primary}; z-index: 100; }
+
+/* Modal (a click on the veil gives the focus to the document: main_rml.cpp gives it back to the button) */
+#veil { focus: none; pointer-events: auto; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: ${surface.overlay}; }
+#modal-box { focus: none; pointer-events: auto; position: absolute; left: 50%; top: 50%; width: 520dp; margin-left: -260dp; margin-top: -120dp; padding: ${space.6};
+             background-color: ${surface.primary}; border: 1dp ${accent.gold}; }
+.m-title { font-family: "IM FELL English"; font-size: ${font.xl}; color: ${text.gold}; margin-bottom: ${space.4}; }
+#modal-body { line-height: 1.35em; margin-bottom: ${space.6}; }
+.m-buttons { display: flex; flex-direction: row; }

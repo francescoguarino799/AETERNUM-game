@@ -1,0 +1,48 @@
+{
+	"$comment": "Parameters of the seasonal climate model (world::SeasonalClimate, docs/environment.md). Only what is not in climate.aeclim. Temperatures in degrees C, water in mm. The table of formulas in the documentation says which come from a read source and which are a design choice; none is calibrated here. Of the rules of the game, only the march reads them (docs/military.md).",
+	"history": {
+		"rain_floor_mm": 10.0,
+		"rain_factor_max": 5.0,
+		"high_support_below": 0.68,
+		"no_reduction_from": 0.99
+	},
+	"snow": {
+		"all_snow_below_c": -1.0,
+		"all_rain_above_c": 3.3,
+		"melt_fraction_max": 0.5,
+		"melt_beyond_maximum": true,
+		"melt_all_above_c": 8.0,
+		"perennial_cap_mm": 1000.0,
+		"cover_full_mm": 20.0
+	},
+	"soil": {
+		"capacity_mm": 150.0,
+		"direct_runoff_fraction": 0.05,
+		"runoff_factor": 0.5,
+		"demand": "hargreaves",
+		"frozen_month_no_demand": true,
+		"thaw_from_c": -2.0,
+		"thaw_to_c": 3.0
+	},
+	"frost": {
+		"margin_c": 4.0,
+		"sea_ice_coefficient_cm": 2.45,
+		"inland_ice_coefficient_cm": 3.15
+	},
+	"heat": {
+		"load_from_c": 30.0,
+		"load_to_c": 40.0,
+		"hot_c": 35.0,
+		"hot_margin_c": 3.0
+	},
+	"drought": {
+		"min_demand_mm": 5.0,
+		"dry_month_ratio": 0.5
+	},
+	"mud": {
+		"saturation_from": 0.5,
+		"saturation_to": 1.0,
+		"wet_input_full_mm_per_day": 3.0,
+		"terrain_wetness": { "plain": 1.0, "hill": 0.8, "plateau": 0.9, "mountain": 0.5 }
+	}
+}

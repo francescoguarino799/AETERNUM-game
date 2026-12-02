@@ -1,6 +1,8 @@
 #include "game/economy_card.hpp"
+#include "game/war_card.hpp"
 
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
 
 #include "sim/currency.hpp"
@@ -31,12 +33,13 @@ std::string rate_text(std::int64_t micro) {
 
 }  // namespace
 
+bool has_economy_tab(const StateCard& card, const sim::GameState& s) { return card.is_state && s.countries.count(card.tag) > 0; }
+
 void add_economy_tab(StateCard& card, const sim::GameState& s, const sim::EconomyRules& r, const std::string& player, const std::string& province,
-                     const sim::MilitaryRules* military, const sim::GoodsRules* goods, const sim::MerchantRules* merchants, const sim::TradeRules* trade) {
-    if (!card.is_state) return;
-    const auto it = s.countries.find(card.tag);
-    if (it == s.countries.end()) return;
-    const sim::CountryEconomy& c = it->second;
+                     const sim::MilitaryRules* military, const sim::GoodsRules* goods, const sim::MerchantRules* merchants, const sim::TradeRules* trade,
+                     const sim::TradeRoutes* routes) {
+    if (!has_economy_tab(card, s)) return;
+    const sim::CountryEconomy& c = s.countries.at(card.tag);
     const sim::Ledger l = sim::forecast(s, r, card.tag);
     const int held = sim::provinces_held(s, card.tag);
     CardTab tab{"Economia", {}, {}};
@@ -65,9 +68,16 @@ void add_economy_tab(StateCard& card, const sim::GameState& s, const sim::Econom
         treasury.rows.push_back({"Andamento", national(first.treasury) + " – " + national(last.treasury),
                                  "negli ultimi " + std::to_string(c.history.size()) + " mesi", false});
     }
+    if (s.private_economy)
+        treasury.rows.push_back({"Economia privata", national(c.private_money),
+                                 "il denaro di produttori e consumatori delle province: incassa le vendite, paga gli acquisti, riceve le spese dello Stato; "
+                                 "avviata con " + national(c.private_start) + " del tesoro",
+                                 false});
     if (goods && c.trade_balance != 0)
         treasury.rows.push_back({"Commercio del mese", (c.trade_balance > 0 ? "+" : "") + national(c.trade_balance),
-                                 "merci vendute meno merci comprate da altri Stati nei mercati regionali", false});
+                                 s.private_economy ? "merci vendute meno merci comprate dalle province (economia privata)"
+                                                   : "merci vendute meno merci comprate da altri Stati nei mercati regionali",
+                                 false});
     if (c.bankruptcies > 0) treasury.rows.push_back({"Bancarotte", std::to_string(c.bankruptcies), "", false});
     if (!c.credit_open(s.today))
         treasury.rows.push_back({"Credito", "sospeso fino al " + sim::format_it(sim::from_serial(c.credit_until)),
@@ -75,14 +85,20 @@ void add_economy_tab(StateCard& card, const sim::GameState& s, const sim::Econom
     tab.sections.push_back(std::move(treasury));
 
     CardSection income{"Entrate e uscite del mese (ducati di conto)", {}};
-    income.rows.push_back({"Tasse", signed_ducats(l.tax), "", false});
+    income.rows.push_back({"Tasse", signed_ducats(l.tax), s.private_economy ? "dovute: le paga l'economia privata, per quanto ha" : "", false});
+    if (l.uncollected > 0)
+        income.rows.push_back({"Tasse non riscosse", signed_ducats(-l.uncollected), "l'economia privata non aveva il denaro per pagarle: perse, non arretrate", false});
     income.rows.push_back({"Produzione", signed_ducats(l.production), "", false});
     income.rows.push_back({"Corte", signed_ducats(-l.court), "", false});
     income.rows.push_back({"Amministrazione", signed_ducats(-l.administration), std::to_string(held) + " province: ogni provincia costa di più quante più se ne governano", false});
     if (l.interest > 0) income.rows.push_back({"Interessi", signed_ducats(-l.interest), "", false});
     if (l.military > 0) income.rows.push_back({"Esercito", signed_ducats(-l.military), "mantenimento di reggimenti e comandanti", false});
+    if (l.campaign > 0) income.rows.push_back({"Spese di campagna", signed_ducats(-l.campaign), "combustibile, vestiario, foraggio, acqua, trasporti, quartieri e preparazione comprati il mese scorso", false});
+    if (l.war > 0) income.rows.push_back({"Guerra e ricostruzione", signed_ducats(-l.war), "terra bruciata eseguita, ricostruzione, provviste comprate dagli eserciti nelle città", false});
     if (l.reinforcement > 0)
         income.rows.push_back({"Rinforzi", signed_ducats(-l.reinforcement), "uomini sostituiti nei reggimenti, se il tesoro può pagarli", false});
+    if (l.collection > 0) income.rows.push_back({"Riscossione", signed_ducats(-l.collection), "la parte delle tasse che resta agli esattori", false});
+    if (l.upkeep > 0) income.rows.push_back({"Manutenzione", signed_ducats(-l.upkeep), "città, strade e porti dello sviluppo oltre la base", false});
     tab.sections.push_back(std::move(income));
 
     CardSection policy{"Governo dell'economia", {}};
@@ -148,7 +164,7 @@ void add_economy_tab(StateCard& card, const sim::GameState& s, const sim::Econom
                 section.rows.push_back({g.name, "prodotte " + q(x.produced) + " " + g.unit_plural + balance, tip, false});
                 // A supply contract for what the people lack (docs/merchants.md), the player's only.
                 if (merchants && trade && !player.empty() && player == card.tag && x.unmet > 0) {
-                    const auto check = sim::can_sign_contract(s, *goods, *trade, *merchants, player, m.id, g.id, 12);
+                    const auto check = sim::can_sign_contract(s, *goods, *trade, *merchants, player, m.id, g.id, 12, routes);
                     tab.actions.push_back({"contract:" + m.id + ":" + g.id, "Contratto di fornitura: " + g.name + " per 12 mesi", check.ok, check.reason});
                 }
             }
@@ -350,6 +366,10 @@ sim::ActionResult run_card_action(sim::GameState& s, const sim::EconomyRules& r,
                                   const sim::MilitaryRules* military, const sim::DiplomacyRules* diplomacy, const sim::MovementGraph* graph,
                                   const MarketRules* markets) {
     if (player.empty()) return {false, "nessuno Stato governato: scegline uno in «Nuova partita»"};
+    if (is_war_action(id)) {  // E4.5
+        if (!military) return {false, "regole militari non caricate (data/rules/military.json)"};
+        return run_war_action(s, *military, diplomacy, graph, player, id);
+    }
     if (id.rfind("tax:", 0) == 0) return sim::set_tax_level(s, r, player, std::stoi(id.substr(4)));
     if (id == "loan") return sim::take_loan(s, r, player);
     if (id == "repay") return sim::repay_loan(s, player);
@@ -423,8 +443,9 @@ sim::ActionResult run_card_action(sim::GameState& s, const sim::EconomyRules& r,
     return {false, "azione sconosciuta: " + id};
 }
 
-void add_war_tab(StateCard& card, const sim::GameState& s, const sim::MilitaryRules& military, const std::string& player, const sim::DiplomacyRules* diplomacy) {
-    if (!card.is_state) return;
+void add_war_tab(StateCard& card, const sim::GameState& s, const sim::MilitaryRules& military, const std::string& player, const sim::DiplomacyRules* diplomacy, const sim::MovementGraph* graph, const std::string& province) {
+    if (!has_war_tab(card)) return;
+    const auto t_start = std::chrono::steady_clock::now();  // phase 2.10: war_tab_laps
     CardTab tab{"Guerra", {}, {}};
     CardSection wars{"Guerre in corso", {}};
     for (const world::Relation& rel : s.campaign.relations) {
@@ -468,6 +489,8 @@ void add_war_tab(StateCard& card, const sim::GameState& s, const sim::MilitaryRu
             tab.actions.push_back({"war:" + card.tag, label, war.ok, war.reason});
         }
     }
+    war_tab_laps_mut().ms[0] = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t_start).count();
+    add_war_sections(tab, card.tag, s, military, player, graph, province, diplomacy);  // E4.5
     card.tabs.push_back(std::move(tab));
 }
 

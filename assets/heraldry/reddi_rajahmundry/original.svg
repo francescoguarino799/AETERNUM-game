@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per reddi_rajahmundry: pennone, pennone triangolare, con un tondo. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M5,8L282,100L5,192Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,100L0,200Z"/>
+  <path fill="#4d2e8a" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M119.44,100L119.19,103.84L118.44,107.62L117.2,111.27L115.5,114.72L113.36,117.92L110.82,120.82L107.92,123.36L104.72,125.5L101.27,127.2L97.62,128.44L93.84,129.19L90,129.44L86.16,129.19L82.38,128.44L78.73,127.2L75.28,125.5L72.08,123.36L69.18,120.82L66.64,117.92L64.5,114.72L62.8,111.27L61.56,107.62L60.81,103.84L60.56,100L60.81,96.16L61.56,92.38L62.8,88.73L64.5,85.28L66.64,82.08L69.18,79.18L72.08,76.64L75.28,74.5L78.73,72.8L82.38,71.56L86.16,70.81L90,70.56L93.84,70.81L97.62,71.56L101.27,72.8L104.72,74.5L107.92,76.64L110.82,79.18L113.36,82.08L115.5,85.28L117.2,88.73L118.44,92.38L119.19,96.16Z"/>
+</svg>

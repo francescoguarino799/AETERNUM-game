@@ -1,0 +1,4149 @@
+[
+ {
+  "run": "L2_1444",
+  "seed": "1444",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1454-01-01",
+  "days": 3653,
+  "reached_until": true,
+  "final_checksum": "0d42343a941d8419",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 120,
+  "config_key": "2f2301301ce53ad319eb8d5b1d664f7185f6579aca8f36633f3bb22262fdf9a7",
+  "binary_sha256": "d79b5000054f47f4f4340589788b06d3de0e80993e6f14ca3faff6de643d7341",
+  "experiment_id": "L2_1444-world_1444-1444-2f2301301ce5-20261106T082848Z",
+  "wall_seconds": 29.3752839,
+  "seconds_per_year": 2.937066008717698,
+  "ms_per_day": 8.041413605255954,
+  "memory_start": {
+   "peak_private_mb": 409.1171875,
+   "peak_working_set_mb": 411.3125,
+   "private_mb": 270.5859375,
+   "working_set_mb": 273.90625
+  },
+  "memory_end": {
+   "peak_private_mb": 464.9296875,
+   "peak_working_set_mb": 462.04296875,
+   "private_mb": 289.0390625,
+   "working_set_mb": 291.6484375
+  },
+  "bytes": {
+   "activity.jsonl": 23416,
+   "ai.jsonl": 2677,
+   "checksum.json": 150,
+   "console.txt": 165,
+   "events.jsonl": 7910,
+   "final.save.json": 24913762,
+   "manifest.json": 51710,
+   "metadata.json": 3562,
+   "metrics.json": 660,
+   "performance.json": 721,
+   "result.json": 468,
+   "states.jsonl": 55075
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7466,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 26,
+   "armies": 90,
+   "characters": 12036,
+   "contracts": 673,
+   "date": "1454-01-01",
+   "development": 11321,
+   "largest_state_provinces": 112,
+   "log": 2485,
+   "men": 217901,
+   "merchants": 125,
+   "occupied": 13,
+   "relations": {
+    "alliance": 26,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 22,
+    "war": 2
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 24699123,
+   "wars": 2
+  },
+  "totals": {
+   "wars_started": 13,
+   "wars_ended": 26,
+   "battles": 149,
+   "owner_changes": 31,
+   "controller_changes": 280,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 965,
+   "development_lost": 5,
+   "lost_battle": 44406,
+   "lost_hunger": 98328,
+   "lost_climate": 4106,
+   "regiments_raised": 140,
+   "ruler_changes": 74,
+   "regime_changes": 0,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 78,
+   "military": 339,
+   "economic": 1075,
+   "territorial": 311,
+   "diplomatic": 69
+  },
+  "stasis": {
+   "baseline": {
+    "political": 7,
+    "military": 18,
+    "economic": 151,
+    "territorial": 26,
+    "diplomatic": 5
+   },
+   "limit": {
+    "political": 0.7000000000000001,
+    "military": 1.8,
+    "economic": 15.100000000000001,
+    "territorial": 2.6,
+    "diplomatic": 0.5
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "length": 0
+    },
+    "economic": {
+     "length": 0
+    },
+    "territorial": {
+     "length": 0
+    },
+    "diplomatic": {
+     "from": 1449,
+     "to": 1449,
+     "length": 1
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1445,
+     "max": 12,
+     "min_year": 1453,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 49,
+     "min_year": 1449,
+     "min": 10
+    },
+    "economic": {
+     "max_year": 1450,
+     "max": 197,
+     "min_year": 1446,
+     "min": 6
+    },
+    "territorial": {
+     "max_year": 1446,
+     "max": 60,
+     "min_year": 1450,
+     "min": 14
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 13,
+     "min_year": 1449,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 96,
+  "other_log_kinds": {
+   "scorch_too_late": 2,
+   "order_cancelled": 4
+  }
+ },
+ {
+  "run": "L3_125",
+  "seed": "125",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1494-01-01",
+  "days": 18263,
+  "reached_until": true,
+  "final_checksum": "e41d7017b3608541",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 600,
+  "config_key": "2f2301301ce53ad319eb8d5b1d664f7185f6579aca8f36633f3bb22262fdf9a7",
+  "binary_sha256": "d79b5000054f47f4f4340589788b06d3de0e80993e6f14ca3faff6de643d7341",
+  "experiment_id": "L3_125-world_1444-125-2f2301301ce5-20261106T082229Z",
+  "wall_seconds": 350.4579326,
+  "seconds_per_year": 7.0088228356598306,
+  "ms_per_day": 19.189505152494114,
+  "memory_start": {
+   "peak_private_mb": 409.140625,
+   "peak_working_set_mb": 411.26953125,
+   "private_mb": 270.62109375,
+   "working_set_mb": 273.84375
+  },
+  "memory_end": {
+   "peak_private_mb": 627.00390625,
+   "peak_working_set_mb": 594.0625,
+   "private_mb": 312.6640625,
+   "working_set_mb": 312.265625
+  },
+  "bytes": {
+   "activity.jsonl": 108604,
+   "ai.jsonl": 10919,
+   "checkpoint.lab.json": 850,
+   "checkpoint.save.json": 37526518,
+   "checksum.json": 149,
+   "console.txt": 164,
+   "events.jsonl": 14737,
+   "final.save.json": 37526513,
+   "manifest.json": 51708,
+   "metadata.json": 3557,
+   "metrics.json": 649,
+   "performance.json": 1085,
+   "result.json": 466,
+   "states.jsonl": 275947
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7467,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 34,
+   "armies": 95,
+   "characters": 19543,
+   "contracts": 3867,
+   "date": "1494-01-01",
+   "development": 12824,
+   "largest_state_provinces": 113,
+   "log": 8535,
+   "men": 230000,
+   "merchants": 316,
+   "occupied": 10,
+   "relations": {
+    "alliance": 34,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 6,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 28
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 165451981,
+   "wars": 0
+  },
+  "totals": {
+   "wars_started": 44,
+   "wars_ended": 59,
+   "battles": 227,
+   "owner_changes": 40,
+   "controller_changes": 479,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2479,
+   "development_lost": 16,
+   "lost_battle": 74145,
+   "lost_hunger": 161404,
+   "lost_climate": 16607,
+   "regiments_raised": 269,
+   "ruler_changes": 424,
+   "regime_changes": 4,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 468,
+   "military": 616,
+   "economic": 2879,
+   "territorial": 519,
+   "diplomatic": 148
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 12,
+    "economic": 104,
+    "territorial": 7,
+    "diplomatic": 3
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.2000000000000002,
+    "economic": 10.4,
+    "territorial": 0.7000000000000001,
+    "diplomatic": 0.30000000000000004
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1485,
+     "to": 1485,
+     "length": 1
+    },
+    "economic": {
+     "length": 0
+    },
+    "territorial": {
+     "from": 1487,
+     "to": 1488,
+     "length": 2
+    },
+    "diplomatic": {
+     "from": 1461,
+     "to": 1461,
+     "length": 1
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1457,
+     "max": 19,
+     "min_year": 1476,
+     "min": 3
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 52,
+     "min_year": 1485,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1453,
+     "max": 199,
+     "min_year": 1477,
+     "min": 1
+    },
+    "territorial": {
+     "max_year": 1445,
+     "max": 58,
+     "min_year": 1458,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 14,
+     "min_year": 1461,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 184,
+  "other_log_kinds": {
+   "scorch_cancelled": 4,
+   "scorch_too_late": 9,
+   "order_cancelled": 19
+  }
+ },
+ {
+  "run": "L3_7",
+  "seed": "7",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1494-01-01",
+  "days": 18263,
+  "reached_until": true,
+  "final_checksum": "3b9f604626274390",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 600,
+  "config_key": "2f2301301ce53ad319eb8d5b1d664f7185f6579aca8f36633f3bb22262fdf9a7",
+  "binary_sha256": "d79b5000054f47f4f4340589788b06d3de0e80993e6f14ca3faff6de643d7341",
+  "experiment_id": "L3_7-world_1444-7-2f2301301ce5-20261106T082229Z",
+  "wall_seconds": 352.831521,
+  "seconds_per_year": 7.056292329236298,
+  "ms_per_day": 19.319472211575317,
+  "memory_start": {
+   "peak_private_mb": 409.11328125,
+   "peak_working_set_mb": 411.2578125,
+   "private_mb": 270.59375,
+   "working_set_mb": 273.86328125
+  },
+  "memory_end": {
+   "peak_private_mb": 632.12109375,
+   "peak_working_set_mb": 599.4453125,
+   "private_mb": 311.2265625,
+   "working_set_mb": 313.48828125
+  },
+  "bytes": {
+   "activity.jsonl": 113438,
+   "ai.jsonl": 12319,
+   "checkpoint.lab.json": 847,
+   "checkpoint.save.json": 38270844,
+   "checksum.json": 147,
+   "console.txt": 158,
+   "events.jsonl": 21389,
+   "final.save.json": 38270839,
+   "manifest.json": 51704,
+   "metadata.json": 3547,
+   "metrics.json": 663,
+   "performance.json": 1090,
+   "result.json": 460,
+   "states.jsonl": 276036
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7470,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 36,
+   "armies": 96,
+   "characters": 19525,
+   "contracts": 3874,
+   "date": "1494-01-01",
+   "development": 12805,
+   "largest_state_provinces": 133,
+   "log": 11995,
+   "men": 257901,
+   "merchants": 313,
+   "occupied": 21,
+   "relations": {
+    "alliance": 36,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 3,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 29,
+    "war": 3
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 155244483,
+   "wars": 3
+  },
+  "totals": {
+   "wars_started": 70,
+   "wars_ended": 82,
+   "battles": 533,
+   "owner_changes": 65,
+   "controller_changes": 1128,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2477,
+   "development_lost": 33,
+   "lost_battle": 223574,
+   "lost_hunger": 506065,
+   "lost_climate": 15003,
+   "regiments_raised": 470,
+   "ruler_changes": 412,
+   "regime_changes": 3,
+   "subordinates_separated": 1
+  },
+  "byCategory": {
+   "political": 439,
+   "military": 1174,
+   "economic": 2975,
+   "territorial": 1193,
+   "diplomatic": 198
+  },
+  "stasis": {
+   "baseline": {
+    "political": 8,
+    "military": 20,
+    "economic": 80,
+    "territorial": 23,
+    "diplomatic": 3
+   },
+   "limit": {
+    "political": 0.8,
+    "military": 2,
+    "economic": 8,
+    "territorial": 2.3000000000000003,
+    "diplomatic": 0.30000000000000004
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "length": 0
+    },
+    "economic": {
+     "length": 0
+    },
+    "territorial": {
+     "from": 1488,
+     "to": 1488,
+     "length": 1
+    },
+    "diplomatic": {
+     "from": 1472,
+     "to": 1472,
+     "length": 1
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1450,
+     "max": 18,
+     "min_year": 1466,
+     "min": 4
+    },
+    "military": {
+     "max_year": 1491,
+     "max": 64,
+     "min_year": 1488,
+     "min": 1
+    },
+    "economic": {
+     "max_year": 1452,
+     "max": 194,
+     "min_year": 1446,
+     "min": 7
+    },
+    "territorial": {
+     "max_year": 1448,
+     "max": 54,
+     "min_year": 1488,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 13,
+     "min_year": 1472,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 266,
+  "other_log_kinds": {
+   "scorch_too_late": 20,
+   "order_cancelled": 29,
+   "scorch_cancelled": 2,
+   "union_ended": 3
+  }
+ },
+ {
+  "run": "continuation_1444_to_1821",
+  "seed": "1444",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1821-12-31",
+  "days": 138061,
+  "reached_until": true,
+  "final_checksum": "68166846a0f6f45f",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 4535,
+  "config_key": "2f2301301ce53ad319eb8d5b1d664f7185f6579aca8f36633f3bb22262fdf9a7",
+  "binary_sha256": "d79b5000054f47f4f4340589788b06d3de0e80993e6f14ca3faff6de643d7341",
+  "experiment_id": "verify_1444_fixed-world_1444-1444-2f2301301ce5-20261105T162123Z",
+  "wall_seconds": 56660.5101037,
+  "seconds_per_year": 149.8962513783809,
+  "ms_per_day": 410.4019969701798,
+  "memory_start": {
+   "peak_private_mb": 577.73046875,
+   "peak_working_set_mb": 567.95703125,
+   "private_mb": 307.0234375,
+   "working_set_mb": 307.3515625
+  },
+  "memory_end": {
+   "peak_private_mb": 953.36328125,
+   "peak_working_set_mb": 653.625,
+   "private_mb": 361.41015625,
+   "working_set_mb": 113.734375
+  },
+  "bytes": {
+   "activity.jsonl": 790703,
+   "ai.jsonl": 77955,
+   "checkpoint.lab.json": 3559,
+   "checkpoint.save.json": 72010295,
+   "checkpoint.save.json.bak": 66505288,
+   "checksum.json": 150,
+   "events.jsonl": 52814,
+   "final.save.json": 75080005,
+   "manifest.json": 51720,
+   "metadata.json": 3582,
+   "metadata.resume.2026-11-05T16-37-46Z.json": 3590,
+   "metrics.json": 629,
+   "performance.json": 3975,
+   "result.json": 481,
+   "states.jsonl": 2110271
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7466,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 46,
+   "armies": 91,
+   "characters": 24347,
+   "contracts": 33837,
+   "date": "1821-12-31",
+   "development": 12868,
+   "largest_state_provinces": 114,
+   "log": 46701,
+   "men": 250997,
+   "merchants": 319,
+   "occupied": 10,
+   "relations": {
+    "alliance": 46,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 34
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 1363618494,
+   "wars": 0
+  },
+  "totals": {
+   "wars_started": 280,
+   "wars_ended": 295,
+   "battles": 1270,
+   "owner_changes": 49,
+   "controller_changes": 3007,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2635,
+   "development_lost": 128,
+   "lost_battle": 431244,
+   "lost_hunger": 969208,
+   "lost_climate": 42108,
+   "regiments_raised": 1663,
+   "ruler_changes": 3530,
+   "regime_changes": 153,
+   "subordinates_separated": 1
+  },
+  "byCategory": {
+   "political": 3764,
+   "military": 3596,
+   "economic": 3840,
+   "territorial": 3056,
+   "diplomatic": 638
+  },
+  "stasis": {
+   "baseline": {
+    "political": 10,
+    "military": 18,
+    "economic": 81,
+    "territorial": 18,
+    "diplomatic": 4
+   },
+   "limit": {
+    "political": 1,
+    "military": 1.8,
+    "economic": 8.1,
+    "territorial": 1.8,
+    "diplomatic": 0.4
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1524,
+     "to": 1526,
+     "length": 3
+    },
+    "economic": {
+     "from": 1640,
+     "to": 1644,
+     "length": 5
+    },
+    "territorial": {
+     "from": 1549,
+     "to": 1553,
+     "length": 5
+    },
+    "diplomatic": {
+     "from": 1534,
+     "to": 1536,
+     "length": 3
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1549,
+     "max": 143,
+     "min_year": 1453,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 49,
+     "min_year": 1466,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1450,
+     "max": 197,
+     "min_year": 1494,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1446,
+     "max": 60,
+     "min_year": 1466,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 13,
+     "min_year": 1449,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 693,
+  "other_log_kinds": {
+   "scorch_too_late": 32,
+   "order_cancelled": 81,
+   "scorch_cancelled": 16,
+   "union_ended": 7
+  }
+ },
+ {
+  "run": "exploratory_125",
+  "seed": "125",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "b4bbc23ae55a65ff",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "exploratory_125-world_1444-125-4a82e1bfff45-20261105T153141Z",
+  "wall_seconds": 1243.2014617999998,
+  "seconds_per_year": 12.432099712832287,
+  "ms_per_day": 34.03793291534333,
+  "memory_start": {
+   "peak_private_mb": 409.16796875,
+   "peak_working_set_mb": 411.28515625,
+   "private_mb": 270.61328125,
+   "working_set_mb": 273.8359375
+  },
+  "memory_end": {
+   "peak_private_mb": 668.2734375,
+   "peak_working_set_mb": 568.55859375,
+   "private_mb": 317.86328125,
+   "working_set_mb": 95.96875
+  },
+  "bytes": {
+   "activity.jsonl": 213069,
+   "ai.jsonl": 21508,
+   "checkpoint.lab.json": 1311,
+   "checkpoint.save.json": 43665657,
+   "checkpoint.save.json.bak": 37526518,
+   "checksum.json": 149,
+   "console.txt": 174,
+   "events.jsonl": 20132,
+   "final.save.json": 43665652,
+   "manifest.json": 51686,
+   "metadata.json": 3569,
+   "metrics.json": 664,
+   "performance.json": 1550,
+   "result.json": 476,
+   "states.jsonl": 552501
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7467,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 39,
+   "armies": 94,
+   "characters": 20646,
+   "contracts": 8562,
+   "date": "1544-01-01",
+   "development": 12833,
+   "largest_state_provinces": 113,
+   "log": 15058,
+   "men": 237175,
+   "merchants": 317,
+   "occupied": 13,
+   "relations": {
+    "alliance": 39,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 1,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 28,
+    "war": 2
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 348081578,
+   "wars": 2
+  },
+  "totals": {
+   "wars_started": 74,
+   "wars_ended": 87,
+   "battles": 383,
+   "owner_changes": 43,
+   "controller_changes": 828,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2508,
+   "development_lost": 36,
+   "lost_battle": 115613,
+   "lost_hunger": 254848,
+   "lost_climate": 40803,
+   "regiments_raised": 437,
+   "ruler_changes": 886,
+   "regime_changes": 5,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 937,
+   "military": 1004,
+   "economic": 2993,
+   "territorial": 871,
+   "diplomatic": 221
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 12,
+    "economic": 104,
+    "territorial": 7,
+    "diplomatic": 3
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.2000000000000002,
+    "economic": 10.4,
+    "territorial": 0.7000000000000001,
+    "diplomatic": 0.30000000000000004
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1485,
+     "to": 1485,
+     "length": 1
+    },
+    "economic": {
+     "from": 1513,
+     "to": 1515,
+     "length": 3
+    },
+    "territorial": {
+     "from": 1505,
+     "to": 1507,
+     "length": 3
+    },
+    "diplomatic": {
+     "from": 1493,
+     "to": 1494,
+     "length": 2
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1457,
+     "max": 19,
+     "min_year": 1476,
+     "min": 3
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 52,
+     "min_year": 1485,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1453,
+     "max": 199,
+     "min_year": 1509,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1445,
+     "max": 58,
+     "min_year": 1458,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 14,
+     "min_year": 1461,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 255,
+  "other_log_kinds": {
+   "scorch_cancelled": 4,
+   "scorch_too_late": 13,
+   "order_cancelled": 29,
+   "union_ended": 5
+  }
+ },
+ {
+  "run": "exploratory_1444",
+  "seed": "1444",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "fb97e76cafd02172",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "exploratory_1444-world_1444-1444-4a82e1bfff45-20261105T153141Z",
+  "wall_seconds": 1217.2647857,
+  "seconds_per_year": 12.172731176514954,
+  "ms_per_day": 33.32780598236776,
+  "memory_start": {
+   "peak_private_mb": 409.1484375,
+   "peak_working_set_mb": 411.3359375,
+   "private_mb": 270.6484375,
+   "working_set_mb": 273.91015625
+  },
+  "memory_end": {
+   "peak_private_mb": 676.48046875,
+   "peak_working_set_mb": 598.34765625,
+   "private_mb": 319.515625,
+   "working_set_mb": 100.96484375
+  },
+  "bytes": {
+   "activity.jsonl": 218242,
+   "ai.jsonl": 21952,
+   "checkpoint.lab.json": 1317,
+   "checkpoint.save.json": 44494663,
+   "checkpoint.save.json.bak": 38184732,
+   "checksum.json": 150,
+   "console.txt": 177,
+   "events.jsonl": 24070,
+   "final.save.json": 44494658,
+   "manifest.json": 51688,
+   "metadata.json": 3574,
+   "metrics.json": 651,
+   "performance.json": 1548,
+   "result.json": 479,
+   "states.jsonl": 552497
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7466,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 40,
+   "armies": 91,
+   "characters": 20778,
+   "contracts": 8223,
+   "date": "1544-01-01",
+   "development": 12836,
+   "largest_state_provinces": 114,
+   "log": 18682,
+   "men": 240000,
+   "merchants": 317,
+   "occupied": 10,
+   "relations": {
+    "alliance": 40,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 1,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 33
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 348039600,
+   "wars": 0
+  },
+  "totals": {
+   "wars_started": 97,
+   "wars_ended": 112,
+   "battles": 636,
+   "owner_changes": 44,
+   "controller_changes": 1462,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2516,
+   "development_lost": 41,
+   "lost_battle": 238412,
+   "lost_hunger": 527770,
+   "lost_climate": 23996,
+   "regiments_raised": 698,
+   "ruler_changes": 922,
+   "regime_changes": 6,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 957,
+   "military": 1577,
+   "economic": 3270,
+   "territorial": 1506,
+   "diplomatic": 261
+  },
+  "stasis": {
+   "baseline": {
+    "political": 10,
+    "military": 18,
+    "economic": 81,
+    "territorial": 18,
+    "diplomatic": 4
+   },
+   "limit": {
+    "political": 1,
+    "military": 1.8,
+    "economic": 8.1,
+    "territorial": 1.8,
+    "diplomatic": 0.4
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1524,
+     "to": 1526,
+     "length": 3
+    },
+    "economic": {
+     "from": 1494,
+     "to": 1494,
+     "length": 1
+    },
+    "territorial": {
+     "from": 1534,
+     "to": 1537,
+     "length": 4
+    },
+    "diplomatic": {
+     "from": 1534,
+     "to": 1536,
+     "length": 3
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1488,
+     "max": 20,
+     "min_year": 1453,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 49,
+     "min_year": 1466,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1450,
+     "max": 197,
+     "min_year": 1494,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1446,
+     "max": 60,
+     "min_year": 1466,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 13,
+     "min_year": 1449,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 308,
+  "other_log_kinds": {
+   "scorch_too_late": 18,
+   "order_cancelled": 27,
+   "scorch_cancelled": 8,
+   "union_ended": 4
+  }
+ },
+ {
+  "run": "exploratory_16384",
+  "seed": "16384",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "c981378269a43a1f",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "exploratory_16384-world_1444-16384-4a82e1bfff45-20261105T155205Z",
+  "wall_seconds": 1064.4438238999999,
+  "seconds_per_year": 10.644511098203802,
+  "ms_per_day": 29.14368152173913,
+  "memory_start": {
+   "peak_private_mb": 526.828125,
+   "peak_working_set_mb": 519.30859375,
+   "private_mb": 300.20703125,
+   "working_set_mb": 300.71875
+  },
+  "memory_end": {
+   "peak_private_mb": 679.19140625,
+   "peak_working_set_mb": 577.3359375,
+   "private_mb": 326.09375,
+   "working_set_mb": 258.98828125
+  },
+  "bytes": {
+   "activity.jsonl": 215104,
+   "ai.jsonl": 22212,
+   "checkpoint.lab.json": 1309,
+   "checkpoint.save.json": 44360233,
+   "checkpoint.save.json.bak": 38072570,
+   "checksum.json": 151,
+   "console.txt": 180,
+   "events.jsonl": 22862,
+   "final.save.json": 44360228,
+   "manifest.json": 51690,
+   "metadata.json": 3579,
+   "metadata.resume.2026-11-05T16-07-33Z.json": 3579,
+   "metrics.json": 639,
+   "performance.json": 1546,
+   "result.json": 482,
+   "states.jsonl": 552551
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7468,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 38,
+   "armies": 91,
+   "characters": 20955,
+   "contracts": 8383,
+   "date": "1544-01-01",
+   "development": 12813,
+   "largest_state_provinces": 109,
+   "log": 16811,
+   "men": 238441,
+   "merchants": 318,
+   "occupied": 12,
+   "relations": {
+    "alliance": 38,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 29,
+    "war": 2
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 349588317,
+   "wars": 2
+  },
+  "totals": {
+   "wars_started": 96,
+   "wars_ended": 109,
+   "battles": 474,
+   "owner_changes": 39,
+   "controller_changes": 1040,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2471,
+   "development_lost": 19,
+   "lost_battle": 111994,
+   "lost_hunger": 285817,
+   "lost_climate": 38341,
+   "regiments_raised": 482,
+   "ruler_changes": 886,
+   "regime_changes": 7,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 925,
+   "military": 1191,
+   "economic": 3069,
+   "territorial": 1079,
+   "diplomatic": 254
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 16,
+    "economic": 98,
+    "territorial": 20,
+    "diplomatic": 3
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.6,
+    "economic": 9.8,
+    "territorial": 2,
+    "diplomatic": 0.30000000000000004
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1482,
+     "to": 1483,
+     "length": 2
+    },
+    "economic": {
+     "from": 1516,
+     "to": 1519,
+     "length": 4
+    },
+    "territorial": {
+     "from": 1482,
+     "to": 1483,
+     "length": 2
+    },
+    "diplomatic": {
+     "from": 1487,
+     "to": 1488,
+     "length": 2
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1493,
+     "max": 26,
+     "min_year": 1478,
+     "min": 3
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 78,
+     "min_year": 1482,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1453,
+     "max": 198,
+     "min_year": 1480,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1445,
+     "max": 65,
+     "min_year": 1482,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 10,
+     "min_year": 1476,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 294,
+  "other_log_kinds": {
+   "order_cancelled": 24,
+   "scorch_too_late": 11,
+   "forced_loan": 2,
+   "scorch_cancelled": 14,
+   "union_ended": 5
+  }
+ },
+ {
+  "run": "exploratory_2048",
+  "seed": "2048",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "52f2693ccbde215b",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "exploratory_2048-world_1444-2048-4a82e1bfff45-20261105T153141Z",
+  "wall_seconds": 1175.6851788000001,
+  "seconds_per_year": 11.75693226146805,
+  "ms_per_day": 32.189387219362615,
+  "memory_start": {
+   "peak_private_mb": 409.20703125,
+   "peak_working_set_mb": 411.34765625,
+   "private_mb": 270.68359375,
+   "working_set_mb": 273.94921875
+  },
+  "memory_end": {
+   "peak_private_mb": 675.53125,
+   "peak_working_set_mb": 597.4453125,
+   "private_mb": 318.83203125,
+   "working_set_mb": 93.76171875
+  },
+  "bytes": {
+   "activity.jsonl": 212746,
+   "ai.jsonl": 21155,
+   "checkpoint.lab.json": 1317,
+   "checkpoint.save.json": 44073669,
+   "checkpoint.save.json.bak": 38039346,
+   "checksum.json": 150,
+   "console.txt": 177,
+   "events.jsonl": 21441,
+   "final.save.json": 44073664,
+   "manifest.json": 51688,
+   "metadata.json": 3574,
+   "metrics.json": 640,
+   "performance.json": 1554,
+   "result.json": 479,
+   "states.jsonl": 552581
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7475,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 40,
+   "armies": 93,
+   "characters": 20873,
+   "contracts": 7904,
+   "date": "1544-01-01",
+   "development": 12841,
+   "largest_state_provinces": 109,
+   "log": 16786,
+   "men": 260996,
+   "merchants": 318,
+   "occupied": 20,
+   "relations": {
+    "alliance": 40,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 30,
+    "war": 2
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 349489385,
+   "wars": 2
+  },
+  "totals": {
+   "wars_started": 87,
+   "wars_ended": 100,
+   "battles": 492,
+   "owner_changes": 34,
+   "controller_changes": 1268,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2513,
+   "development_lost": 33,
+   "lost_battle": 145203,
+   "lost_hunger": 434214,
+   "lost_climate": 27447,
+   "regiments_raised": 540,
+   "ruler_changes": 907,
+   "regime_changes": 5,
+   "subordinates_separated": 1
+  },
+  "byCategory": {
+   "political": 951,
+   "military": 1243,
+   "economic": 3130,
+   "territorial": 1302,
+   "diplomatic": 243
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 17,
+    "economic": 94,
+    "territorial": 22,
+    "diplomatic": 3
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.7000000000000002,
+    "economic": 9.4,
+    "territorial": 2.2,
+    "diplomatic": 0.30000000000000004
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1460,
+     "to": 1461,
+     "length": 2
+    },
+    "economic": {
+     "from": 1523,
+     "to": 1524,
+     "length": 2
+    },
+    "territorial": {
+     "from": 1514,
+     "to": 1518,
+     "length": 5
+    },
+    "diplomatic": {
+     "from": 1541,
+     "to": 1543,
+     "length": 3
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1517,
+     "max": 18,
+     "min_year": 1453,
+     "min": 3
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 47,
+     "min_year": 1460,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1453,
+     "max": 203,
+     "min_year": 1503,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1446,
+     "max": 69,
+     "min_year": 1460,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 11,
+     "min_year": 1461,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 276,
+  "other_log_kinds": {
+   "scorch_cancelled": 8,
+   "order_cancelled": 23,
+   "scorch_too_late": 16,
+   "union_ended": 5
+  }
+ },
+ {
+  "run": "exploratory_32768",
+  "seed": "32768",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "6c1709456ab4d72b",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "exploratory_32768-world_1444-32768-4a82e1bfff45-20261105T155232Z",
+  "wall_seconds": 1087.5780311,
+  "seconds_per_year": 10.875854753697343,
+  "ms_per_day": 29.777078937137226,
+  "memory_start": {
+   "peak_private_mb": 528.98046875,
+   "peak_working_set_mb": 521.5703125,
+   "private_mb": 300.4140625,
+   "working_set_mb": 301.16796875
+  },
+  "memory_end": {
+   "peak_private_mb": 675.234375,
+   "peak_working_set_mb": 568.76171875,
+   "private_mb": 325.25390625,
+   "working_set_mb": 253.3671875
+  },
+  "bytes": {
+   "activity.jsonl": 213557,
+   "ai.jsonl": 20918,
+   "checkpoint.lab.json": 1307,
+   "checkpoint.save.json": 44278523,
+   "checkpoint.save.json.bak": 38355280,
+   "checksum.json": 151,
+   "console.txt": 180,
+   "events.jsonl": 28173,
+   "final.save.json": 44278518,
+   "manifest.json": 51690,
+   "metadata.json": 3579,
+   "metadata.resume.2026-11-05T16-07-33Z.json": 3579,
+   "metrics.json": 650,
+   "performance.json": 1543,
+   "result.json": 482,
+   "states.jsonl": 552382
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7463,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 42,
+   "armies": 94,
+   "characters": 20847,
+   "contracts": 8213,
+   "date": "1544-01-01",
+   "development": 12852,
+   "largest_state_provinces": 115,
+   "log": 17177,
+   "men": 256000,
+   "merchants": 318,
+   "occupied": 10,
+   "relations": {
+    "alliance": 42,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 1,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 29
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 348529352,
+   "wars": 0
+  },
+  "totals": {
+   "wars_started": 102,
+   "wars_ended": 117,
+   "battles": 526,
+   "owner_changes": 76,
+   "controller_changes": 1121,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2522,
+   "development_lost": 31,
+   "lost_battle": 206362,
+   "lost_hunger": 463268,
+   "lost_climate": 21635,
+   "regiments_raised": 573,
+   "ruler_changes": 936,
+   "regime_changes": 8,
+   "subordinates_separated": 3
+  },
+  "byCategory": {
+   "political": 985,
+   "military": 1344,
+   "economic": 3264,
+   "territorial": 1197,
+   "diplomatic": 267
+  },
+  "stasis": {
+   "baseline": {
+    "political": 10,
+    "military": 18,
+    "economic": 77,
+    "territorial": 16,
+    "diplomatic": 4
+   },
+   "limit": {
+    "political": 1,
+    "military": 1.8,
+    "economic": 7.7,
+    "territorial": 1.6,
+    "diplomatic": 0.4
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1522,
+     "to": 1525,
+     "length": 4
+    },
+    "economic": {
+     "from": 1498,
+     "to": 1498,
+     "length": 1
+    },
+    "territorial": {
+     "from": 1522,
+     "to": 1529,
+     "length": 8
+    },
+    "diplomatic": {
+     "from": 1523,
+     "to": 1529,
+     "length": 7
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1457,
+     "max": 21,
+     "min_year": 1532,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 65,
+     "min_year": 1479,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1453,
+     "max": 191,
+     "min_year": 1498,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1446,
+     "max": 63,
+     "min_year": 1467,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 9,
+     "min_year": 1467,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 354,
+  "other_log_kinds": {
+   "order_cancelled": 48,
+   "scorch_cancelled": 5,
+   "scorch_too_late": 14,
+   "union_ended": 4
+  }
+ },
+ {
+  "run": "exploratory_4096",
+  "seed": "4096",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "9ce982402d0f9ed2",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "exploratory_4096-world_1444-4096-4a82e1bfff45-20261105T155125Z",
+  "wall_seconds": 1034.8696397,
+  "seconds_per_year": 10.348767231905796,
+  "ms_per_day": 28.333962317927938,
+  "memory_start": {
+   "peak_private_mb": 526.140625,
+   "peak_working_set_mb": 518.546875,
+   "private_mb": 300.12890625,
+   "working_set_mb": 300.9296875
+  },
+  "memory_end": {
+   "peak_private_mb": 673.56640625,
+   "peak_working_set_mb": 572.625,
+   "private_mb": 324.0703125,
+   "working_set_mb": 258
+  },
+  "bytes": {
+   "activity.jsonl": 215740,
+   "ai.jsonl": 21191,
+   "checkpoint.lab.json": 1304,
+   "checkpoint.save.json": 44058429,
+   "checkpoint.save.json.bak": 37965156,
+   "checksum.json": 150,
+   "console.txt": 177,
+   "events.jsonl": 22750,
+   "final.save.json": 44058424,
+   "manifest.json": 51688,
+   "metadata.json": 3574,
+   "metadata.resume.2026-11-05T16-07-33Z.json": 3574,
+   "metrics.json": 664,
+   "performance.json": 1523,
+   "result.json": 479,
+   "states.jsonl": 552503
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7483,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 42,
+   "armies": 101,
+   "characters": 20919,
+   "contracts": 7554,
+   "date": "1544-01-01",
+   "development": 12850,
+   "largest_state_provinces": 109,
+   "log": 17104,
+   "men": 262907,
+   "merchants": 319,
+   "occupied": 12,
+   "relations": {
+    "alliance": 42,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 2,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 27,
+    "war": 1
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 348780867,
+   "wars": 1
+  },
+  "totals": {
+   "wars_started": 89,
+   "wars_ended": 103,
+   "battles": 497,
+   "owner_changes": 46,
+   "controller_changes": 1293,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2524,
+   "development_lost": 35,
+   "lost_battle": 151615,
+   "lost_hunger": 458512,
+   "lost_climate": 15026,
+   "regiments_raised": 544,
+   "ruler_changes": 921,
+   "regime_changes": 7,
+   "subordinates_separated": 1
+  },
+  "byCategory": {
+   "political": 962,
+   "military": 1268,
+   "economic": 3127,
+   "territorial": 1339,
+   "diplomatic": 246
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 17,
+    "economic": 80,
+    "territorial": 24,
+    "diplomatic": 4
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.7000000000000002,
+    "economic": 8,
+    "territorial": 2.4000000000000004,
+    "diplomatic": 0.4
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1539,
+     "to": 1542,
+     "length": 4
+    },
+    "economic": {
+     "length": 0
+    },
+    "territorial": {
+     "from": 1538,
+     "to": 1542,
+     "length": 5
+    },
+    "diplomatic": {
+     "from": 1538,
+     "to": 1542,
+     "length": 5
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1510,
+     "max": 20,
+     "min_year": 1453,
+     "min": 3
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 84,
+     "min_year": 1487,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1453,
+     "max": 199,
+     "min_year": 1518,
+     "min": 1
+    },
+    "territorial": {
+     "max_year": 1445,
+     "max": 76,
+     "min_year": 1469,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 12,
+     "min_year": 1483,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 290,
+  "other_log_kinds": {
+   "scorch_too_late": 10,
+   "order_cancelled": 39,
+   "scorch_cancelled": 5,
+   "union_ended": 3
+  }
+ },
+ {
+  "run": "exploratory_65535",
+  "seed": "65535",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "d4df0a78d22ff4c0",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "exploratory_65535-world_1444-65535-4a82e1bfff45-20261105T155241Z",
+  "wall_seconds": 1050.3964439,
+  "seconds_per_year": 10.504036336686719,
+  "ms_per_day": 28.75907468787646,
+  "memory_start": {
+   "peak_private_mb": 525.3984375,
+   "peak_working_set_mb": 518.10546875,
+   "private_mb": 300.2734375,
+   "working_set_mb": 300.80078125
+  },
+  "memory_end": {
+   "peak_private_mb": 670.53125,
+   "peak_working_set_mb": 576.96875,
+   "private_mb": 325.62109375,
+   "working_set_mb": 267.6484375
+  },
+  "bytes": {
+   "activity.jsonl": 215108,
+   "ai.jsonl": 21279,
+   "checkpoint.lab.json": 1314,
+   "checkpoint.save.json": 44132548,
+   "checkpoint.save.json.bak": 37971490,
+   "checksum.json": 151,
+   "console.txt": 180,
+   "events.jsonl": 22649,
+   "final.save.json": 44132543,
+   "manifest.json": 51690,
+   "metadata.json": 3579,
+   "metadata.resume.2026-11-05T16-07-33Z.json": 3579,
+   "metrics.json": 663,
+   "performance.json": 1539,
+   "result.json": 482,
+   "states.jsonl": 552504
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7471,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 40,
+   "armies": 98,
+   "characters": 20810,
+   "contracts": 7993,
+   "date": "1544-01-01",
+   "development": 12850,
+   "largest_state_provinces": 112,
+   "log": 17144,
+   "men": 244933,
+   "merchants": 318,
+   "occupied": 13,
+   "relations": {
+    "alliance": 40,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 4,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 33,
+    "war": 1
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 351778230,
+   "wars": 1
+  },
+  "totals": {
+   "wars_started": 89,
+   "wars_ended": 103,
+   "battles": 529,
+   "owner_changes": 45,
+   "controller_changes": 1182,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2525,
+   "development_lost": 36,
+   "lost_battle": 181149,
+   "lost_hunger": 442933,
+   "lost_climate": 21011,
+   "regiments_raised": 568,
+   "ruler_changes": 907,
+   "regime_changes": 8,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 985,
+   "military": 1322,
+   "economic": 3134,
+   "territorial": 1227,
+   "diplomatic": 243
+  },
+  "stasis": {
+   "baseline": {
+    "political": 10,
+    "military": 20,
+    "economic": 90,
+    "territorial": 17,
+    "diplomatic": 4
+   },
+   "limit": {
+    "political": 1,
+    "military": 2,
+    "economic": 9,
+    "territorial": 1.7000000000000002,
+    "diplomatic": 0.4
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1501,
+     "to": 1502,
+     "length": 2
+    },
+    "economic": {
+     "from": 1507,
+     "to": 1507,
+     "length": 1
+    },
+    "territorial": {
+     "from": 1524,
+     "to": 1527,
+     "length": 4
+    },
+    "diplomatic": {
+     "from": 1524,
+     "to": 1527,
+     "length": 4
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1507,
+     "max": 22,
+     "min_year": 1486,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 58,
+     "min_year": 1474,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1451,
+     "max": 193,
+     "min_year": 1507,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1446,
+     "max": 58,
+     "min_year": 1450,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 9,
+     "min_year": 1474,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 289,
+  "other_log_kinds": {
+   "scorch_cancelled": 8,
+   "order_cancelled": 45,
+   "scorch_too_late": 13,
+   "forced_loan": 1,
+   "union_ended": 1
+  }
+ },
+ {
+  "run": "exploratory_7",
+  "seed": "7",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "70dd6df3ef6af44c",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "exploratory_7-world_1444-7-4a82e1bfff45-20261105T153141Z",
+  "wall_seconds": 1252.7008677000001,
+  "seconds_per_year": 12.52709442204899,
+  "ms_per_day": 34.29801959533457,
+  "memory_start": {
+   "peak_private_mb": 409.09765625,
+   "peak_working_set_mb": 411.328125,
+   "private_mb": 270.59375,
+   "working_set_mb": 273.89453125
+  },
+  "memory_end": {
+   "peak_private_mb": 677.7421875,
+   "peak_working_set_mb": 574.984375,
+   "private_mb": 319.203125,
+   "working_set_mb": 102.9921875
+  },
+  "bytes": {
+   "activity.jsonl": 222187,
+   "ai.jsonl": 23227,
+   "checkpoint.lab.json": 1307,
+   "checkpoint.save.json": 44886910,
+   "checkpoint.save.json.bak": 38270844,
+   "checksum.json": 147,
+   "console.txt": 168,
+   "events.jsonl": 32000,
+   "final.save.json": 44886905,
+   "manifest.json": 51682,
+   "metadata.json": 3559,
+   "metrics.json": 651,
+   "performance.json": 1542,
+   "result.json": 470,
+   "states.jsonl": 552673
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7470,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 43,
+   "armies": 93,
+   "characters": 20652,
+   "contracts": 8307,
+   "date": "1544-01-01",
+   "development": 12857,
+   "largest_state_provinces": 133,
+   "log": 20716,
+   "men": 259000,
+   "merchants": 318,
+   "occupied": 10,
+   "relations": {
+    "alliance": 43,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 4,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 35
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 337614589,
+   "wars": 0
+  },
+  "totals": {
+   "wars_started": 125,
+   "wars_ended": 140,
+   "battles": 874,
+   "owner_changes": 77,
+   "controller_changes": 1794,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2567,
+   "development_lost": 71,
+   "lost_battle": 381356,
+   "lost_hunger": 938677,
+   "lost_climate": 18733,
+   "regiments_raised": 779,
+   "ruler_changes": 877,
+   "regime_changes": 3,
+   "subordinates_separated": 1
+  },
+  "byCategory": {
+   "political": 912,
+   "military": 1948,
+   "economic": 3368,
+   "territorial": 1871,
+   "diplomatic": 318
+  },
+  "stasis": {
+   "baseline": {
+    "political": 8,
+    "military": 20,
+    "economic": 80,
+    "territorial": 23,
+    "diplomatic": 3
+   },
+   "limit": {
+    "political": 0.8,
+    "military": 2,
+    "economic": 8,
+    "territorial": 2.3000000000000003,
+    "diplomatic": 0.30000000000000004
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1498,
+     "to": 1498,
+     "length": 1
+    },
+    "economic": {
+     "from": 1542,
+     "to": 1542,
+     "length": 1
+    },
+    "territorial": {
+     "from": 1497,
+     "to": 1498,
+     "length": 2
+    },
+    "diplomatic": {
+     "from": 1497,
+     "to": 1498,
+     "length": 2
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1450,
+     "max": 18,
+     "min_year": 1466,
+     "min": 4
+    },
+    "military": {
+     "max_year": 1491,
+     "max": 64,
+     "min_year": 1498,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1452,
+     "max": 194,
+     "min_year": 1542,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1448,
+     "max": 54,
+     "min_year": 1488,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 13,
+     "min_year": 1472,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 405,
+  "other_log_kinds": {
+   "scorch_too_late": 43,
+   "order_cancelled": 43,
+   "scorch_cancelled": 7,
+   "union_ended": 3
+  }
+ },
+ {
+  "run": "exploratory_8191",
+  "seed": "8191",
+  "status": "failed",
+  "reason": "[json.exception.type_error.316] incomplete UTF-8 string; last byte: 0xC3",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": false,
+  "final_checksum": "8deb8f9e0df1d45c",
+  "final_save_verified": false,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "exploratory_8191-world_1444-8191-4a82e1bfff45-20261105T155204Z",
+  "wall_seconds": 1039.2480392999998,
+  "seconds_per_year": 10.392551527599117,
+  "ms_per_day": 28.453839647902747,
+  "memory_start": {
+   "peak_private_mb": 527.76171875,
+   "peak_working_set_mb": 520.03125,
+   "private_mb": 300.3125,
+   "working_set_mb": 300.86328125
+  },
+  "memory_end": {
+   "peak_private_mb": 640.5390625,
+   "peak_working_set_mb": 543.55859375,
+   "private_mb": 315.53125,
+   "working_set_mb": 250.56640625
+  },
+  "bytes": {
+   "activity.jsonl": 217242,
+   "ai.jsonl": 22238,
+   "checkpoint.lab.json": 860,
+   "checkpoint.save.json": 38195904,
+   "checkpoint.save.json.tmp": 0,
+   "checksum.json": 150,
+   "console.txt": 302,
+   "events.jsonl": 25397,
+   "manifest.json": 51688,
+   "metadata.json": 3574,
+   "metadata.resume.2026-11-05T16-07-33Z.json": 3574,
+   "metrics.json": 663,
+   "performance.json": 1542,
+   "result.json": 550,
+   "states.jsonl": 552490
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7464,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 39,
+   "armies": 93,
+   "characters": 20937,
+   "contracts": 8005,
+   "date": "1544-01-01",
+   "development": 12838,
+   "largest_state_provinces": 113,
+   "log": 16622,
+   "men": 238793,
+   "merchants": 317,
+   "occupied": 13,
+   "relations": {
+    "alliance": 39,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 2,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 33,
+    "war": 2
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 350524693,
+   "wars": 2
+  },
+  "totals": {
+   "wars_started": 101,
+   "wars_ended": 114,
+   "battles": 506,
+   "owner_changes": 53,
+   "controller_changes": 1090,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2519,
+   "development_lost": 42,
+   "lost_battle": 147347,
+   "lost_hunger": 362934,
+   "lost_climate": 34413,
+   "regiments_raised": 593,
+   "ruler_changes": 940,
+   "regime_changes": 7,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 997,
+   "military": 1351,
+   "economic": 3221,
+   "territorial": 1143,
+   "diplomatic": 275
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 14,
+    "economic": 88,
+    "territorial": 18,
+    "diplomatic": 3
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.4000000000000001,
+    "economic": 8.8,
+    "territorial": 1.8,
+    "diplomatic": 0.30000000000000004
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1493,
+     "to": 1495,
+     "length": 3
+    },
+    "economic": {
+     "from": 1535,
+     "to": 1535,
+     "length": 1
+    },
+    "territorial": {
+     "from": 1492,
+     "to": 1495,
+     "length": 4
+    },
+    "diplomatic": {
+     "from": 1539,
+     "to": 1541,
+     "length": 3
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1464,
+     "max": 20,
+     "min_year": 1453,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 56,
+     "min_year": 1493,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1454,
+     "max": 217,
+     "min_year": 1535,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1445,
+     "max": 62,
+     "min_year": 1480,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 16,
+     "min_year": 1475,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 323,
+  "other_log_kinds": {
+   "order_cancelled": 38,
+   "scorch_too_late": 20,
+   "scorch_cancelled": 3,
+   "union_ended": 4
+  }
+ },
+ {
+  "run": "exploratory_8191_rerun",
+  "seed": "8191",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "e23e2f6c83f70def",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "2f2301301ce53ad319eb8d5b1d664f7185f6579aca8f36633f3bb22262fdf9a7",
+  "binary_sha256": "d79b5000054f47f4f4340589788b06d3de0e80993e6f14ca3faff6de643d7341",
+  "experiment_id": "exploratory_8191_rerun-world_1444-8191-2f2301301ce5-20261105T162123Z",
+  "wall_seconds": 908.0974364,
+  "seconds_per_year": 9.081036521583808,
+  "ms_per_day": 24.86303352316285,
+  "memory_start": {
+   "peak_private_mb": 409.15625,
+   "peak_working_set_mb": 411.1953125,
+   "private_mb": 270.578125,
+   "working_set_mb": 273.74609375
+  },
+  "memory_end": {
+   "peak_private_mb": 674.66796875,
+   "peak_working_set_mb": 598.578125,
+   "private_mb": 319.12890625,
+   "working_set_mb": 125.0078125
+  },
+  "bytes": {
+   "activity.jsonl": 217242,
+   "ai.jsonl": 22238,
+   "checkpoint.lab.json": 1320,
+   "checkpoint.save.json": 44220482,
+   "checkpoint.save.json.bak": 38195904,
+   "checksum.json": 150,
+   "events.jsonl": 25397,
+   "final.save.json": 44220477,
+   "manifest.json": 51725,
+   "metadata.json": 3592,
+   "metrics.json": 664,
+   "performance.json": 1539,
+   "result.json": 485,
+   "states.jsonl": 552490
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7464,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 39,
+   "armies": 93,
+   "characters": 20937,
+   "contracts": 8005,
+   "date": "1544-01-01",
+   "development": 12838,
+   "largest_state_provinces": 113,
+   "log": 16622,
+   "men": 238793,
+   "merchants": 317,
+   "occupied": 13,
+   "relations": {
+    "alliance": 39,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 2,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 33,
+    "war": 2
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 350524693,
+   "wars": 2
+  },
+  "totals": {
+   "wars_started": 101,
+   "wars_ended": 114,
+   "battles": 506,
+   "owner_changes": 53,
+   "controller_changes": 1090,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2519,
+   "development_lost": 42,
+   "lost_battle": 147347,
+   "lost_hunger": 362934,
+   "lost_climate": 34413,
+   "regiments_raised": 593,
+   "ruler_changes": 940,
+   "regime_changes": 7,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 997,
+   "military": 1351,
+   "economic": 3221,
+   "territorial": 1143,
+   "diplomatic": 275
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 14,
+    "economic": 88,
+    "territorial": 18,
+    "diplomatic": 3
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.4000000000000001,
+    "economic": 8.8,
+    "territorial": 1.8,
+    "diplomatic": 0.30000000000000004
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1493,
+     "to": 1495,
+     "length": 3
+    },
+    "economic": {
+     "from": 1535,
+     "to": 1535,
+     "length": 1
+    },
+    "territorial": {
+     "from": 1492,
+     "to": 1495,
+     "length": 4
+    },
+    "diplomatic": {
+     "from": 1539,
+     "to": 1541,
+     "length": 3
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1464,
+     "max": 20,
+     "min_year": 1453,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 56,
+     "min_year": 1493,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1454,
+     "max": 217,
+     "min_year": 1535,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1445,
+     "max": 62,
+     "min_year": 1480,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 16,
+     "min_year": 1475,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 323,
+  "other_log_kinds": {
+   "order_cancelled": 38,
+   "scorch_too_late": 20,
+   "scorch_cancelled": 3,
+   "union_ended": 4
+  }
+ },
+ {
+  "run": "exploratory_892",
+  "seed": "892",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "7b841539d70650cb",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "exploratory_892-world_1444-892-4a82e1bfff45-20261105T153141Z",
+  "wall_seconds": 1217.9534244,
+  "seconds_per_year": 12.179617610650995,
+  "ms_per_day": 33.34666039864199,
+  "memory_start": {
+   "peak_private_mb": 409.31640625,
+   "peak_working_set_mb": 411.43359375,
+   "private_mb": 270.76171875,
+   "working_set_mb": 273.94921875
+  },
+  "memory_end": {
+   "peak_private_mb": 671.90234375,
+   "peak_working_set_mb": 593.3671875,
+   "private_mb": 319.69921875,
+   "working_set_mb": 92.66796875
+  },
+  "bytes": {
+   "activity.jsonl": 216986,
+   "ai.jsonl": 22220,
+   "checkpoint.lab.json": 1307,
+   "checkpoint.save.json": 43919021,
+   "checkpoint.save.json.bak": 37566409,
+   "checksum.json": 149,
+   "console.txt": 174,
+   "events.jsonl": 25772,
+   "final.save.json": 43919016,
+   "manifest.json": 51686,
+   "metadata.json": 3569,
+   "metrics.json": 664,
+   "performance.json": 1543,
+   "result.json": 476,
+   "states.jsonl": 552556
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7472,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 39,
+   "armies": 93,
+   "characters": 20774,
+   "contracts": 7797,
+   "date": "1544-01-01",
+   "development": 12845,
+   "largest_state_provinces": 108,
+   "log": 17004,
+   "men": 245000,
+   "merchants": 319,
+   "occupied": 10,
+   "relations": {
+    "alliance": 39,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 1,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 33,
+    "war": 2
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 347343994,
+   "wars": 2
+  },
+  "totals": {
+   "wars_started": 102,
+   "wars_ended": 115,
+   "battles": 508,
+   "owner_changes": 56,
+   "controller_changes": 1228,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2529,
+   "development_lost": 45,
+   "lost_battle": 163133,
+   "lost_hunger": 474712,
+   "lost_climate": 37026,
+   "regiments_raised": 611,
+   "ruler_changes": 920,
+   "regime_changes": 4,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 949,
+   "military": 1367,
+   "economic": 3193,
+   "territorial": 1284,
+   "diplomatic": 274
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 18,
+    "economic": 87,
+    "territorial": 16,
+    "diplomatic": 3
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.8,
+    "economic": 8.700000000000001,
+    "territorial": 1.6,
+    "diplomatic": 0.30000000000000004
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1481,
+     "to": 1482,
+     "length": 2
+    },
+    "economic": {
+     "from": 1522,
+     "to": 1522,
+     "length": 1
+    },
+    "territorial": {
+     "from": 1535,
+     "to": 1537,
+     "length": 3
+    },
+    "diplomatic": {
+     "from": 1512,
+     "to": 1513,
+     "length": 2
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1490,
+     "max": 18,
+     "min_year": 1453,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 72,
+     "min_year": 1481,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1453,
+     "max": 204,
+     "min_year": 1522,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1446,
+     "max": 65,
+     "min_year": 1451,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 17,
+     "min_year": 1476,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 327,
+  "other_log_kinds": {
+   "scorch_too_late": 14,
+   "order_cancelled": 38,
+   "forced_loan": 2,
+   "scorch_cancelled": 7,
+   "union_ended": 4
+  }
+ },
+ {
+  "run": "repro_1444_a",
+  "seed": "1444",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1464-01-01",
+  "days": 7305,
+  "reached_until": true,
+  "final_checksum": "48e57b7b3d9c32ca",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 240,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "repro_1444_a-world_1444-1444-4a82e1bfff45-20261105T152856Z",
+  "wall_seconds": 76.5774838,
+  "seconds_per_year": 3.828795568353388,
+  "ms_per_day": 10.482886214921287,
+  "memory_start": {
+   "peak_private_mb": 409.35546875,
+   "peak_working_set_mb": 411.890625,
+   "private_mb": 270.87109375,
+   "working_set_mb": 274.48046875
+  },
+  "memory_end": {
+   "peak_private_mb": 555.359375,
+   "peak_working_set_mb": 528.015625,
+   "private_mb": 298.87109375,
+   "working_set_mb": 299.92578125
+  },
+  "bytes": {
+   "activity.jsonl": 46415,
+   "ai.jsonl": 4961,
+   "checksum.json": 150,
+   "console.txt": 170,
+   "events.jsonl": 11039,
+   "final.save.json": 29131017,
+   "manifest.json": 51684,
+   "metadata.json": 3566,
+   "metrics.json": 661,
+   "performance.json": 820,
+   "result.json": 473,
+   "states.jsonl": 110241
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7466,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 30,
+   "armies": 97,
+   "characters": 14397,
+   "contracts": 1395,
+   "date": "1464-01-01",
+   "development": 12300,
+   "largest_state_provinces": 112,
+   "log": 5090,
+   "men": 244301,
+   "merchants": 240,
+   "occupied": 15,
+   "relations": {
+    "alliance": 30,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 27,
+    "war": 1
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 51954625,
+   "wars": 1
+  },
+  "totals": {
+   "wars_started": 27,
+   "wars_ended": 41,
+   "battles": 233,
+   "owner_changes": 34,
+   "controller_changes": 454,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 1946,
+   "development_lost": 7,
+   "lost_battle": 72657,
+   "lost_hunger": 159459,
+   "lost_climate": 7281,
+   "regiments_raised": 207,
+   "ruler_changes": 171,
+   "regime_changes": 2,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 182,
+   "military": 525,
+   "economic": 2323,
+   "territorial": 488,
+   "diplomatic": 106
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 18,
+    "economic": 126,
+    "territorial": 18,
+    "diplomatic": 4
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.8,
+    "economic": 12.600000000000001,
+    "territorial": 1.8,
+    "diplomatic": 0.4
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "length": 0
+    },
+    "economic": {
+     "length": 0
+    },
+    "territorial": {
+     "length": 0
+    },
+    "diplomatic": {
+     "from": 1449,
+     "to": 1449,
+     "length": 1
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1459,
+     "max": 15,
+     "min_year": 1453,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 49,
+     "min_year": 1458,
+     "min": 7
+    },
+    "economic": {
+     "max_year": 1450,
+     "max": 197,
+     "min_year": 1446,
+     "min": 6
+    },
+    "territorial": {
+     "max_year": 1446,
+     "max": 60,
+     "min_year": 1458,
+     "min": 2
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 13,
+     "min_year": 1449,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 137,
+  "other_log_kinds": {
+   "scorch_too_late": 3,
+   "order_cancelled": 7
+  }
+ },
+ {
+  "run": "repro_1444_b",
+  "seed": "1444",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1464-01-01",
+  "days": 7305,
+  "reached_until": true,
+  "final_checksum": "48e57b7b3d9c32ca",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 240,
+  "config_key": "4a82e1bfff45f1fef746604799e2782596b305a632194d028bca4a8028ccd1d1",
+  "binary_sha256": "b5d04fec246464dcdfb6ec35c6e812dcf7263f280618b83d54741ec8dfea67a8",
+  "experiment_id": "repro_1444_b-world_1444-1444-4a82e1bfff45-20261105T153017Z",
+  "wall_seconds": 78.5493639,
+  "seconds_per_year": 3.927387548835832,
+  "ms_per_day": 10.752821889117042,
+  "memory_start": {
+   "peak_private_mb": 409.1484375,
+   "peak_working_set_mb": 411.28515625,
+   "private_mb": 270.53125,
+   "working_set_mb": 273.7734375
+  },
+  "memory_end": {
+   "peak_private_mb": 531.953125,
+   "peak_working_set_mb": 504.99609375,
+   "private_mb": 297.47265625,
+   "working_set_mb": 298.31640625
+  },
+  "bytes": {
+   "activity.jsonl": 46415,
+   "ai.jsonl": 4961,
+   "checksum.json": 150,
+   "console.txt": 170,
+   "events.jsonl": 11039,
+   "final.save.json": 29131017,
+   "manifest.json": 51684,
+   "metadata.json": 3566,
+   "metrics.json": 661,
+   "performance.json": 816,
+   "result.json": 473,
+   "states.jsonl": 110241
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7466,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 30,
+   "armies": 97,
+   "characters": 14397,
+   "contracts": 1395,
+   "date": "1464-01-01",
+   "development": 12300,
+   "largest_state_provinces": 112,
+   "log": 5090,
+   "men": 244301,
+   "merchants": 240,
+   "occupied": 15,
+   "relations": {
+    "alliance": 30,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 27,
+    "war": 1
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 51954625,
+   "wars": 1
+  },
+  "totals": {
+   "wars_started": 27,
+   "wars_ended": 41,
+   "battles": 233,
+   "owner_changes": 34,
+   "controller_changes": 454,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 1946,
+   "development_lost": 7,
+   "lost_battle": 72657,
+   "lost_hunger": 159459,
+   "lost_climate": 7281,
+   "regiments_raised": 207,
+   "ruler_changes": 171,
+   "regime_changes": 2,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 182,
+   "military": 525,
+   "economic": 2323,
+   "territorial": 488,
+   "diplomatic": 106
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 18,
+    "economic": 126,
+    "territorial": 18,
+    "diplomatic": 4
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.8,
+    "economic": 12.600000000000001,
+    "territorial": 1.8,
+    "diplomatic": 0.4
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "length": 0
+    },
+    "economic": {
+     "length": 0
+    },
+    "territorial": {
+     "length": 0
+    },
+    "diplomatic": {
+     "from": 1449,
+     "to": 1449,
+     "length": 1
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1459,
+     "max": 15,
+     "min_year": 1453,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 49,
+     "min_year": 1458,
+     "min": 7
+    },
+    "economic": {
+     "max_year": 1450,
+     "max": 197,
+     "min_year": 1446,
+     "min": 6
+    },
+    "territorial": {
+     "max_year": 1446,
+     "max": 60,
+     "min_year": 1458,
+     "min": 2
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 13,
+     "min_year": 1449,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 137,
+  "other_log_kinds": {
+   "scorch_too_late": 3,
+   "order_cancelled": 7
+  }
+ },
+ {
+  "run": "verify_1444_fixed",
+  "seed": "1444",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "fb97e76cafd02172",
+  "final_save_verified": true,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "2f2301301ce53ad319eb8d5b1d664f7185f6579aca8f36633f3bb22262fdf9a7",
+  "binary_sha256": "d79b5000054f47f4f4340589788b06d3de0e80993e6f14ca3faff6de643d7341",
+  "experiment_id": "verify_1444_fixed-world_1444-1444-2f2301301ce5-20261105T162123Z",
+  "wall_seconds": 928.9935832,
+  "seconds_per_year": 9.289999419886266,
+  "ms_per_day": 25.43515450662578,
+  "memory_start": {
+   "peak_private_mb": 409.19921875,
+   "peak_working_set_mb": 411.71875,
+   "private_mb": 270.74609375,
+   "working_set_mb": 274.375
+  },
+  "memory_end": {
+   "peak_private_mb": 674.99609375,
+   "peak_working_set_mb": 573.21875,
+   "private_mb": 319.53125,
+   "working_set_mb": 129.92578125
+  },
+  "bytes": {
+   "activity.jsonl": 218242,
+   "ai.jsonl": 21952,
+   "checkpoint.lab.json": 1310,
+   "checkpoint.save.json": 44494663,
+   "checkpoint.save.json.bak": 38184732,
+   "checksum.json": 150,
+   "events.jsonl": 24070,
+   "final.save.json": 44494658,
+   "manifest.json": 51720,
+   "metadata.json": 3582,
+   "metrics.json": 651,
+   "performance.json": 1529,
+   "result.json": 480,
+   "states.jsonl": 552497
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7466,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 40,
+   "armies": 91,
+   "characters": 20778,
+   "contracts": 8223,
+   "date": "1544-01-01",
+   "development": 12836,
+   "largest_state_provinces": 114,
+   "log": 18682,
+   "men": 240000,
+   "merchants": 317,
+   "occupied": 10,
+   "relations": {
+    "alliance": 40,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 1,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 33
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 348039600,
+   "wars": 0
+  },
+  "totals": {
+   "wars_started": 97,
+   "wars_ended": 112,
+   "battles": 636,
+   "owner_changes": 44,
+   "controller_changes": 1462,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2516,
+   "development_lost": 41,
+   "lost_battle": 238412,
+   "lost_hunger": 527770,
+   "lost_climate": 23996,
+   "regiments_raised": 698,
+   "ruler_changes": 922,
+   "regime_changes": 6,
+   "subordinates_separated": 0
+  },
+  "byCategory": {
+   "political": 957,
+   "military": 1577,
+   "economic": 3270,
+   "territorial": 1506,
+   "diplomatic": 261
+  },
+  "stasis": {
+   "baseline": {
+    "political": 10,
+    "military": 18,
+    "economic": 81,
+    "territorial": 18,
+    "diplomatic": 4
+   },
+   "limit": {
+    "political": 1,
+    "military": 1.8,
+    "economic": 8.1,
+    "territorial": 1.8,
+    "diplomatic": 0.4
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1524,
+     "to": 1526,
+     "length": 3
+    },
+    "economic": {
+     "from": 1494,
+     "to": 1494,
+     "length": 1
+    },
+    "territorial": {
+     "from": 1534,
+     "to": 1537,
+     "length": 4
+    },
+    "diplomatic": {
+     "from": 1534,
+     "to": 1536,
+     "length": 3
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1488,
+     "max": 20,
+     "min_year": 1453,
+     "min": 2
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 49,
+     "min_year": 1466,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1450,
+     "max": 197,
+     "min_year": 1494,
+     "min": 0
+    },
+    "territorial": {
+     "max_year": 1446,
+     "max": 60,
+     "min_year": 1466,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 13,
+     "min_year": 1449,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 308,
+  "other_log_kinds": {
+   "scorch_too_late": 18,
+   "order_cancelled": 27,
+   "scorch_cancelled": 8,
+   "union_ended": 4
+  }
+ },
+ {
+  "run": "verify_4096_continuous",
+  "seed": "4096",
+  "status": "completed",
+  "reason": "",
+  "game_date": "1544-01-01",
+  "days": 36524,
+  "reached_until": true,
+  "final_checksum": "9ce982402d0f9ed2",
+  "final_save_verified": false,
+  "invariant_violations": 0,
+  "months_checked": 1200,
+  "config_key": "2f2301301ce53ad319eb8d5b1d664f7185f6579aca8f36633f3bb22262fdf9a7",
+  "binary_sha256": "d79b5000054f47f4f4340589788b06d3de0e80993e6f14ca3faff6de643d7341",
+  "experiment_id": "verify_4096_continuous-world_1444-4096-2f2301301ce5-20261105T163746Z",
+  "wall_seconds": 749.7292306,
+  "seconds_per_year": 7.4973436235741024,
+  "ms_per_day": 20.527029640784143,
+  "memory_start": {
+   "peak_private_mb": 409.2421875,
+   "peak_working_set_mb": 411.2578125,
+   "private_mb": 270.62109375,
+   "working_set_mb": 273.7734375
+  },
+  "memory_end": {
+   "peak_private_mb": 673.23046875,
+   "peak_working_set_mb": 638.421875,
+   "private_mb": 318.69921875,
+   "working_set_mb": 319.140625
+  },
+  "bytes": {
+   "activity.jsonl": 215740,
+   "ai.jsonl": 21191,
+   "checkpoint.lab.json": 1308,
+   "checkpoint.save.json": 44058429,
+   "checkpoint.save.json.bak": 37965156,
+   "checksum.json": 150,
+   "events.jsonl": 22750,
+   "manifest.json": 51725,
+   "metadata.json": 3592,
+   "metrics.json": 665,
+   "performance.json": 1531,
+   "result.json": 486,
+   "states.jsonl": 552503
+  },
+  "start": {
+   "alliances": 2,
+   "armies": 76,
+   "characters": 7483,
+   "contracts": 0,
+   "date": "1444-01-01",
+   "development": 10361,
+   "largest_state_provinces": 107,
+   "log": 0,
+   "men": 129000,
+   "merchants": 60,
+   "occupied": 13,
+   "relations": {
+    "alliance": 2,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 5,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 20,
+    "war": 15
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 3622393,
+   "wars": 15
+  },
+  "end": {
+   "alliances": 42,
+   "armies": 101,
+   "characters": 20919,
+   "contracts": 7554,
+   "date": "1544-01-01",
+   "development": 12850,
+   "largest_state_provinces": 109,
+   "log": 17104,
+   "men": 262907,
+   "merchants": 319,
+   "occupied": 12,
+   "relations": {
+    "alliance": 42,
+    "appanage": 1,
+    "civil_war": 1,
+    "confederation_member": 4,
+    "dominance": 1,
+    "dynastic": 1,
+    "imperial_estate": 31,
+    "nominal_suzerainty": 2,
+    "personal_union": 2,
+    "ritual_war": 1,
+    "rivalry": 2,
+    "tributary": 15,
+    "vassal": 27,
+    "war": 1
+   },
+   "states_with_land": 259,
+   "treasuries_dc": 348780867,
+   "wars": 1
+  },
+  "totals": {
+   "wars_started": 89,
+   "wars_ended": 103,
+   "battles": 497,
+   "owner_changes": 46,
+   "controller_changes": 1293,
+   "states_gone": 0,
+   "states_new": 0,
+   "bankruptcies": 0,
+   "development_gained": 2524,
+   "development_lost": 35,
+   "lost_battle": 151615,
+   "lost_hunger": 458512,
+   "lost_climate": 15026,
+   "regiments_raised": 544,
+   "ruler_changes": 921,
+   "regime_changes": 7,
+   "subordinates_separated": 1
+  },
+  "byCategory": {
+   "political": 962,
+   "military": 1268,
+   "economic": 3127,
+   "territorial": 1339,
+   "diplomatic": 246
+  },
+  "stasis": {
+   "baseline": {
+    "political": 9,
+    "military": 17,
+    "economic": 80,
+    "territorial": 24,
+    "diplomatic": 4
+   },
+   "limit": {
+    "political": 0.9,
+    "military": 1.7000000000000002,
+    "economic": 8,
+    "territorial": 2.4000000000000004,
+    "diplomatic": 0.4
+   },
+   "stretches": [],
+   "first": null,
+   "silent": {
+    "political": {
+     "length": 0
+    },
+    "military": {
+     "from": 1539,
+     "to": 1542,
+     "length": 4
+    },
+    "economic": {
+     "length": 0
+    },
+    "territorial": {
+     "from": 1538,
+     "to": 1542,
+     "length": 5
+    },
+    "diplomatic": {
+     "from": 1538,
+     "to": 1542,
+     "length": 5
+    }
+   },
+   "peaks": {
+    "political": {
+     "max_year": 1510,
+     "max": 20,
+     "min_year": 1453,
+     "min": 3
+    },
+    "military": {
+     "max_year": 1445,
+     "max": 84,
+     "min_year": 1487,
+     "min": 0
+    },
+    "economic": {
+     "max_year": 1453,
+     "max": 199,
+     "min_year": 1518,
+     "min": 1
+    },
+    "territorial": {
+     "max_year": 1445,
+     "max": 76,
+     "min_year": 1469,
+     "min": 0
+    },
+    "diplomatic": {
+     "max_year": 1445,
+     "max": 12,
+     "min_year": 1483,
+     "min": 0
+    }
+   }
+  },
+  "anomalies": 0,
+  "events": 290,
+  "other_log_kinds": {
+   "scorch_too_late": 10,
+   "order_cancelled": 39,
+   "scorch_cancelled": 5,
+   "union_ended": 3
+  }
+ }
+]

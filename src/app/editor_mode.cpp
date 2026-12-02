@@ -11,9 +11,14 @@
 #include <ctime>
 #include <fstream>
 #include <iostream>
+#include <set>
 #include <sstream>
 
 #include "app/application.hpp"
+#include "game/war_card.hpp"
+#include "game/war_overview.hpp"
+#include "map/line_lod.hpp"
+#include "app/process_memory.hpp"
 #include "geo/geometry.hpp"
 #include "geodata/geodata.hpp"
 #include "importer/pipeline.hpp"
@@ -327,6 +332,7 @@ bool Application::reimport() {
     renderer_.reset();
     query_.reset();
     world_ = std::move(result.map);
+    place_names_ = game::PlaceNames(*world_);
     renderer_ = std::make_unique<render::MapRenderer>();
     if (const std::string error = renderer_->upload(*world_, *projection_); !error.empty()) {
         fail(error);
@@ -798,7 +804,7 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             if (name.empty()) return fail_line(command + " NAME");
             if (name.find(".json") == std::string::npos) name += ".json";
             std::string err;
-            const bool ok = command == "save" ? save_game(name, "script", err) : load_game(saves_dir_ / name, err);
+            const bool ok = command == "save" ? save_game(name, game::SaveKind::Script, "", err) : load_game(saves_dir_ / name, err);
             if (!ok) return fail_line(command + " " + name + ": " + err);
             continue;
         }
@@ -813,10 +819,16 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             std::string v;
             words >> v;
             if (command == "armies") armies_3d_ = v != "2d";
-            else mini_gallery_ = v != "off";
+            else mini_gallery_ = v != "off", mini_gallery_page_ = v == "scenery" ? 1 : 0;
             load_miniatures();
             std::cout << "  miniatures: " << (minis_ready_ ? std::to_string(mini_meshes_.size()) + " models" : std::string("not loaded")) << ", armies "
                       << (armies_3d_ && minis_ready_ ? "3d" : "2d") << ", gallery " << (mini_gallery_ ? "on" : "off") << std::endl;
+            continue;
+        }
+        if (command == "widelines") {  // phase 2.4, measurements only: the wide lines on or drawn one pixel thin
+            std::string v;
+            words >> v;
+            wide_lines_ = v != "off";
             continue;
         }
         if (command == "occupation") {  // the hatch of occupied provinces on the political map
@@ -839,8 +851,24 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             continue;
         }
         if (command == "mouse") {  // a real motion event through handle(): hover, tooltips (window coordinates)
+            std::string first;
+            words >> first;
+            if (first == "off") {  // phase 2.6: the pointer leaves the window, as when the player moves it out
+                frame();
+                SDL_Event leave{};
+                leave.type = SDL_EVENT_WINDOW_MOUSE_LEAVE;
+                handle(leave);
+                frame();
+                std::cout << "  mouse off: map hover " << (cursor_on_map_ ? "on" : "off") << std::endl;
+                continue;
+            }
             float x = 0, y = 0;
-            if (!(words >> x >> y)) return fail_line("mouse X Y");
+            try {
+                x = std::stof(first);
+            } catch (const std::exception&) {
+                return fail_line("mouse X Y|off");
+            }
+            if (!(words >> y)) return fail_line("mouse X Y|off");
             frame();
             SDL_Event e{};
             e.type = SDL_EVENT_MOUSE_MOTION;
@@ -848,6 +876,29 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             e.motion.y = y;
             handle(e);
             std::cout << "  mouse " << x << ", " << y << ": army " << army_hover_ << std::endl;
+            continue;
+        }
+        if (command == "minimap") {  // N: a real click on control N under the minimap (0 emblems, 1 legend, 2 world, 3 commands, 4 layers)
+            std::size_t n = 0;
+            frame();  // the layout of the HUD exists after a frame
+            if (!(words >> n) || n >= hud_.minimap_controls.size()) return fail_line("minimap N (0-4)");
+            const game::ScreenBox& b = hud_.minimap_controls[n];
+            const float x = (b.x0 + b.x1) * 0.5f / pixel_scale_, y = (b.y0 + b.y1) * 0.5f / pixel_scale_;
+            const std::uint64_t before = map_selections_;
+            for (const SDL_EventType type : {SDL_EVENT_MOUSE_BUTTON_DOWN, SDL_EVENT_MOUSE_BUTTON_UP}) {
+                SDL_Event e{};
+                e.type = type;
+                e.button.button = SDL_BUTTON_LEFT;
+                e.button.down = type == SDL_EVENT_MOUSE_BUTTON_DOWN;
+                e.button.x = x;
+                e.button.y = y;
+                handle(e);
+            }
+            frame();
+            std::cout << "  minimap " << n << ": political legend " << (show_legend_ ? "on" : "off") << ", map legend " << (show_mode_legend_ ? "on" : "off")
+                      << ", emblems " << (show_emblems_ ? "on" : "off") << ", help " << (show_help_ ? "on" : "off") << ", legend drawn "
+                      << (legend_box_.x1 > legend_box_.x0 ? "yes" : "no") << (map_selections_ != before ? ", MAP SELECTED" : "") << std::endl;
+            if (map_selections_ != before) return fail_line("minimap: the click reached the map");
             continue;
         }
         if (command == "click" || command == "wheel") {  // real press and release (or wheel) through handle(), window coordinates
@@ -880,14 +931,14 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             }
             frame();
             std::cout << "  " << command << " " << x << ", " << y << ": panel " << (state_.open ? state_.owner + " / " + card_tab_title_ : std::string("closed"))
-                      << ", journal " << (journal_open_ ? "open" : "closed") << ", mode " << static_cast<int>(mode_) << ", scroll " << card_scroll_
+                      << ", journal " << (journal_open_ ? "open" : "closed") << ", mode " << static_cast<int>(mode_) << ", scroll " << (ui_ ? ui_->state("card.page").scroll : 0.0f)
                       << ", zoom " << camera_->pixels_per_unit() << std::endl;
             continue;
         }
         if (command == "start") {  // start screen (docs/start-screen.md): real events through handle()
             std::string what;
             words >> what;
-            if (scene_ != Scene::Start && what != "status") return fail_line("start: open the start screen first (menu open new_game)");
+            if (shell_.scene() != Scene::Start && what != "status") return fail_line("start: open the start screen first (menu open new_game)");
             auto send = [this](SDL_EventType type, float x, float y, float wheel = 0) {
                 SDL_Event e{};
                 e.type = type;
@@ -925,12 +976,9 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             } else if (what == "type") {  // text into the search box, as typed
                 std::string text;
                 std::getline(words >> std::ws, text);
-                start_tab_ = 1;
-                start_search_focus_ = true;
-                SDL_Event e{};
-                e.type = SDL_EVENT_TEXT_INPUT;
-                e.text.text = text.c_str();
-                handle(e);
+                start_tab_ = 1;  // phase 2.14: the search is a text field of the components; the text goes into its value
+                start_filter_.query += text;
+                start_refilter();
             } else if (what == "clear") {
                 start_filter_.query.clear();
                 start_refilter();
@@ -963,13 +1011,170 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
                 return fail_line("start click|move|wheel X Y|pick LON LAT|type TEXT|clear|tab N|list N|recommended N|random|save N|play|report FILE|status");
             }
             const game::NationEntry* e = start_catalog_.find(chosen_tag_);
-            std::cout << "  start: scene " << (scene_ == Scene::Start ? "start" : scene_ == Scene::Map ? "map" : "menu") << ", scenario "
+            std::cout << "  start: scene " << (shell_.scene() == Scene::Start ? "start" : shell_.scene() == Scene::Map ? "map" : "menu") << ", scenario "
                       << (scenarios_.empty() ? std::string("-") : scenarios_[static_cast<std::size_t>(scenario_index_)].id) << ", nations "
                       << start_catalog_.entries().size() << " (" << start_catalog_.playable_count() << " playable), rows " << start_rows_.size()
                       << ", query \"" << start_filter_.query << "\", chosen " << (chosen_tag_.empty() ? "-" : chosen_tag_)
                       << (e ? (e->playable ? " (playable)" : " (blocked)") : "") << ", card " << (state_.open ? state_.owner : "closed") << ", player "
-                      << (sim_ && scene_ == Scene::Map ? sim_->state().player : std::string("-")) << ", zoom " << camera_->pixels_per_unit()
+                      << (sim_ && shell_.scene() == Scene::Map ? sim_->state().player : std::string("-")) << ", zoom " << camera_->pixels_per_unit()
                       << (start_notice_.empty() ? "" : ", notice: " + start_notice_) << std::endl;
+            continue;
+        }
+        if (command == "card") {  // phase 2.7: "card inventory [TAG]": the tabs, rows and actions the national panel has for a state
+            std::string what, tag;
+            words >> what >> tag;
+            if (what == "check") {  // phase 2.9: the model the panel shows (maybe reused) against one built now: never stale
+                frame();
+                if (!state_.open) return fail_line("card check: no panel open");
+                const auto text = [](const game::StateCard& k) {
+                    std::string out = k.title + "|" + k.subtitle + "|" + k.government;
+                    const auto rows = [&](const std::vector<game::CardRow>& v) {
+                        for (const game::CardRow& r : v) out += "|" + r.label + "=" + r.value + "(" + r.note + ")";
+                    };
+                    rows(k.head.rows);
+                    rows(k.facts);
+                    rows(k.fact_notes);
+                    for (const game::CardTab& tb : k.tabs) {
+                        out += "#" + tb.title;
+                        for (const game::CardSection& sec : tb.sections) {
+                            out += "/" + sec.title;
+                            rows(sec.rows);
+                        }
+                        for (const game::CardAction& ac : tb.actions) out += "!" + ac.id + (ac.enabled ? "+" : "-") + ac.reason;
+                    }
+                    for (const game::CardChart& ch : k.charts) out += "~" + ch.section + std::to_string(ch.points.size());
+                    return out;
+                };
+                game::StateCard fresh;
+                if (!build_card(fresh, card_shown_)) return fail_line("card check: no model");
+                // Phase 2.11: what the player sees first: the header, the facts and the tab shown, as the panel holds them
+                // now. Then the parts still waiting (a hidden tab not yet rebuilt since the game moved on) are rebuilt and
+                // the whole model, composed from its parts, must equal the one built at once by build_card.
+                const auto shown_tab = [&](const game::StateCard& k) {
+                    game::StateCard v = k;
+                    v.tabs.clear();
+                    for (const game::CardTab& tb : k.tabs)
+                        if (tb.title == card_tab_title_) v.tabs.push_back(tb);
+                    return text(v);
+                };
+                const bool shown_same = shown_tab(fresh) == shown_tab(card_model_);
+                std::string pending;
+                if (card_cache_on_ && card_parts_.built[0]) {
+                    for (std::size_t i = 0; i < game::kCardParts; ++i)
+                        if (card_parts_.stale[i] || !card_parts_.built[i]) {
+                            pending += std::string(pending.empty() ? "" : ",") + game::card_part_name(static_cast<game::CardPart>(i));
+                            if (!build_card_part(card_parts_, static_cast<game::CardPart>(i), card_shown_)) return fail_line("card check: a part cannot be built");
+                        }
+                    card_model_ = compose_card(card_parts_);
+                }
+                const bool same = text(fresh) == text(card_model_);
+                std::cout << "  card check: " << card_model_.title << ", tab «" << card_tab_title_ << "» and header " << (shown_same ? "equal to" : "STALE against")
+                          << " a model built now; parts waiting " << (pending.empty() ? "none" : pending) << "; whole model " << (same ? "equal to" : "DIFFERENT from")
+                          << " build_card (" << text(fresh).size() << " characters); cache " << (card_cache_on_ ? "on" : "off") << ", built " << card_cache_.builds
+                          << ", reused " << card_cache_.hits << ", parts built " << card_parts_.builds << std::endl;
+                if (!shown_same) return fail_line("card check: the panel shows a stale model");
+                if (!same) {
+                    for (const game::CardTab& tb : fresh.tabs) {
+                        const auto it = std::find_if(card_model_.tabs.begin(), card_model_.tabs.end(), [&](const game::CardTab& o) { return o.title == tb.title; });
+                        if (it == card_model_.tabs.end()) std::cout << "  card check: tab «" << tb.title << "» missing from the parts" << std::endl;
+                    }
+                    return fail_line("card check: the model composed from parts differs from build_card");
+                }
+                // Phase 2.12: the bar's titles of the state played (its base and card_part_titles) against build_card's.
+                if (sim_ && !sim_->state().player.empty())
+                    if (const auto at = nation_province(sim_->state().player)) {
+                        const game::StateSelection sel{at, sim_->state().player, true, 0};
+                        const auto titles = [](const game::StateCard& c) {
+                            std::vector<std::string> out;
+                            for (const game::CardTab& tb : c.tabs) out.push_back(tb.title);
+                            return out;
+                        };
+                        game::StateCard whole;
+                        game::CardParts bar;
+                        if (build_card(whole, sel) && build_card_part(bar, game::CardPart::Base, sel)) {
+                            for (std::size_t i = 1; i < game::kCardParts; ++i)
+                                for (std::string& title : card_part_titles(bar, static_cast<game::CardPart>(i))) bar.tabs[i].push_back(game::CardTab{std::move(title), {}, {}});
+                            const bool bar_same = titles(compose_card(bar)) == titles(whole);
+                            std::cout << "  card check: bar titles of " << sim_->state().player << " " << (bar_same ? "equal to" : "DIFFERENT from") << " build_card (" << whole.tabs.size() << " tabs:";
+                            for (std::size_t t = 0; t < whole.tabs.size(); ++t) std::cout << " " << t << "=" << whole.tabs[t].title;  // P2: for "tab N" in scripts
+                            std::cout << ")" << std::endl;
+                            if (!bar_same) return fail_line("card check: the bar's titles differ from build_card");
+                        }
+                    }
+                continue;
+            }
+            if (what == "cache") {  // phase 2.9: "card cache on|off|whole|status": the reuse of the panel's model
+                // Phase 2.11: on = by parts (the game's way); whole = the whole model reused as in 2.9–2.10 (measuring).
+                if (tag == "on") card_cache_on_ = true, card_parts_on_ = true;
+                else if (tag == "whole") card_cache_on_ = true, card_parts_on_ = false;
+                else if (tag == "off") card_cache_on_ = false;
+                else if (tag != "status") return fail_line("card cache on|off|whole|status");
+                card_cache_.clear();
+                card_parts_ = game::CardParts{};
+                player_parts_ = game::CardParts{};
+                frame();
+                std::cout << "  card cache: " << (!card_cache_on_ ? "off" : card_parts_on_ ? "on (by parts)" : "whole (2.10)") << ", built " << card_cache_.builds << " times, reused "
+                          << card_cache_.hits << " times, revision " << card_revision_ << std::endl;
+                continue;
+            }
+            if (what == "status") {  // what the national panel shows now
+                frame();
+                std::cout << "  card: " << (state_.open ? state_.owner + " / " + card_tab_title_ : std::string("closed")) << (card_drawn_ ? ", drawn" : "")
+                          << ", scroll " << (ui_ ? ui_->state("card.page").scroll : 0.0f) << ", confirm " << (card_confirm_action_.empty() ? std::string("none") : card_confirm_action_)
+                          << ", province panel " << (province_panel_open_ && province_selected_ ? world_->provinces[*province_selected_].id : std::string("closed"))
+                          << ", log " << (sim_ ? sim_->state().log.size() : 0) << std::endl;
+                continue;
+            }
+            if (what != "inventory") return fail_line("card inventory [TAG] | card status");
+            if (tag.empty() && sim_) tag = sim_->state().player;
+            const auto at = nation_province(tag);
+            if (!at) return fail_line("card inventory: no province held by " + tag);
+            game::StateCard card;
+            if (!build_card(card, game::StateSelection{at, tag, true, 0})) return fail_line("card inventory: no card for " + tag);
+            int actions = 0, disabled = 0, rows = 0;
+            std::cout << "  card " << tag << " (" << card.title << "): tabs " << (card.is_state ? "Panoramica" : "");
+            for (const game::CardTab& t : card.tabs) std::cout << " | " << t.title;
+            std::cout << "\n";
+            for (const game::CardTab& t : card.tabs) {
+                int tab_rows = 0;
+                for (const game::CardSection& s : t.sections) tab_rows += static_cast<int>(s.rows.size());
+                rows += tab_rows;
+                std::cout << "    tab " << t.title << ": " << t.sections.size() << " sections, " << tab_rows << " rows, " << t.actions.size() << " actions\n";
+                for (const game::CardAction& a : t.actions) {
+                    ++actions;
+                    if (!a.enabled) ++disabled;
+                    std::cout << "      action " << a.id << " \"" << a.label << "\" " << (a.enabled ? "enabled" : "disabled: " + a.reason) << "\n";
+                }
+            }
+            std::cout << "  card inventory " << tag << ": " << (card.tabs.size() + (card.is_state ? 1 : 0)) << " tabs, " << rows << " rows, " << actions << " actions, "
+                      << disabled << " disabled, " << card.charts.size() << " charts, head rows " << card.head.rows.size() << ", facts " << card.facts.size() << std::endl;
+            continue;
+        }
+        if (command == "exit") {  // phase 2.7: ends the game after the script, without --screenshot (which hides the window)
+            running_ = false;
+            std::cout << "  exit" << std::endl;
+            return true;
+        }
+        if (command == "window" && line.find("status") != std::string::npos) {
+            // Phase 2.7: what the window and the display really are (fullscreen and density): logical and physical sizes,
+            // the display's bounds and mode, the flags, the scales SDL reports, and what the game uses.
+            frame();
+            int lw = 0, lh = 0, pw = 0, ph = 0, x = 0, y = 0;
+            SDL_GetWindowSize(window_, &lw, &lh);
+            SDL_GetWindowSizeInPixels(window_, &pw, &ph);
+            SDL_GetWindowPosition(window_, &x, &y);
+            const SDL_DisplayID display = SDL_GetDisplayForWindow(window_);
+            SDL_Rect bounds{};
+            SDL_GetDisplayBounds(display, &bounds);
+            const SDL_DisplayMode* desktop = SDL_GetDesktopDisplayMode(display);
+            const SDL_WindowFlags flags = SDL_GetWindowFlags(window_);
+            std::cout << "  window status: logical " << lw << "x" << lh << ", pixels " << pw << "x" << ph << ", at " << x << "," << y << "; display " << display << " bounds "
+                      << bounds.w << "x" << bounds.h << " at " << bounds.x << "," << bounds.y << ", desktop mode "
+                      << (desktop ? std::to_string(desktop->w) + "x" + std::to_string(desktop->h) : std::string("?")) << "; fullscreen "
+                      << ((flags & SDL_WINDOW_FULLSCREEN) != 0 ? "yes" : "no") << ", hidden " << ((flags & SDL_WINDOW_HIDDEN) != 0 ? "yes" : "no")
+                      << "; display scale " << SDL_GetWindowDisplayScale(window_) << ", pixel density " << SDL_GetWindowPixelDensity(window_) << "; game: view "
+                      << camera_->viewport_width() << "x" << camera_->viewport_height() << ", pixel scale " << pixel_scale_ << ", interface scale "
+                      << (ui_ ? ui_->scale() : 0.0f) << std::endl;
             continue;
         }
         if (command == "window") {  // window size, as the Options menu sets it; the resize events go through handle()
@@ -1037,10 +1242,845 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
                       << "; zoom " << camera_->pixels_per_unit() << std::endl;
             continue;
         }
+        if (command == "gpu") {  // phase 2.8: on | off | status: the GPU timer queries (render/gpu_timer.hpp)
+            std::string what;
+            words >> what;
+            if (!gpu_timer_) return fail_line("gpu: no timer");
+            if (what == "on") gpu_timer_->set_enabled(!options_.no_gpu_timer);
+            else if (what == "off") gpu_timer_->set_enabled(false);
+            else if (what != "status") return fail_line("gpu on|off|status");
+            for (int i = 0; i < 8; ++i) frame();
+            const auto samples = gpu_timer_->take();
+            int swap = 0;
+            (void)SDL_GL_GetSwapInterval(&swap);
+            std::cout << "  gpu: timer queries " << (gpu_timer_->supported() ? "supported" : "not available") << ", " << (gpu_timer_->enabled() ? "on" : "off") << ", "
+                      << samples.size() << " frames measured of 8, " << gpu_timer_->dropped() << " dropped so far; renderer "
+                      << reinterpret_cast<const char*>(gl::GetString(gl::kRenderer)) << ", OpenGL " << reinterpret_cast<const char*>(gl::GetString(gl::kVersion)) << ", vsync "
+                      << (swap != 0 ? "on" : "off") << std::endl;
+            continue;
+        }
+        if (command == "bench" && words.peek() != EOF) {
+            // Phase 2.8: "bench skip territory,emblem,relations,charts|none": parts of the national panel left undrawn
+            // (the layout does not change) for the next benches, to measure each one.
+            const std::streampos at = words.tellg();
+            std::string first;
+            words >> first;
+            if (first == "clock") {  // phase 2.11: "bench clock on|off": the calendar runs during the benches (as "tick")
+                std::string v;
+                words >> v;
+                bench_clock_ = v == "on";
+                std::cout << "  bench clock: " << (bench_clock_ ? "the calendar runs between the frames (real time)" : "off") << std::endl;
+                continue;
+            }
+            if (first == "skip") {
+                std::string list;
+                words >> list;
+                bench_skip_ = 0;
+                for (std::size_t p = 0; p <= list.size();) {
+                    std::size_t q = list.find(',', p);
+                    if (q == std::string::npos) q = list.size();
+                    const std::string part = list.substr(p, q - p);
+                    if (part == "territory") bench_skip_ |= kSkipTerritory;
+                    else if (part == "emblem") bench_skip_ |= kSkipEmblem;
+                    else if (part == "relations") bench_skip_ |= kSkipRelations;
+                    else if (part == "charts") bench_skip_ |= kSkipCharts;
+                    else if (part == "hud") bench_skip_ |= kSkipHud;
+                    else if (part == "page") bench_skip_ |= kSkipPage;
+                    else if (part != "none" && !part.empty()) return fail_line("bench skip territory,emblem,relations,charts,hud,page|none");
+                    p = q + 1;
+                }
+                std::cout << "  bench skip: " << (list.empty() ? "none" : list) << std::endl;
+                continue;
+            }
+            words.clear();
+            words.seekg(at);
+        }
+        if (command == "bench") {  // N frames: frame time between two glFinish, the panel's CPU time, private memory
+            int n = 0;
+            std::string label;
+            if (!(words >> n) || n < 10) return fail_line("bench N [LABEL] (N >= 10)");
+            words >> label;
+            // Phase 2.8: the GPU timer on for the warm-up and the frames (results read when back, a frame or two later).
+            const bool gpu_was = gpu_timer_ && gpu_timer_->enabled();
+            if (gpu_timer_) {
+                gpu_timer_->set_enabled(!options_.no_gpu_timer);
+                gpu_timer_->reset_counts();
+            }
+            for (int i = 0; i < 20; ++i) frame();  // warm-up: atlases, emblems, offscreen maps
+            if (gpu_timer_) {  // the warm-up's results are all back after a glFinish: none is counted with the frames
+                if (gl::Finish) gl::Finish();
+                (void)gpu_timer_->take();
+                gpu_timer_->reset_counts();
+            }
+            std::vector<double> left_ms;
+            std::vector<PanelProfile> parts;  // phase 2.9: the national panel by part
+            std::vector<game::WarTabLaps> war_laps;  // phase 2.10: the war tab's model by part (meaningful with "card cache off")
+            std::vector<double> frame_ms, panel_ms, replay_ms, build_ms, place_ms, labels_ms, map_ms, tip_ms, chrome_ms, messages_ms, toasts_ms, province_ms;
+            std::vector<double> armies_ms, layout_ms;  // P1: the armies' drawing and, in it, the layout
+            const double freq = static_cast<double>(SDL_GetPerformanceFrequency());
+            std::vector<double> rebuild_ms;  // phase 2.11: the model's rebuild in the frames that had one
+            int rebuild_frames = 0, parts_built = 0;
+            const std::uint64_t days_before = sim_ ? sim_->state().days_run : 0;
+            Uint64 clock_last = SDL_GetTicksNS();
+            for (int i = 0; i < n; ++i) {
+                if (gl::Finish) gl::Finish();
+                if (bench_clock_) {  // the calendar's step, outside the measured frame (the simulation is not the interface)
+                    const Uint64 now = SDL_GetTicksNS();
+                    step_simulation(static_cast<double>(now - clock_last) / 1e9);
+                    clock_last = now;
+                }
+                card_parts_built_frame_ = 0;
+                card_parts_ms_frame_ = 0;
+                const Uint64 t0 = SDL_GetPerformanceCounter();
+                frame();
+                if (card_parts_built_frame_ > 0) {
+                    ++rebuild_frames;
+                    parts_built += card_parts_built_frame_;
+                    rebuild_ms.push_back(card_parts_ms_frame_);
+                }
+                if (gl::Finish) gl::Finish();
+                frame_ms.push_back(static_cast<double>(SDL_GetPerformanceCounter() - t0) * 1000.0 / freq);
+                panel_ms.push_back(panel_cpu_ms_);
+                replay_ms.push_back(ui_end_cpu_ms_);
+                build_ms.push_back(label_build_ms_);
+                place_ms.push_back(label_place_ms_);
+                labels_ms.push_back(label_draw_ms_);
+                map_ms.push_back(map_cpu_ms_);
+                armies_ms.push_back(armies_cpu_ms_);
+                layout_ms.push_back(legibility_stats_.ms);
+                tip_ms.push_back(map_tooltip_ms_);
+                chrome_ms.push_back(chrome_cpu_ms_);
+                messages_ms.push_back(messages_cpu_ms_);
+                toasts_ms.push_back(toasts_cpu_ms_);
+                province_ms.push_back(province_panel_ms_);
+                left_ms.push_back(left_column_ms_);
+                parts.push_back(panel_profile_);
+                war_laps.push_back(game::war_tab_laps());
+            }
+            auto stat = [](std::vector<double> v) {
+                if (v.empty()) return std::pair{0.0, 0.0};
+                std::sort(v.begin(), v.end());
+                double sum = 0;
+                for (const double x : v) sum += x;
+                return std::pair{sum / static_cast<double>(v.size()), v[static_cast<std::size_t>(0.95 * static_cast<double>(v.size() - 1))]};
+            };
+            const auto f = stat(frame_ms), p = stat(panel_ms), r = stat(replay_ms);
+            char text[600];
+            std::snprintf(text, sizeof text,
+                          "  bench %s: %d frames %dx%d, frame mean %.2f ms p95 %.2f ms; panel CPU mean %.3f ms p95 %.3f ms; components replay mean %.3f ms "
+                          "p95 %.3f ms; private memory %.1f MB",
+                          label.c_str(), n, camera_->viewport_width(), camera_->viewport_height(), f.first, f.second, p.first, p.second, r.first, r.second,
+                          static_cast<double>(private_memory_bytes()) / 1048576.0);
+            std::cout << text << std::endl;
+            // Phase 2.4: the parts of the map (CPU time; the GPU's is in the frame time).
+            const auto b = stat(build_ms), pl = stat(place_ms), dr = stat(labels_ms), m = stat(map_ms), tp = stat(tip_ms);
+            std::snprintf(text, sizeof text,
+                          "  bench %s map: labels build mean %.3f p95 %.3f ms, collisions mean %.3f p95 %.3f ms, queueing mean %.3f p95 %.3f ms (%zu "
+                          "labels); map pass submit mean %.3f p95 %.3f ms; map tooltip mean %.3f p95 %.3f ms; wide border segments %zu",
+                          label.c_str(), b.first, b.second, pl.first, pl.second, dr.first, dr.second, label_count_, m.first, m.second, tp.first, tp.second,
+                          renderer_->group_border_segments(map::line_lod_level(camera_->pixels_per_unit(), 1.0)));
+            std::cout << text << std::endl;
+            {  // P1: the armies (figures, standards, scenes, marks) and, inside, the layout (groups, fits, collisions)
+                const auto ar = stat(armies_ms), la = stat(layout_ms);
+                std::snprintf(text, sizeof text, "  bench %s armies: draw mean %.3f p95 %.3f ms; layout mean %.3f p95 %.3f ms (%s)", label.c_str(), ar.first, ar.second, la.first,
+                              la.second, legibility_ ? "on" : "off");
+                std::cout << text << std::endl;
+            }
+            // Phase 2.5: the HUD's chrome (bar, column, minimap, drawn at once), the messages' preview, the toasts; and the
+            // last rebuild of what the bar knows of the state played (at most every 2 s).
+            const auto ch = stat(chrome_ms), me = stat(messages_ms), to = stat(toasts_ms);
+            std::snprintf(text, sizeof text,
+                          "  bench %s hud: chrome mean %.3f p95 %.3f ms; messages mean %.3f p95 %.3f ms; toasts mean %.3f p95 %.3f ms; player view rebuild %.3f ms",
+                          label.c_str(), ch.first, ch.second, me.first, me.second, to.first, to.second, player_view_ms_);
+            std::cout << text << std::endl;
+            // Phase 2.6: the province panel (drawing, with its model cached) and the last build of a province's model.
+            const auto pr = stat(province_ms);
+            std::snprintf(text, sizeof text, "  bench %s province: panel mean %.3f p95 %.3f ms; model build (last) %.3f ms; neighbour outlines %zu", label.c_str(), pr.first,
+                          pr.second, province_view_ms_, neighbour_features_.size());
+            std::cout << text << std::endl;
+            // Phase 2.9: the national panel by part (means; the model is rebuilt from the simulation every frame).
+            {
+                PanelProfile sum;
+                for (const PanelProfile& q : parts) {
+                    sum.base += q.base, sum.symbol += q.symbol, sum.economy += q.economy, sum.war += q.war, sum.diplomacy += q.diplomacy, sum.trade += q.trade;
+                    sum.court += q.court, sum.politics += q.politics, sum.order += q.order, sum.header += q.header, sum.measure += q.measure, sum.draw += q.draw;
+                }
+                const double k = parts.empty() ? 1.0 : static_cast<double>(parts.size());
+                std::vector<double> model;
+                for (const PanelProfile& q : parts) model.push_back(q.model());
+                const auto mm = stat(model);
+                std::snprintf(text, sizeof text,
+                              "  bench %s panel parts: model mean %.3f p95 %.3f ms (base %.3f, symbol %.3f, economy %.3f, war %.3f, diplomacy %.3f, trade %.3f, court %.3f, politics %.3f, order %.3f); header %.3f, measure %.3f, draw %.3f ms",
+                              label.c_str(), mm.first, mm.second, sum.base / k, sum.symbol / k, sum.economy / k, sum.war / k, sum.diplomacy / k, sum.trade / k, sum.court / k, sum.politics / k,
+                              sum.order / k, sum.header / k, sum.measure / k, sum.draw / k);
+                // Phase 2.10: medians too (a mean can hide a few slow frames), for the panel and its drawing pass.
+                const auto pct = [](std::vector<double> v, double q) {
+                    if (v.empty()) return 0.0;
+                    std::sort(v.begin(), v.end());
+                    return v[static_cast<std::size_t>(q * static_cast<double>(v.size() - 1))];
+                };
+                std::vector<double> draws;
+                for (const PanelProfile& q : parts) draws.push_back(q.draw);
+                char line2[300];  // its own buffer: 'text' still holds the parts, printed below
+                std::snprintf(line2, sizeof line2, "  bench %s panel percentiles: panel CPU p50 %.3f p95 %.3f ms; page drawing p50 %.3f p95 %.3f ms", label.c_str(), pct(panel_ms, 0.5),
+                              pct(panel_ms, 0.95), pct(draws, 0.5), pct(draws, 0.95));
+                std::cout << line2 << std::endl;
+                // Phase 2.11: the tail (p99, maximum) of the panel, the frame and the chrome, and the model's rebuilds:
+                // in how many frames, how many a second, how long.
+                double seconds = 0;
+                for (const double x : frame_ms) seconds += x / 1000.0;
+                char line3[600];
+                std::snprintf(line3, sizeof line3,
+                              "  bench %s panel tail: panel CPU p50 %.3f p95 %.3f p99 %.3f max %.3f ms; frame p50 %.2f p95 %.2f p99 %.2f max %.2f ms; chrome p99 %.3f max %.3f ms; "
+                              "model rebuilds in %d of %d frames (%.1f a second, %d parts), rebuild p50 %.3f p95 %.3f max %.3f ms; cache %s; days simulated %llu",
+                              label.c_str(), pct(panel_ms, 0.5), pct(panel_ms, 0.95), pct(panel_ms, 0.99), pct(panel_ms, 1.0), pct(frame_ms, 0.5), pct(frame_ms, 0.95),
+                              pct(frame_ms, 0.99), pct(frame_ms, 1.0), pct(chrome_ms, 0.99), pct(chrome_ms, 1.0), rebuild_frames, n,
+                              seconds > 0 ? rebuild_frames / seconds : 0.0, parts_built, pct(rebuild_ms, 0.5), pct(rebuild_ms, 0.95), pct(rebuild_ms, 1.0),
+                              !card_cache_on_ ? "off" : card_parts_on_ ? "by parts" : "whole", static_cast<unsigned long long>((sim_ ? sim_->state().days_run : 0) - days_before));
+                std::cout << line3 << std::endl;
+                std::string laps = "  bench " + label + " war tab model parts (ms, mean):";
+                for (int wk = 0; wk < game::WarTabLaps::kParts; ++wk) {
+                    double wsum = 0;
+                    for (const game::WarTabLaps& w : war_laps) wsum += w.ms[wk];
+                    char part[64];
+                    std::snprintf(part, sizeof part, " %s %.3f", game::WarTabLaps::kNames[wk], war_laps.empty() ? 0.0 : wsum / static_cast<double>(war_laps.size()));
+                    laps += part;
+                }
+                std::cout << laps << std::endl;
+                std::cout << "  bench " << label << " panel model cache: " << (card_cache_on_ ? "on" : "off") << ", built " << card_cache_.builds << ", reused " << card_cache_.hits << " (since the start)" << std::endl;
+                std::cout << text << std::endl;
+            }
+            // Phase 2.8: the left column (journal, army, war) on the components, and the GPU's time of the same frames.
+            const auto lc = stat(left_ms);
+            std::snprintf(text, sizeof text, "  bench %s left: journal, army and war panels mean %.3f p95 %.3f ms; national panel parts left out: %d", label.c_str(), lc.first,
+                          lc.second, bench_skip_);
+            std::cout << text << std::endl;
+            if (gpu_timer_ && gpu_timer_->enabled()) {
+                const auto samples = gpu_timer_->take();  // after the last glFinish: every result is back
+                std::vector<double> g_frame;
+                std::array<std::vector<double>, render::GpuTimer::kParts> g_part;
+                for (const auto& smp : samples) {
+                    g_frame.push_back(smp.frame_ms);
+                    for (std::size_t k = 0; k < g_part.size(); ++k) g_part[k].push_back(smp.part_ms[k]);
+                }
+                const auto gf = stat(g_frame), go = stat(g_part[0]), gm = stat(g_part[1]), ga = stat(g_part[2]), gi = stat(g_part[3]);
+                int swap = 0;
+                (void)SDL_GL_GetSwapInterval(&swap);
+                std::snprintf(text, sizeof text,
+                              "  bench %s gpu: %zu of %d frames measured (%d not back in time), frame mean %.3f p95 %.3f ms; offscreen %.3f/%.3f, map %.3f/%.3f, "
+                              "labels and armies %.3f/%.3f, interface %.3f/%.3f ms (mean/p95); vsync %s",
+                              label.c_str(), samples.size(), n, gpu_timer_->dropped(), gf.first, gf.second, go.first, go.second, gm.first, gm.second, ga.first, ga.second,
+                              gi.first, gi.second, swap != 0 ? "on" : "off");
+                std::cout << text << std::endl;
+            } else {
+                std::cout << "  bench " << label << " gpu: " << (gpu_timer_ && gpu_timer_->supported() ? "off (--no-gpu-timer)" : "timer queries not available") << ": CPU times only"
+                          << std::endl;
+            }
+            if (gpu_timer_) gpu_timer_->set_enabled(gpu_was);
+            continue;
+        }
+        if (command == "wait") {  // MS of real time, drawing frames: animations (the panel sliding) finish
+            int ms = 0;
+            if (!(words >> ms) || ms < 0) return fail_line("wait MS");
+            const Uint64 until = SDL_GetTicks() + static_cast<Uint64>(ms);
+            while (SDL_GetTicks() < until) {
+                for (SDL_Event e; SDL_PollEvent(&e);)  // what the window reports (a new size, fullscreen) arrives as in the loop
+                    if (e.type == SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED || e.type == SDL_EVENT_WINDOW_RESIZED) handle(e);
+                frame();
+                SDL_Delay(5);
+            }
+            continue;
+        }
+        if (command == "province") {  // phase 2.6: the selected province and its panel (status), a province by id (select ID)
+            std::string what;
+            words >> what;
+            frame();
+            if (what == "select") {
+                std::string id;
+                words >> id;
+                const world::ProvinceRecord* p = world_ ? world_->province(id) : nullptr;
+                if (p == nullptr) return fail_line("province select: no province " + id);
+                select_province(static_cast<std::uint32_t>(p - world_->provinces.data()), true);
+                frame();
+                frame();
+            } else if (what != "status") {
+                return fail_line("province status|select ID");
+            }
+            std::cout << "  province: ";
+            if (!province_selected_) {
+                std::cout << "none selected";
+            } else {
+                const game::ProvinceView& v = province_model(*province_selected_, panel_province_);
+                std::cout << v.id << " (" << v.name << "), owner " << (v.owner.empty() ? std::string("-") : v.owner) << (v.occupied ? ", occupied by " + v.controller : std::string())
+                          << (v.own ? ", own" : "") << (v.capital ? ", capital" : "") << "; facts " << v.territory.size() << "/" << v.economy.size() << "/" << v.military.size() << "/"
+                          << v.geography.size() << ", neighbours " << v.neighbours.size() << ", seas " << v.seas.size();
+            }
+            std::cout << "; panel " << (province_panel_open_ ? "open" : "closed") << (ui_ && ui_->box("province") ? " drawn" : "") << "; national panel "
+                      << (state_.open ? state_.owner : std::string("closed")) << "; journal " << (journal_open_ ? "open" : "closed") << "; layers provinces "
+                      << (show_province_borders_ ? "on" : "off") << ", occupation " << (show_occupation_ ? "on" : "off") << "; selections " << map_selections_ << std::endl;
+            continue;
+        }
+        if (command == "hud") {  // phase 2.5: what the chrome shows (status), the messages, a toast of the test harness
+            std::string what;
+            words >> what;
+            frame();
+            if (what == "status") {
+                std::cout << "  hud: " << chrome_.width << "x" << chrome_.height << " logical, scale " << (ui_ ? ui_->scale() : 0.0f)
+                          << (chrome_.compact ? ", compact" : "") << (chrome_.single_panel ? ", one side panel" : "") << "; identity " << hud_report_.identity
+                          << "; indicators [";
+                for (const std::string& s : hud_report_.inline_indicators) std::cout << s << "; ";
+                std::cout << "] in Altro [";
+                for (const std::string& s : hud_report_.overflow_indicators) std::cout << s << "; ";
+                std::cout << "]; column [";
+                for (const std::string& s : hud_report_.rail) std::cout << s << "; ";
+                std::cout << "]; messages " << inbox_.unread() << " unread of " << inbox_.size() << (ui_ && ui_->menu_open("hud.messages") ? ", preview open" : "")
+                          << "; toasts " << toasts_.visible().size() << " shown, " << toasts_.waiting().size() << " waiting";
+                for (const ui::Toast& t : toasts_.visible())
+                    std::cout << " [" << ui::ToastQueue::word(t.spec.severity) << (t.count > 1 ? " x" + std::to_string(t.count) : std::string()) << ": " << t.spec.text << "]";
+                const geo::LonLat centre = projection_->inverse(camera_->center());
+                std::cout << "; journal " << (journal_open_ ? "open" : "closed") << "; panel " << (state_.open ? state_.owner + " / " + card_tab_title_ : std::string("closed"))
+                          << "; view " << centre.lon << "," << centre.lat << std::endl;
+            } else if (what == "messages") {
+                for (const game::Message* m : inbox_.recent(15))
+                    std::cout << "  " << (m->read ? "read  " : "UNREAD") << " " << m->key << "  " << m->notice.text << "\n";
+                std::cout << "  hud messages: " << inbox_.unread() << " unread of " << inbox_.size() << std::endl;
+            } else if (what == "toast") {  // SEVERITY TEXT: the test harness's own toast (info|success|warning|error), for the component's pictures
+                std::string severity, text;
+                words >> severity;
+                if (severity == "clear") {  // the harness closes them all (before a picture of the map)
+                    toasts_.clear();
+                    frame();
+                    continue;
+                }
+                std::getline(words, text);
+                if (!text.empty() && text.front() == ' ') text.erase(0, 1);
+                const std::map<std::string, ui::ToastSeverity> by_name = {{"info", ui::ToastSeverity::Info}, {"success", ui::ToastSeverity::Success},
+                                                                          {"warning", ui::ToastSeverity::Warning}, {"error", ui::ToastSeverity::Error}};
+                const auto s = by_name.find(severity);
+                if (s == by_name.end() || text.empty()) return fail_line("hud toast info|success|warning|error TEXT, or hud toast clear");
+                toast(text, s->second, "messages", "apre i messaggi");
+                frame();
+            } else {
+                return fail_line("hud status|messages|toast SEVERITY TEXT");
+            }
+            continue;
+        }
+        if (command == "ui") {  // interface components of phase 2.2b (ui_components.cpp): real events through handle()
+            std::string what, arg;
+            words >> what >> arg;
+            if (!ui_) return fail_line("ui: the interface components are not loaded");
+            auto send_key = [this](SDL_Keycode key, bool shift) {
+                SDL_Event k{};
+                k.type = SDL_EVENT_KEY_DOWN;
+                k.key.key = key;
+                k.key.down = true;
+                k.key.mod = shift ? SDL_KMOD_LSHIFT : SDL_KMOD_NONE;
+                handle(k);
+            };
+            if (what == "scale") {  // P: the player's interface scale in percent (85-150), snapped to the steps of the tokens
+                ui_scale_.set_user(static_cast<float>(std::atof(arg.c_str())) / 100.0f);
+                frame();
+                std::cout << "  ui scale: user " << ui_scale_.user() << ", display " << ui_scale_.display() << ", effective " << ui_scale_.effective() << std::endl;
+            } else if (what == "components") {  // phase 2.7: the components are the only interface; the switch is gone
+                return fail_line("ui components: removed in phase 2.7 (the national panel is drawn only with the components)");
+            } else if (what == "click" || what == "try-click") {  // ID: the centre of the element as drawn in the last frame
+                frame();
+                float x = 0, y = 0;
+                // Phase 2.8: a tab that went to the «Altri» menu of its bar is reached as the player would: the menu first.
+                if (const std::size_t dot = arg.rfind('.'); !ui_element_centre(arg, x, y) && dot != std::string::npos && ui_element_centre(arg.substr(0, dot) + ".more", x, y)) {
+                    for (const SDL_EventType type : {SDL_EVENT_MOUSE_MOTION, SDL_EVENT_MOUSE_BUTTON_DOWN, SDL_EVENT_MOUSE_BUTTON_UP}) {
+                        SDL_Event b{};
+                        b.type = type;
+                        if (type == SDL_EVENT_MOUSE_MOTION) {
+                            b.motion.x = x;
+                            b.motion.y = y;
+                        } else {
+                            b.button.button = SDL_BUTTON_LEFT;
+                            b.button.down = type == SDL_EVENT_MOUSE_BUTTON_DOWN;
+                            b.button.x = x;
+                            b.button.y = y;
+                        }
+                        handle(b);
+                    }
+                    frame();
+                    frame();
+                    std::cout << "  ui click " << arg << ": through the menu " << arg.substr(0, dot) << ".more" << std::endl;
+                }
+                if (!ui_element_centre(arg, x, y)) {
+                    // try-click (phase 2.5): an element that is drawn only at some sizes («Altro» when the bar is full)
+                    if (what == "try-click") {
+                        std::cout << "  ui try-click " << arg << ": not drawn at this size" << std::endl;
+                        continue;
+                    }
+                    return fail_line("ui click: no element " + arg);
+                }
+                SDL_Event m{};
+                m.type = SDL_EVENT_MOUSE_MOTION;
+                m.motion.x = x;
+                m.motion.y = y;
+                handle(m);
+                for (const SDL_EventType type : {SDL_EVENT_MOUSE_BUTTON_DOWN, SDL_EVENT_MOUSE_BUTTON_UP}) {
+                    SDL_Event b{};
+                    b.type = type;
+                    b.button.button = SDL_BUTTON_LEFT;
+                    b.button.down = type == SDL_EVENT_MOUSE_BUTTON_DOWN;
+                    b.button.x = x;
+                    b.button.y = y;
+                    handle(b);
+                }
+                frame();
+                frame();  // what the click changed (a tab, a page) is drawn in the next frame
+                std::cout << "  ui click " << arg << " at " << x << ", " << y << ": panel "
+                          << (state_.open ? state_.owner + " / " + card_tab_title_ : std::string("closed")) << ", log " << (sim_ ? sim_->state().log.size() : 0) << ", notice \"" << map_notice_ << "\""
+                          << ", shell " << shell_.describe() << std::endl;
+            } else if (what == "hover" || what == "drag") {  // ID [DX DY]: a real hover (tooltip) or a real drag from the element's centre
+                frame();
+                float x = 0, y = 0, dx = 0, dy = 0;
+                if (!ui_element_centre(arg, x, y)) return fail_line("ui " + what + ": no element " + arg);
+                auto move = [this](float mx, float my) {
+                    SDL_Event m{};
+                    m.type = SDL_EVENT_MOUSE_MOTION;
+                    m.motion.x = mx;
+                    m.motion.y = my;
+                    handle(m);
+                };
+                auto button = [this](SDL_EventType type, float bx, float by) {
+                    SDL_Event b{};
+                    b.type = type;
+                    b.button.button = SDL_BUTTON_LEFT;
+                    b.button.down = type == SDL_EVENT_MOUSE_BUTTON_DOWN;
+                    b.button.x = bx;
+                    b.button.y = by;
+                    handle(b);
+                };
+                move(x, y);
+                if (what == "hover") {
+                    const Uint64 until = SDL_GetTicks() + 500;  // the tooltip's delay is 0.35 s of real time
+                    while (SDL_GetTicks() < until) {
+                        frame();
+                        SDL_Delay(5);
+                    }
+                    const auto tip = ui_->tooltip_shown();
+                    std::cout << "  ui hover " << arg << ": " << (tip ? "tooltip \"" + tip->text + "\"" : std::string("no tooltip")) << std::endl;
+                } else {
+                    words >> dx >> dy;
+                    button(SDL_EVENT_MOUSE_BUTTON_DOWN, x, y);
+                    frame();
+                    for (int k = 1; k <= 10; ++k) {  // in steps, as a hand would
+                        move(x + dx * static_cast<float>(k) / 10.0f, y + dy * static_cast<float>(k) / 10.0f);
+                        frame();
+                    }
+                    button(SDL_EVENT_MOUSE_BUTTON_UP, x + dx, y + dy);
+                    frame();
+                    std::cout << "  ui drag " << arg << " by " << dx << ", " << dy << ": card width " << ui_->state("card").value << std::endl;
+                }
+            } else if (what == "focus-order") {  // phase 2.14: the Tab order of the last frame, with each element's window
+                frame();
+                std::cout << "  ui focus-order: " << ui_->focus().describe_order() << std::endl;
+            } else if (what == "type") {  // phase 2.13: TEXT (the rest of the line) typed into the field with the focus, as the system sends it
+                std::string text;
+                std::getline(words, text);
+                text = arg + text;  // the first word was read as the argument
+                frame();
+                SDL_Event e{};
+                e.type = SDL_EVENT_TEXT_INPUT;
+                e.text.text = text.c_str();
+                handle(e);
+                frame();
+                std::cout << "  ui type \"" << text << "\": text input " << (ui_->text_input_active() ? "active" : "not active") << std::endl;
+            } else if (what == "key") {  // a real key press through handle(): the components, the shell, the commands
+                frame();
+                const std::map<std::string, SDL_Keycode> keys = {
+                    {"tab", SDLK_TAB}, {"shift-tab", SDLK_TAB}, {"enter", SDLK_RETURN}, {"space", SDLK_SPACE}, {"escape", SDLK_ESCAPE},
+                    {"up", SDLK_UP},   {"down", SDLK_DOWN},     {"left", SDLK_LEFT},    {"right", SDLK_RIGHT}, {"f1", SDLK_F1},
+                    {"f3", SDLK_F3},   {"f5", SDLK_F5},         {"f7", SDLK_F7},        {"f8", SDLK_F8},       {"f10", SDLK_F10},
+                    {"e", SDLK_E},     {"3", SDLK_3},           {"4", SDLK_4},          {"5", SDLK_5},         {"6", SDLK_6},
+                    {"m", SDLK_M},     {"j", SDLK_J},           {"pageup", SDLK_PAGEUP}, {"pagedown", SDLK_PAGEDOWN},
+                    {"p", SDLK_P},     {"o", SDLK_O},     {"1", SDLK_1},           {"2", SDLK_2},          {"7", SDLK_7},         {"8", SDLK_8},
+                    {"9", SDLK_9},     {"f9", SDLK_F9},   {"backspace", SDLK_BACKSPACE}, {"delete", SDLK_DELETE}, {"home", SDLK_HOME}, {"end", SDLK_END},
+                    {"selectall", SDLK_A}, {"copy", SDLK_C}, {"paste", SDLK_V}};  // phase 2.14: home, end and the editing chords (with Ctrl)  // 1, 2, 7-9: the map modes (phase 2.9); f9, backspace, delete: phase 2.13
+                const auto k = keys.find(arg);
+                if (k == keys.end()) return fail_line("ui key tab|shift-tab|enter|space|escape|up|down|left|right|f1|f3|f5|f7|f8|f10|e|1|2|3|4|5|6|7|8|9|m|j|pageup|pagedown|p|o");
+                if (arg == "selectall" || arg == "copy" || arg == "paste") {  // Ctrl+A, C, V
+                    SDL_Event k2{};
+                    k2.type = SDL_EVENT_KEY_DOWN;
+                    k2.key.key = k->second;
+                    k2.key.down = true;
+                    k2.key.mod = SDL_KMOD_LCTRL;
+                    handle(k2);
+                } else {
+                    send_key(k->second, arg == "shift-tab");
+                }
+                frame();
+                std::cout << "  ui key " << arg << ": focus " << (ui_->focus().focused().empty() ? std::string("none") : ui_->focus().focused()) << ", messages "
+                          << (ui_->menu_open("hud.messages") ? "open" : "closed") << ", journal " << (journal_open_ ? "open" : "closed") << ", clock "
+                          << (clock_.paused() ? "paused" : "running") << " speed " << clock_.speed() << ", shell " << shell_.describe() << ", mode " << static_cast<int>(mode_) << ", F3 " << (show_debug_ ? "open" : "closed") << ", gallery "
+                          << (mini_gallery_ ? "open" : "closed") << ", editor " << (editing() ? "open" : "closed") << std::endl;
+            } else if (what == "panels") {
+                // Phase 2.8: the surfaces migrated to the components, as drawn in the last frame (logical units) and what
+                // they hold.
+                frame();
+                const float sc = ui_->scale();
+                const auto box = [&](const char* name, const game::ScreenBox& b) {
+                    std::cout << " " << name << " ";
+                    if (b.x1 <= b.x0) std::cout << "-";
+                    else std::cout << static_cast<int>(b.x0 / sc) << "," << static_cast<int>(b.y0 / sc) << " " << static_cast<int>((b.x1 - b.x0) / sc) << "x" << static_cast<int>((b.y1 - b.y0) / sc);
+                    std::cout << ";";
+                };
+                std::cout << "  ui panels:";
+                box("journal", journal_box_);
+                box("army", army_box_);
+                box("war", war_box_);
+                box("legend", legend_box_);
+                box("help", help_box_);
+                box("debug", debug_box_);
+                std::cout << " journal rows " << journal_cache_.rows.size() << " (" << game::message_filter_name(journal_filter_) << ", " << inbox_.size() << " messages, "
+                          << inbox_.unread() << " unread); legend rows " << legend_rows_ << "; help items " << help_items_ << "; F3 lines " << debug_lines_ << "; viewport "
+                          << static_cast<int>(ui_->viewport().w) << "x" << static_cast<int>(ui_->viewport().h) << std::endl;
+                // Each surface stays inside the window.
+                for (const game::ScreenBox& b : {journal_box_, army_box_, war_box_, legend_box_, help_box_, debug_box_})
+                    if (b.x1 > b.x0 && (b.x0 < -0.5f || b.y0 < -0.5f || b.x1 > static_cast<float>(camera_->viewport_width()) + 0.5f ||
+                                        b.y1 > static_cast<float>(camera_->viewport_height()) + 0.5f))
+                        return fail_line("ui panels: a surface is outside the window");
+            } else if (what == "wheel-on") {
+                // Phase 2.8: N notches of the wheel (negative: down) over the centre of element ID, at any size.
+                int notches = 0;
+                words >> notches;
+                frame();
+                float x = 0, y = 0;
+                if (!ui_element_centre(arg, x, y)) return fail_line("ui wheel-on: no element " + arg);
+                SDL_Event m{};
+                m.type = SDL_EVENT_MOUSE_MOTION;
+                m.motion.x = x;
+                m.motion.y = y;
+                handle(m);
+                for (int i = 0; i < std::abs(notches); ++i) {
+                    SDL_Event wh{};
+                    wh.type = SDL_EVENT_MOUSE_WHEEL;
+                    wh.wheel.y = notches < 0 ? -1.0f : 1.0f;
+                    wh.wheel.mouse_x = x;
+                    wh.wheel.mouse_y = y;
+                    handle(wh);
+                    frame();
+                }
+                std::cout << "  ui wheel-on " << arg << ": " << notches << " notches, scroll " << ui_->state(arg).scroll << std::endl;
+            } else if (what == "tab-to") {
+                // Phase 2.8: real Tab presses until ID has the focus (the keyboard's way to it), at most 400.
+                frame();
+                int presses = 0;
+                while (ui_->focus().focused() != arg && presses < 400) {
+                    send_key(SDLK_TAB, false);
+                    frame();
+                    ++presses;
+                }
+                if (ui_->focus().focused() != arg) return fail_line("ui tab-to: " + arg + " not reached with Tab");
+                std::cout << "  ui tab-to " << arg << ": " << presses << " presses of Tab" << std::endl;
+            } else if (what == "focus") {
+                // Phase 2.8: the element with the keyboard focus, whether it takes clicks (a disabled one does not), and
+                // the tooltip shown with it.
+                frame();
+                frame();
+                const std::string id = ui_->focus().focused();
+                const ui::Hit* h = ui_->router().find(id);
+                std::cout << "  ui focus: " << (id.empty() ? std::string("none") : id) << ", ring " << (ui_->focus().visible() ? "shown" : "hidden") << ", takes clicks "
+                          << (h != nullptr && h->focusable ? "yes" : "no (disabled)");
+                if (const auto tip = ui_->tooltip_shown()) {
+                    std::string text = tip->text;
+                    std::replace(text.begin(), text.end(), '\n', '|');
+                    std::cout << ", tooltip at " << static_cast<int>(tip->rect.x) << "," << static_cast<int>(tip->rect.y) << ": " << text;
+                } else {
+                    std::cout << ", no tooltip";
+                }
+                std::cout << std::endl;
+                if (!arg.empty() && id != arg) return fail_line("ui focus: expected " + arg + ", focus is " + (id.empty() ? std::string("none") : id));
+            } else if (what == "probe-hud") {
+                // Phase 2.5: a real wheel notch on every element of the chrome, and a real click on the empty parts of
+                // the bar, the column and the minimap's surface: none may reach the map (no selection, no zoom).
+                frame();
+                std::vector<std::string> ids;
+                for (const ui::Hit& h : ui_->router().areas())
+                    if (h.id.starts_with("hud.") || h.id.starts_with("province") || h.id.starts_with("journal") || h.id.starts_with("army") || h.id.starts_with("war") ||
+                        h.id.starts_with("legend") || h.id.starts_with("help") || h.id.starts_with("debug") || h.id.starts_with("lens"))  // phase 2.8-2.9: the migrated surfaces too
+                        ids.push_back(h.id);
+                int failures = 0, clicks = 0;
+                int empty = 0;
+                for (const std::string& id : ids) {
+                    const ui::Hit* h = ui_->router().find(id);
+                    if (h == nullptr) continue;
+                    // Phase 2.8: an element registered out of a scroll area's view (in the Tab order, not drawn) has an
+                    // empty area: it takes no mouse anywhere, there is no point of it to probe.
+                    if (h->rect.w <= 0 || h->rect.h <= 0) {
+                        ++empty;
+                        continue;
+                    }
+                    const float sc = ui_->scale() / pixel_scale_;
+                    const float x = (h->rect.x + h->rect.w * 0.5f) * sc, y = (h->rect.y + h->rect.h * 0.5f) * sc;
+                    const std::uint64_t before = map_selections_;
+                    const double ppu = camera_->pixels_per_unit();
+                    SDL_Event wh{};
+                    wh.type = SDL_EVENT_MOUSE_WHEEL;
+                    wh.wheel.y = 1;
+                    wh.wheel.mouse_x = x;
+                    wh.wheel.mouse_y = y;
+                    handle(wh);
+                    // The surfaces themselves: a point where nothing else of the chrome is on top.
+                    if (id == "hud.bar" || id == "hud.rail" || id == "hud.minimap" || id == "province" || id == "journal" || id == "army" || id == "war" || id == "help" || id == "lens" ||
+                        id == "debug" || (id.rfind("legend.", 0) == 0 && id.find('.', 7) == std::string::npos)) {
+                        bool done = false;
+                        for (float fy = 0.1f; fy < 1.0f && !done; fy += 0.2f)
+                            for (float fx = 0.05f; fx < 1.0f && !done; fx += 0.1f) {
+                                const float lx = h->rect.x + h->rect.w * fx, ly = h->rect.y + h->rect.h * fy;
+                                const ui::Hit* top = ui_->router().at(lx, ly);
+                                if (top == nullptr || top->id != id) continue;
+                                for (const SDL_EventType type : {SDL_EVENT_MOUSE_BUTTON_DOWN, SDL_EVENT_MOUSE_BUTTON_UP}) {
+                                    SDL_Event b{};
+                                    b.type = type;
+                                    b.button.button = SDL_BUTTON_LEFT;
+                                    b.button.down = type == SDL_EVENT_MOUSE_BUTTON_DOWN;
+                                    b.button.x = lx * sc;
+                                    b.button.y = ly * sc;
+                                    handle(b);
+                                }
+                                ++clicks;
+                                done = true;
+                            }
+                    }
+                    frame();
+                    const bool ok = map_selections_ == before && camera_->pixels_per_unit() == ppu;
+                    if (!ok) ++failures;
+                    std::cout << "  probe " << id << ": " << (ok ? "kept by the interface" : "REACHED THE MAP") << std::endl;
+                }
+                std::cout << "  ui probe-hud: " << ids.size() << " elements, " << clicks << " surface clicks, " << failures << " reached the map; " << empty << " out of view (no area)" << std::endl;
+                if (failures > 0) return fail_line("ui probe-hud: the map got an event of the HUD");
+            } else if (what == "probe-native") {
+                // Phase 2.4: every native surface of the HUD registered in the router this frame gets a real click
+                // and a real wheel notch at its centre; neither may select on the map nor zoom it.
+                frame();
+                std::vector<std::string> ids;
+                for (const ui::Hit& h : ui_->router().areas())
+                    if (h.id.starts_with("native.")) ids.push_back(h.id);
+                int failures = 0;
+                for (const std::string& id : ids) {
+                    const ui::Hit* h = ui_->router().find(id);
+                    if (h == nullptr) continue;  // a click before closed it
+                    const float x = (h->rect.x + h->rect.w * 0.5f) * ui_->scale() / pixel_scale_, y = (h->rect.y + h->rect.h * 0.5f) * ui_->scale() / pixel_scale_;
+                    const std::uint64_t before = map_selections_;
+                    const double ppu = camera_->pixels_per_unit();
+                    SDL_Event m{};
+                    m.type = SDL_EVENT_MOUSE_MOTION;
+                    m.motion.x = x;
+                    m.motion.y = y;
+                    handle(m);
+                    for (const SDL_EventType type : {SDL_EVENT_MOUSE_BUTTON_DOWN, SDL_EVENT_MOUSE_BUTTON_UP}) {
+                        SDL_Event b{};
+                        b.type = type;
+                        b.button.button = SDL_BUTTON_LEFT;
+                        b.button.down = type == SDL_EVENT_MOUSE_BUTTON_DOWN;
+                        b.button.x = x;
+                        b.button.y = y;
+                        handle(b);
+                    }
+                    SDL_Event wh{};
+                    wh.type = SDL_EVENT_MOUSE_WHEEL;
+                    wh.wheel.y = 1.0f;
+                    wh.wheel.mouse_x = x;
+                    wh.wheel.mouse_y = y;
+                    handle(wh);
+                    const bool selected = map_selections_ != before, zoomed = camera_->pixels_per_unit() != ppu;
+                    failures += selected || zoomed ? 1 : 0;
+                    std::cout << "  probe " << id << " at " << x << ", " << y << ": " << (selected ? "MAP SELECTED " : "") << (zoomed ? "MAP ZOOMED " : "")
+                              << (selected || zoomed ? "" : "ok") << std::endl;
+                    frame();
+                }
+                std::cout << "  ui probe-native: " << ids.size() << " surfaces, " << failures << " reached the map" << std::endl;
+                if (failures > 0) return fail_line("ui probe-native: a click or the wheel went through to the map");
+            } else if (what == "status") {
+                frame();
+                std::cout << "  ui: scale " << ui_->scale() << ", areas " << ui_->router().areas().size()
+                          << ", focus " << (ui_->focus().focused().empty() ? std::string("none") : ui_->focus().focused()) << ", modal "
+                          << (ui_->modal_open() ? "open" : "none") << ", font atlases " << ui_fonts_.atlas_count() << ", icons " << ui_icons_.size() << " ("
+                          << ui_icons_.version() << ")" << std::endl;
+            } else if (what == "audit") {  // every tab of the panel: the buttons drawn against the actions of the view model
+                game::StateCard card;
+                std::vector<std::string> titles;
+                int tab = 0;
+                frame();
+                if (!prepare_state_card(card, titles, tab)) return fail_line("ui audit: no panel open");
+                int total = 0, missing = 0, silent = 0;
+                for (std::size_t i = 0; i < titles.size(); ++i) {
+                    state_.tab = card_shown_.tab = static_cast<int>(i);
+                    std::set<std::string> seen;
+                    for (int step = 0; step < 400; ++step) {  // the whole page, a view at a time
+                        ui_->state("card.page").scroll = static_cast<float>(step) * 200.0f;
+                        frame();
+                        frame();
+                        for (const ui::Hit& h : ui_->router().areas())
+                            if (h.id.rfind("card.action.", 0) == 0) seen.insert(h.id);
+                        if (ui_->state("card.page").scroll < static_cast<float>(step) * 200.0f - 1.0f) break;  // the end of the page
+                    }
+                    ui_->state("card.page").scroll = 0;
+                    const bool is_overview = card.is_state && i == 0;
+                    const std::size_t expected = is_overview ? 0 : card.tabs[i - (card.is_state ? 1 : 0)].actions.size();
+                    std::size_t disabled = 0, unexplained = 0;
+                    if (!is_overview)
+                        for (const game::CardAction& a : card.tabs[i - (card.is_state ? 1 : 0)].actions) {
+                            disabled += a.enabled ? 0 : 1;
+                            unexplained += !a.enabled && a.reason.empty() ? 1 : 0;
+                        }
+                    silent += static_cast<int>(unexplained);
+                    total += static_cast<int>(expected);
+                    missing += static_cast<int>(expected) - static_cast<int>(std::min(expected, seen.size()));
+                    std::cout << "  tab " << i << " " << titles[i] << ": " << seen.size() << "/" << expected << " buttons (" << disabled
+                              << " disabled, " << unexplained << " of them without a reason)" << std::endl;
+                    if (!is_overview) {
+                        const auto& acts = card.tabs[i - (card.is_state ? 1 : 0)].actions;
+                        for (std::size_t k = 0; k < acts.size(); ++k)
+                            std::cout << "    card.action." << k << " " << acts[k].id << (acts[k].enabled ? "" : " (spento: " + acts[k].reason + ")") << std::endl;
+                    }
+                }
+                state_.tab = card_shown_.tab = tab;
+                std::cout << "  ui audit: " << titles.size() << " tabs, " << total << " actions, " << missing << " missing, " << silent
+                          << " disabled without a reason" << std::endl;
+                if (missing > 0) return fail_line("ui audit: actions of the view model without a button");
+                if (silent > 0) return fail_line("ui audit: disabled actions that do not say why");
+            } else {
+                return fail_line("ui components on|off | scale P | click ID | hover ID | drag ID DX DY | key K | probe-native | status | audit");
+            }
+            continue;
+        }
         if (command == "journal") {  // key J: the campaign journal (sim/journal.hpp)
             std::string v;
             words >> v;
             journal_open_ = v != "off";
+            continue;
+        }
+        if (command == "heraldry") {  // phase 2.9: "inventory FILE": every nation's symbols as the game loads them
+            std::string what, file;
+            words >> what >> file;
+            if (what != "inventory" || file.empty()) return fail_line("heraldry inventory FILE");
+            if (!campaign_) return fail_line("heraldry: no campaign");
+            std::set<std::string> at_war, in_battle;
+            for (const world::Relation& r : campaign_->relations)
+                if (r.type == "war") at_war.insert(r.a), at_war.insert(r.b);
+            if (sim_)
+                for (const auto& [id, b] : sim_->state().battles) in_battle.insert(b.attacker), in_battle.insert(b.defender);
+            if (sim_)
+                for (const auto& [province, o] : sim_->state().occupations)
+                    if (o.fortified) {
+                        in_battle.insert(o.tag);
+                        if (const world::ProvinceState* ps = campaign_->state(province)) in_battle.insert(ps->controller.empty() ? ps->owner : ps->controller);
+                    }
+            std::ofstream out(file, std::ios::binary);
+            if (!out) return fail_line("heraldry inventory: cannot write " + file);
+            out << "tag,entity,name,coat_of_arms,flag,other,shown,shown_kind,shown_file,file_exists,loaded,fallback,at_war_1444,in_battle_or_siege,source,license\n";
+            const auto csv = [](std::string v) {
+                for (char& ch : v)
+                    if (ch == '"') ch = '\'';
+                return "\"" + v + "\"";
+            };
+            int shown = 0, loaded = 0, failed = 0, war_missing = 0, war_total = 0, provisional = 0, no_visual = 0;
+            std::set<std::string> files;
+            for (const world::Nation& n : campaign_->nations) {
+                const heraldry::Record* rec = heraldry_ ? heraldry_->find(n.entity_id) : nullptr;
+                int arms = 0, flags = 0, other = 0;
+                if (rec)
+                    for (const heraldry::Symbol& sy : rec->symbols) {
+                        if (sy.kind == heraldry::Kind::CoatOfArms) ++arms;
+                        else if (sy.kind == heraldry::Kind::Flag) ++flags;
+                        else ++other;
+                    }
+                const game::CardSymbol& cs = state_symbols_[n.tag];
+                const heraldry::Symbol* primary = rec ? heraldry::primary_symbol(*rec) : nullptr;
+                const bool exists = cs.present && std::filesystem::exists(options_.root / cs.file);
+                const EmblemTexture* tex = cs.present ? emblem_texture(cs.file, true) : nullptr;
+                const bool ok = tex != nullptr && tex->texture != 0;
+                shown += cs.present ? 1 : 0;
+                loaded += ok ? 1 : 0;
+                failed += cs.present && !ok ? 1 : 0;
+                // Phase 2.12.1: what the interface shows for it: the symbol, or the provisional mark; never nothing.
+                bool is_provisional = false;
+                const EmblemTexture* mark = state_mark(n.tag, true, &is_provisional);
+                provisional += mark != nullptr && is_provisional ? 1 : 0;
+                no_visual += mark == nullptr || mark->texture == 0 ? 1 : 0;
+                if (cs.present) files.insert(cs.file);
+                const bool war = at_war.contains(n.tag);
+                war_total += war ? 1 : 0;
+                war_missing += war && !cs.present ? 1 : 0;
+                out << n.tag << "," << n.entity_id << "," << csv(n.name) << "," << arms << "," << flags << "," << other << "," << (cs.present ? "yes" : "no") << ","
+                    << (primary ? std::string(heraldry::label_it(primary->kind)) : std::string()) << "," << cs.file << "," << (exists ? "yes" : (cs.present ? "NO" : "")) << ","
+                    << (cs.present ? (ok ? "yes" : "FAILED") : "") << "," << (ok ? "" : (is_provisional && mark ? "insegna provvisoria (colore della mappa)" : "NESSUNA")) << "," << (war ? "yes" : "") << ","
+                    << (in_battle.contains(n.tag) ? "yes" : "") << "," << csv(primary ? primary->source.commons_title : std::string()) << ","
+                    << csv(primary ? primary->source.license : (rec ? rec->missing_reason : std::string("nessuna voce nel registro"))) << "\n";
+            }
+            std::cout << "  heraldry inventory: " << campaign_->nations.size() << " nations, " << shown << " with a symbol shown, " << loaded << " loaded as textures, " << failed
+                      << " failed, " << files.size() << " distinct files, " << emblem_textures_.size() << " textures in the cache; at war in 1444: " << war_total << ", of them "
+                      << war_missing << " without a symbol; provisional marks " << provisional << ", nations with nothing to show " << no_visual << " -> " << file << std::endl;
+            if (failed > 0) return fail_line("heraldry inventory: a symbol failed to load");
+            if (no_visual > 0) return fail_line("heraldry inventory: a nation has neither a symbol nor a provisional mark");
+            continue;
+        }
+        if (command == "lens") {  // phase 2.9: the map mode as the game, the selector and the legend see it
+            frame();
+            std::string active = "none";
+            if (ui_)
+                for (const ui::Hit& h : ui_->router().areas())
+                    if (h.id.starts_with("lens.map.mode.")) active = active == "none" ? h.id.substr(5) : active + "," + h.id.substr(5);
+            const float sc = ui_ ? ui_->scale() : 1.0f;
+            static const char* const kModes[] = {"fisica", "politica", "province", "revisione", "diagnostica", "mari", "economia", "religione", "evoluzione"};
+            const auto mi = static_cast<std::size_t>(mode_);
+            std::cout << "  lens: mode " << (mi < std::size(kModes) ? kModes[mi] : "?") << " (" << static_cast<int>(mode_) << "), legend " << (legend_box_.x1 > legend_box_.x0 ? (thematic_ ? thematic_->title : std::string("politica")) : std::string("none"))
+                      << ", selector " << static_cast<int>(lens_box_.x0 / sc) << "," << static_cast<int>(lens_box_.y0 / sc) << " " << static_cast<int>((lens_box_.x1 - lens_box_.x0) / sc) << "x"
+                      << static_cast<int>((lens_box_.y1 - lens_box_.y0) / sc) << ", buttons " << active << std::endl;
+            std::string want;
+            words >> want;
+            if (!want.empty() && want != std::to_string(static_cast<int>(mode_))) return fail_line("lens: expected mode " + want);
+            continue;
+        }
+        if (command == "war") {  // phase 2.8: what a click on a battle or siege marker selects (war_click), and the wars
+            std::string what, arg;
+            words >> what >> arg;
+            if (!sim_ || !military_rules_) return fail_line("war: no campaign");
+            const sim::GameState& st = sim_->state();
+            if (what == "list") {
+                for (const auto& [id, b] : st.battles) std::cout << "  battle " << id << " in " << b.province << ": " << b.attacker << " against " << b.defender << "\n";
+                for (const auto& [province, o] : st.occupations)
+                    if (o.fortified) std::cout << "  siege of " << province << " by " << o.tag << ", " << o.progress / 10 << "%\n";
+                for (const game::WarFront& f : game::war_fronts(st, *military_rules_, st.player))
+                    std::cout << "  war of " << st.player << " with " << f.enemy << ": " << (f.recorded ? f.goal : std::string("no record")) << ", score " << f.score << ", occupies "
+                              << f.we_occupy << ", occupied " << f.they_occupy << "\n";
+                std::cout << std::flush;
+            } else if (what == "battle" || what == "siege" || what == "first") {
+                selected_battle_ = 0;
+                selected_siege_.clear();
+                if (what == "battle") selected_battle_ = arg.empty() ? (st.battles.empty() ? 0 : st.battles.begin()->first) : std::stoull(arg);
+                if (what == "siege") {
+                    selected_siege_ = arg;
+                    if (arg.empty())
+                        for (const auto& [province, o] : st.occupations)
+                            if (o.fortified) {
+                                selected_siege_ = province;
+                                break;
+                            }
+                }
+                if (what == "first") {
+                    if (!st.battles.empty()) selected_battle_ = st.battles.begin()->first;
+                    else
+                        for (const auto& [province, o] : st.occupations)
+                            if (o.fortified) {
+                                selected_siege_ = province;
+                                break;
+                            }
+                }
+                frame();
+                std::cout << "  war: battle " << selected_battle_ << ", siege " << (selected_siege_.empty() ? std::string("none") : selected_siege_) << "; panel "
+                          << (war_box_.x1 > war_box_.x0 ? "drawn" : "not drawn") << std::endl;
+                if (selected_battle_ == 0 && selected_siege_.empty()) std::cout << "  war: no battle or siege under way" << std::endl;
+            } else if (what == "none") {
+                selected_battle_ = 0;
+                selected_siege_.clear();
+            } else {
+                return fail_line("war list|battle [ID]|siege [PROVINCE]|first|none");
+            }
             continue;
         }
         if (command == "army") {  // armies (docs/military.md): the same calls as the mouse and the keys
@@ -1048,8 +2088,17 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             words >> what >> arg;
             if (!sim_ || !military_rules_ || !movement_graph_) return fail_line("army needs a campaign and data/rules/military.json");
             auto& armies = sim_->state().armies;
-            if (what == "select") {  // ID, or "last": the most recently raised
-                selected_army_ = arg == "last" ? (armies.empty() ? 0 : armies.rbegin()->first) : std::stoull(arg);
+            if (what == "select") {  // ID, or "last": the most recently raised; "own" (phase 2.8): the first of the state played
+                if (arg == "own") {
+                    selected_army_ = 0;
+                    for (const auto& [id, a] : armies)
+                        if (a.owner == sim_->state().player) {
+                            selected_army_ = id;
+                            break;
+                        }
+                } else {
+                    selected_army_ = arg == "last" ? (armies.empty() ? 0 : armies.rbegin()->first) : std::stoull(arg);
+                }
                 clear_route_preview();
                 if (!armies.count(selected_army_)) return fail_line("army " + arg + " not found");
                 std::cout << "  army " << selected_army_ << " in " << armies.at(selected_army_).province << "\n";
@@ -1062,9 +2111,54 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
                           << "\n";
             } else if (what == "confirm") {  // Enter
                 std::cout << "  " << (confirm_route() ? "ok: " + sim_->state().log.back().text : std::string("refused")) << "\n";
-            } else if (what == "stop" || what == "disband" || what == "split" || what == "merge" || what == "commander") {  // the panel buttons
+            } else if (what == "stop" || what == "pace" || what == "quarters" || what == "prepare_cold" || what == "prepare_heat" || what == "prepare_food" || what == "disband" || what == "split" || what == "merge" || what == "commander") {  // the panel buttons
                 const bool ok = run_army_action(what);
                 std::cout << "  " << (ok ? "ok: " + sim_->state().log.back().text : std::string("refused")) << "\n";
+            } else if (what == "layout") {  // P1: [on|off] the map's layout (off: as before P1, for comparisons); alone, what the last frame drew
+                if (arg == "on" || arg == "off") {
+                    legibility_ = arg == "on";
+                    std::cout << "  layout " << arg << std::endl;
+                } else {
+                    frame();
+                    const LegibilityStats& s = legibility_stats_;
+                    std::cout << "  layout " << (legibility_ ? "on" : "off") << ", ppd " << camera_->pixels_per_unit() / pixel_scale_ << ": armies in view " << s.armies
+                              << ", drawn " << s.drawn << ", groups " << s.groups << " (" << s.grouped << " armies), touching a state name " << s.label_hits_before
+                              << " in place / " << s.label_hits_after << " as drawn, scaled " << s.scaled << ", moved " << s.moved << ", compact " << s.compact << ", unresolved " << s.unresolved
+                              << "; sieges " << s.camps << ": scenes " << s.camps_full << " (moved " << s.camps_moved << ", scaled " << s.camps_scaled << "), compact "
+                              << s.camps_fallback << ", touching a name " << s.camp_hits_before << " in place / " << s.camp_hits_after << " as drawn; layout " << s.ms
+                              << " ms, hash " << std::hex << s.hash << std::dec << '\n';
+                    for (const std::string& l : s.camp_lines) std::cout << "    siege " << l << '\n';
+                    std::cout << std::flush;
+                }
+            } else if (what == "click-group") {  // P1: a click on the first group drawn as one, as the mouse does
+                frame();
+                bool done = false;
+                for (const auto& [box, id] : army_boxes_) {
+                    const auto g = army_group_ids_.find(id);
+                    if (g == army_group_ids_.end() || g->second.size() < 2) continue;
+                    // Only where the group is on top: the click takes the box drawn last (army_click).
+                    const float cx = (box.x0 + box.x1) * 0.5f, cy = (box.y0 + box.y1) * 0.5f;
+                    std::uint64_t top = 0;
+                    for (auto it = army_boxes_.rbegin(); it != army_boxes_.rend(); ++it)
+                        if (cx >= it->first.x0 && cx <= it->first.x1 && cy >= it->first.y0 && cy <= it->first.y1) {
+                            top = it->second;
+                            break;
+                        }
+                    if (top != id) continue;
+                    army_click(cx / pixel_scale_, cy / pixel_scale_);
+                    std::cout << "  clicked group of " << selected_group_.size() << ", selected " << selected_army_ << ":";
+                    for (const std::uint64_t m : selected_group_) std::cout << " " << m;
+                    std::cout << std::endl;
+                    done = true;
+                    break;
+                }
+                if (!done) return fail_line("army click-group: no group drawn as one in view");
+            } else if (what == "pick") {  // P1: N-th army of the group listed in the panel (the "Seleziona" button)
+                const std::size_t n = arg.empty() ? 0 : std::stoul(arg);
+                if (n >= selected_group_.size()) return fail_line("army pick: no army " + arg + " in the group");
+                selected_army_ = selected_group_[n];
+                clear_route_preview();
+                std::cout << "  picked " << selected_army_ << " of the group" << std::endl;
             } else if (what == "where") {
                 for (const auto& [id, a] : armies) {
                     std::cout << "  army " << id << " " << a.owner << " in " << a.province << " [" << a.regiments.size() << " regiments, " << a.men() << " men"
@@ -1078,7 +2172,7 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
                     std::cout << "\n";
                 }
             } else {
-                return fail_line("army select|route|confirm|stop|disband|split|merge|commander|where");
+                return fail_line("army select|route|confirm|stop|disband|split|merge|commander|where|layout|click-group|pick");
             }
             continue;
         }
@@ -1086,6 +2180,7 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             std::string id;
             words >> id;
             if (!sim_ || !economy_rules_) return fail_line("action needs a campaign");
+            ++card_revision_;  // phase 2.9: the national panel's model is built again
             const game::MarketRules market_rules{goods_rules_ ? &*goods_rules_ : nullptr, trade_rules_ ? &*trade_rules_ : nullptr,
                                                  merchant_rules_ ? &*merchant_rules_ : nullptr, policy_rules_ ? &*policy_rules_ : nullptr};
             const sim::ActionResult r = game::run_card_action(sim_->state(), *economy_rules_, sim_->state().player, id, military_rules_ ? &*military_rules_ : nullptr,
@@ -1106,8 +2201,46 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
                 std::cout << "  notice" << (n.warning ? " (warning)" : "") << ": " << sim::format_iso(sim::from_serial(n.day)) << " " << n.text << "\n";
             continue;
         }
-        if (command == "scene" || command == "menu") {  // main menu (docs/main-menu.md)
+        if (command == "scene" || command == "menu" || command == "pause-menu" || command == "shell" || command == "saves" || command == "hold-load" || command == "wait-load" || command == "audio") {  // the shell (docs/main-menu.md)
             if (!run_menu_command(line, error)) return fail_line(error);
+            continue;
+        }
+        if (command == "expect-shell") {  // TEXT: the scene and what is open, as "shell" prints it ("partita > pausa")
+            std::string expected;
+            std::getline(words >> std::ws, expected);
+            if (shell_.describe() != expected) return fail_line("expect-shell: \"" + shell_.describe() + "\", expected \"" + expected + "\"");
+            std::cout << "  expect-shell ok: " << expected << std::endl;
+            continue;
+        }
+        if (command == "tick") {  // MS of real time through the main loop's steps: frames and the calendar (paused or not)
+            int ms = 0;
+            if (!(words >> ms) || ms < 0) return fail_line("tick MS");
+            Uint64 last = SDL_GetTicksNS();
+            const Uint64 until = last + static_cast<Uint64>(ms) * 1'000'000ull;
+            while (SDL_GetTicksNS() < until) {
+                frame();
+                SDL_Delay(5);
+                const Uint64 now = SDL_GetTicksNS();
+                step_simulation(static_cast<double>(now - last) / 1e9);
+                last = now;
+            }
+            std::cout << "  tick " << ms << " ms: " << shell_.describe() << ", date " << (sim_ ? sim::format_iso(sim_->state().date()) : std::string("-")) << std::endl;
+            continue;
+        }
+        if (command == "mark-date" || command == "expect-date") {  // the campaign's date now; then "same" or "advanced" since the mark
+            if (!sim_) return fail_line(command + " needs a campaign");
+            const std::string now = sim::format_iso(sim_->state().date());
+            if (command == "mark-date") {
+                marked_date_ = now;
+                std::cout << "  date marked: " << now << std::endl;
+                continue;
+            }
+            std::string what;
+            words >> what;
+            const bool same = now == marked_date_;
+            if ((what == "same") != same || (what != "same" && what != "advanced"))
+                return fail_line("expect-date " + what + ": marked " + marked_date_ + ", now " + now);
+            std::cout << "  expect-date " << what << " ok: marked " << marked_date_ << ", now " << now << std::endl;
             continue;
         }
         if (command == "pick") {
@@ -1127,7 +2260,8 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             std::string tag;
             words >> tag;
             const std::string actual = state_.owner.empty() ? "none" : state_.owner;
-            if (actual != tag) return fail_line("expect-state " + tag + ", got " + actual);
+            if (tag == "any" ? actual == "none" : actual != tag) return fail_line("expect-state " + tag + ", got " + actual);
+            std::cout << "  expect-state " << tag << ": ok (" << actual << ")" << std::endl;
             continue;
         }
         if (command == "close") {
@@ -1145,7 +2279,7 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             if (!(words >> tab)) return fail_line("tab N");
             state_.tab = tab;  // as a click on the tab: it wins over a tab asked by the last selection
             card_tab_request_.clear();
-            card_scroll_ = 0;
+            reset_card_scroll();
             continue;
         }
         if (command == "shot") {

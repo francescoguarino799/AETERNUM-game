@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="200" height="280">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per huexotzinco: insegna su asta, pannello quadrato su asta, con due losanghe. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <path fill="#2a241d" fill-rule="evenodd" d="M94,150L106,150L106,280L94,280Z"/>
+  <path fill="#2a241d" fill-rule="evenodd" d="M12,6L188,6L188,182L12,182Z"/>
+  <path fill="#8d3a2b" fill-rule="evenodd" d="M18,12L182,12L182,176L18,176Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" d="M76,60.4L96.4,94L76,127.6L55.6,94ZM124,60.4L144.4,94L124,127.6L103.6,94Z"/>
+</svg>

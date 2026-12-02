@@ -16,7 +16,9 @@
 
 #include "geo/issues.hpp"
 #include "sim/economy.hpp"
+#include "sim/movement_environment.hpp"
 #include "sim/movement_graph.hpp"
+#include "sim/war_rules.hpp"
 
 namespace aeternum::sim {
 
@@ -44,14 +46,115 @@ struct CombatRules {
 
 struct MilitaryRules {
     double km_per_day = 20.0;
+    MovementEnvironmentRules movement_environment;  // E4.1 (sim/movement_environment.hpp)
+    FatigueRules fatigue;                           // E4.2 (sim/army_fatigue.hpp)
+    ClimateExposureRules exposure;                  // E4.3 (sim/climate_exposure.hpp)
+    CampaignRules campaign;                         // E4.4 (sim/army_campaign.hpp)
+    WarRules war;                                   // E4.5 (sim/war_rules.hpp)
     bool enter_unowned = true;
     std::vector<std::string> access_relations{"alliance", "vassal", "personal_union"};
     std::vector<UnitType> units;
     std::int64_t morale_recovery = 250;  // thousandths of full morale, per month
     CombatRules combat;
     int occupation_days = 30;
-    bool capitals_need_siege = true;
+    bool capitals_need_siege = true;  // a capital is taken only by a siege (P1.1: simulated)
     int commander_skill_min = 0, commander_skill_max = 3;
+    // P1.1 (docs/military.md). Design choices, not historical data.
+    struct StartingArmies {
+        std::int64_t share_of_limit = 250;     // thousandths of the regiment limit, rounded
+        std::int64_t max_share_of_balance = 500;  // their upkeep may take at most this share of the monthly balance
+        std::int64_t cavalry_share = 250;      // thousandths of the regiments that are cavalry, rounded down
+    } starting;
+    struct Sieges {
+        int garrison_men_per_development = 300;  // men holding a fortified place, per development point
+        int days_at_parity = 120;                // days of a siege with as many besiegers as the garrison
+        std::int64_t max_strength_ratio = 2000;  // thousandths: more besiegers than this ratio do not hurry it
+        // P1.3.2 (docs/military.md, "Fortificazioni"): the walls of a capital follow the size of the
+        // realm whose seat it is (the total development of its owner's provinces: the only measure of
+        // the means to build them that the dataset holds; it documents no fortress). Level 1 + the
+        // number of thresholds of realm_development the realm reaches. Each level has its days at
+        // parity and its extra garrison. A closed city (besiegers at least blockade_share of its
+        // garrison) loses attrition_monthly of its garrison every thirty days, famine_monthly once its
+        // provisions_months are over; at surrender_share of its full garrison it surrenders.
+        // Provisional design choices, NOT historical data.
+        struct Fortification {
+            bool enabled = true;
+            std::vector<int> realm_development{15, 40, 100};  // thresholds, ascending
+            std::vector<int> days_at_parity{100, 160, 240, 330};  // one per level
+            std::vector<int> extra_garrison{0, 1000, 2500, 5000};  // men, one per level
+            std::int64_t blockade_share = 500;     // thousandths of the current garrison
+            std::int64_t attrition_monthly = 20;   // thousandths of the current garrison, every 30 days of blockade
+            int provisions_months = 6;
+            std::int64_t famine_monthly = 80;      // thousandths, after the provisions
+            std::int64_t surrender_share = 250;    // thousandths of the full garrison
+        } fortification;
+        // How the map and the panel name the stretch of a siege (siege_view): a reading of its days
+        // and progress, never a rule of its own (military.json sieges.phases).
+        struct Phases {
+            int encirclement_days = 10;     // first days: the besiegers close the roads
+            std::int64_t preparation = 150;  // thousandths of progress: below, the works are being raised
+            std::int64_t attrition = 500;    // below, the garrison is being worn down
+            std::int64_t pressure = 850;     // below, the walls are under pressure; from here, the breach
+        } phases;
+    } sieges;
+    struct Supply {
+        int without_markets_permille = 500;  // what an army abroad finds where no goods are simulated
+        std::int64_t attrition_monthly = 50;  // thousandths of its men lost in a month with no supply at all
+        // P1.2.6: the goods an army's supply is made of (the ones it must eat). Each good its men ask for
+        // elsewhere (weapons...) stays an economic demand: counting it here summed tonnes and crates.
+        std::vector<std::string> goods{"grain"};
+        // P1.2.7: an army in enemy lands, or in lands of no state, also takes from the provinces of
+        // its market within reach_days of march, held by its state or by its enemies: at most
+        // source_share of what their stock holds beyond civil_reserve_months of their people's needs.
+        struct Regional {
+            bool enabled = true;
+            int reach_days = 7;
+            std::int64_t source_share = 500;          // thousandths of the stock beyond the reserve
+            std::int64_t civil_reserve_months = 1000;  // thousandths of a month of the people's own demand
+        } regional;
+    } supply;
+    // P1.2.5: when the military AI besieges an enemy capital (docs/military.md, "IA: attacchi alle
+    // capitali"). Provisional design choices, not historical data.
+    struct AiCapitals {
+        std::int64_t siege_margin = 1200;   // thousandths: men needed per man of the garrison
+        std::int64_t battle_margin = 1300;  // thousandths: power needed per unit of the defenders' power
+        int gather_days = 45;               // own armies that far from the capital may gather for it
+        int intervene_days = 30;            // enemy armies that far from the capital count as its defenders
+    } ai_capitals;
+    // P1.2.9: when the military AI seeks battle with an enemy army in the field (docs/military.md,
+    // "IA: battaglie in campo aperto"): the odds are the power of its side against the enemy's (the
+    // power of the battles), favourable from `favourable`, balanced from `balanced`, unfavourable from
+    // `hopeless`, hopeless below. Provisional design choices, not historical data.
+    struct AiField {
+        std::int64_t favourable = 1300;  // thousandths of the enemy's power
+        std::int64_t balanced = 900;
+        std::int64_t hopeless = 500;
+        int gather_days = 45;     // own armies that far from the enemy may gather for the battle
+        int intervene_days = 30;  // enemy armies that far from it count with it
+    } ai_field;
+    // P1.3.3: the AI's plan of a siege (docs/military.md, "IA: strategia degli assedi"). Before marching
+    // on an enemy capital, and every month while besieging it, the AI forecasts the siege by its rules
+    // (forecast_siege) with what it knows: the garrison left, its besiegers, their supply (at a capital
+    // not reached yet: planning_supply), the days the war may still last (war_horizon_months from its
+    // start, at least min_horizon_days). It attacks when it can take the city in time; blockades it
+    // when it is too weak to press but the garrison would fall in time to the blockade (with
+    // blockade_margin times the men a blockade needs); keeps a siege going while it would end in time;
+    // gives it up when it would not, when its besiegers no longer close the city, or when the enemies
+    // that can reach it make the odds hopeless (ai_field). capital_preference_days: an enemy capital this
+    // many days farther than the nearest open target is still preferred. Provisional design choices.
+    struct AiSieges {
+        bool enabled = true;
+        std::int64_t planning_supply = 500;  // thousandths
+        int war_horizon_months = 48;         // diplomacy.json peace.exhaustion_months
+        int min_horizon_days = 120;
+        std::int64_t blockade_margin = 1200;  // thousandths of the men the blockade needs
+        int capital_preference_days = 0;  // P1.3.4: 0 (30 in P1.3.3)
+        int relief_days = 60;  // a blockade must stand against the enemies that can come within these days
+        // P1.3.4: a capital is worth its siege only if its development x this weight per day of campaign
+        // (march and forecast siege) is not less than the nearest open target's per day (march and
+        // occupation); thousandths, 0 = off.
+        std::int64_t capital_value_weight = 0;
+    } ai_sieges;
     [[nodiscard]] const UnitType* unit(const std::string& id) const {
         for (const UnitType& u : units)
             if (u.id == id) return &u;
@@ -71,14 +174,122 @@ struct MilitaryRules {
 ActionResult declare_war(GameState& state, const MilitaryRules& rules, const std::string& tag, const std::string& target, bool record = true);
 [[nodiscard]] ActionResult can_make_peace(const GameState& state, const std::string& tag, const std::string& other);
 ActionResult make_peace(GameState& state, const std::string& tag, const std::string& other, bool record = true);
+// P1.2.1: whether a war still justifies an occupation of `province` by `tag` (the test of the daily
+// occupation): taking it from an enemy holder, or freeing one's own province from an enemy.
+[[nodiscard]] bool occupation_sustained(const GameState& state, const std::string& province, const std::string& tag);
+
+// --- forced return after a peace (P1.2.3, docs/military.md "Rientro dopo la pace") ----------
+// An army standing where its state may no longer enter (can_enter is false: the lands of a former
+// enemy after the peace, of a state whose alliance ended...) is in forced return. Derived from the
+// state, never saved: it ends when the army stands again where it may (home, or access regained by
+// an alliance or a new war). Such an army may cross only its own lands, those of states bound to it
+// by an access relation and, while the truce of a peace lasts, those of the state it made peace with
+// (the right of return); it may be ordered only towards its own lands or those of a state granting
+// access, so it starts no battle and no siege. The daily march gives it its way home.
+[[nodiscard]] bool in_forced_return(const GameState& state, const MilitaryRules& rules, const Army& army);
+// The way home of an army in forced return: the nearest province of its state, else of a state
+// granting it access, by days of march over the lands it may cross (Dijkstra, deterministic).
+// Sets it as the army's order; not found (the army waits, the march tries again) when there is none.
+ActionResult order_return(GameState& state, const MilitaryRules& rules, const MovementGraph& graph, std::uint64_t army, bool record = true);
 
 // May an army of `tag` enter `province`? From its de facto holder (controller,
 // else owner): own lands, lands with no state, lands of states bound by an
 // access relation, lands of enemies at war. A rule apart from geography.
 [[nodiscard]] bool can_enter(const GameState& state, const MilitaryRules& rules, const std::string& tag, const std::string& province);
-// Whether an army standing there can occupy the province: capitals need a
-// siege (`occupation.capitals_need_siege`), which is not simulated yet.
+// Whether an army standing there can take control of the province: every province held by a
+// state can be (P1.1: a capital by a siege). Unowned provinces cannot.
 [[nodiscard]] bool occupiable(const GameState& state, const MilitaryRules& rules, const std::string& province);
+// P1.1: a fortified place, taken only by a siege: the capitals, when capitals_need_siege.
+[[nodiscard]] bool fortified(const GameState& state, const MilitaryRules& rules, const std::string& province);
+// P1.3.2: the level of the walls of a fortified place (1..), 0 for an open one or with the
+// fortification off; the total development of the provinces its owner holds (owns).
+[[nodiscard]] int fortification_level(const GameState& state, const MilitaryRules& rules, const std::string& province);
+[[nodiscard]] int realm_development(const GameState& state, const std::string& tag);
+// Days of a siege at parity at that level (sieges.days_at_parity with the fortification off).
+[[nodiscard]] int siege_days_at_parity(const MilitaryRules& rules, int level);
+// Men defending a fortified place in full: development x garrison_men_per_development, plus the
+// extra garrison of its level (at least 1).
+[[nodiscard]] int full_garrison_of(const GameState& state, const MilitaryRules& rules, const std::string& province);
+// Men defending it now: the full garrison less what a siege going on there has worn down (P1.3.2).
+[[nodiscard]] int garrison_of(const GameState& state, const MilitaryRules& rules, const std::string& province);
+// Thousandths of a siege done in one day by `men` besiegers with `supply_permille`: 0 below the
+// garrison; 1000 / days_at_parity at parity, up to max_strength_ratio times that; starving
+// besiegers half as fast at no supply ((500 + supply / 2) / 1000).
+[[nodiscard]] int siege_daily_progress(const MilitaryRules& rules, int men, int garrison, int supply_permille);
+// P1.3.2: the same pace in millionths of the siege a day, for days_at_parity (no rounding to a
+// thousandth: the remainder is kept by the siege, so 330 days at parity are 330 days, not 334).
+[[nodiscard]] std::int64_t siege_daily_millionths(const MilitaryRules& rules, int men, int garrison, int supply_permille, int days_at_parity);
+
+// A siege as it stands, read from the state (for the map, the panel and the tests; it changes
+// nothing): who besieges with how many men and what supply, against which garrison, how far it has
+// gone and at what pace, and the stretch it is in. The stretches follow the days and the progress
+// of the siege (sieges.phases); Stalled and Suspended are when it makes no progress: besiegers
+// fewer than the garrison, or fighting there / facing an enemy army (docs/military.md).
+enum class SiegePhase { Encirclement, Preparation, Attrition, Pressure, Breach, Stalled, Suspended };
+[[nodiscard]] const char* siege_phase_name(SiegePhase phase);  // Italian, for the interface
+struct SiegeView {
+    std::string province, besieger, holder;
+    SiegePhase phase = SiegePhase::Encirclement;
+    int days = 0, progress = 0;      // days since it began; thousandths done
+    int garrison = 0, besiegers = 0;  // men
+    int armies = 0;                   // besieging armies there
+    int supply_permille = 1000;       // of the besiegers, weighted on their men
+    int daily = 0;                    // thousandths a day at this pace (0: no progress)
+    int days_left = -1;               // at this pace; -1 when it makes no progress
+    // P1.3.2: the walls and the garrison worn down.
+    int level = 0, days_at_parity = 0;
+    int garrison_full = 0, garrison_losses = 0;
+    int blockade_days = 0;     // days the city has been closed (besiegers at least blockade_share of the garrison)
+    bool blockade = false;     // closed today
+    int pace = 1000;           // E4.5: what ground, season, tiredness and the ruler leave of the work, thousandths
+    bool famine = false;       // E4.5: the garrison has no grain left
+    int wear = 1000;           // E4.5: on its wear, with no fuel in the cold
+    std::int64_t daily_millionths = 0;
+};
+// P1.3.3: how a siege of `province` by `men` besiegers with `supply_permille` would go, by the rules of
+// the siege alone (no battle, no reinforcement): from the siege going on there by `tag` if any (its
+// progress, the wear of its garrison, its days of blockade), else from the start. Day by day: the pace,
+// the blockade's wear and famine, the surrender; the besiegers lose their month's attrition where
+// short of supply. `days` until it falls, -1 if not within `max_days` (or never); what is left.
+// For the AI and the tests: it changes nothing.
+struct SiegeForecast {
+    int days = -1;
+    bool surrender = false;    // by famine, not by the progress
+    std::int64_t men_left = 0;  // besiegers at the end (or at max_days)
+    int garrison_left = 0;
+};
+[[nodiscard]] SiegeForecast forecast_siege(const GameState& state, const MilitaryRules& rules, const std::string& province, const std::string& tag,
+                                           std::int64_t men, int supply_permille, int max_days);
+// The siege of `province`, if one is going on (an occupation of a fortified place).
+[[nodiscard]] std::optional<SiegeView> siege_view(const GameState& state, const MilitaryRules& rules, const std::string& province);
+// E4.5.1: a siege as the AI can foresee it, day by day from the reference climate (never the year that will be): the pace of
+// ground, season and fatigue, what the place can feed and for how long, the men the cold, the heat and hunger would cost.
+struct SiegeOutlook {
+    int days = -1;          // to the fall; -1: not within the days looked at
+    int men_left = 0;
+    int collapse_day = -1;  // the besiegers fall below what can keep the city closed; -1: they do not
+    int famine_day = -1;    // the garrison's grain runs out
+    int hunger_day = -1;    // the besiegers' grain runs out
+    int pace = 1000;        // mean over the days looked at
+    std::int64_t lost_climate = 0, lost_hunger = 0;
+};
+[[nodiscard]] SiegeOutlook siege_outlook(const GameState& state, const MilitaryRules& rules, const MovementGraph& graph, const std::string& province, const std::string& tag, std::int64_t men, int fatigue, std::int64_t provisions, int start_in_days, int max_days);
+
+// P1.1: where a state keeps and raises its forces: its capital when it holds and controls it,
+// otherwise its most developed controlled province (then the id); "" when it holds none.
+[[nodiscard]] std::string home_province(const GameState& state, const std::string& tag);
+// P1.1: the standing armies of the scenario, once per campaign (GameState::starting_armies_raised):
+// for every state with land, round(regiment limit x starting.share_of_limit) regiments, no more than
+// its monthly balance allows (max_share_of_balance), a share of them cavalry, in one army at its
+// home province. No price is paid (they exist on the first day); upkeep runs from the first month.
+// Returns the regiments raised.
+int raise_starting_armies(GameState& state, const EconomyRules& economy, const MilitaryRules& rules);
+// P1.1: what an army gets of what it needs where it stands, thousandths: 1000 in lands held by its
+// state or by a state bound to it by an access relation; elsewhere what the armies there could
+// requisition of what they wanted this month (GoodFlow::troops), or supply.without_markets_permille
+// where no goods are simulated.
+// P1.2.7: this is what it found where it stands; the close of the month adds what its market gave it.
+[[nodiscard]] int supply_of(const GameState& state, const MilitaryRules& rules, const Army& army);
 
 // --- forces ------------------------------------------------------------------------
 [[nodiscard]] int regiments_of(const GameState& state, const std::string& tag);  // in armies
@@ -116,6 +327,54 @@ ActionResult remove_commander(GameState& state, std::uint64_t army, bool record 
 ActionResult order_move(GameState& state, const MilitaryRules& rules, const MovementGraph& graph, std::uint64_t army, const std::string& destination,
                         bool record = true);
 ActionResult cancel_order(GameState& state, std::uint64_t army, bool record = true);
+// E4.2: the pace of an order under way (docs/military.md, "Fatica e ritmo di marcia").
+ActionResult set_march_pace(GameState& state, const MilitaryRules& rules, std::uint64_t army, MarchPace pace, bool record = true);
+// Fatigue runs where the environment does: without it a march keeps the plain rule it always had.
+[[nodiscard]] bool fatigue_active(const MilitaryRules& rules, const MovementGraph& graph);
+// E4.4 (docs/military.md, "Campagne: costi, quartieri e preparazione"). Runs where the environment does.
+[[nodiscard]] bool campaign_active(const MilitaryRules& rules, const MovementGraph& graph);
+// Lands where an army of its state has supply lines: its own, or those of a state bound to it.
+// E4.5.2: as the supply itself sees it: land only just taken gives what it has (supply_of), and the AI must know that.
+[[nodiscard]] bool fed_by_supply_lines(const GameState& state, const MilitaryRules& rules, const Army& army);
+[[nodiscard]] bool in_supply_lines(const GameState& state, const MilitaryRules& rules, const Army& army);
+// Winter quarters: an army, its order kept if it has one, stops in lands with supply lines. Any season: it is the conditions that make it worth paying for.
+[[nodiscard]] ActionResult can_enter_quarters(const GameState& state, const MilitaryRules& rules, const MovementGraph& graph, std::uint64_t army);
+ActionResult enter_quarters(GameState& state, const MilitaryRules& rules, const MovementGraph& graph, std::uint64_t army, bool record = true);
+ActionResult leave_quarters(GameState& state, std::uint64_t army, bool record = true);
+// Preparing for a campaign, paid at the next close of the accounts, in lands with supply lines; what it takes comes out of the province's stock.
+// E4.4.1: Fuel is the wood of a preparation against the cold without its cloth. A preparation is bought for what
+// can be found of it, and its level goes by that; only provisions must all be there.
+enum class CampaignPreparation { Cold, Heat, Provisions, Fuel };
+[[nodiscard]] std::int64_t preparation_cost(const GameState& state, const MilitaryRules& rules, const Army& army, CampaignPreparation kind);
+[[nodiscard]] ActionResult can_prepare(const GameState& state, const MilitaryRules& rules, const MovementGraph& graph, std::uint64_t army, CampaignPreparation kind);
+ActionResult prepare_campaign(GameState& state, const MilitaryRules& rules, const MovementGraph& graph, std::uint64_t army, CampaignPreparation kind, bool record = true);
+// Why an army costs what it costs today: for the interface, the reports and the AI. It changes nothing.
+struct ArmyCampaignView {
+    ThermalDay thermal;
+    int cold_severity = 0, heat_severity = 0, pasture = 1000, lodged = 1000, harshness = 1000;
+    std::int64_t pay = 0;     // the upkeep of its regiments, as the accounts charge it, for comparison
+    CampaignCosts monthly;    // at today's conditions and prices, for a month
+};
+[[nodiscard]] ArmyCampaignView army_campaign_view(const GameState& state, const EconomyRules* economy, const MilitaryRules& rules, const MovementGraph& graph, const Army& army);
+// What the model expects of a campaign towards `target`, for the AI. It changes nothing.
+[[nodiscard]] SeasonOutlook season_outlook(const GameState& state, const EconomyRules& economy, const MilitaryRules& rules, const MovementGraph& graph, const Army& army, const std::string& target, int days);
+// E4.4.1: the months ahead for an army that stands where it is: from the reference climate, within the state's means.
+[[nodiscard]] SeasonPlan season_plan(const GameState& state, const MilitaryRules& rules, const MovementGraph& graph, const Army& army, const Ledger& accounts);
+// Provisions for an army of the AI, if it has too few, they are worth it and the state can afford them.
+ActionResult buy_provisions_if_sensible(GameState& state, const MilitaryRules& rules, const MovementGraph& graph, std::uint64_t army, const Ledger& accounts, const char* why);
+// E4.5: what an army could buy of a good: the stock where it stands, then its market in friendly lands (as settle_campaign).
+struct GoodsBought {
+    std::int64_t total = 0, from_market = 0;
+};
+GoodsBought buy_goods_for_army(GameState& state, const MilitaryRules& rules, const Army& army, const char* good, std::int64_t need, bool apply);
+// E4.5: are these two bound (alliance, vassalage, union), so that one's armies come for the other?
+[[nodiscard]] bool access_relation_of(const GameState& state, const MilitaryRules& rules, const std::string& a, const std::string& b);
+// E4.4.1: closes what the report of the campaigns has open, at the end of a run.
+void finish_campaign_diagnostics(GameState& state);
+// E4.3: exposure runs where the environment does, like fatigue.
+[[nodiscard]] bool exposure_active(const MilitaryRules& rules, const MovementGraph& graph);
+// The km a day of this army today: its speed, its fatigue, its pace.
+[[nodiscard]] double marching_km_per_day(const MilitaryRules& rules, const MovementGraph& graph, const Army& army);
 [[nodiscard]] int days_to_arrival(const GameState& state, const MilitaryRules& rules, const MovementGraph& graph, const Army& army);
 [[nodiscard]] MovementGraph::Passable passable_for(const GameState& state, const MilitaryRules& rules, const MovementGraph& graph, const std::string& tag);
 

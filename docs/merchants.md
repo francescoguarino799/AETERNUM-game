@@ -80,6 +80,31 @@ Tutto il pagamento avviene prima della vendita, quindi la liquidità limita il
 volume: `quantità ≤ (cassa − riserva) / costo d'arrivo`. La riserva comprende le
 rate del mese e un millesimo per ogni arrotondamento.
 
+### Cassa e arrotondamenti (P1.3.3)
+
+**Il difetto** (osservato, seed 1444, aprile 1472):
+- la casa di Hordaland (mercante 8, moneta norvegese) aveva 77 millesimi di cassa;
+- ha comprato 0,206 unità di sale da Åland per Brest pagando 108 di merce, 18 di trasporto e 102 di dazi, e lo ha venduto per 116;
+- il capitale è sceso a −35 millesimi e vi è rimasto per diciotto anni (151 violazioni dell'invariante).
+
+**La causa:**
+- con i dazi gli affari sono uno per Stato acquirente (15), e in ogni affare ogni lotto (14) arrotonda per eccesso acquisto e dazio;
+- la riserva (3 millesimi per lotto + 2) e il controllo del margine contavano un solo giro di arrotondamenti;
+- su quantità minime gli arrotondamenti superavano la merce stessa: l'operazione era in perdita e costava più della cassa.
+
+**La correzione:**
+- un'operazione viene **prezzata per intero prima di pagare qualunque cosa**: acquisto, trasporto, dazi e ricavo di ogni lotto di ogni affare, con gli stessi arrotondamenti del pagamento;
+- si fa solo se l'attore può pagarla con la sua cassa e, per il libero commercio, se ricava più di quanto spende;
+- altrimenti la quantità viene ridotta a quello che la cassa paga (al più tre volte), oppure l'operazione non si fa;
+- niente viene comprato, spostato o tassato prima: tutto o niente;
+- il pagamento usa i numeri già calcolati.
+
+**Cassa spendibile:** è il massimo importo in ducati di conto che, riconvertito nella moneta dell'attore, non supera il capitale (`spendable`). La conversione arrotonda alla metà lontano da zero: senza questo limite un capitale poteva valere una frazione di millesimo in più del vero.
+
+**Diagnostica** (non salvata, fuori dal checksum, nel report militare): `merchant_operations_unpaid` (operazioni che la cassa non pagava) e `merchant_operations_at_a_loss` (operazioni che gli arrotondamenti avrebbero reso in perdita).
+
+**Test** (`tests/test_merchant_cash.cpp`): cassa sufficiente e insufficiente, trasporto, dazi con molti lotti e più Stati acquirenti, più operazioni in un mese, arrotondamenti fra valute, acquisti e vendite insieme, conservazione del denaro del commercio. Il test con molti lotti e dazi fallisce con il codice precedente («un'operazione in perdita») e passa con quello nuovo.
+
 **Formula del profitto:** `ricavo − costo delle merci − trasporto − interessi pagati + interessi ricevuti`.
 
 **Verifiche dei test:**

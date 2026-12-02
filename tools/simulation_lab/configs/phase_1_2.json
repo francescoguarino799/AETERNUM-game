@@ -1,0 +1,16 @@
+{
+  "_doc": "Protocollo della fase 1.2, modificato su istruzione dell'utente: i due gruppi eseguiti sono 'repro' ed 'exploratory'; le cinque corse complete sono rinviate alla fase 1.9 e per questo sono nel gruppo 'full_deferred', che run_campaign.js lancia solo se chiesto con --only full_deferred. 'parallel' e' maggiore di 1 solo dopo il test di concorrenza riportato nel rapporto.",
+  "scenario": "world_1444",
+  "checkpoint_years": 50,
+  "default_groups": [ "repro", "exploratory" ],
+  "groups": [
+    { "name": "repro", "parallel": 1, "until": "1464-01-01", "runs": [ { "dir": "repro_1444_a", "seed": 1444 }, { "dir": "repro_1444_b", "seed": 1444 } ] },
+    { "name": "exploratory", "parallel": 5, "until": "1544-01-01", "runs": [
+      { "dir": "exploratory_1444", "seed": 1444 }, { "dir": "exploratory_7", "seed": 7 }, { "dir": "exploratory_125", "seed": 125 }, { "dir": "exploratory_892", "seed": 892 }, { "dir": "exploratory_2048", "seed": 2048 },
+      { "dir": "exploratory_4096", "seed": 4096 }, { "dir": "exploratory_8191", "seed": 8191 }, { "dir": "exploratory_16384", "seed": 16384 }, { "dir": "exploratory_32768", "seed": 32768 }, { "dir": "exploratory_65535", "seed": 65535 }
+    ] },
+    { "name": "full_deferred", "parallel": 1, "until": "1821-12-31", "runs": [
+      { "dir": "full_1444", "seed": 1444 }, { "dir": "full_7", "seed": 7 }, { "dir": "full_125", "seed": 125 }, { "dir": "full_892", "seed": 892 }, { "dir": "full_2048", "seed": 2048 }
+    ] }
+  ]
+}

@@ -1,0 +1,82 @@
+/* Generated from components.rcss.in and assets/ui/theme/tokens.json by tools/ui_design/tokens_to_rcss.js: do not edit. */
+/* Phase 2.2, prototype B (RmlUi): the same components as the native prototype, from the same tokens.
+   RmlUi gives the focus to any element clicked: containers and the modal veil say focus: none, or a click outside the dialog
+   would take the focus from its buttons; focus is inherited, so the controls say focus: auto again. */
+body { pointer-events: none; font-family: "Source Sans 3"; font-size: 16dp; color: #F2EFE6; width: 100%; height: 100%; }
+body.plex { font-family: "IBM Plex Sans"; }
+div, span, button { display: block; }
+span { display: inline; }
+img { display: inline-block; }
+
+/* Top bar */
+#hud { focus: none; pointer-events: auto; position: absolute; left: 0; top: 0; right: 0; height: 52dp; background-color: #18251F;
+       border-bottom: 1dp #A58A58; display: flex; flex-direction: row; align-items: center; padding: 0 16dp; }
+.brand { font-family: "IM FELL English"; font-size: 20dp; color: #D6BC86; margin-right: 24dp; }
+#hud-emblem { height: 22dp; width: 33dp; margin-right: 24dp; }
+.ind { margin-right: 16dp; padding: 0 8dp; }
+.ind-label { font-size: 12dp; color: #C3C0B6; }
+.ind-value { font-size: 16dp; font-weight: 600; }
+.delta { font-size: 12dp; font-weight: normal; color: #8FC49A; }
+.spacer { flex: 1; }
+.paused { font-size: 14dp; font-weight: 600; color: #E0BD75; margin-right: 12dp; }
+.date { font-weight: 600; color: #D6BC86; background-color: #111A16; border: 1dp #3A4A42;
+        height: 30dp; line-height: 30dp; padding: 0 12dp; margin-right: 12dp; }
+.hbtn { focus: auto; width: 30dp; height: 30dp; line-height: 30dp; text-align: center; font-weight: 600;
+        font-size: 14dp; margin-left: 4dp; color: #C3C0B6; }
+.hbtn:hover { background-color: #203029; color: #F2EFE6; }
+.hbtn.on { background-color: #A58A58; color: #292725; }
+#pause { background-color: #26364A; color: #F2EFE6; border: 1dp #A58A58; margin-right: 8dp; }
+#pause.danger { background-color: #7E2B24; border-width: 0; }
+
+/* Panel */
+#panel { focus: none; pointer-events: auto; position: absolute; right: 12dp; top: 64dp; bottom: 12dp; width: 28%; min-width: 380dp; max-width: 560dp;
+         background-color: #18251F; border: 1dp #A58A58; display: flex; flex-direction: column; }
+#panel-header { height: 92dp; padding: 16dp; display: flex; flex-direction: row; flex-shrink: 0; }
+#panel-emblem { width: 66dp; height: 44dp; border: 1dp #A58A58; margin-right: 16dp; flex-shrink: 0; }
+.titles { flex: 1; }
+.state { font-family: "IM FELL English"; font-size: 24dp; color: #D6BC86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subtitle { font-size: 14dp; color: #C3C0B6; margin-top: 4dp; }
+#close { focus: auto; width: 30dp; height: 30dp; line-height: 30dp; text-align: center; color: #C3C0B6; flex-shrink: 0; }
+#close:hover { background-color: #203029; color: #F2EFE6; }
+#tabbar { height: 38dp; background-color: #26364A; display: flex; flex-direction: row; flex-shrink: 0; margin: 0 1dp; }
+.tab { focus: auto; flex-shrink: 0; padding: 0 16dp; line-height: 38dp; font-size: 14dp; font-weight: 600; color: #C3C0B6; white-space: nowrap; }
+.tab:hover { background-color: #314660; }
+.tab.on { color: #F2EFE6; border-bottom: 2dp #A58A58; }
+.tab.more { margin-left: auto; }
+#more-menu { pointer-events: auto; position: absolute; right: 1dp; top: 130dp; background-color: #18251F; border: 1dp #A58A58; z-index: 10; }
+#more-menu .item { focus: auto; padding: 0 16dp; line-height: 38dp; font-size: 14dp; font-weight: 600; white-space: nowrap; }
+#more-menu .item:hover { background-color: #314660; }
+#panel-body { flex: 1; padding: 16dp; display: flex; flex-direction: column; }
+.section { font-size: 14dp; font-weight: 600; color: #D6BC86; margin-bottom: 8dp; flex-shrink: 0; }
+#panel-list { flex: 1; overflow-y: auto; }
+scrollbarvertical { width: 4dp; }
+scrollbarvertical slidertrack { background-color: #3A4A42; }
+scrollbarvertical sliderbar { background-color: #A58A58; min-height: 24dp; }
+.row { height: 28dp; line-height: 28dp; display: flex; flex-direction: row; padding: 0 8dp; }
+.row:nth-child(even) { background-color: #203029; }
+.row .label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .value { font-weight: 600; color: #8FC49A; margin-left: 16dp; }
+.row.neg .value { color: #E58D83; }
+.empty { color: #C3C0B6; margin-bottom: 16dp; }
+#panel-footer { flex-shrink: 0; padding: 16dp; border-top: 1dp #3A4A42; margin: 0 16dp; display: flex; flex-direction: row; }
+.btn { focus: auto; flex: 1; height: 38dp; line-height: 38dp; text-align: center; font-weight: 600; white-space: nowrap;
+       overflow: hidden; text-overflow: ellipsis; padding: 0 12dp; tab-index: auto; }
+.btn + .btn { margin-left: 16dp; }
+.btn.danger { background-color: #7E2B24; color: #F2EFE6; }
+.btn.danger:hover { background-color: #94352C; }
+.btn.secondary { background-color: #26364A; border: 1dp #A58A58; color: #F2EFE6; }
+.btn.secondary:hover { background-color: #314660; }
+.btn.disabled { background-color: #2A3631; color: #A4AAA4; border-width: 0; }
+.btn:focus { border: 2dp #D6BC86; }
+
+/* Tooltip */
+#tip { position: absolute; display: none; max-width: 320dp; padding: 8dp; font-size: 14dp; background-color: #18251F;
+       border: 1dp #A58A58; color: #F2EFE6; z-index: 100; }
+
+/* Modal (a click on the veil gives the focus to the document: main_rml.cpp gives it back to the button) */
+#veil { focus: none; pointer-events: auto; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(11, 17, 14, 153); }
+#modal-box { focus: none; pointer-events: auto; position: absolute; left: 50%; top: 50%; width: 520dp; margin-left: -260dp; margin-top: -120dp; padding: 24dp;
+             background-color: #18251F; border: 1dp #A58A58; }
+.m-title { font-family: "IM FELL English"; font-size: 24dp; color: #D6BC86; margin-bottom: 16dp; }
+#modal-body { line-height: 1.35em; margin-bottom: 24dp; }
+.m-buttons { display: flex; flex-direction: row; }

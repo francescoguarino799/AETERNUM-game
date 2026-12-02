@@ -388,8 +388,9 @@ TEST(Goods, TradeMovesGoodsAndMoneyWithoutCreatingEither) {
     sim::GameState& st = s.state();
     const std::string ca = st.countries.at("AAA").currency, cb = st.countries.at("BBB").currency;
     st.currencies.at(cb).rate_micro = st.currencies.at(cb).intrinsic_micro = 500'000;  // kept by the yearly update
-    st.countries.at("AAA").treasury = 1000 * sim::kDucat;
-    st.countries.at("BBB").treasury = 100'000 * sim::kDucat;
+    // P0.3.2: the provinces' people buy, with their private economy's money.
+    st.countries.at("AAA").private_money = 1000 * sim::kDucat;
+    st.countries.at("BBB").private_money = 100'000 * sim::kDucat;
     st.province_goods["a1"].goods["salt"].stock = 10 * sim::kUnit;
     s.advance(31);
     const sim::GoodFlow& b1 = st.province_goods.at("b1").goods.at("salt");
@@ -407,15 +408,16 @@ TEST(Goods, TradeMovesGoodsAndMoneyWithoutCreatingEither) {
     EXPECT_EQ(-eb.trade_balance, 2 * ea.trade_balance) << "BBB pays twice as many of its units as AAA receives of its own";
     // In d.c. the two sides balance (one thousandth of rounding at most).
     EXPECT_LE(std::abs(sim::to_account(st, "AAA", ea.trade_balance) + sim::to_account(st, "BBB", eb.trade_balance)), 1);
-    // A state that cannot pay buys less.
+    // An economy that cannot pay buys less, and never more than it has; the treasury does not pay for it.
     auto poor = tiny(r);
-    poor.state().countries.at("BBB").treasury = sim::kDucat;
+    poor.state().countries.at("BBB").private_money = sim::kDucat;
+    poor.state().countries.at("BBB").treasury = 100'000 * sim::kDucat;
     poor.state().province_goods["a1"].goods["salt"].stock = 10 * sim::kUnit;
     poor.advance(31);
     const sim::GoodFlow& pb = poor.state().province_goods.at("b1").goods.at("salt");
     EXPECT_LT(pb.bought, b1.bought);
     EXPECT_GT(pb.unmet, 0);
-    EXPECT_GE(poor.state().countries.at("BBB").treasury, 0) << "never more than it has";
+    EXPECT_GE(poor.state().countries.at("BBB").private_money, 0) << "never more than it has";
 }
 
 // 13. Over a year of the 1444 world, trade only moves money between states.
@@ -524,12 +526,15 @@ TEST(Goods, PreexistingEconomyStillWorks) {
     plain.advance(365 * 5);
     s.advance(365 * 5);
     int alive = 0, short_of_grain = 0;
-    sim::Money with = 0, without = 0;
+    sim::Money with = 0, without = 0, uncollected = 0;
     for (const auto& [tag, c] : st.countries) {
         if (sim::provinces_held(st, tag) == 0) continue;
         ++alive;
         EXPECT_GE(c.treasury, 0) << tag;
-        with += sim::to_account(st, tag, c.last_month.income());
+        // What shortages of goods do to the income: the income due (taxes and production). The taxes
+        // the people could not pay (P0.3.3) are a matter of their money, measured apart.
+        with += sim::to_account(st, tag, c.last_month.tax + c.last_month.production);
+        uncollected += c.last_month.uncollected;
         without += sim::to_account(plain.state(), tag, plain.state().countries.at(tag).last_month.income());
     }
     for (const auto& [id, p] : st.provinces) short_of_grain += p.supply_permille < 1000 ? 1 : 0;
@@ -537,6 +542,7 @@ TEST(Goods, PreexistingEconomyStillWorks) {
     EXPECT_GT(with, without * 9 / 10) << "goods cost at most a tenth of the world's income";
     RecordProperty("provinces_short_of_grain", short_of_grain);
     RecordProperty("income_with_permille", static_cast<int>(with * 1000 / std::max<sim::Money>(1, without)));
+    RecordProperty("taxes_uncollected_permille_of_income", static_cast<int>(uncollected * 1000 / std::max<sim::Money>(1, with)));
     EXPECT_GT(total_account(st), 0);
 }
 

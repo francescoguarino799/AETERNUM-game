@@ -2,12 +2,14 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <fstream>
 #include <optional>
 
 #include <nlohmann/json.hpp>
 
 #include "sim/random.hpp"
+#include "sim/succession.hpp"
 
 namespace aeternum::sim {
 
@@ -231,6 +233,7 @@ void yearly(GameState& s, const DynastyRules& r, Rng& rng) {
     for (const world::Nation& n : s.campaign.nations) {
         const auto cit = s.courts.find(n.tag);
         if (cit == s.courts.end()) continue;
+        if (union_of(s, n.tag)) continue;  // E4.5.1: one person on two thrones lives and dies once, on the senior's
         // Deaths: only generated characters roll; documented reigns end on the dataset's date.
         for (const std::uint64_t id : {cit->second.heir, cit->second.ruler}) {
             auto it = s.characters.find(id);
@@ -333,6 +336,53 @@ std::optional<DynastyRules> load_dynasty_rules(const std::filesystem::path& dyna
         r.birth_chance = bi.at("chance").get<int>();
         r.daughter_share = bi.at("daughter_share").get<int>();
         r.traits_per_ruler = d->at("traits_per_ruler").get<int>();
+        if (d->contains("succession")) {
+            const json& x = d->at("succession");
+            SuccessionRules& q = r.succession;
+            q.enabled = x.at("enabled").get<bool>();
+            const auto share = [&](const char* name) { return static_cast<int>(std::lround(x.at(name).get<double>() * 1000)); };
+            q.adult_age = x.at("adult_age").get<int>();
+            q.contest_from = share("contest_from");
+            q.contest_start_support = share("contest_start_support");
+            q.pressure_crisis = share("pressure_crisis");
+            q.pressure_no_heir = share("pressure_no_heir");
+            q.pressure_minor = share("pressure_minor");
+            q.pressure_legitimacy_below = share("pressure_legitimacy_below");
+            q.pressure_legitimacy = share("pressure_legitimacy");
+            q.pressure_unstable = share("pressure_unstable");
+            q.pressure_occupation = share("pressure_occupation");
+            q.pressure_capital = share("pressure_capital");
+            q.pressure_war = share("pressure_war");
+            q.pressure_families = share("pressure_families");
+            q.pressure_army_below = share("pressure_army_below");
+            q.pressure_army = share("pressure_army");
+            q.pressure_foreign = share("pressure_foreign");
+            q.claimant_family_power = share("claimant_family_power");
+            q.crown_legitimacy = share("crown_legitimacy");
+            q.crown_army = share("crown_army");
+            q.crown_stable = share("crown_stable");
+            q.backer_support = share("backer_support");
+            q.support_divisor = x.at("support_divisor").get<int>();
+            q.contest_legitimacy_monthly = share("contest_legitimacy_monthly");
+            q.civil_war_from = share("civil_war_from");
+            q.civil_war_stability = share("civil_war_stability");
+            q.civil_war_treasury = share("civil_war_treasury");
+            q.civil_war_max_months = x.at("civil_war_max_months").get<int>();
+            q.claimant_wins_at = share("claimant_wins_at");
+            q.claimant_loses_at = share("claimant_loses_at");
+            q.abdication_from = share("abdication_from");
+            q.abdication_occupation = share("abdication_occupation");
+            q.abdication_capital = share("abdication_capital");
+            q.abdication_war = share("abdication_war");
+            q.abdication_legitimacy = share("abdication_legitimacy");
+            q.abdication_unstable = share("abdication_unstable");
+            q.abdication_army = share("abdication_army");
+            q.abdication_legitimacy_cost = share("abdication_legitimacy_cost");
+            q.abdication_stability_cost = share("abdication_stability_cost");
+            q.minor_legitimacy_cost = share("minor_legitimacy_cost");
+            q.crisis_legitimacy_cost = share("crisis_legitimacy_cost");
+            if (q.support_divisor <= 0) throw std::runtime_error("succession.support_divisor deve essere positivo");
+        }
         for (const auto& [id, t] : d->at("traits").items()) {
             if (id.rfind('$', 0) == 0) continue;
             Trait x;
@@ -437,12 +487,30 @@ TraitEffects ruler_effects(const GameState& s, const DynastyRules& r, const std:
     return out;
 }
 
-std::uint64_t succeed(GameState& s, const DynastyRules& r, const std::string& tag, const std::string& reason) {
+std::uint64_t succeed(GameState& s, const DynastyRules& r, const std::string& tag_asked, const std::string& reason, bool keep_alive) {
+    // E4.5.1: in a union there is one throne to fill, the senior's; the junior follows. A documented union of the
+    // scenario takes the same form at the first change of reign of its junior, if the senior has a person to give it.
+    std::string tag = tag_asked;
+    if (r.succession.enabled) {
+        if (const CrownUnion* u = union_of(s, tag)) tag = u->senior;
+        else {
+            for (const world::Relation& x : s.campaign.relations)
+                if (x.type == "personal_union" && x.a == tag) {
+                    const std::string senior = x.b;
+                    const auto top = s.courts.find(senior);
+                    if (top == s.courts.end() || top->second.ruler == 0 || !s.characters.count(top->second.ruler) || !s.characters.at(top->second.ruler).alive()) break;
+                    if (auto old = s.characters.find(s.courts[tag].ruler); !keep_alive && old != s.characters.end() && old->second.alive()) old->second.death = s.today;
+                    if (unite_crowns(s, tag, senior, "personal", "la corona passa al sovrano dell'unione").ok) return top->second.ruler;
+                    break;
+                }
+        }
+    }
     auto cit = s.courts.find(tag);
     const world::Nation* n = s.campaign.nation(tag);
     if (cit == s.courts.end() || !n) return 0;
     Court& court = cit->second;
-    if (auto old = s.characters.find(court.ruler); old != s.characters.end() && old->second.alive()) old->second.death = s.today;
+    bool crisis = false;
+    if (auto old = s.characters.find(court.ruler); !keep_alive && old != s.characters.end() && old->second.alive()) old->second.death = s.today;
     const std::string old_name = s.characters.count(court.ruler) ? s.characters.at(court.ruler).name : std::string("?");
     Rng rng = Rng::stream(s.seed, "succession:" + tag, s.today);
     std::uint64_t next = first_valid(s, succession_line(s, r, tag));
@@ -476,6 +544,7 @@ std::uint64_t succeed(GameState& s, const DynastyRules& r, const std::string& ta
         }
         c.traits = pick_traits(r, rng);
         next = add_character(s, c).id;
+        crisis = !elective;
         how = elective ? "viene eletto " + s.characters.at(next).name : "crisi di successione: nessun erede valido, la corte sceglie " + s.characters.at(next).name;
         log_court(s, tag, elective ? "election" : "succession_crisis", n->name + ": " + how);
     }
@@ -490,17 +559,21 @@ std::uint64_t succeed(GameState& s, const DynastyRules& r, const std::string& ta
     }
     mirror_head(s, tag);
     log_court(s, tag, "succession", n->name + ": " + reason + "; " + how);
+    after_succession(s, r, tag, next, crisis);
     return next;
 }
 
 void install_dynasties(Simulation& simulation, const DynastyRules& rules) {
     GameState& s = simulation.state();
     if (s.courts.empty()) build_courts(s, rules);
+    s.dynasty_rules = std::make_shared<const DynastyRules>(rules);
+    install_succession(simulation, s.dynasty_rules);
     simulation.add_system("dynasty_life", Phase::Yearly, [rules](GameState& st, Rng& rng) { yearly(st, rules, rng); });
     // A documented end of reign is now a succession; the dataset's record is kept.
     simulation.on_event("reign_end", [rules](GameState& st, const ScheduledEvent& e) {
         for (world::Nation& n : st.campaign.nations) {
             if (n.tag != e.subject) continue;
+            if (union_of(st, n.tag)) continue;  // E4.5.1: its throne has another sovereign now, who does not end with that reign
             if (auto c = st.characters.find(st.courts[n.tag].ruler); c != st.characters.end() && c->second.historical) c->second.death = st.today;
             n.head.notes = "regno terminato il " + format_it(st.date()) + " secondo i dati dello scenario";
             n.head.reign_end = format_iso(st.date()).substr(0, 4);

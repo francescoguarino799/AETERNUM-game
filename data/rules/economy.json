@@ -17,9 +17,12 @@
 		{ "id": "high", "name": "Alte", "income_factor": 1.3, "stability_monthly": -0.08 }
 	],
 	"expenses": {
+		"$comment": "P0.3 (docs/audit/ECONOMY_REBALANCING_REPORT.md): in peace these items took 43% of the taxes and production (50-year runs), so every treasury grew to a median of 29 years of income. tax_collection_share: what the collectors and tax farmers keep of what they raise, a share of the month's taxes (design choice, no historical figure in the data). upkeep_per_development_above_base_monthly: each development point above the base (towns, roads, harbours: the only measure of improvements the model has) costs this every month, about a quarter of what the point yields. The marginal value of a point (investments) subtracts both.",
 		"court_per_development_monthly": 0.02,
 		"administration_per_province_monthly": 0.05,
-		"administration_growth_per_province": 0.01
+		"administration_growth_per_province": 0.01,
+		"tax_collection_share": 0.15,
+		"upkeep_per_development_above_base_monthly": 0.03
 	},
 	"stability": {
 		"$comment": "income_per_point was 0.05: high taxes then paid more than normal ones even at the minimum stability (1.3 x 0.85), and low taxes never paid (study 2026-10-27). At 0.10 high taxes are a gain that turns into a loss, low taxes a loss that turns into a gain.",

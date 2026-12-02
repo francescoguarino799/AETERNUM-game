@@ -1,0 +1,11 @@
+{
+	"$comment": "Named elevation zones of a province (docs/environment.md). upper_m must be one of world::kElevationBinEdges: the zones are computed from the stored bins, so these limits change without a new import. The last zone has no upper limit. These limits are a design choice to be calibrated, not a source: they carry no snow, frost or movement rule. valley_margin_m and valley_min_relief_m define the separate valley-floor share and do need a new import.",
+	"zones": [
+		{ "id": "fondovalle", "upper_m": 800 },
+		{ "id": "quote_intermedie", "upper_m": 1500 },
+		{ "id": "alte_quote", "upper_m": 2500 },
+		{ "id": "alta_montagna" }
+	],
+	"valley_margin_m": 100,
+	"valley_min_relief_m": 300
+}

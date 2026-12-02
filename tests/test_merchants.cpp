@@ -589,7 +589,11 @@ TEST(Merchants, SaveLoadMigrationAndReproducibility) {
     s.advance(60);
     sim::GameState& st = s.state();
     std::uint64_t company = 0, loan = 0;
-    ASSERT_TRUE(sim::found_company(st, mr, "VEN", st.countries.at("VEN").treasury / 10, &company).ok);
+    // As the economy card offers it: a tenth of the treasury, at least the minimum (P0.3.2: part of
+    // the treasury started the private economy, so a tenth alone may fall short of it).
+    const sim::Money capital = std::max(st.countries.at("VEN").treasury / 10, sim::convert(st, {mr.company_capital_min, ""}, st.countries.at("VEN").currency)->value);
+    const auto founded = sim::found_company(st, mr, "VEN", capital, &company);
+    ASSERT_TRUE(founded.ok) << founded.reason;
     ASSERT_TRUE(sim::lend(st, mr, sim::party_state("VEN"), sim::party_merchant(company), st.merchants.at(company).capital / 2, &loan).ok);
     s.advance(40);
     const auto dir = test::temp_dir("merchants_save");

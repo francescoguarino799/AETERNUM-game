@@ -50,6 +50,11 @@ struct DiplomacyRules {
     int denounce_opinion = -25;
     int proposal_days = 30, decline_opinion = -10;
     int ai_pact_chance = 150, ai_marriage_chance = 120, ai_player_offer_chance = 250;
+    bool structured_peace = false;  // E4.5: the AI's wars end by treaty (sim/war_peace.hpp), not by its white peace
+    // E4.5.1: thousandths. A subject's men over its overlord's to rise; less when the overlord is at war elsewhere. A claim's support for its backer to go to war.
+    int ai_independence_strength = 800, ai_independence_busy = 400, ai_dynastic_war_support = 500;
+    // E4.5.2: how much it likes its overlord, leaving aside what the bond itself adds to the opinion: above this it stays.
+    int ai_independence_max_opinion = 0;
     // The rulers' traits push the AI's choices (data/rules/dynasty.json); null: no courts.
     std::shared_ptr<const DynastyRules> dynasty;
 };

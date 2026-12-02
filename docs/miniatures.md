@@ -12,7 +12,8 @@ profondità.
 | Generatore dei modelli | `src/game/models_main.cpp` → `aeternum_models` |
 | Disegno (istanze, luce, bandiere) | `src/render/miniature_renderer.{hpp,cpp}` |
 | Gioco (formazioni sulla mappa, galleria F8) | `src/app/miniature_ui.cpp` |
-| Modelli e manifesto | `assets/armies/models/` |
+| Modelli e manifesto | `assets/armies/models/` (anche lo scenario degli assedi: `fortress`, `fortress_breached`, `tent`, `trebuchet`, `siege_tower`, e la sezione `war_scenes`) |
+| Battaglie e assedi sulla mappa | `src/game/war_scene.{hpp,cpp}`, `src/app/war_ui.cpp`, `tests/test_battles_sieges.cpp` ([military.md](military.md)) |
 | Lettore glTF | `third_party/cgltf/cgltf.h` (cgltf 1.15, MIT) |
 
 ## Perché modelli generati dal codice
@@ -184,7 +185,7 @@ distruttore dell'applicazione mentre il contesto esiste ancora.
 
 ## Galleria
 
-F8 (comando di script `gallery on|off`) mostra i quattro modelli affiancati.
+F8 (comando di script `gallery on|off`) mostra i quattro modelli affiancati; un secondo F8 (o `gallery scenery`) mostra lo scenario degli assedi (città, città con la breccia, padiglione, trabucco, torre d'assedio), un terzo la chiude.
 Hanno la stessa camera, la stessa luce, la stessa scala e lo stesso colore
 dello Stato. Sotto ciascuno: il nome, i triangoli dei livelli e, per
 l'artiglieria, «non reclutabile nel gioco».
@@ -215,8 +216,11 @@ schermate.
 - **Niente texture**: i dettagli sono nella geometria e nei materiali.
   Modelli scansionati o dipinti da un artista sarebbero più ricchi; la pipeline
   li accetta.
-- **Niente animazioni**: le figure sono in posa. Il drappo ondeggia, la
-  formazione scivola con la marcia vera.
+- **Niente animazioni scheletriche**: le figure sono rigide. Il drappo ondeggia,
+  la formazione scivola con la marcia vera; nelle battaglie disegnate per intero
+  ogni figura ha una posa per istanza (inclinazione, caduta, sollevamento: attributo
+  `i_pose` dello shader) e un affondo lungo la sua direzione (`game::combat_pose`,
+  [military.md](military.md), «Battaglie e assedi sulla mappa»).
 - **Niente fanteria leggera e pesante**: il gioco ha un solo tipo di fanteria,
   quindi un solo modello.
 - **Il cavallo è il modello più semplice**: testa e collo sono forme di base.

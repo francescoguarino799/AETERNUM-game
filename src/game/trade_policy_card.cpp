@@ -28,9 +28,11 @@ std::string good_name(const sim::GoodsRules* goods, const std::string& id) {
 
 }  // namespace
 
+bool has_trade_policy_tab(const StateCard& card, const sim::GameState& s) { return card.is_state && s.countries.count(card.tag) > 0; }
+
 void add_trade_policy_tab(StateCard& card, const sim::GameState& s, const sim::PolicyRules& r, const sim::GoodsRules* goods, const std::string& player,
                           const std::string& province) {
-    if (!card.is_state || !s.countries.count(card.tag)) return;
+    if (!has_trade_policy_tab(card, s)) return;
     const sim::CountryEconomy& c = s.countries.at(card.tag);
     CardTab tab{"Commercio", {}, {}};
     const bool mine = !player.empty() && player == card.tag;

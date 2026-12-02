@@ -345,7 +345,7 @@ TEST(PoliticalMap, P10_CardReadsTheCampaignModel) {
     EXPECT_EQ(row_value(first, "Capitale"), c.nation("AAA")->capital_name);
     EXPECT_EQ(row_value(first, "Forma di governo"), c.nation("AAA")->government);
     EXPECT_EQ(row_value(first, "Sede del potere"), c.nation("AAA")->capital_note);
-    EXPECT_EQ(row_value(first, "signore di"), "Repubblica di Beta") << "relations come from the campaign";
+    EXPECT_EQ(row_value(first, "Signore di"), "Repubblica di Beta") << "relations come from the campaign";
     // Change the model: the next card shows the change, nothing cached it.
     c.nations[0].head.name = "Alfonso II";
     c.nations[0].capital_name = "Nuova Alfopoli";

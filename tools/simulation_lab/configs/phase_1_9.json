@@ -1,0 +1,20 @@
+{
+  "_doc": "Protocollo della fase 1.9 (docs/reports/simulation_lab/PHASE_1_9_REPORT.md). 'preflight': corse brevi di verifica (telemetria accesa e spenta, ripresa da checkpoint a 300 mesi). 'full_*': le sei campagne complete 1444-1821, politica economica baseline, una alla volta, appaiate per seed. Orizzonte 240 = gioco, nessuna opzione; 300 = configurazione sperimentale del laboratorio.",
+  "scenario": "world_1444",
+  "checkpoint_years": 50,
+  "default_groups": [ "preflight" ],
+  "groups": [
+    { "name": "preflight", "parallel": 4, "until": "1464-01-01", "checkpoint_years": 10, "args": [ "--investment-payback-months", "300", "--no-final-save" ], "runs": [
+      { "dir": "p19_300_1444_notele", "seed": 1444 }, { "dir": "p19_300_7_split", "seed": 7 } ] },
+    { "name": "preflight_tele", "parallel": 1, "until": "1464-01-01", "checkpoint_years": 0, "args": [ "--investment-payback-months", "300", "--no-final-save", "--telemetry" ], "runs": [
+      { "dir": "p19_300_1444_tele", "seed": 1444 } ] },
+    { "name": "preflight_long", "parallel": 1, "until": "1484-01-01", "checkpoint_years": 10, "args": [ "--investment-payback-months", "300", "--no-final-save" ], "runs": [
+      { "dir": "p19_300_7_continuous", "seed": 7 } ] },
+    { "name": "full_1444_240", "parallel": 1, "until": "1821-12-31", "args": [ "--telemetry" ], "runs": [ { "dir": "f19_240_1444", "seed": 1444 } ] },
+    { "name": "full_1444_300", "parallel": 1, "until": "1821-12-31", "args": [ "--telemetry", "--investment-payback-months", "300" ], "runs": [ { "dir": "f19_300_1444", "seed": 1444 } ] },
+    { "name": "full_7_240", "parallel": 1, "until": "1821-12-31", "args": [ "--telemetry" ], "runs": [ { "dir": "f19_240_7", "seed": 7 } ] },
+    { "name": "full_7_300", "parallel": 1, "until": "1821-12-31", "args": [ "--telemetry", "--investment-payback-months", "300" ], "runs": [ { "dir": "f19_300_7", "seed": 7 } ] },
+    { "name": "full_125_240", "parallel": 1, "until": "1821-12-31", "args": [ "--telemetry" ], "runs": [ { "dir": "f19_240_125", "seed": 125 } ] },
+    { "name": "full_125_300", "parallel": 1, "until": "1821-12-31", "args": [ "--telemetry", "--investment-payback-months", "300" ], "runs": [ { "dir": "f19_300_125", "seed": 125 } ] }
+  ]
+}

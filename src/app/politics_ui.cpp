@@ -14,15 +14,13 @@
 #include "game/cartography.hpp"
 #include "game/map_query.hpp"
 #include "game/politics.hpp"
+#include "ui/palette.hpp"
 
 namespace aeternum::app {
 
 namespace {
 
 // As the other panels (application.cpp, atlas_ui.cpp).
-constexpr render::Rgba kPanel{20, 24, 26, 205};
-constexpr render::Rgba kText{236, 230, 214, 255};
-constexpr render::Rgba kTextDim{176, 172, 160, 255};
 constexpr render::Rgba kCapital{36, 26, 18, 235};
 constexpr render::Rgba kCapitalRim{240, 228, 196, 230};
 constexpr render::Rgba kCapitalLost{150, 40, 32, 235};
@@ -34,8 +32,6 @@ render::Rgba to_render(const game::Rgba& c) { return {c[0], c[1], c[2], c[3]}; }
 void Application::draw_political_legend() {
     legend_box_ = {0, 0, 0, 0};
     if (!campaign_) return;
-    const float pad = 8.0f * pixel_scale_;
-    const float box_w = 18.0f * pixel_scale_;
     std::size_t held = 0, uncertain = 0, none = 0;
     for (const auto& [id, state] : campaign_->provinces) {
         if (state.owner.empty()) ++none;
@@ -54,74 +50,55 @@ void Application::draw_political_legend() {
         st.attribution = attribution;
         return to_render(game::political_color(sample, st));
     };
-    struct Entry {
-        render::Rgba color;
-        std::string label;
+    const auto fill = [](render::Rgba colour) { return [colour](ui::Context& c, const ui::Rect& r) { c.fill(r, colour); }; };
+    std::vector<LegendItem> items = {
+        {"entità documentata (colore proprio)", fill(swatch("AAA", "attributed"))},
+        {"attribuzione incerta (colore schiarito)", fill(swatch("AAA", "uncertain"))},
+        {"popoli senza Stato nel modello", fill(swatch("", "no_polity_identified"))},
+        {"frontiera contesa", fill(swatch("", "contested_frontier"))},
+        {"disabitata", fill(swatch("", "uninhabited"))},
+        // The capital as the map draws it (draw_capitals): a dark diamond with a light rim.
+        {"capitale (nella provincia, non la città esatta)", [](ui::Context& c, const ui::Rect& r) {
+             const float cx = r.x + r.w * 0.5f, cy = r.y + r.h * 0.5f, rr = 4.0f, g = 1.5f;
+             c.triangle(cx - rr - g, cy, cx, cy - rr - g, cx + rr + g, cy, kCapitalRim);
+             c.triangle(cx - rr - g, cy, cx, cy + rr + g, cx + rr + g, cy, kCapitalRim);
+             c.triangle(cx - rr, cy, cx, cy - rr, cx + rr, cy, kCapital);
+             c.triangle(cx - rr, cy, cx, cy + rr, cx + rr, cy, kCapital);
+         }},
     };
-    const std::vector<Entry> entries = {
-        {swatch("AAA", "attributed"), "entità documentata (colore proprio)"},
-        {swatch("AAA", "uncertain"), "attribuzione incerta (colore schiarito)"},
-        {swatch("", "no_polity_identified"), "popoli senza Stato nel modello"},
-        {swatch("", "contested_frontier"), "frontiera contesa"},
-        {swatch("", "uninhabited"), "disabitata"},
-    };
+    // The date of the game shown (phase 2.4: no fixed date), and the review status of the entities as the data say it.
+    std::string when;
+    if (sim_) when = sim::format_it(sim_->state().date());
+    else if (const auto d = sim::parse_date(campaign_->start_date)) when = sim::format_it(*d);
+    else when = campaign_->start_date;
+    std::map<std::string, std::size_t> by_status;
+    for (const world::Nation& n : campaign_->nations) ++by_status[n.status.empty() ? "unknown" : n.status];
+    const std::pair<const char*, const char*> status_names[] = {{"verified", "verificate"},       {"in_review", "in revisione"},
+                                                                 {"draft", "in bozza"},           {"needs_revision", "da rivedere"},
+                                                                 {"disputed", "contestate"},      {"unknown", "senza stato"}};
+    std::string review;
+    for (const auto& [key, label] : status_names)
+        if (const auto it = by_status.find(key); it != by_status.end() && it->second > 0)
+            review += (review.empty() ? "" : ", ") + std::to_string(it->second) + " " + label;
     const std::vector<std::string> head = {
-        "Mondo al 1º gennaio 1444: " + std::to_string(campaign_->nations.size()) + " entità, tutte in bozza",
-        std::to_string(held) + " province attribuite, " + std::to_string(uncertain) + " incerte, " + std::to_string(none) +
-            " senza titolare"};
-    const std::string capital_label = "capitale (nella provincia, non la città esatta)";
-    // Interface font, as the selection panel: the debug font has no accented letters.
-    const float size = 13.0f * pixel_scale_;
-    const float row_h = 17.0f * pixel_scale_;
-    float width = 0;
-    for (const std::string& h : head) width = std::max(width, ui_width(h, size));
-    for (const Entry& e : entries) width = std::max(width, ui_width(e.label, size) + box_w + pad);
-    width = std::max(width, ui_width(capital_label, size) + box_w + pad);
+        (sim_ ? "Partita al " : "Scenario al ") + when + ": " + std::to_string(campaign_->nations.size()) + " entità (" + review + ")",
+        std::to_string(held) + " province attribuite, " + std::to_string(uncertain) + " incerte, " + std::to_string(none) + " senza titolare"};
     // Occupation (docs/military.md), in a game: how the hatch and the bar read.
-    std::size_t occupied = 0;
-    for (const auto& [id, state] : campaign_->provinces) occupied += !state.controller.empty() && state.controller != state.owner ? 1 : 0;
-    const bool war_rows = sim_ && scene_ == Scene::Map;
-    const std::string occupied_label = "occupata: righe del colore di chi la controlla (" + std::to_string(occupied) + ")";
-    const std::string progress_label = "occupazione in corso: barra dei giorni (non ancora occupata)";
-    if (war_rows) width = std::max({width, ui_width(occupied_label, size) + box_w + pad, ui_width(progress_label, size) + box_w + pad});
-    // Bottom left: the corner the province description used to take (removed in
-    // phase 2.7); the right side belongs to the state card.
-    const float rows = static_cast<float>(head.size() + entries.size() + 1 + (war_rows ? 2 : 0));
-    const float x = hud_.minimap_frame.x0 + pad;
-    const float y = hud_.minimap_frame.y0 - 14.0f * pixel_scale_ - pad - row_h * rows;  // above the minimap (toggled under it)
-    renderer_->overlay_rect(x - pad, y - pad, width + 2 * pad, row_h * rows + 2 * pad, kPanel);
-    for (std::size_t i = 0; i < head.size(); ++i) {
-        ui_text(head[i], x, y + row_h * static_cast<float>(i) + size * 0.9f, size, i == 0 ? kText : kTextDim);
+    if (sim_ && shell_.scene() == Scene::Map) {
+        std::size_t occupied = 0;
+        for (const auto& [id, state] : campaign_->provinces) occupied += !state.controller.empty() && state.controller != state.owner ? 1 : 0;
+        const render::Rgba base = swatch("AAA", "attributed");
+        // Hatched: the probe's colour with darker diagonal lines, as the map draws it.
+        items.push_back({"occupata: righe del colore di chi la controlla (" + std::to_string(occupied) + ")", [base](ui::Context& c, const ui::Rect& r) {
+                             c.fill(r, base);
+                             for (float d = -r.h; d < r.w; d += 5.0f) c.line(r.x + d, r.y + r.h, r.x + d + r.h, r.y, 1.6f, render::Rgba{60, 52, 90, 255});
+                         }});
+        items.push_back({"occupazione in corso: barra dei giorni (non ancora occupata)", [](ui::Context& c, const ui::Rect& r) {
+                             c.fill(ui::Rect{r.x, r.y + r.h * 0.5f - 2, r.w, 4}, render::Rgba{60, 50, 38, 230});
+                             c.fill(ui::Rect{r.x, r.y + r.h * 0.5f - 2, r.w * 0.5f, 4}, render::Rgba{120, 104, 140, 255});
+                         }});
     }
-    for (std::size_t i = 0; i < entries.size(); ++i) {
-        const float row = y + row_h * static_cast<float>(head.size() + i);
-        renderer_->overlay_rect(x, row + 3.0f * pixel_scale_, box_w, row_h - 7.0f * pixel_scale_, entries[i].color);
-        ui_text(entries[i].label, x + box_w + pad, row + size * 0.9f, size, kTextDim);
-    }
-    const float row = y + row_h * static_cast<float>(head.size() + entries.size());
-    const float cx = x + box_w * 0.5f, cy = row + row_h * 0.45f, r = 4.0f * pixel_scale_, g = 1.5f * pixel_scale_;
-    renderer_->overlay_triangle(cx - r - g, cy, cx, cy - r - g, cx + r + g, cy, kCapitalRim);
-    renderer_->overlay_triangle(cx - r - g, cy, cx, cy + r + g, cx + r + g, cy, kCapitalRim);
-    renderer_->overlay_triangle(cx - r, cy, cx, cy - r, cx + r, cy, kCapital);
-    renderer_->overlay_triangle(cx - r, cy, cx, cy + r, cx + r, cy, kCapital);
-    ui_text(capital_label, x + box_w + pad, row + size * 0.9f, size, kTextDim);
-    if (war_rows) {
-        const float ps = pixel_scale_;
-        // Hatched swatch: the probe's colour with darker diagonal lines, as the map draws it.
-        const float hy = row + row_h, sh = row_h - 7.0f * ps, sy = hy + 3.0f * ps;
-        renderer_->overlay_rect(x, sy, box_w, sh, swatch("AAA", "attributed"));
-        for (float d = -sh; d < box_w; d += 5.0f * ps) {
-            const float x0 = std::max(x, x + d), x1 = std::min(x + box_w, x + d + sh);
-            if (x1 <= x0) continue;
-            renderer_->overlay_line(x0, sy + sh - (x0 - (x + d)), x1, sy + sh - (x1 - (x + d)), 1.6f * ps, render::Rgba{60, 52, 90, 255});
-        }
-        ui_text(occupied_label, x + box_w + pad, hy + size * 0.9f, size, kTextDim);
-        const float py = hy + row_h;
-        renderer_->overlay_rect(x, py + 6.0f * ps, box_w, 4.0f * ps, render::Rgba{60, 50, 38, 230});
-        renderer_->overlay_rect(x, py + 6.0f * ps, box_w * 0.5f, 4.0f * ps, render::Rgba{120, 104, 140, 255});
-        ui_text(progress_label, x + box_w + pad, py + size * 0.9f, size, kTextDim);
-    }
-    legend_box_ = {x - pad, y - pad, x + width + pad, y + row_h * rows + pad};
+    draw_legend_surface("legend.political", "Mappa politica", head, items, {}, [this] { show_legend_ = false; });
 }
 
 void Application::draw_capitals() {
@@ -186,16 +163,34 @@ bool inside(const game::ScreenBox& b, float x, float y) { return x >= b.x0 && x 
 }  // namespace
 
 // The symbol of a state in a box, outside the card (menu, top bar): the image
-// with its own proportions, or the provisional placeholder, a dashed neutral
-// frame that cannot be taken for arms nor for a documented reconstruction.
+// with its own proportions, or (phase 2.12.1) the provisional mark in the state's
+// colour (game::provisional_mark), which cannot be taken for arms nor for a
+// documented reconstruction; with `labels`, "simbolo provvisorio" under it. The
+// dashed empty frame stays only for a symbol with no nation (no colour to show).
 void Application::draw_symbol_box(const game::CardSymbol& symbol, float x, float y, float w, float h, float alpha, render::Rgba line,
                                   bool labels) {
     const float ps = pixel_scale_;
-    const EmblemTexture* image = symbol.present ? emblem_texture(symbol.file, true) : nullptr;
+    bool provisional = false;
+    const EmblemTexture* image = !symbol.tag.empty() ? state_mark(symbol.tag, true, &provisional) : (symbol.present ? emblem_texture(symbol.file, true) : nullptr);
+    if (image && provisional) {
+        const float s1 = std::min(12.0f * ps, h / 7.0f);
+        const float room = labels ? h - 2.6f * s1 : h;  // the words under the mark
+        const heraldry::Fit fit = heraldry::fit_image(image->width, image->height, w, room);
+        const float ix = x + (w - fit.width) * 0.5f, iy = y + (room - fit.height) * 0.5f;
+        renderer_->overlay_image(image->texture, ix, iy, fit.width, fit.height, alpha);
+        if (labels) {
+            const render::Rgba c{line.r, line.g, line.b, static_cast<std::uint8_t>(line.a * alpha)};
+            const char* text = "simbolo provvisorio";
+            ui_text(text, x + (w - ui_width(text, s1)) * 0.5f, iy + fit.height + 1.4f * s1, s1, c);
+        }
+        return;
+    }
     if (image) {
         const heraldry::Fit fit = heraldry::fit_image(image->width, image->height, w, h);
         const float ix = x + (w - fit.width) * 0.5f, iy = y + (h - fit.height) * 0.5f;
         if (symbol.framed) renderer_->overlay_rect(ix - ps, iy - ps, fit.width + 2 * ps, fit.height + 2 * ps, render::Rgba{line.r, line.g, line.b, static_cast<std::uint8_t>(line.a * alpha)});
+        if (symbol.plate)  // phase 2.12.2: dark lines on a light plate
+            renderer_->overlay_rect(ix, iy, fit.width, fit.height, render::Rgba{game::kSymbolPlate[0], game::kSymbolPlate[1], game::kSymbolPlate[2], static_cast<std::uint8_t>(255 * alpha)});
         renderer_->overlay_image(image->texture, ix, iy, fit.width, fit.height, alpha);
         return;
     }
@@ -238,6 +233,7 @@ void Application::update_state_highlight() {
 }
 
 bool Application::change_owner(const std::string& province_id, const std::string& tag) {
+    ++card_revision_;  // phase 2.9: the national panel's model is built again
     if (!campaign_ || !political_) return false;
     const game::PoliticalMap::Change change = political_->set_owner(*campaign_, province_id, tag);
     if (!change.ok) {

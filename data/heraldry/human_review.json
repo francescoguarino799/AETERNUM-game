@@ -1,0 +1,5 @@
+{
+ "$comment": "Decisions of a person on the heraldic symbols (scripts/heraldry/review_inventory.js, docs/heraldry.md). Only a maintainer adds entries here, after looking at the image and its sources: {entity, file (Commons title or registry path), decision: approved|rejected, reviewer: person:<name> or github:<login>, date: ISO, note}. An assistant never writes a decision.",
+ "format": 1,
+ "decisions": []
+}

@@ -1,0 +1,16 @@
+{
+  "_doc": "Definizione operativa di stasi (analyze.js). Tutti i valori sono scelte di progetto configurabili, non soglie storiche. Un anno e' 'quieto' in una categoria se la sua misura non supera quiet_share della mediana dei primi baseline_years anni della stessa corsa (al minimo quiet_floor). C'e' stasi quando almeno min_quiet_categories categorie su cinque restano quiete insieme per almeno window_years anni consecutivi: la sola assenza di guerre non basta mai. Le misure sono conteggi grezzi senza pesi; per l'economia conta quanto cambia davvero, non il denaro che scorre ogni mese.",
+  "baseline_years": 30,
+  "skip_first_years": 1,
+  "quiet_share": 0.1,
+  "quiet_floor": 0,
+  "min_quiet_categories": 3,
+  "window_years": 20,
+  "measures": {
+    "political": { "fields": [ "political.ruler_changes", "political.regime_changes", "political.revolution", "political.coup", "political.subordinates_separated", "political.throne_contested", "political.abdication" ] },
+    "military": { "fields": [ "military.wars_started", "military.wars_ended", "military.battles_begun", "military.siege_started", "military.regiments_raised" ] },
+    "economic": { "fields": [ "economic.development_gained", "economic.development_lost", "economic.bankruptcies", "economic.crises_opened" ] },
+    "territorial": { "fields": [ "territorial.owner_changes", "territorial.controller_changes", "territorial.states_new", "territorial.states_gone" ] },
+    "diplomatic": { "fields": [ "diplomatic.war_declared", "diplomatic.alliance_new", "diplomatic.alliance_ended", "diplomatic.treaty", "diplomatic.vassal_new", "diplomatic.vassal_ended", "diplomatic.personal_union_new", "diplomatic.personal_union_ended", "diplomatic.crown_unions_new", "diplomatic.crown_unions_ended" ] }
+  }
+}

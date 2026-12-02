@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per bali_gelgel: pennone, pennone a coda di rondine, banda all'asta, con due losanghe. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M5,6L286,51L228,100L286,149L5,194Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,48L234,100L300,152L0,200Z"/>
+  <path fill="#5f8235" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L60,0L60,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M95.6,74.24L111.24,100L95.6,125.76L79.96,100ZM132.4,74.24L148.04,100L132.4,125.76L116.76,100Z"/>
+</svg>

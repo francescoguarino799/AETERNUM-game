@@ -145,9 +145,13 @@ TEST(Save, ScenarioChangesAreWarned) {
     ASSERT_TRUE(sim::write_save(s, {}, dir / "x.json", error));
     std::ifstream in(dir / "x.json", std::ios::binary);
     std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
-    const auto at = text.find("\"provinces\": {\n") + 14;  // the holders map (the economy one may be empty)
-    text.insert(at, "\n  \"provincia_inesistente\": {\"owner\": \"VEN\", \"controller\": \"\"},");
-    test::write_file(dir / "x.json", text);
+    // Phase 2.13: a file of format 27 changed by hand fails its integrity check (test_save_system.cpp); the scenario's
+    // change is simulated on a file of format 26, which has none.
+    nlohmann::json j = nlohmann::json::parse(text);
+    j["meta"]["format"] = 26;
+    for (const char* k : {"kind", "name", "play_seconds", "integrity"}) j["meta"].erase(k);
+    j["state"]["provinces"]["provincia_inesistente"] = {{"owner", "VEN"}, {"controller", ""}};
+    test::write_file(dir / "x.json", j.dump(1));
     std::vector<std::string> warnings;
     auto back = sim::load_save(dir / "x.json", test::source_dir(), error, warnings);
     ASSERT_TRUE(back.has_value()) << error;

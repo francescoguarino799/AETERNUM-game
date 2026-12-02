@@ -1,0 +1,4 @@
+{
+	"$comment": "Phase 2.14: the music of the game, a playlist on the music bus. Empty: the project has no composition with a licence that allows it (docs/reports/gui/PHASE_2_14_AUDIO.md). An entry is { \"file\": \"assets/audio/music/....wav\", \"title\": \"...\", \"author\": \"...\", \"licence\": \"...\", \"source\": \"...\" }; a file without its licence is not played.",
+	"tracks": []
+}

@@ -10,6 +10,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "sim/numbers.hpp"
 #include "sim/currency.hpp"
 #include "sim/date.hpp"
 #include "sim/policy.hpp"
@@ -22,8 +23,8 @@ namespace {
 
 __extension__ typedef __int128 Wide;
 
-Money milli(double v) { return static_cast<Money>(std::llround(v * 1000.0)); }
-int permille(double v) { return static_cast<int>(std::llround(v * 1000.0)); }
+Money milli(double v) { return scaled_rule_value(v, 1000.0); }
+int permille(double v) { return scaled_rule_int(v, 1000.0); }
 
 MerchantResults& operator+=(MerchantResults& a, const MerchantResults& b) {
     a.bought += b.bought;
@@ -58,7 +59,11 @@ struct Party {
     [[nodiscard]] bool valid() const { return state || merchant; }
     [[nodiscard]] const std::string& currency() const { return state ? state->currency : merchant->currency; }
     [[nodiscard]] Money cash() const { return state ? state->treasury : merchant->capital; }
-    void add(Money v) const { (state ? state->treasury : merchant->capital) += v; }
+    void add(const GameState& s, const char* cause, Money v) const {
+        (state ? state->treasury : merchant->capital) += v;
+        if (state) trace_treasury(s, *state, cause, v);
+        else trace_capital(s, *merchant, cause, v);
+    }
 };
 
 Party resolve(GameState& s, const std::string& party) {
@@ -121,6 +126,16 @@ std::vector<bool> reach_of(const GameState& s, const Merchant& m, const std::map
 }
 
 }  // namespace
+
+// P1.3.3: what a capital can pay, in d.c.: the most whose value in the capital's own currency is not
+// more than the capital (the conversion rounds half away from zero: rounded, a capital could look a
+// fraction of a thousandth richer in d.c. than it is, and spending all of it would leave it below zero).
+Money spendable(const GameState& s, const std::string& currency, Money capital) {
+    if (capital <= 0) return 0;
+    Money cash = std::max<Money>(0, in_account(s, currency, capital));
+    while (cash > 0 && in_currency(s, currency, cash) > capital) --cash;
+    return cash;
+}
 
 std::optional<MerchantRules> load_merchant_rules(const std::filesystem::path& path, geo::IssueLog& log) {
     try {
@@ -268,14 +283,16 @@ TradeTotals merchant_trade(GameState& s, const GoodsRules& goods, const Merchant
         // All its cash: a free trade buys and sells within the month and never loses (see operate),
         // so the instalments, paid after, find at least what there was (phase 6: keeping them back
         // froze an indebted actor into default).
-        a.cash = std::max<Money>(0, in_account(s, m.currency, m.capital));
+        a.cash = spendable(s, m.currency, m.capital);
         a.rate = borrowing_rate(s, id);
         actors.push_back(std::move(a));
     }
-    std::map<CountryEconomy*, Money> net;  // states, d.c.
+    std::map<CountryEconomy*, Money> net;  // states (their private economies when there are), d.c.
+    std::map<CountryEconomy*, Money> sold_value;  // d.c.: what each one's provinces sold to the actors (market dues)
     std::vector<Money> delta(actors.size(), 0);  // actors, d.c.
     std::map<std::uint64_t, Money> contract_due;  // buyers' payments, in the contract's currency, by contract
     std::map<CountryEconomy*, std::pair<Money, Money>> duties;  // states: duties collected and their base, d.c.
+    std::int64_t unpaid_operations = 0, losing_operations = 0;  // P1.3.3 diagnostics: operations not made, by reason
 
     // One operation of an actor: buy up to `limit` of a candidate's good in the exporting
     // market, carry it, sell it to the importing provinces (only the buyer's for a contract).
@@ -357,54 +374,118 @@ TradeTotals merchant_trade(GameState& s, const GoodsRules& goods, const Merchant
         for (const Quantity x : offers) rounding += x > 0 ? (levied ? 3 : 1) : 0;
         if (!contract && value_of(limit, o.value[c.to][c.good] - unit_cost) <= rounding) return 0;
         // Duties are owed by pair of states: with any, every deal is of one buyer state.
-        const std::vector<Deal> deals = allocate_deals(limit, offers, out_states, wants, in_states, forbidden, levied);
+        // P1.3.3 (docs/merchants.md, "Cassa e arrotondamenti"): the deals are priced before anything
+        // is paid. Every lot of every deal rounds its purchase and its duties up to a thousandth, and
+        // with duties there is a deal per buyer state, so the roundings can pass the spare above
+        // (one ducat-thousandth a lot, counted once): an actor then paid more than its cash, and a
+        // free trade of a few thousandths of a unit could cost more than it sold (1472, Hordaland:
+        // salt for 116 bought, carried and taxed for 228, the capital at -0.035). Now an operation
+        // is made only if the actor can pay all of it with its cash and, for a free trade, sells for
+        // more than it pays; otherwise its quantity is cut to what the cash pays (at most three
+        // times) or it is not made. Nothing is bought, moved or taxed before that: all or nothing.
+        struct LotLevy {
+            CountryEconomy* owner;
+            Money value, base;
+        };
+        struct Priced {
+            std::vector<Deal> deals;
+            std::vector<Money> purchase, carriage, levy;  // per deal
+            std::vector<std::vector<Money>> paid;         // per deal, per offering lot
+            std::vector<std::vector<Money>> carried;      // per deal, per offering lot
+            std::vector<std::vector<LotLevy>> duties;     // per deal
+            std::vector<std::vector<Money>> received;     // per deal, per wanting lot (account, or the contract's currency)
+            Money costs = 0, sales = 0;                   // d.c.
+        };
+        const auto price = [&](Quantity amount) {
+            Priced p;
+            p.deals = allocate_deals(amount, offers, out_states, wants, in_states, forbidden, levied);
+            for (const Deal& d : p.deals) {
+                Quantity q = 0;
+                for (const Quantity x : d.got) q += x;
+                std::vector<Money> paid(out.size(), 0), received(in.size(), 0);
+                std::vector<LotLevy> lot_duties;
+                Money purchase = 0, levy = 0, carriage = 0;
+                std::vector<Money> carried(out.size(), 0);
+                if (q > 0) {
+                    for (std::size_t j = 0; j < out.size(); ++j)
+                        if (d.sold[j] != 0) purchase += paid[j] = cost_of(d.sold[j], o.value[c.from][c.good]);
+                    carriage = cost_of(q, c.transport);
+                    carried = share_by_largest_remainder(carriage, d.sold);
+                    if (levied) {
+                        const TradeLot* buyer = nullptr;
+                        for (std::size_t j = 0; j < in.size() && !buyer; ++j)
+                            if (d.got[j] > 0) buyer = &in[j];
+                        for (std::size_t j = 0; buyer && buyer->tag && j < out.size(); ++j) {
+                            if (d.sold[j] == 0 || !out[j].tag || *out[j].tag == *buyer->tag) continue;
+                            const DutyRates dr = rates(*out[j].tag, *buyer->tag);
+                            if (dr.export_permille > 0) {
+                                const Money v = cost_of(d.sold[j], o.value[c.from][c.good] * dr.export_permille / 1000);
+                                lot_duties.push_back({out[j].owner, v, value_of(d.sold[j], o.value[c.from][c.good])});
+                                levy += v;
+                            }
+                            if (dr.import_permille > 0) {
+                                const Money v = cost_of(d.sold[j], unit * dr.import_permille / 1000);
+                                lot_duties.push_back({buyer->owner, v, value_of(d.sold[j], unit)});
+                                levy += v;
+                            }
+                        }
+                    }
+                    for (std::size_t j = 0; j < in.size(); ++j) {
+                        if (d.got[j] == 0) continue;
+                        received[j] = contract ? cost_of(d.got[j], contract->price_micro) : cost_of(d.got[j], o.value[c.to][c.good]);
+                        p.sales += contract ? in_account(s, contract->currency, received[j]) : received[j];
+                    }
+                }
+                p.costs += purchase + carriage + levy;
+                p.purchase.push_back(purchase);
+                p.carriage.push_back(carriage);
+                p.levy.push_back(levy);
+                p.paid.push_back(std::move(paid));
+                p.carried.push_back(std::move(carried));
+                p.duties.push_back(std::move(lot_duties));
+                p.received.push_back(std::move(received));
+            }
+            return p;
+        };
+        Priced p = price(limit);
+        for (int tries = 0; tries < 3 && p.costs > a.cash && limit > 0; ++tries) {
+            limit = static_cast<Quantity>(static_cast<Wide>(limit) * std::max<Money>(0, a.cash - spare) / std::max<Money>(1, p.costs));
+            if (limit > 0) p = price(limit);
+        }
+        if (limit <= 0 || p.costs > a.cash) {
+            ++unpaid_operations;  // diagnostics: what the cash could not pay
+            return 0;
+        }
+        if (!contract && p.sales <= p.costs) {
+            ++losing_operations;  // diagnostics: a free trade the roundings would have made a loss
+            return 0;
+        }
         Quantity moved = 0;
         Money sales = 0;
-        for (const Deal& d : deals) {
+        for (std::size_t k = 0; k < p.deals.size(); ++k) {
+            const Deal& d = p.deals[k];
             Quantity q = 0;
             for (const Quantity x : d.got) q += x;
             if (q <= 0) continue;
             // The actor pays the sellers their price and the carriage (their carriers).
-            Money purchase = 0;
             for (std::size_t j = 0; j < out.size(); ++j) {
                 if (d.sold[j] == 0) continue;
-                const Money v = cost_of(d.sold[j], o.value[c.from][c.good]);
-                net[out[j].owner] += v;
-                purchase += v;
+                net[out[j].owner] += p.paid[k][j];
+                sold_value[out[j].owner] += p.paid[k][j];
                 out[j].quantity -= d.sold[j];
                 out[j].flow->stock -= d.sold[j];
                 out[j].flow->exported += d.sold[j];
             }
-            const Money carriage = cost_of(q, c.transport);
-            const std::vector<Money> carried = share_by_largest_remainder(carriage, d.sold);
-            for (std::size_t j = 0; j < out.size(); ++j) net[out[j].owner] += carried[j];
+            for (std::size_t j = 0; j < out.size(); ++j) net[out[j].owner] += p.carried[k][j];
             // Duties at the border: export to the seller's state on the value at departure,
             // import to the buyer's state on the landed value; paid by the actor.
-            Money levy = 0;
-            if (levied) {
-                const TradeLot* buyer = nullptr;
-                for (std::size_t j = 0; j < in.size() && !buyer; ++j)
-                    if (d.got[j] > 0) buyer = &in[j];
-                for (std::size_t j = 0; buyer && buyer->tag && j < out.size(); ++j) {
-                    if (d.sold[j] == 0 || !out[j].tag || *out[j].tag == *buyer->tag) continue;
-                    const DutyRates dr = rates(*out[j].tag, *buyer->tag);
-                    if (dr.export_permille > 0) {
-                        const Money v = cost_of(d.sold[j], o.value[c.from][c.good] * dr.export_permille / 1000);
-                        duties[out[j].owner].first += v;
-                        duties[out[j].owner].second += value_of(d.sold[j], o.value[c.from][c.good]);
-                        levy += v;
-                    }
-                    if (dr.import_permille > 0) {
-                        const Money v = cost_of(d.sold[j], unit * dr.import_permille / 1000);
-                        duties[buyer->owner].first += v;
-                        duties[buyer->owner].second += value_of(d.sold[j], unit);
-                        levy += v;
-                    }
-                }
+            for (const LotLevy& l : p.duties[k]) {
+                duties[l.owner].first += l.value;
+                duties[l.owner].second += l.base;
             }
-            a.cash -= levy;
-            delta[ai] -= levy;
-            a.m->month.duties += levy;
+            a.cash -= p.levy[k];
+            delta[ai] -= p.levy[k];
+            a.m->month.duties += p.levy[k];
             // The buyers pay the actor: the market's price, or the contract's.
             for (std::size_t j = 0; j < in.size(); ++j) {
                 if (d.got[j] == 0) continue;
@@ -413,19 +494,17 @@ TradeTotals merchant_trade(GameState& s, const GoodsRules& goods, const Merchant
                 in[j].flow->consumed += d.got[j];
                 in[j].flow->unmet -= d.got[j];
                 if (contract) {
-                    const Money v = cost_of(d.got[j], contract->price_micro);  // in the contract's currency
-                    contract_due[contract->id] += v;
-                    sales += in_account(s, contract->currency, v);
+                    contract_due[contract->id] += p.received[k][j];  // in the contract's currency
+                    sales += in_account(s, contract->currency, p.received[k][j]);
                 } else {
-                    const Money v = cost_of(d.got[j], o.value[c.to][c.good]);
-                    net[in[j].owner] -= v;
-                    sales += v;
+                    net[in[j].owner] -= p.received[k][j];
+                    sales += p.received[k][j];
                 }
             }
-            a.cash -= purchase + carriage;
-            delta[ai] -= purchase + carriage;
-            a.m->month.bought += purchase;
-            a.m->month.transport += carriage;
+            a.cash -= p.purchase[k] + p.carriage[k];
+            delta[ai] -= p.purchase[k] + p.carriage[k];
+            a.m->month.bought += p.purchase[k];
+            a.m->month.transport += p.carriage[k];
             moved += q;
         }
         if (moved <= 0) return 0;
@@ -524,18 +603,36 @@ TradeTotals merchant_trade(GameState& s, const GoodsRules& goods, const Merchant
                                      static_cast<int>(c.route->links.size())});
     }
 
-    // Settlement: each party once, converted into its currency.
+    // Settlement: each party once, converted into its currency. With private economies
+    // (P0.3.2) the sellers, their carriers and the buyers are the provinces' people, and the
+    // sellers' economy pays its state the market dues on what it sold.
     for (const auto& [c, v] : net) {
         if (v == 0) continue;
         const Money national = in_currency(s, c->currency, v);
-        c->treasury += national;
         c->trade_balance += national;
+        if (s.private_economy) {
+            c->private_money += national;
+            trace_private(s, *c, "goods_with_merchants", national);
+        } else {
+            c->treasury += national;
+            trace_treasury(s, *c, "goods_with_merchants", national);
+        }
     }
+    if (s.private_economy)
+        for (const auto& [c, v] : sold_value) {
+            const Money dues = in_currency(s, c->currency, v * goods.private_economy.market_dues_permille / 1000);
+            if (dues <= 0) continue;
+            c->private_money -= dues;
+            c->treasury += dues;
+            trace_private(s, *c, "market_dues", -dues);
+            trace_treasury(s, *c, "market_dues", dues);
+        }
     for (const auto& [c, v] : duties) {
         const Money national = in_currency(s, c->currency, v.first);
         c->treasury += national;
         c->customs += national;
         c->customs_base += v.second;
+        trace_treasury(s, *c, "customs", national);
     }
     for (const auto& [cid, v] : contract_due) {
         SupplyContract& k = s.contracts.at(cid);
@@ -543,10 +640,19 @@ TradeTotals merchant_trade(GameState& s, const GoodsRules& goods, const Merchant
         const auto national = convert(s, {v, k.currency}, b.currency);
         b.treasury -= national ? national->value : v;
         b.trade_balance -= national ? national->value : v;
+        trace_treasury(s, b, "supply_contracts", -(national ? national->value : v));
         k.paid += v;
     }
     for (std::size_t i = 0; i < actors.size(); ++i)
-        if (delta[i] != 0) actors[i].m->capital += in_currency(s, actors[i].m->currency, delta[i]);
+        if (delta[i] != 0) {
+            const Money v = in_currency(s, actors[i].m->currency, delta[i]);
+            actors[i].m->capital += v;
+            trace_capital(s, *actors[i].m, "trade", v);  // sales - purchases - carriage - duties (MerchantResults)
+        }
+    // P1.3.3 diagnostics (not saved, not in the checksum): operations not made because the cash could
+    // not pay them, or because the roundings would have made a free trade a loss.
+    if (unpaid_operations > 0) s.ai_diagnostics["merchant_operations_unpaid"] += unpaid_operations;
+    if (losing_operations > 0) s.ai_diagnostics["merchant_operations_at_a_loss"] += losing_operations;
     return totals;
 }
 
@@ -586,8 +692,8 @@ void finance_month(GameState& s, const MerchantRules& r) {
         l.paid_interest += to_interest + to_arrears_interest;
         l.paid_principal += to_principal;
         if (pay > 0) {
-            borrower.add(-given);
-            lender.add(in_currency(s, lender.currency(), in_account(s, l.currency, pay)));
+            borrower.add(s, "finance_instalment_paid", -given);
+            lender.add(s, "finance_instalment_received", in_currency(s, lender.currency(), in_account(s, l.currency, pay)));
         }
         const Money interest_dc = in_account(s, l.currency, to_interest + to_arrears_interest);
         if (borrower.merchant) borrower.merchant->month.interest_paid += interest_dc;
@@ -650,7 +756,10 @@ void finance_month(GameState& s, const MerchantRules& r) {
                 const Money dividend = std::min(in_currency(s, m.currency, profit * r.company_dividend_permille / 1000), m.capital);
                 if (owner != s.countries.end() && dividend > 0) {
                     m.capital -= dividend;
-                    owner->second.treasury += in_currency(s, owner->second.currency, in_account(s, m.currency, dividend));
+                    trace_capital(s, m, "dividend_paid", -dividend);
+                    const Money received = in_currency(s, owner->second.currency, in_account(s, m.currency, dividend));
+                    owner->second.treasury += received;
+                    trace_treasury(s, owner->second, "dividends", received);
                     m.month.dividends += in_account(s, m.currency, dividend);
                     s.log.push_back({s.today, "dividend", m.state, m.name + " paga un dividendo di " + format_amount(s, {dividend, m.currency})});
                 }
@@ -664,10 +773,13 @@ void finance_month(GameState& s, const MerchantRules& r) {
                 for (std::size_t i = 0; i < m.members.size(); ++i) {
                     const auto h = s.merchants.find(m.members[i].first);
                     if (h == s.merchants.end() || parts[i] <= 0) continue;
-                    h->second.capital += in_currency(s, h->second.currency, in_account(s, m.currency, parts[i]));
+                    const Money received = in_currency(s, h->second.currency, in_account(s, m.currency, parts[i]));
+                    h->second.capital += received;
+                    trace_capital(s, h->second, "guild_payout_received", received);
                     given += parts[i];
                 }
                 m.capital -= given;
+                trace_capital(s, m, "guild_payout_paid", -given);
                 m.month.dividends += in_account(s, m.currency, given);
             }
         }
@@ -723,9 +835,11 @@ ActionResult found_company(GameState& s, const MerchantRules& r, const std::stri
     m.home = home;
     m.currency = c.currency;
     m.capital = capital;
+    trace_capital(s, m, "founded_by_state", capital);
     m.founded = s.today;
     m.name = "compagnia di " + name_of(s, tag) + " n. " + std::to_string(m.id);
     c.treasury -= capital;  // the state's money becomes the company's capital: a transfer, not a loss
+    trace_treasury(s, c, "company_capital", -capital);
     if (id) *id = m.id;
     if (record) s.log.push_back({s.today, "company", tag, name_of(s, tag) + " fonda la " + m.name + " con " + format_national(s, tag, capital)});
     s.merchants[m.id] = std::move(m);
@@ -764,8 +878,8 @@ ActionResult lend(GameState& s, const MerchantRules& r, const std::string& lende
     l.start = s.today;
     l.maturity = add_months(s.today, r.loan_months);
     // Paid out once: from the lender's cash into the borrower's, through the money of account.
-    from.add(-amount);
-    to.add(in_currency(s, to.currency(), in_account(s, l.currency, amount)));
+    from.add(s, "finance_lent", -amount);
+    to.add(s, "finance_borrowed", in_currency(s, to.currency(), in_account(s, l.currency, amount)));
     if (id) *id = l.id;
     if (record)
         s.log.push_back({s.today, "finance_loan", from.tag, party_name(s, lender) + " presta " + format_amount(s, {amount, l.currency}) + " a " + party_name(s, borrower)});
@@ -789,8 +903,8 @@ ActionResult repay(GameState& s, std::uint64_t loan, Money amount, bool record) 
     if (auto check = can_repay(s, loan, amount); !check.ok) return check;
     FinanceLoan& l = s.finance_loans.at(loan);
     Party b = resolve(s, l.borrower), lender = resolve(s, l.lender);
-    b.add(-convert(s, {amount, l.currency}, b.currency())->value);
-    if (lender.valid()) lender.add(in_currency(s, lender.currency(), in_account(s, l.currency, amount)));
+    b.add(s, "finance_repaid", -convert(s, {amount, l.currency}, b.currency())->value);
+    if (lender.valid()) lender.add(s, "finance_repayment_received", in_currency(s, lender.currency(), in_account(s, l.currency, amount)));
     l.outstanding -= amount;
     l.paid_principal += amount;
     l.arrears_principal = std::min(l.arrears_principal, l.outstanding);

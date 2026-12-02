@@ -66,6 +66,7 @@
 		"$comment": "States the player does not govern look at their diplomacy once every evaluate_every_months, each on its own month (from its tag), in this order: peace, alliances, war. War only on a neighbour with no truce, no bond, opinion at most war_max_opinion, while at peace, with stability at least 0, treasury at least war_min_treasury and men at least war_strength_ratio times the target's and its allies' (each side counted at least 1000), then with war_chance in a thousand on the campaign's random stream. Alliance: at peace, with a neighbour or a neighbour's neighbour whose opinion both ways is at least alliance_min_opinion, alliance_chance in a thousand. Peace: after peace_after_months of war, with a score at most peace_losing_score or after the exhaustion of the peace rules; the enemy decides by the same rules. Pacts (pact_chance) and royal marriages (marriage_chance) in thousandths per evaluation, at most one of each. The player is asked through a proposal (player_offer_chance in thousandths when the AI would propose): it answers in the panel. The ruler's traits (data/rules/dynasty.json) add to these chances and thresholds.",
 		"evaluate_every_months": 3,
 		"war_max_opinion": -20,
+		"independence_max_opinion": 0,
 		"war_min_treasury": 20.0,
 		"war_strength_ratio": 1.6,
 		"war_chance": 150,

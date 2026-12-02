@@ -25,6 +25,23 @@ enum class Kind { CoatOfArms, Flag, Seal, Emblem };
 // Whose symbol it is: the state, the ruling house, the person of the ruler,
 // the army, or a city. Only `State` stands for the state by itself.
 enum class Role { State, Dynastic, Ruler, Military, City };
+// Phase 2.12.1: what kind of insignia the image is, in the terms of the time (data/heraldry/insignia.json). A flag says
+// which: in 1444 few states had a flag in the modern sense, and a king's banner of arms, a battle standard or a flag a
+// cartographer drew for a far country is not the national flag. Arms, seals and emblems are named by their kind.
+// None: not stated (registries before phase 2.12.1).
+enum class Insignia {
+    None, Arms, Seal, Emblem,
+    StateFlag, CommunalFlag, RoyalBanner, DynasticBanner, BattleBanner, WarFlag, ChartFlag, EcclesiasticalBanner, Pennant, TradeFlag, ReconstructedFlag,
+    OriginalBanner  // Priority 2: the banner of an original emblem of the project (scripts/heraldry/originals.js), never a historical insignia
+};
+// Phase 2.12.2: where the image comes from, as a design. Historical: a reproduction of a document of the time (an
+// armorial, a seal, an object); HistoricalReconstruction: a modern drawing of a symbol sources describe (most Commons
+// files, and the project's own drawings from a blazon); AiOriginal: an original design with no attestation (never a
+// historical symbol, whatever it looks like); Provisional: an asset still to be judged. Unstated: registries before.
+enum class DesignType { Unstated, Historical, HistoricalReconstruction, AiOriginal, Provisional };
+// Is the insignia one of the kinds of flag (a cloth), and does it fit the symbol's kind?
+[[nodiscard]] bool is_flag_insignia(Insignia v);
+[[nodiscard]] bool insignia_fits(Kind kind, Insignia v);
 // candidate: an image with a documented source and a period compatible with the
 // start date, reviewed by an assistant; verified: approved by a person (none yet).
 enum class Status { Candidate, Verified, Rejected };
@@ -67,6 +84,23 @@ struct Provenance {
     std::string restrictions;         // as given by Commons (trademark, insignia, ...)
     std::string attribution;          // the credit line to show with the image
     std::string original_sha1;    // of the file on Commons
+    // Phase 2.12: an image from an archive's own digitisation (found_via "archive"), not from Commons: who keeps the
+    // document, its shelfmark, where in it, the IIIF manifest, the rights checked for the reproduction, and what the
+    // project did to the image (the cutout).
+    std::string institution, shelfmark, locator, iiif_manifest, rights_note, conversion;
+    [[nodiscard]] bool from_archive() const { return found_via == "archive"; }
+    // Phase 2.12.2: a drawing of the project (found_via "project_design", scripts/heraldry/design.js): its SVG source,
+    // the choices the source leaves open, the tool (and the image model, none for a drawing written as geometry), the
+    // specification or prompt, the date, and what can be said of its rights.
+    std::string design_file, design_rationale, generation_tool, generation_model, generation_prompt, generation_date, license_status;
+    // Phase 2.12.2, Figma studio: a design generated with Figma AI in the file «AETERNUM — HERALDRY STUDIO»
+    // (found_via "figma_ai"): the file, page, frame and node it can be traced back to, and the alternatives set aside.
+    std::string figma_file_url, figma_page, figma_frame, figma_node, figma_alternatives;
+    // A drawing made for the project (by its own code or with Figma AI), not taken from Commons or an archive.
+    [[nodiscard]] bool from_project() const { return found_via == "project_design" || found_via == "figma_ai" || found_via == "aeternum_original"; }
+    [[nodiscard]] bool from_figma() const { return found_via == "figma_ai"; }
+    // Priority 2: an original emblem of the project (scripts/heraldry/originals.js) for a nation with no historical symbol.
+    [[nodiscard]] bool from_original() const { return found_via == "aeternum_original"; }
 };
 
 struct Symbol {
@@ -75,6 +109,9 @@ struct Symbol {
     Status status = Status::Candidate;
     Certainty certainty = Certainty::Low;
     HistoricalStatus historical = HistoricalStatus::Unverified;
+    Insignia insignia = Insignia::None;  // phase 2.12.1
+    DesignType design = DesignType::Unstated;  // phase 2.12.2
+    std::string insignia_note;           // why it is that kind of insignia
     std::string file;   // repository path of the image (PNG or JPEG)
     int width = 0, height = 0;
     std::string sha256;
@@ -125,11 +162,15 @@ struct Registry {
 
 [[nodiscard]] std::string_view to_string(Kind v);
 [[nodiscard]] std::string_view to_string(Role v);
+[[nodiscard]] std::string_view to_string(Insignia v);
+[[nodiscard]] std::string_view to_string(DesignType v);
 [[nodiscard]] std::string_view to_string(Status v);
 [[nodiscard]] std::string_view to_string(Certainty v);
 [[nodiscard]] std::string_view to_string(HistoricalStatus v);  // VERIFICATO_STORICAMENTE, ...
 [[nodiscard]] std::string_view label_it(Kind v);  // "stemma", "bandiera", "sigillo", "insegna"
 [[nodiscard]] std::string_view label_it(Role v);
+[[nodiscard]] std::string_view label_it(Insignia v);
+[[nodiscard]] std::string_view label_it(DesignType v);  // "documento d'epoca", "ricostruzione moderna da fonti"...  // "stendardo del sovrano", "bandiera attribuita dalle carte nautiche"
 [[nodiscard]] std::string_view label_it(HistoricalStatus v);  // "ricostruzione documentata", ...
 
 [[nodiscard]] std::optional<Registry> parse_registry(std::string_view text, std::string_view context, geo::IssueLog& log);
@@ -182,6 +223,7 @@ struct CheckOptions {
 };
 struct Coverage {
     std::size_t entities = 0, with_symbol = 0, state_symbol = 0, house_only = 0, missing = 0;
+    std::size_t original = 0;  // Priority 2: nations shown by an original emblem of the project (counted in with_symbol and state_symbol)
     std::size_t verified = 0, candidates = 0;
     std::size_t certainty_high = 0, certainty_medium = 0, certainty_low = 0;
     std::size_t images = 0, rejected = 0;

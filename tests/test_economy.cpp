@@ -229,3 +229,96 @@ TEST(Economy, EconomicAiInvestsRepaysAndLeavesThePlayerAlone) {
     again.advance(365);
     EXPECT_EQ(again.checksum(), s.checksum());
 }
+
+// --- phase 1.8: fiscal relief, an experimental policy of the economic AI ----------------------------------------------------
+
+namespace {
+
+sim::AiEconomyPolicy relief_policy() {
+    sim::AiEconomyPolicy p;
+    p.fiscal_relief = true;
+    return p;
+}
+
+// BBB alone under the AI (AAA is the player), with `months` months of its income in the treasury.
+sim::Simulation relief_world(bool relief, std::int64_t months) {
+    auto s = tiny();
+    const auto r = rules();
+    sim::install_economy(s, r, nullptr);
+    sim::install_economic_ai(s, r, relief ? relief_policy() : sim::AiEconomyPolicy{});
+    s.state().player = "AAA";
+    const sim::Money income = sim::forecast(s.state(), r, "BBB").income();
+    s.state().countries["BBB"].treasury = income * months;
+    return s;
+}
+
+}  // namespace
+
+TEST(Phase18FiscalRelief, OffByDefaultAndInTheGame) {
+    EXPECT_FALSE(sim::AiEconomyPolicy{}.fiscal_relief);
+    auto s = relief_world(false, 500);
+    s.advance(400);
+    EXPECT_EQ(s.state().countries.at("BBB").tax_level, 1) << "the baseline never lowers the taxes of a stable state";
+}
+
+TEST(Phase18FiscalRelief, ARichStateAtPeaceLowersItsTaxesAndGainsStability) {
+    auto relief = relief_world(true, 500), control = relief_world(false, 500);
+    relief.advance(40);
+    control.advance(40);
+    EXPECT_EQ(relief.state().countries.at("BBB").tax_level, 0);
+    relief.advance(700);
+    control.advance(700);
+    EXPECT_GT(relief.state().countries.at("BBB").stability, control.state().countries.at("BBB").stability) << "the low level raises stability (economy.json)";
+    // The cost is in the ledger, as taxes not raised: no new item, nothing counted twice.
+    EXPECT_LT(relief.state().countries.at("BBB").last_month.tax, control.state().countries.at("BBB").last_month.tax);
+}
+
+TEST(Phase18FiscalRelief, AStateBelowTheReserveKeepsItsTaxes) {
+    auto s = relief_world(true, 40);
+    s.advance(100);
+    EXPECT_EQ(s.state().countries.at("BBB").tax_level, 1) << "40 months of income: under the 60 of the relief";
+}
+
+TEST(Phase18FiscalRelief, WarStopsTheReliefAndBringsTheTaxesBack) {
+    auto s = relief_world(true, 500);
+    s.state().campaign.relations.push_back({"war", "BBB", "AAA", "1444-01-01", "test", "", ""});
+    s.advance(100);
+    EXPECT_EQ(s.state().countries.at("BBB").tax_level, 1) << "no relief at war";
+    auto t = relief_world(true, 500);
+    t.advance(40);
+    ASSERT_EQ(t.state().countries.at("BBB").tax_level, 0);
+    t.state().campaign.relations.push_back({"war", "BBB", "AAA", "1444-02-15", "test", "", ""});
+    t.advance(40);
+    EXPECT_EQ(t.state().countries.at("BBB").tax_level, 1) << "a war ends the relief of a stable state";
+}
+
+TEST(Phase18FiscalRelief, UnderTheFloorTheTaxesComeBackUnlessTheStateIsUnstable) {
+    auto s = relief_world(true, 500);
+    s.advance(40);
+    ASSERT_EQ(s.state().countries.at("BBB").tax_level, 0);
+    s.state().countries["BBB"].treasury = 0;
+    s.state().countries["BBB"].stability = 500;
+    s.advance(40);
+    EXPECT_EQ(s.state().countries.at("BBB").tax_level, 1) << "the reserve fell under 36 months";
+    auto u = relief_world(true, 500);
+    u.advance(40);
+    u.state().countries["BBB"].treasury = 0;
+    u.state().countries["BBB"].stability = -1000;
+    u.advance(31);
+    EXPECT_EQ(u.state().countries.at("BBB").tax_level, 0) << "an unstable state keeps the low taxes";
+}
+
+TEST(Phase18FiscalRelief, DebtIsRepaidFirst) {
+    auto s = relief_world(true, 500);
+    ASSERT_TRUE(sim::take_loan(s.state(), rules(), "BBB").ok);
+    s.advance(40);
+    EXPECT_TRUE(s.state().countries.at("BBB").loans.empty());
+    EXPECT_EQ(s.state().countries.at("BBB").tax_level, 0);
+}
+
+TEST(Phase18FiscalRelief, TheSameWorldGivesTheSameResult) {
+    auto a = relief_world(true, 500), b = relief_world(true, 500);
+    a.advance(800);
+    b.advance(800);
+    EXPECT_EQ(a.checksum(), b.checksum());
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per gajapati: pennone, pennone triangolare, orlo, con una losanga. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M5,8L282,100L5,192Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,100L0,200Z"/>
+  <path fill="#9a9c30" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#9a9c30" fill-rule="evenodd" clip-path="url(#field)" d="M24,20L264,100L24,180Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M90,68.8L110.8,100L90,131.2L69.2,100Z"/>
+</svg>

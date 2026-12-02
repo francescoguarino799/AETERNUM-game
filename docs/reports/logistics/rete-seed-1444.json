@@ -1,0 +1,85 @@
+{
+ "networkx": "3.6.1",
+ "seed": 1444,
+ "snapshots": 20,
+ "graph": {
+  "nodes": 2934,
+  "edges": 7103,
+  "components": 189,
+  "largest": [
+   2082,
+   416,
+   34,
+   34,
+   22
+  ],
+  "isolated": 152,
+  "bridges": 71,
+  "articulation": 64
+ },
+ "engine_paths": {
+  "same": 200,
+  "different": 0,
+  "examples": []
+ },
+ "armies_outside": 61,
+ "cut_off": 10,
+ "connected": 51,
+ "one_province_from_cut": 8,
+ "mean_supply_cut_off": 366,
+ "mean_supply_connected": 384,
+ "mean_days_to_home": 14.3,
+ "states": [
+  {
+   "tag": "OTT",
+   "provinces": 112,
+   "parts": 1,
+   "articulation": 5,
+   "examples": [
+    "rou_constanta",
+    "tur_balikesir",
+    "tur_canakkale",
+    "tur_ankara",
+    "tur_kinkkale"
+   ]
+  },
+  {
+   "tag": "TIU",
+   "provinces": 72,
+   "parts": 1,
+   "articulation": 1,
+   "examples": [
+    "irn_mazandaran"
+   ]
+  },
+  {
+   "tag": "MAM",
+   "provinces": 59,
+   "parts": 2,
+   "articulation": 1,
+   "examples": [
+    "egy_shamal_sina"
+   ]
+  },
+  {
+   "tag": "UNG",
+   "provinces": 53,
+   "parts": 1,
+   "articulation": 1,
+   "examples": [
+    "hrv_karlovacka"
+   ]
+  },
+  {
+   "tag": "AYU",
+   "provinces": 51,
+   "parts": 3,
+   "articulation": 3,
+   "examples": [
+    "tha_chanthaburi",
+    "tha_roi_et",
+    "tha_yasothon"
+   ]
+  }
+ ]
+}

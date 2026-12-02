@@ -1,4 +1,4 @@
-// aeternum_models: writes the project's army miniatures as glTF binary files
+// aeternum_models: writes the project's army miniatures and the scenery of the sieges as glTF binary files
 // (docs/miniatures.md) and reads each one back with the game's own loader.
 //
 //   aeternum_models [--out DIR]     (default assets/armies/models)
@@ -27,7 +27,10 @@ int main(int argc, char** argv) {
     std::error_code ec;
     fs::create_directories(out, ec);
     int failed = 0;
-    for (const std::string& category : aeternum::game::generated_categories()) {
+    // The figures, then the scenery of the sieges.
+    std::vector<std::string> categories = aeternum::game::generated_categories();
+    for (const std::string& s : aeternum::game::generated_structures()) categories.push_back(s);
+    for (const std::string& category : categories) {
         const auto model = aeternum::game::generate_model(category);
         std::string error;
         const fs::path file = out / (category + ".glb");

@@ -43,13 +43,6 @@ const game::Indicator* find(const std::vector<game::Indicator>& v, game::Indicat
     return nullptr;
 }
 
-const game::CardRow* row(const game::CardTab& tab, const std::string& label) {
-    for (const game::CardSection& s : tab.sections)
-        for (const game::CardRow& r : s.rows)
-            if (r.label == label) return &r;
-    return nullptr;
-}
-
 }  // namespace
 
 TEST(Hud, IndicatorsAreTheSimulationsOwnNumbers) {
@@ -118,65 +111,8 @@ TEST(Hud, RelationMarksComeFromTheCampaign) {
     EXPECT_TRUE(game::relation_marks(empty, war->a).empty());
 }
 
-TEST(Hud, ProvinceTabKeepsOwnerAndControllerApart) {
-    std::string error;
-    const auto map = world::read_world_map(test::source_dir() / "data/geo/build/world.aegeo", error);
-    ASSERT_TRUE(map.has_value()) << error;
-    const sim::EconomyRules r = economy();
-    geo::IssueLog log;
-    auto mr = sim::load_military_rules(test::source_dir() / "data/rules/military.json", log, &r);
-    ASSERT_TRUE(mr.has_value());
-    sim::Simulation game = world_game("VEN", r);
-    sim::GameState& s = game.state();
-    const world::ProvinceRecord* cremona = map->province("cremona");
-    ASSERT_NE(cremona, nullptr);
-    const auto index = static_cast<std::uint32_t>(cremona - map->provinces.data());
-    auto tab_of = [&] {
-        game::StateCard card;
-        game::add_province_tab(card, s.campaign, *map, index, &s, &*mr);
-        EXPECT_EQ(card.tabs.size(), 1u);
-        return card.tabs.front();
-    };
-    // An enemy army in the province is not an occupation.
-    sim::Army a;
-    a.id = 7;
-    a.owner = "VEN";
-    a.province = "cremona";
-    sim::Regiment reg;
-    reg.id = 1;
-    reg.type = "infantry";
-    reg.men = reg.max_men = 1000;
-    a.regiments.push_back(reg);
-    s.armies[7] = a;
-    game::CardTab t = tab_of();
-    EXPECT_EQ(row(t, "Titolare")->value, "Ducato di Milano");
-    EXPECT_EQ(row(t, "Controllo")->value, "il titolare");
-    ASSERT_NE(row(t, "Esercito 7"), nullptr);
-    EXPECT_EQ(row(t, "Esercito 7")->value, "Repubblica di Venezia");
-    // Occupation in progress: said as such, the controller is still the owner.
-    s.occupations["cremona"] = sim::Occupation{"VEN", 12};
-    t = tab_of();
-    ASSERT_NE(row(t, "Occupazione in corso"), nullptr);
-    EXPECT_NE(row(t, "Occupazione in corso")->note.find("12 giorni su 30"), std::string::npos);
-    EXPECT_EQ(row(t, "Controllo")->value, "il titolare");
-    // Occupied: the controller changes, the owner does not.
-    s.occupations.erase("cremona");
-    s.campaign.provinces.at("cremona").controller = "VEN";
-    t = tab_of();
-    EXPECT_EQ(row(t, "Titolare")->value, "Ducato di Milano");
-    EXPECT_EQ(row(t, "Controllo")->value, "Repubblica di Venezia");
-    // A capital with an enemy army: a siege would be needed, and it is not simulated.
-    const world::Nation* milan = s.campaign.nation("MIL");
-    ASSERT_NE(milan, nullptr);
-    const world::ProvinceRecord* capital = map->province(milan->capital);
-    ASSERT_NE(capital, nullptr);
-    s.armies[7].province = milan->capital;
-    game::StateCard card;
-    game::add_province_tab(card, s.campaign, *map, static_cast<std::uint32_t>(capital - map->provinces.data()), &s, &*mr);
-    ASSERT_NE(row(card.tabs.front(), "Assedio"), nullptr);
-    EXPECT_EQ(row(card.tabs.front(), "Assedio")->value, "non simulato");
-    ASSERT_NE(row(card.tabs.front(), "Capitale"), nullptr);
-}
+// Phase 2.7: the national panel has no "Provincia" tab any more; what it showed (holder and controller apart, an
+// occupation under way, armies, the siege of a capital) is the province panel's, tests/test_province_view.cpp.
 
 TEST(Hud, TabsFollowTheReadingOrder) {
     game::StateCard card;

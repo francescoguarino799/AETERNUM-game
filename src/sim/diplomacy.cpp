@@ -1,4 +1,7 @@
 #include "sim/diplomacy.hpp"
+#include "sim/succession.hpp"
+#include "sim/war_goals.hpp"
+#include "sim/war_peace.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -9,6 +12,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "sim/numbers.hpp"
 #include "sim/currency.hpp"
 #include "sim/random.hpp"
 
@@ -18,7 +22,7 @@ using json = nlohmann::json;
 
 namespace {
 
-std::int64_t milli(double v) { return static_cast<std::int64_t>(std::llround(v * 1000.0)); }
+std::int64_t milli(double v) { return scaled_rule_value(v, 1000.0); }
 
 std::string key(const std::string& from, const std::string& to) { return from + ">" + to; }
 
@@ -138,6 +142,7 @@ std::optional<DiplomacyRules> load_diplomacy_rules(const std::filesystem::path& 
         const json& ai = j.at("ai");
         r.ai_every_months = ai.at("evaluate_every_months").get<int>();
         r.ai_war_max_opinion = ai.at("war_max_opinion").get<int>();
+        r.ai_independence_max_opinion = ai.value("independence_max_opinion", r.ai_independence_max_opinion);
         r.ai_war_min_treasury = milli(ai.at("war_min_treasury").get<double>());
         r.ai_war_strength_permille = milli(ai.at("war_strength_ratio").get<double>());
         r.ai_war_chance = ai.at("war_chance").get<int>();
@@ -354,6 +359,7 @@ ActionResult send_gift(GameState& s, const DiplomacyRules& r, const std::string&
     if (auto check = can_send_gift(s, r, from, to); !check.ok) return check;
     const Money price = to_national(s, from, r.gift_cost);  // the donor pays in its currency
     s.countries.at(from).treasury -= price;
+    trace_treasury(s, s.countries.at(from), "gift", -price);
     change_opinion(s, r, to, from, r.gift_opinion, r.gift_cap);
     log_as(s, from, "gift", "dono di " + format_national(s, from, price) + " a " + name_of(s, to) + ": la sua opinione migliora di " + std::to_string(r.gift_opinion),
            record);
@@ -377,8 +383,13 @@ ActionResult declare_war_on(GameState& s, const DiplomacyRules& r, const Militar
     }
     if (!r.defensive_allies) return {true, {}};
     const std::string date = format_iso(s.date());
-    for (const std::string& ally : allies_of(s, to)) {
+    std::vector<std::string> defenders = allies_of(s, to);
+    // E4.5.1: a crown in personal union follows its senior into a defensive war.
+    for (const CrownUnion& u : s.crown_unions)
+        if (u.senior == to && u.kind == "personal" && std::find(defenders.begin(), defenders.end(), u.junior) == defenders.end()) defenders.push_back(u.junior);
+    for (const std::string& ally : defenders) {
         if (ally == from || allied(s, ally, from) || !can_declare_war(s, m, ally, from).ok) continue;
+        open_war_record(s, m, ally, from, "defend_ally", to);  // E4.5
         s.campaign.relations.push_back({"war", ally, from, date, "game", "", "in difesa di " + name_of(s, to)});
         change_opinion(s, r, ally, from, r.declaration_opinion / 2);
         log_as(s, ally, "ally_joins", name_of(s, ally) + " entra in guerra contro " + name_of(s, from) + " in difesa di " + name_of(s, to), record);
@@ -718,6 +729,7 @@ void think(GameState& s, const DiplomacyRules& r, const MilitaryRules& m, const 
         const auto enemies = enemies_of(s, tag);
         // 1. Peace: a long war that goes badly or wears the state out ends if the enemy agrees.
         for (const std::string& e : enemies) {
+            if (r.structured_peace) break;
             const int months = war_months(s, tag, e);
             if (months < r.ai_peace_after_months) continue;
             const bool losing = war_score(s, tag, e) <= r.ai_peace_losing_score;
@@ -726,7 +738,13 @@ void think(GameState& s, const DiplomacyRules& r, const MilitaryRules& m, const 
             if (e == s.player) offer(s, r, "peace", tag, e, rng);  // the player answers
             else if (can_propose_peace(s, r, tag, e).ok) (void)propose_peace(s, r, tag, e);
         }
-        if (!enemies_of(s, tag).empty()) continue;
+        if (!enemies_of(s, tag).empty()) {
+            if (s.telemetry) {
+                s.telemetry->note(s, tag, "alliance", "seek", "not_considered", "at_war");
+                s.telemetry->note(s, tag, "war", "declare", "not_considered", "already_at_war");
+            }
+            continue;
+        }
         const std::set<std::string>& near = near_of(tag);
         // 2. Alliance: the friendliest neighbour (or neighbour's neighbour) that likes us back.
         const TraitEffects fx = effects(s, r, tag);
@@ -746,10 +764,22 @@ void think(GameState& s, const DiplomacyRules& r, const MilitaryRules& m, const 
                     best = c;
                 }
             }
-            if (!best.empty() && rng.range(0, 999) < r.ai_alliance_chance + fx.alliance_chance) {
+            const bool drawn = !best.empty() && rng.range(0, 999) < r.ai_alliance_chance + fx.alliance_chance;  // the draw only with a candidate, as before
+            if (drawn) {
                 if (best == s.player) offer(s, r, "alliance", tag, best, rng);
-                else (void)propose_alliance(s, r, &g, tag, best);
+                else {
+                    const ActionResult made = propose_alliance(s, r, &g, tag, best);
+                    if (s.telemetry) {
+                        if (made.ok) s.telemetry->event(s, tag, "alliance", "seek", "executed", "best_mutual_opinion", best, {{"score", best_score}, {"min_opinion", r.ai_alliance_min_opinion}});
+                        else s.telemetry->note(s, tag, "alliance", "seek", "failed", "proposal_refused", best, {{"score", best_score}});
+                    }
+                }
+            } else if (s.telemetry) {
+                if (best.empty()) s.telemetry->note(s, tag, "alliance", "seek", "rejected", "no_candidate_with_opinion", {}, {{"pool", static_cast<std::int64_t>(pool.size())}, {"min_opinion", r.ai_alliance_min_opinion}});
+                else s.telemetry->note(s, tag, "alliance", "seek", "deferred", "chance_not_drawn", best, {{"score", best_score}, {"chance_permille", r.ai_alliance_chance + fx.alliance_chance}});
             }
+        } else if (s.telemetry) {
+            s.telemetry->note(s, tag, "alliance", "seek", "blocked", "alliance_limit", {}, {{"alliances", static_cast<std::int64_t>(allies_of(s, tag).size())}, {"max", r.alliance_max}});
         }
         // Pacts and marriages with neighbours it likes: prudent and diplomatic rulers more often.
         for (const std::string& n : near) {
@@ -769,27 +799,174 @@ void think(GameState& s, const DiplomacyRules& r, const MilitaryRules& m, const 
                 else if (can_propose_marriage(s, r, &g, tag, n).ok) (void)propose_marriage(s, r, &g, tag, n);
                 break;
             }
+        if (m.war.active()) {
+            // E4.5.1: a personal union leaves war and peace to the senior.
+            if (const CrownUnion* u = union_of(s, tag); u && u->kind == "personal") {
+                if (s.telemetry) s.telemetry->note(s, tag, "war", "declare", "not_considered", "junior_in_personal_union", u->senior);
+                continue;
+            }
+            // The foreign house behind a claimant goes to war for it, once the claim has found a following.
+            bool went = false;
+            for (const auto& [throne, contest] : s.contests)
+                if (contest.backer == tag && contest.support >= r.ai_dynastic_war_support && rng.range(0, 999) < r.ai_war_chance + fx.war_chance && declare_war_for(s, r, m, tag, throne, "dynastic", {}, false).ok) {
+                    ++s.ai_diagnostics["throne:wars_for_a_claimant"];
+                    if (s.telemetry) s.telemetry->event(s, tag, "war", "declare", "executed", "claimant_backed", throne, {{"support", contest.support}});
+                    went = true;
+                    break;
+                }
+            if (went) {
+                if (s.telemetry) s.telemetry->note(s, tag, "war", "declare", "not_considered", "other_war_declared");
+                continue;
+            }
+            // A subject that dislikes its overlord and can stand up to it, above all when it is busy elsewhere.
+            for (const world::Relation& x : s.campaign.relations) {
+                if ((x.type != "vassal" && x.type != "tributary") || x.a != tag) continue;
+                const std::string over = x.b;
+                const long long mine_men = men_of(s, tag), over_men = men_of(s, over);
+                const bool busy = !enemies_of(s, over).empty();
+                ++s.ai_diagnostics["independence:looked"];
+                // E4.5.2: the bond adds to the opinion by itself: with it counted a subject could never want out.
+                const auto bond_value = r.relation_opinion.find(x.type);
+                const int liking = view(tag, over) - (m.war.refining() && bond_value != r.relation_opinion.end() ? bond_value->second : 0);
+                const bool content = liking > (m.war.refining() ? r.ai_independence_max_opinion : r.ai_war_max_opinion);
+                // What the overlord could bring: its allies too. An uprising with no chance is not a risk, it is suicide.
+                long long against = over_men;
+                if (m.war.refining())
+                    for (const std::string& ally : allies_of(s, over))
+                        if (ally != tag) against += men_of(s, ally);
+                const bool too_weak = mine_men <= 0 || mine_men * 1000 < against * (busy ? r.ai_independence_busy : r.ai_independence_strength);
+                if (content) ++s.ai_diagnostics["independence:content"];
+                if (too_weak) ++s.ai_diagnostics["independence:too_weak"];
+                if (s.telemetry) {
+                    const DecisionTelemetry::Values v = {{"liking", liking}, {"max_opinion", m.war.refining() ? r.ai_independence_max_opinion : r.ai_war_max_opinion}, {"men", mine_men}, {"against", against},
+                                                         {"strength_permille", busy ? r.ai_independence_busy : r.ai_independence_strength}, {"overlord_busy", busy ? 1 : 0}};
+                    if (content && too_weak) s.telemetry->note(s, tag, "independence", "rise", "rejected", "content_and_too_weak", over, v);
+                    else if (content) s.telemetry->note(s, tag, "independence", "rise", "rejected", "content", over, v);
+                    else if (too_weak) s.telemetry->note(s, tag, "independence", "rise", "rejected", "too_weak", over, v);
+                }
+                if (content || too_weak) continue;
+                ++s.ai_diagnostics["independence:could"];
+                // The same two tests as before, in the same order: the draw only for a stable state.
+                if (s.countries.at(tag).stability < 0) {
+                    if (s.telemetry) s.telemetry->note(s, tag, "independence", "rise", "rejected", "unstable", over, {{"stability", s.countries.at(tag).stability}});
+                    continue;
+                }
+                if (rng.range(0, 999) >= r.ai_war_chance + fx.war_chance) {
+                    if (s.telemetry) s.telemetry->note(s, tag, "independence", "rise", "deferred", "chance_not_drawn", over, {{"chance_permille", r.ai_war_chance + fx.war_chance}});
+                    continue;
+                }
+                if (declare_war_for(s, r, m, tag, over, "independence", {}, false).ok) {
+                    ++s.ai_diagnostics["war:independence_declared"];
+                    if (s.telemetry) s.telemetry->event(s, tag, "independence", "rise", "executed", "could_and_drawn", over, {{"men", mine_men}, {"against", against}});
+                    went = true;
+                } else if (s.telemetry) {
+                    s.telemetry->note(s, tag, "independence", "rise", "failed", "declaration_refused", over);
+                }
+                break;
+            }
+            if (went) {
+                if (s.telemetry) s.telemetry->note(s, tag, "war", "declare", "not_considered", "other_war_declared");
+                continue;
+            }
+            // E4.5.2: a marriage and a throne with no heir: a claim the AI sees, whatever else it thinks of that court.
+            if (m.war.refining() && s.countries.at(tag).stability >= 0 && men_of(s, tag) > 0)
+                for (const std::string& n : near) {
+                    const auto court = s.courts.find(n);
+                    if (!treaty_between(s, "royal_marriage", tag, n) || court == s.courts.end() || court->second.heir != 0 || court->second.ruler == 0) continue;
+                    ++s.ai_diagnostics["dynastic:claim_seen"];
+                    const long long theirs = std::max(1000, men_of(s, n));
+                    if (static_cast<long long>(men_of(s, tag)) * 1000 < theirs * std::max<std::int64_t>(1000, r.ai_war_strength_permille + fx.war_strength) || !can_prosecute_war(s, m, g, tag, n)) continue;
+                    ++s.ai_diagnostics["dynastic:claim_could"];
+                    if (const ActionResult can = can_declare_for(s, m, tag, n, "dynastic", {}); !can.ok) {
+                        ++s.ai_diagnostics["dynastic:refused:" + can.reason.substr(0, can.reason.find(' '))];
+                        continue;
+                    }
+                    if (rng.range(0, 999) < r.ai_war_chance + fx.war_chance && declare_war_for(s, r, m, tag, n, "dynastic", {}, false).ok) {
+                        ++s.ai_diagnostics["dynastic:war_declared"];
+                        if (s.telemetry) s.telemetry->event(s, tag, "war", "declare", "executed", "dynastic_claim", n);
+                        went = true;
+                        break;
+                    }
+                }
+            if (went) {
+                if (s.telemetry) s.telemetry->note(s, tag, "war", "declare", "not_considered", "other_war_declared");
+                continue;
+            }
+        }
         // 3. War: on the weakest neighbour it dislikes, when strong, stable and with money;
         // not while its own house burns, and a neighbour in turmoil looks weaker.
         const CountryEconomy& c = s.countries.at(tag);
-        if (c.stability < 0 || treasury_account(s, tag) < r.ai_war_min_treasury) continue;
-        if (const auto own = s.polities.find(tag); own != s.polities.end() && own->second.crisis.level > r.war_max_own_crisis) continue;
+        ++s.ai_diagnostics["war_gate:states_looking"];
+        if (c.stability < 0) ++s.ai_diagnostics["war_gate:state_unstable"];
+        else if (treasury_account(s, tag) < r.ai_war_min_treasury) ++s.ai_diagnostics["war_gate:state_too_poor"];
+        if (c.stability < 0 || treasury_account(s, tag) < r.ai_war_min_treasury) {
+            if (s.telemetry) s.telemetry->note(s, tag, "war", "declare", "rejected", c.stability < 0 ? "unstable" : "insufficient_treasury", {}, {{"stability", c.stability}, {"treasury", treasury_account(s, tag)}, {"min_treasury", r.ai_war_min_treasury}});
+            continue;
+        }
+        if (const auto own = s.polities.find(tag); own != s.polities.end() && own->second.crisis.level > r.war_max_own_crisis) {
+            ++s.ai_diagnostics["war_gate:state_in_crisis"];
+            if (s.telemetry) s.telemetry->note(s, tag, "war", "declare", "rejected", "own_crisis", {}, {{"crisis_level", own->second.crisis.level}, {"max", r.war_max_own_crisis}});
+            continue;
+        }
         const long long mine = std::max(1000, men_of(s, tag)) * (1000 - internal_weakness(s, r, tag)) / 1000;
         std::string target;
         long long weakest = 0;
         for (const std::string& n : near) {
-            if (!can_declare_war(s, m, tag, n).ok || allied(s, tag, n)) continue;
-            if (view(tag, n) > r.ai_war_max_opinion) continue;
+            ++s.ai_diagnostics["war_gate:neighbours_seen"];
+            if (const ActionResult can = can_declare_war(s, m, tag, n); !can.ok) {
+                ++s.ai_diagnostics["war_gate:refused:" + can.reason.substr(0, can.reason.find(' '))];
+                if (s.telemetry) {
+                    // The words of can_declare_war (military.cpp), as stable codes; a bond names its relations.
+                    const std::string& w = can.reason;
+                    const std::string code = w.rfind("patto", 0) == 0 ? "non_aggression_pact" : w.rfind("tregua", 0) == 0 ? "truce" : w.rfind("c'è un legame", 0) == 0 ? "bond:" + relation_types_between(s, m.access_relations, tag, n)
+                                           : w.rfind("i due Stati hanno lo stesso sovrano", 0) == 0 ? "same_ruler" : w.rfind("già in guerra", 0) == 0 ? "already_at_war" : "invalid_target";
+                    s.telemetry->note(s, tag, "war", "target", "blocked", code, n);
+                }
+                continue;
+            }
+            if (allied(s, tag, n)) {
+                ++s.ai_diagnostics["war_gate:allied"];
+                if (s.telemetry) s.telemetry->note(s, tag, "war", "target", "blocked", "bond:alliance", n);
+                continue;
+            }
+            if (view(tag, n) > r.ai_war_max_opinion) {
+                ++s.ai_diagnostics["war_gate:opinion_too_high"];
+                if (s.telemetry) s.telemetry->note(s, tag, "war", "target", "rejected", "opinion_too_high", n, {{"opinion", view(tag, n)}, {"max_opinion", r.ai_war_max_opinion}});
+                continue;
+            }
             long long theirs = std::max(1000, men_of(s, n)) * (1000 - internal_weakness(s, r, n)) / 1000;
             for (const std::string& a : allies_of(s, n))
                 if (a != tag) theirs += std::max(1000, men_of(s, a)) * (1000 - internal_weakness(s, r, a)) / 1000;
-            if (mine * 1000 < theirs * std::max<std::int64_t>(1000, r.ai_war_strength_permille + fx.war_strength)) continue;
+            if (mine * 1000 < theirs * std::max<std::int64_t>(1000, r.ai_war_strength_permille + fx.war_strength)) {
+                ++s.ai_diagnostics["war_gate:too_strong"];
+                if (s.telemetry) s.telemetry->note(s, tag, "war", "target", "rejected", "risk_too_high", n, {{"mine", mine}, {"theirs", theirs}, {"strength_permille", std::max<std::int64_t>(1000, r.ai_war_strength_permille + fx.war_strength)}});
+                continue;
+            }
+            // E4.5.2: not a war it could not fight: nothing it can reach, or walls it cannot even close.
+            if (m.war.refining() && !can_prosecute_war(s, m, g, tag, n)) {
+                ++s.ai_diagnostics["war:not_declared_cannot_prosecute"];
+                if (s.telemetry) s.telemetry->note(s, tag, "war", "target", "rejected", "cannot_prosecute", n);
+                continue;
+            }
+            if (s.telemetry) s.telemetry->note(s, tag, "war", "target", "selected", "eligible", n, {{"mine", mine}, {"theirs", theirs}});
             if (target.empty() || theirs < weakest) {
                 weakest = theirs;
                 target = n;
             }
         }
-        if (!target.empty() && rng.range(0, 999) < r.ai_war_chance + fx.war_chance) (void)declare_war_on(s, r, m, tag, target);
+        if (!target.empty()) ++s.ai_diagnostics["war_gate:had_a_target"];
+        const bool drawn = !target.empty() && rng.range(0, 999) < r.ai_war_chance + fx.war_chance;  // the draw only with a target, as before
+        if (drawn) {
+            const ActionResult declared = declare_war_on(s, r, m, tag, target);
+            if (declared.ok) ++s.ai_diagnostics["war_gate:declared"];
+            if (s.telemetry) {
+                if (declared.ok) s.telemetry->event(s, tag, "war", "declare", "executed", "weakest_eligible_neighbour", target, {{"mine", mine}, {"theirs", weakest}});
+                else s.telemetry->note(s, tag, "war", "declare", "failed", "declaration_refused", target);
+            }
+        } else if (s.telemetry) {
+            if (target.empty()) s.telemetry->note(s, tag, "war", "declare", "rejected", "no_eligible_target", {}, {{"neighbours", static_cast<std::int64_t>(near.size())}});
+            else s.telemetry->note(s, tag, "war", "declare", "deferred", "chance_not_drawn", target, {{"chance_permille", r.ai_war_chance + fx.war_chance}});
+        }
     }
 }
 
@@ -801,6 +978,7 @@ int internal_weakness(const GameState& s, const DiplomacyRules& r, const std::st
     const int level = std::clamp(p->second.crisis.level, 0, 3);
     int w = r.crisis_weakness.size() == 4 ? r.crisis_weakness[static_cast<std::size_t>(level)] : 0;
     if (p->second.revolution.active && p->second.revolution.civil_war) w = std::max(w, r.civil_war_weakness);
+    if (const auto contest = s.contests.find(tag); contest != s.contests.end() && contest->second.civil_war) w = std::max(w, r.civil_war_weakness);  // E4.5.1
     return std::clamp(w, 0, 900);
 }
 

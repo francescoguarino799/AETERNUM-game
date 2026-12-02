@@ -1,0 +1,31 @@
+{
+  "_doc": "Validazione progressiva (docs/reports/simulation_lab/PHASE_1_2_REPORT.md). Si esegue il livello piu' alto tra quelli richiesti dai file cambiati, e ogni livello comprende quelli sotto. Le durate sono misure del rapporto della fase 1.2 su questa macchina, non promesse. Le regole si applicano dall'alto: vince la prima che corrisponde a un file; un file che non corrisponde a nessuna regola richiede il livello 'unknown_file_level', per prudenza.",
+  "scenario": "world_1444",
+  "checkpoint_years": 50,
+  "default_groups": [],
+  "unknown_file_level": "L5",
+  "levels": {
+    "L1": { "what": "Test unitari e automatici, CI e Release, uno alla volta", "seeds": 0, "years": 0, "measured": "circa 3,5 minuti per suite" },
+    "L2": { "what": "Smoke test", "seeds": 1, "years": 10, "measured": "circa 40 secondi" },
+    "L3": { "what": "Test comparativi", "seeds": 3, "years": 50, "measured": "circa 5 minuti in parallelo" },
+    "L4": { "what": "Validazione estesa", "seeds": 10, "years": 100, "measured": "circa 40 minuti, 5 processi insieme" },
+    "L5": { "what": "Campagna completa 1444-1821", "seeds": 1, "years": 378, "measured": "vedi il rapporto" }
+  },
+  "rules": [
+    { "name": "Calendario e motore", "level": "L5", "tests": "Sim*:Simulation*:Save*:EngineComposition*:LabDeterminism*", "paths": [ "src/sim/simulation.", "src/sim/date.", "src/sim/clock.", "src/sim/random.", "src/sim/save.", "src/sim/war_save.", "src/sim/engine.", "src/sim/numbers.", "src/world/", "src/geo/", "src/sim/movement_graph.", "src/sim/movement_environment.", "data/campaigns/", "data/geo/", "data/rules/time.json", "CMakeLists.txt", "CMakePresets.json", "cmake/", "src/CMakeLists.txt", "third_party/" ] },
+    { "name": "IA strategica e guerra", "level": "L4", "compare": true, "tests": "Ai*:War*:Hunger*:SiegeDecision*:IdleWar*:SiegeBalance*:Sieges*:StuckArmies*", "paths": [ "src/sim/ai.", "src/sim/war_", "src/sim/military", "src/sim/army_", "src/sim/climate_exposure", "data/rules/military.json" ] },
+    { "name": "Diplomazia, dinastie, politica", "level": "L3", "compare": true, "tests": "Diplomacy*:Dynasty*:Politics*:Electoral*:CourtEvents*:Thrones*:CrownUnions*:Rulers*", "paths": [ "src/sim/diplomacy", "src/sim/dynasty", "src/sim/succession", "src/sim/politics", "src/sim/electoral", "src/sim/court_events", "data/rules/diplomacy.json", "data/rules/dynasty.json", "data/rules/politics.json", "data/rules/names.json", "data/rules/political_names.json", "data/scripts/" ] },
+    { "name": "Economia", "level": "L3", "compare": true, "tests": "Econom*:Goods*:Trade*:Merchant*:Policy*:Currency*:PrivateEconomy*:Embargo*:Supply*:Logistics*:RegionalSupply*", "paths": [ "src/sim/economy", "src/sim/goods", "src/sim/trade", "src/sim/merchants", "src/sim/policy", "src/sim/currency", "src/sim/crises", "data/rules/economy.json", "data/rules/goods.json", "data/rules/trade.json", "data/rules/merchants.json", "data/rules/trade_policy.json", "data/rules/currencies.json", "data/rules/crises.json" ] },
+    { "name": "Strumenti del laboratorio nel motore", "level": "L2", "tests": "ExperimentIdentity*:WorldActivityRecord*:LabErrors*:LabDeterminism*", "paths": [ "src/sim/lab.", "src/sim/experiment.", "src/sim/world_activity.", "src/sim/invariants.", "src/sim/logistics_stats.", "src/sim/war_stats.", "src/sim/campaign_diagnostics.", "src/sim/money_report.", "src/sim/military_report.", "src/sim/journal.", "src/sim/main.cpp" ] },
+    { "name": "Interfaccia e strumenti esterni: nessuna simulazione storica", "level": "L1", "tests": "Hud*:MainMenu*:StartScreen*:Options*:MapQuery*:Text*", "paths": [ "src/app/", "src/render/", "src/game/", "src/ui_rml/", "src/editor/", "src/map/", "src/export/", "src/heraldry/", "assets/", "docs/", "tools/", "tests/", "scripts/", "data/rules/map_modes.json", "data/rules/start_screen.json", "README.md", "CHANGELOG.md", "ROADMAP.md", ".gitignore" ] }
+  ],
+  "groups": [
+    { "name": "L2", "parallel": 1, "until": "1454-01-01", "runs": [ { "dir": "L2_1444", "seed": 1444 } ] },
+    { "name": "L3", "parallel": 3, "until": "1494-01-01", "runs": [ { "dir": "L3_1444", "seed": 1444 }, { "dir": "L3_7", "seed": 7 }, { "dir": "L3_125", "seed": 125 } ] },
+    { "name": "L4", "parallel": 5, "until": "1544-01-01", "runs": [
+      { "dir": "L4_1444", "seed": 1444 }, { "dir": "L4_7", "seed": 7 }, { "dir": "L4_125", "seed": 125 }, { "dir": "L4_892", "seed": 892 }, { "dir": "L4_2048", "seed": 2048 },
+      { "dir": "L4_4096", "seed": 4096 }, { "dir": "L4_8191", "seed": 8191 }, { "dir": "L4_16384", "seed": 16384 }, { "dir": "L4_32768", "seed": 32768 }, { "dir": "L4_65535", "seed": 65535 }
+    ] },
+    { "name": "L5", "parallel": 1, "until": "1821-12-31", "runs": [ { "dir": "L5_1444", "seed": 1444 } ] }
+  ]
+}

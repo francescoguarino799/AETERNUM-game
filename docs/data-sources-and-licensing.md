@@ -283,6 +283,17 @@ ufficiali: sono note di ricerca da confermare, non approvazioni.
 | Euratlas Periodis | **esclusa** | proprietaria | `verified_incompatible` | la licenza vieta di distribuire i dati vettoriali e di ricostruire l'atlante |
 | Wikipedia in inglese (`wikipedia_en`, 26 ottobre 2026) | in uso dalla Fase 2.5 come **riferimento bibliografico** del mondo al 1444 ([history.md](history.md)) | CC BY-SA 4.0 per il testo; i fatti non sono protetti | `verified_compatible` per l'uso come citazione, revisione `draft` | nessun testo copiato: titolo e revisione di ogni articolo in `data/history/1444/citations.json`; il contenuto non è stato confrontato affermazione per affermazione; attribuzione e share-alike diventerebbero obbligatori solo copiando testo, cosa esclusa |
 
+### Fonti approvate (4 novembre 2026)
+
+Il maintainer ha approvato queste due fonti alla chiusura di E3. Nel registro l'approvazione di una persona è lo stato `verified`; la voce è stata scritta da `assistant:claude` su sua istruzione, come dice la nota della voce.
+
+| Fonte | Licenza | Identificativi | Citazione |
+|---|---|---|---|
+| CHELSA V2.1 (`chelsa_monthly`) | CC0 1.0 | dati doi:10.16904/envidat.686 | dati e modello citati separatamente (Karger et al. 2017, doi:10.1038/sdata.2017.122) |
+| ModE-RA (`modera_valler2024`) | CC BY 4.0, documentata dal record WDCC; il record NOAA non pubblica un campo di licenza autonomo | WDCC doi:10.26050/WDCC/ModE-RA_s14203-18501; NOAA studio 38239, versione 1.0, doi:10.25921/e9ww-z810 | Valler et al. 2024, attribuzione completa |
+
+L'approvazione riguarda la fonte e la sua licenza. Non è la validazione scientifica delle formule ambientali, che resta descritta voce per voce in [environment.md](environment.md).
+
 ## 10. Comandi
 
 ```powershell

@@ -45,3 +45,14 @@ saves/
 # Without the background the main menu is drawn on its dark wall (docs/main-menu.md).
 /assets/ui/main_menu/background.jpg
 /docs/references/aeternum-world-map-reference.png
+
+# Saves of the experiments (tools/simulation_lab): up to 100 MB each; the results next to them stay.
+/tools/simulation_lab/runs/**/*.save.json
+/tools/simulation_lab/bin/
+
+# Generated outputs kept on disk, not in the repository: the simulation lab's runs and reports (gigabytes, files over
+# GitHub's 100 MB limit) and the evidence folders of the phases (logs, runs, screenshots). Files of artifacts/ already
+# tracked stay tracked.
+/tools/simulation_lab/runs/
+/tools/simulation_lab/reports/
+/artifacts/

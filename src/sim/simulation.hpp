@@ -12,6 +12,14 @@
 #include <string>
 #include <vector>
 
+#include "sim/army_campaign.hpp"
+#include "sim/army_fatigue.hpp"
+#include "sim/campaign_diagnostics.hpp"
+#include "sim/decision_telemetry.hpp"
+#include "sim/logistics_stats.hpp"
+#include "sim/war_stats.hpp"
+#include "sim/war_state.hpp"
+#include "sim/climate_exposure.hpp"
 #include "sim/date.hpp"
 #include "sim/random.hpp"
 #include "world/campaign.hpp"
@@ -85,8 +93,16 @@ struct Ledger {
     Money court = 0, administration = 0, interest = 0;  // expenses
     Money military = 0;                                 // upkeep of regiments and commanders (docs/military.md)
     Money reinforcement = 0;                            // men replaced in the regiments this month
-    [[nodiscard]] Money income() const { return tax + production; }
-    [[nodiscard]] Money expenses() const { return court + administration + interest + military + reinforcement; }
+    Money collection = 0;  // what the collectors keep of the taxes they raise (P0.3, docs/economy.md)
+    Money upkeep = 0;      // upkeep of the development above the base: towns, roads, harbours (P0.3)
+    // P0.3.3: `tax` is what the taxes come to (due); with private economies they are paid out of
+    // the people's money, and what it could not cover is `uncollected` (lost, not owed later).
+    // A forecast has none: it is known only when the month closes.
+    Money uncollected = 0;
+    Money campaign = 0;  // E4.4: what its armies needed beyond pay and rations, bought last month (sim/army_campaign.hpp)
+    Money war = 0;       // E4.5: scorched earth carried out, rebuilding, what armies bought in cities, last month (sim/war_city.hpp)
+    [[nodiscard]] Money income() const { return tax + production - uncollected; }
+    [[nodiscard]] Money expenses() const { return court + administration + interest + military + reinforcement + collection + upkeep + campaign + war; }
     [[nodiscard]] Money balance() const { return income() - expenses(); }
 };
 
@@ -133,6 +149,24 @@ struct CountryEconomy {
     std::vector<MonthRecord> history;  // the last 24 months, oldest first
     int bankruptcies = 0;
     int credit_until = 0;  // serial day: after a bankruptcy no banker lends before it (0 = never suspended)
+    // The private economy of its provinces (P0.3.2, GameState::private_economy): producers and
+    // consumers as one account, in the state's currency. It is paid for what they sell, pays
+    // for what they buy, receives what the state spends on its people; never below zero.
+    Money private_money = 0;
+    Money private_start = 0;  // what the treasury paid in to start it, in the state's currency
+    // P0.3.3: the taxes of the month closed today, still to be paid by the people after the
+    // markets of the same day (collect_taxes); always 0 between days, so never saved.
+    Money tax_pending = 0;
+    // Diagnostics only (aeternum_sim run --report, sim/money_report.hpp): every change of
+    // the treasury and of the private account by cause, in the state's currency, the monthly
+    // accounts summed in d.c., the purchases its people could not pay (d.c.). Written only
+    // while GameState::trace_money is on; not saved, not in the checksum.
+    struct Trace {
+        std::map<std::string, Money> national, private_national;
+        Ledger accounts;
+        Money refused_dc = 0;
+        Money uncollected_national = 0;  // taxes due its people could not pay (P0.3.3)
+    } trace;
     // Serial days before 1970 are negative: 0 cannot be compared, it means "never".
     [[nodiscard]] bool credit_open(int today) const { return credit_until == 0 || credit_until <= today; }
     [[nodiscard]] Money debt() const {
@@ -159,6 +193,13 @@ struct GoodFlow {
     Quantity unmet = 0;        // demand - consumed
     Quantity spoiled = 0;      // decay and stock above the storage limit
     Quantity imported = 0, exported = 0;  // from and to other markets (Trade phase 3, docs/trade.md)
+    // P1.1: what the armies standing there wanted of it this month (part of demand); derived by the
+    // markets every month and read the same day by the armies' supply: not saved.
+    Quantity troops = 0;
+    // P1.2.7: taken from its stock the same day for armies standing elsewhere in its market: an outflow
+    // beside sold and exported, not its people's consumption (docs/audit/MILITARY_REGIONAL_SUPPLY.md);
+    // derived every month, not saved.
+    Quantity foraged = 0;
 };
 
 // The goods of a province and where it trades. The geography is copied from the
@@ -239,6 +280,9 @@ struct Merchant {
     int founded = 0;
     int credit_until = 0;     // after a default: no new loan before this day (0 = never)
     MerchantResults month, year, total;
+    // Diagnostics only, like CountryEconomy::trace: every change of the capital by cause, in
+    // `currency`, while GameState::trace_money is on; not saved, not in the checksum.
+    std::map<std::string, Money> trace;
 };
 // A loan between two parties, in the lender's currency.
 struct FinanceLoan {
@@ -318,11 +362,14 @@ struct CrisisWatch {
 // A movement order. The path is derived state: it is computed from the current
 // province, the destination and the world (sim/movement_graph.hpp) and rebuilt
 // after a load; what is saved is the destination, the province the army is
-// marching into and the days already marched towards it.
+// marching into, the days already marched towards it and, under the environment
+// of E4.1, the share of the leg they covered.
 struct ArmyOrder {
     std::string destination;        // "" = no order
     std::string next;               // province being entered ("" before the first day)
     int days_marched = 0;           // towards `next`
+    std::int64_t leg_progress = 0;  // E4.1: billionths of the leg done, by the conditions of each day; 0 without the environment
+    MarchPace pace = MarchPace::Ordinary;  // E4.2: belongs to the order, and ends with it
     std::vector<std::string> path;  // derived: provinces still to enter, `next` first
 };
 
@@ -349,6 +396,12 @@ struct Army {
     std::uint64_t battle = 0;     // the battle it is fighting, 0 = none
     bool retreating = false;      // marching away from a lost battle: cannot be engaged
     int arrived = 0;              // serial day it entered its province (who held the field first)
+    // P1.1: thousandths of what it needs that it got at the last close of the month (docs/military.md,
+    // "Rifornimenti"): 1000 in friendly lands, what it could requisition elsewhere.
+    int supply_permille = 1000;
+    ArmyFatigue fatigue;  // E4.2: of the whole army (sim/army_fatigue.hpp)
+    ArmyExposure exposure;  // E4.3: to cold and heat (sim/climate_exposure.hpp)
+    ArmyCampaign campaign;  // E4.4: quarters, preparation, what it asked for this month (sim/army_campaign.hpp)
     [[nodiscard]] bool moving() const { return !order.destination.empty(); }
     [[nodiscard]] int men() const {
         int n = 0;
@@ -383,6 +436,9 @@ struct Battle {
     std::vector<std::uint64_t> attackers, defenders;  // army ids
     int start_day = 0, days = 0;
     int attacker_losses = 0, defender_losses = 0;
+    // Men each side brought to the field: its armies when the battle began, and every army that
+    // joined it later, as they were when they came. For the panel of the battle; not in the checksum.
+    int attacker_engaged = 0, defender_engaged = 0;
 };
 
 // What changed in a province during play (docs/cartography.md, evolution map):
@@ -403,10 +459,24 @@ struct GameState;
 // Appends a change (the oldest goes beyond the limit; the initial development stays).
 void record_province_change(GameState& state, const std::string& province, ProvinceChange change);
 
-// Days an army of `tag` has stood unopposed in an enemy province (occupation).
+// An occupation under way: an army of `tag` standing in a province its enemy holds (docs/military.md).
+// An open province is taken after `days` (occupation.days); a fortified one (P1.1: the capitals)
+// only by a siege, whose `progress` grows with the besiegers' strength against the garrison and
+// with their supplies, and pauses while they fight there.
 struct Occupation {
     std::string tag;
     int days = 0;
+    bool fortified = false;  // a siege (P1.1)
+    int progress = 0;        // thousandths of the siege done (fortified only)
+    // P1.3.2 (sieges only): millionths of progress beyond `progress` (0..999), the men of the garrison
+    // the siege has worn down, the days the city has been closed.
+    int progress_rest = 0;
+    int garrison_losses = 0;
+    int blockade_days = 0;
+    // E4.5: what the place and the season allow today, thousandths; the garrison's grain and fuel, weighed each month.
+    int pace = 1000;
+    bool famine = false;
+    int wear = 1000;
 };
 
 // After a peace two states may not fight again before `until` (serial day,
@@ -637,9 +707,58 @@ struct GameState {
     std::uint64_t next_recruitment_id = 1;
     std::map<std::uint64_t, Commander> commanders;
     std::uint64_t next_commander_id = 1;
+    // P1.1: the standing armies of the scenario were raised (raise_starting_armies), once per
+    // campaign; saves from before format 17 count as raised (their armies are their own).
+    bool starting_armies_raised = false;
     std::map<std::uint64_t, Battle> battles;
     std::uint64_t next_battle_id = 1;
     std::map<std::string, Occupation> occupations;  // by province
+    // P1.2.1: for a province whose controller took it in play, the state that held it then (its
+    // owner's tag when taken from the owner). Absent for the controls of the scenario's data. A
+    // peace reads it to end the controls its war justified (docs/military.md, "Pace e occupazioni").
+    std::map<std::string, std::string> taken_from;
+    // P1.2.5: what the military AI decided, by kind ("capital_advised", ...), for the reports
+    // (aeternum_sim --military-report). Diagnostics only: not saved, not in the checksum, read by nothing.
+    std::map<std::string, std::int64_t> ai_diagnostics;
+    // E4.3: men lost by each state, by cause. A record: saved, read by no rule, not in the checksum.
+    struct LossLedger {
+        std::int64_t battle = 0, supply = 0, cold = 0, heat = 0;
+    };
+    std::map<std::string, LossLedger> losses_by_cause;
+    // E4.4: by state, what its armies bought and owes at the next close of the accounts, and what the last one paid, by component.
+    std::map<std::string, CampaignCosts> campaign_due, campaign_paid;
+    // E4.4.1: for the reports (sim/campaign_diagnostics.hpp). Null unless asked for; not saved, not in the checksum.
+    std::shared_ptr<CampaignDiagnostics> campaign_diagnostics;
+    std::shared_ptr<WarStats> war_stats;  // E4.5.1: likewise (sim/war_stats.hpp)
+    std::shared_ptr<LogisticsStats> logistics_stats;  // E4.5.2: likewise (sim/logistics_stats.hpp)
+    std::shared_ptr<DecisionTelemetry> telemetry;     // phase 1.6: likewise; it draws no random number (sim/decision_telemetry.hpp)
+    // E4.5 (sim/war_state.hpp): why each war was begun, treaties at work, the armies of peace, the hurt cities, the crowns.
+    std::vector<WarRecord> war_records;
+    std::vector<PeaceOffer> peace_offers;
+    std::uint64_t next_peace_offer_id = 1;
+    std::vector<Reparation> reparations;
+    std::map<std::string, Establishment> establishments;
+    std::map<std::string, std::string> ceded_from;  // province -> who gave it up by treaty, last
+    std::map<std::string, CityState> cities;
+    std::map<std::string, CrownState> crowns;
+    std::map<std::uint64_t, Prisoner> prisoners;
+    std::map<std::string, Money> war_due;           // by state, at the next close of the accounts
+    std::vector<CapitalFall> capital_falls;         // today's; not saved
+    std::string scorch_confirming;                  // the province whose total devastation the player was asked to confirm; not saved
+    // E4.5.1 (sim/succession.hpp): unions of crowns, contested thrones, rulers who outlived their reign.
+    std::vector<CrownUnion> crown_unions;
+    std::map<std::string, SuccessionContest> contests;
+    std::map<std::uint64_t, FormerRuler> former_rulers;
+    std::map<std::string, std::vector<PeaceClause>> peace_drafts;  // the player's treaty being written, by enemy; not saved
+    std::shared_ptr<const struct DynastyRules> dynasty_rules;       // set when the courts are installed; not saved
+    // Set when the rules are installed, for the accounts, which do not read them. Not saved.
+    struct {
+        int town_development = 0;  // 0: no city refits regiments
+        int refit_integrity = 0;
+    } war_city_config;
+    // P1.2.7: the armies' supply at the last close of the month ("asked:grain", "regional:grain",
+    // "market:<id>:grain", ...), for the reports. Diagnostics only: not saved, not in the checksum.
+    std::map<std::string, std::int64_t> supply_diagnostics;
     // What happened in play changes what a state thinks of another: points by
     // "A>B" (A's opinion of B), fading every month (sim/diplomacy.hpp).
     std::map<std::string, int> opinion_events;
@@ -662,8 +781,38 @@ struct GameState {
     // Changes of development and control by province id, since the start of the
     // game or since a save older than format 7 was loaded.
     std::map<std::string, ProvinceTimeline> province_history;
+    // P0.3.2: the states' private economies hold the money of goods bought and sold and receive
+    // the state's spending on its people (set by install_goods with the rules' private_economy).
+    bool private_economy = false;
+    // Diagnostics: CountryEconomy::trace is written only while this is on (not saved).
+    bool trace_money = false;
     [[nodiscard]] Date date() const { return from_serial(today); }
 };
+
+// A change of `c`'s treasury, `national` in its currency, recorded under `cause` for the
+// diagnostic report; nothing when tracing is off. Called next to the change itself.
+inline void trace_treasury(const GameState& s, CountryEconomy& c, const char* cause, Money national) {
+    if (s.trace_money && national != 0) c.trace.national[cause] += national;
+}
+// The same for the private account of `c`, `national` in the state's currency.
+inline void trace_private(const GameState& s, CountryEconomy& c, const char* cause, Money national) {
+    if (s.trace_money && national != 0) c.trace.private_national[cause] += national;
+}
+// A payment of the state to its own people (P0.3.2): out of the treasury into its private
+// account, the same amount on both sides; without a private economy it leaves the model as
+// before. Returns nothing: the caller already checked the treasury.
+inline void spend_on_people(GameState& s, CountryEconomy& c, const char* cause, Money national) {
+    c.treasury -= national;
+    trace_treasury(s, c, cause, -national);
+    if (s.private_economy) {
+        c.private_money += national;
+        trace_private(s, c, cause, national);
+    }
+}
+// The same for a merchant's capital, `v` in the merchant's currency.
+inline void trace_capital(const GameState& s, Merchant& m, const char* cause, Money v) {
+    if (s.trace_money && v != 0) m.trace[cause] += v;
+}
 
 struct Setup {
     std::string scenario;
@@ -709,6 +858,9 @@ public:
     // must give the same value (determinism tests, bug reports).
     [[nodiscard]] std::uint64_t checksum() const;
 
+    // What step() is running now, for the message of an error that interrupts it; empty between days.
+    [[nodiscard]] const std::string& running() const { return running_; }
+
 private:
     int step();  // returns the events that ran
     struct System {
@@ -719,6 +871,7 @@ private:
     GameState state_;
     std::vector<System> systems_;
     std::vector<std::pair<std::string, Handler>> handlers_;
+    std::string running_;
 };
 
 // Rules that exist now (docs/simulation.md): "message" events are written to the

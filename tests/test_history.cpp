@@ -569,7 +569,7 @@ TEST(History, StateCardShowsWhatIsKnownAndSaysWhatIsNot) {
     EXPECT_EQ(value(alfa, "In carica"), "1430 – 1450");
     EXPECT_EQ(value(alfa, "Erede"), game::kNotDocumented) << "no heir in the data: none invented";
     EXPECT_EQ(value(alfa, "Province"), "2 | 1 incerte");
-    EXPECT_EQ(value(alfa, "signore di"), "Ducato di Beta | dal 1400, Dato incerto");
+    EXPECT_EQ(value(alfa, "Signore di"), "Ducato di Beta | dal 1400, Dato incerto");
     EXPECT_EQ(value(alfa, "Lingue"), "Lingua Uno | dell'amministrazione o della corte");
     const auto beta = card_of(2);
     EXPECT_EQ(beta.title, "Ducato di Beta");

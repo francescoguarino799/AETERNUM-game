@@ -217,7 +217,10 @@ StateCard build_state_card(const world::Campaign& c, const world::WorldMap& map,
         const bool subject = r.a == n->tag;
         std::string note = r.since.empty() ? std::string() : "dal " + r.since;
         if (r.confidence == "low" || r.status == "disputed") note += std::string(note.empty() ? "" : ", ") + kUncertainData;
-        ties.rows.push_back(row(std::string(relation_label(r.type, subject)), nation_name(c, subject ? r.b : r.a), note));
+        // Phase 2.14: a row label begins with a capital, as every other label of the panel ("In guerra con").
+        std::string label(relation_label(r.type, subject));
+        if (!label.empty() && label[0] >= 'a' && label[0] <= 'z') label[0] = static_cast<char>(label[0] - 'a' + 'A');
+        ties.rows.push_back(row(std::move(label), nation_name(c, subject ? r.b : r.a), note));
     }
     if (!ties.rows.empty()) card.tabs.push_back(CardTab{"Diplomazia", {std::move(ties)}, {}});
     CardTab story{"Storia", {}, {}};
@@ -235,6 +238,62 @@ StateCard build_state_card(const world::Campaign& c, const world::WorldMap& map,
     story.sections.push_back(std::move(refs));
     card.tabs.push_back(std::move(story));
     return card;
+}
+
+}  // namespace aeternum::game
+
+namespace aeternum::game {
+
+// --- phase 2.11: the model in parts ------------------------------------------------------
+
+const char* card_part_name(CardPart part) {
+    switch (part) {
+        case CardPart::Base: return "base";
+        case CardPart::Economy: return "economy";
+        case CardPart::War: return "war";
+        case CardPart::Trade: return "trade";
+        case CardPart::Court: return "court";
+        case CardPart::Politics: return "politics";
+    }
+    return "?";
+}
+
+bool same_card_identity(const CardModelKey& a, const CardModelKey& b) {
+    return a.session == b.session && a.province == b.province && a.owner == b.owner && a.player == b.player && a.focus == b.focus && a.range == b.range;
+}
+
+std::vector<CardPart> card_parts_due(const CardParts& parts, int visible, std::uint64_t now, std::uint64_t max_age, std::uint64_t hidden_max_age, bool identity) {
+    std::vector<CardPart> out;
+    const auto older = [&](std::size_t i, std::uint64_t limit) { return !parts.built[i] || now < parts.built_at[i] || now - parts.built_at[i] >= limit; };
+    const auto old = [&](std::size_t i) { return older(i, max_age); };
+    if (identity) {
+        for (std::size_t i = 0; i < kCardParts; ++i) out.push_back(static_cast<CardPart>(i));
+        return out;
+    }
+    // The base and the part shown: as soon as the game changed, or when old.
+    for (std::size_t i = 0; i < kCardParts; ++i) {
+        const bool shown = i == 0 || static_cast<int>(i) == visible;
+        if (shown && (parts.stale[i] || old(i))) out.push_back(static_cast<CardPart>(i));
+    }
+    if (out.size() > 1 || (out.size() == 1 && out.front() != CardPart::Base)) return out;  // a frame with a part built already
+    // One hidden part, the one built longest ago among those whose age passed: spread over the frames.
+    int pick = -1;
+    for (std::size_t i = 1; i < kCardParts; ++i) {
+        if (static_cast<int>(i) == visible || !older(i, hidden_max_age)) continue;
+        if (pick < 0 || !parts.built[i] || (parts.built[static_cast<std::size_t>(pick)] && parts.built_at[i] < parts.built_at[static_cast<std::size_t>(pick)])) pick = static_cast<int>(i);
+    }
+    if (pick >= 0) out.push_back(static_cast<CardPart>(pick));
+    return out;
+}
+
+int card_part_of(const CardParts& parts, const std::string& title) {
+    if (title == "Panoramica") return 0;
+    for (const CardTab& t : parts.base.tabs)
+        if (t.title == title) return 0;
+    for (std::size_t i = 1; i < kCardParts; ++i)
+        for (const CardTab& t : parts.tabs[i])
+            if (t.title == title) return static_cast<int>(i);
+    return -1;
 }
 
 }  // namespace aeternum::game

@@ -1,15 +1,20 @@
 // The strategic interface around the map (docs/interface.md): top bar with the
-// governed state's indicators and the time, left bar with the state's panels,
-// minimap with the view, tooltips. What the numbers say comes from
-// game::strategic_indicators; this file only lays it out and routes clicks.
+// governed state's indicators and the time, navigation column with the state's
+// panels, minimap with the view, messages and toasts. What the numbers say comes
+// from game::strategic_indicators and the campaign log; this file only lays it
+// out. Since phase 2.5 the chrome is made of interface components (ui::Context):
+// the player's scale, the router, the focus order and the tooltips of the rest.
 #include <algorithm>
 #include <cmath>
 #include <numbers>
 
 #include "app/application.hpp"
 #include "app/style.hpp"
+#include "game/court_view.hpp"
 #include "render/offscreen.hpp"
 #include "sim/date.hpp"
+#include "ui/canvas.hpp"
+#include "ui/components.hpp"
 
 namespace aeternum::app {
 
@@ -226,20 +231,38 @@ void Application::hud_hit(const game::ScreenBox& box, std::function<void()> acti
 
 namespace {
 constexpr int kRailButtons = 6;
-constexpr int kMinimapControls = 4;
+constexpr int kMinimapControls = 5;
 }  // namespace
 
 void Application::layout_frame_hud() {
     const auto w = static_cast<float>(camera_->viewport_width()), h = static_cast<float>(camera_->viewport_height());
     const double aspect = projection_ ? projection_->world_width() / (projection_->max_y() - projection_->min_y()) : 2.0;
-    hud_ = game::layout_hud(w, h, pixel_scale_, kRailButtons, kMinimapControls, aspect);
+    // Phase 2.5: the bar, the column and the minimap in the interface's logical units (its scale is the player's).
+    const float chrome = ui_ ? ui_->scale() : 0.0f;
+    hud_ = game::layout_hud(w, h, pixel_scale_, kRailButtons, kMinimapControls, aspect, chrome);
+    if (ui_) chrome_ = game::layout_chrome(w / chrome, h / chrome, kRailButtons, kMinimapControls, aspect);
     hud_hits_.clear();
+    // The surfaces of the last frame, for the labels of this one (drawn before the panels are).
+    frame_blockers_ = hud_blockers_;
+    frame_blockers_.insert(frame_blockers_.end(), panel_blockers_.begin(), panel_blockers_.end());
     hud_blockers_.clear();
+    panel_blockers_.clear();
+    legend_box_ = {0, 0, 0, 0};  // set again by the legend drawn this frame, if any (phase 2.4: a hidden one blocked labels)
     tooltip_.reset();
 }
 
 bool Application::over_hud(float x, float y) const {
     for (const game::ScreenBox& b : hud_blockers_)
+        if (inside(b, x, y)) return true;
+    if (ui_) {  // the chrome is made of components: where the router has one of them
+        const ui::Hit* h = ui_->router().at(x / ui_->scale(), y / ui_->scale());
+        if (h != nullptr && h->id.starts_with("hud.")) return true;
+    }
+    return false;
+}
+
+bool Application::over_panel(float x, float y) const {
+    for (const game::ScreenBox& b : panel_blockers_)
         if (inside(b, x, y)) return true;
     return false;
 }
@@ -257,258 +280,815 @@ bool Application::hud_click(float wx, float wy) {
     return over_hud(x, y);  // the bars themselves never select the map below
 }
 
-// --- top bar -------------------------------------------------------------------------------
+// --- the state played ----------------------------------------------------------------------
 
-void Application::draw_strategic_bar() {
-    const float s = hud_.scale, w = hud_.top_bar.x1, bar = hud_.top_bar.y1;
-    hud_blockers_.push_back(hud_.top_bar);
-    renderer_->overlay_gradient(0, 0, w, bar, render::Rgba{30, 23, 15, 250}, render::Rgba{30, 23, 15, 250}, render::Rgba{16, 12, 8, 250},
-                                render::Rgba{16, 12, 8, 250});
-    renderer_->overlay_rect(0, bar - 2.0f * s, w, 1.6f * s, kGold);
-    renderer_->overlay_rect(0, bar + 1.0f * s, w, 0.8f * s, kGoldDim);
-    const float mid = bar * 0.5f;
-
-    // Brand: an eight-pointed rose, as the one of the title screen, and the name.
-    {
-        const float cx = 34 * s, r = 15 * s;
-        ring(*renderer_, cx, mid, r * 0.72f, 1.0f * s, kGoldDim, 32);
-        for (int k = 0; k < 8; ++k) {
-            const float a = static_cast<float>(k) * std::numbers::pi_v<float> / 4 - std::numbers::pi_v<float> / 2;
-            const float len = k % 2 == 0 ? r : r * 0.55f, half = r * 0.16f;
-            const float tx0 = cx + len * std::cos(a), ty0 = mid + len * std::sin(a);
-            const float lx = cx + half * std::cos(a - std::numbers::pi_v<float> / 2), ly = mid + half * std::sin(a - std::numbers::pi_v<float> / 2);
-            const float qx = cx + half * std::cos(a + std::numbers::pi_v<float> / 2), qy = mid + half * std::sin(a + std::numbers::pi_v<float> / 2);
-            renderer_->overlay_triangle(cx, mid, lx, ly, tx0, ty0, k % 2 == 0 ? kGold : kGoldDim);
-            renderer_->overlay_triangle(cx, mid, qx, qy, tx0, ty0, render::Rgba{70, 52, 30, 255});
-        }
-        disc(*renderer_, cx, mid, 2.2f * s, kWine, 12);
-    }
-    float x = 60 * s;
-    if (map_font_ && map_font_->loaded()) {
-        renderer_->overlay_font_text(*map_font_, "AETERNUM", x, mid + 9 * s, 27 * s, 3.2f * s, kGold);
-        x += map_font_->measure("AETERNUM", 27 * s, 3.2f * s);
-    } else {
-        x += ui_text("AETERNUM", x, mid + 8 * s, 24 * s, kGold);
-    }
-    x += 16 * s;
-    auto separator = [&](float sx) {
-        renderer_->overlay_rect(sx, 9 * s, 1.0f * s, bar - 18 * s, kGoldDim);
-        renderer_->overlay_triangle(sx - 3 * s, mid, sx + 0.5f * s, mid - 4 * s, sx + 4 * s, mid, kGold);
-        renderer_->overlay_triangle(sx - 3 * s, mid, sx + 0.5f * s, mid + 4 * s, sx + 4 * s, mid, kGold);
-    };
-    separator(x);
-    x += 16 * s;
-
-    // Right: settings, speeds, pause, date (built from the right edge).
-    float rx = w - 12 * s;
-    const float cell = 34 * s, cy0 = mid - 15 * s;
-    {
-        const game::ScreenBox g{rx - 30 * s, cy0, rx, cy0 + 30 * s};
-        const bool hover = inside(g, mouse_x_, mouse_y_);
-        draw_hud_icon(HudIcon::Gear, (g.x0 + g.x1) * 0.5f, mid, 22 * s, hover ? kGoldBright : kGold);
-        hud_hit(g, [this] { open_menu(); }, "Menu e opzioni", "Esc o F10. Salvataggi, opzioni, uscita.");
-        rx = g.x0 - 12 * s;
-    }
-    const int speeds = clock_.speed_count();
-    rx -= cell * static_cast<float>(speeds + 1);
-    const float speeds_x = rx;
-    for (int k = 0; k <= speeds; ++k) {
-        const game::ScreenBox b{speeds_x + static_cast<float>(k) * cell, cy0, speeds_x + static_cast<float>(k + 1) * cell - 3 * s, cy0 + 30 * s};
-        const bool active = k == 0 ? clock_.paused() : (!clock_.paused() && k == clock_.speed());
-        const bool hover = inside(b, mouse_x_, mouse_y_);
-        renderer_->overlay_rect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, active ? kWine : (hover ? kBronze : kGroundSoft));
-        renderer_->overlay_rect(b.x0, b.y0, b.x1 - b.x0, 1.0f * s, kGoldDim);
-        renderer_->overlay_rect(b.x0, b.y1 - 1.0f * s, b.x1 - b.x0, 1.0f * s, kGoldDim);
-        const float bx = (b.x0 + b.x1) * 0.5f, by = (b.y0 + b.y1) * 0.5f;
-        const render::Rgba ink = active ? kGoldBright : kGold;
-        if (k == 0) {
-            if (clock_.paused()) {
-                renderer_->overlay_triangle(bx - 4 * s, by - 6 * s, bx - 4 * s, by + 6 * s, bx + 6 * s, by, ink);
-            } else {
-                renderer_->overlay_rect(bx - 5 * s, by - 6 * s, 3.5f * s, 12 * s, ink);
-                renderer_->overlay_rect(bx + 1.5f * s, by - 6 * s, 3.5f * s, 12 * s, ink);
-            }
-            hud_hit(b, [this] { clock_.toggle_pause(); }, clock_.paused() ? "Riprendi" : "Pausa", "Spazio");
-        } else {
-            // A chevron per step of speed.
-            const float cw = 3.6f * s, total = cw * static_cast<float>(k) + 1.2f * s * static_cast<float>(k - 1);
-            float px = bx - total * 0.5f;
-            for (int c = 0; c < k; ++c) {
-                renderer_->overlay_triangle(px, by - 5 * s, px, by + 5 * s, px + cw, by, ink);
-                px += cw + 1.2f * s;
-            }
-            const sim::Speed& sp = clock_.config().speeds[static_cast<std::size_t>(k - 1)];
-            hud_hit(b, [this, k] {
-                clock_.set_speed(k);
-                clock_.set_paused(false);
-            },
-                    "Velocità " + std::to_string(k) + ": " + sp.name, std::to_string(static_cast<int>(sp.days_per_second)) + " giorni al secondo (PagSu/PagGiù)");
-        }
-    }
-    rx = speeds_x - 12 * s;
-    const std::string date = sim_ ? sim::format_it(sim_->state().date()) : std::string("—");
-    const float date_size = 21 * s;
-    const float dw = ui_width(date, date_size) + 28 * s;
-    const game::ScreenBox plaque{rx - dw, mid - 16 * s, rx, mid + 16 * s};
-    renderer_->overlay_rect(plaque.x0, plaque.y0, dw, plaque.y1 - plaque.y0, kGroundSoft);
-    renderer_->overlay_rect(plaque.x0, plaque.y0, dw, 1.0f * s, kGold);
-    renderer_->overlay_rect(plaque.x0, plaque.y1 - 1.0f * s, dw, 1.0f * s, kGold);
-    ui_text(date, plaque.x0 + 14 * s, mid + 7 * s, date_size, kText);
-    std::string status;
-    if (!sim_) status = "nessuna campagna";
-    else if (sim_->finished()) status = "campagna conclusa";
-    else if (clock_.paused()) status = "in pausa";
-    else status = clock_.current().name + ", " + std::to_string(static_cast<int>(clock_.current().days_per_second)) + " giorni al secondo";
-    hud_hit(plaque, nullptr, date, status + (campaign_ ? ". Campagna: " + campaign_->name + " (" + campaign_->status + ")" : std::string()));
-    const float right_limit = plaque.x0 - 14 * s;
-    if (clock_.paused() && sim_ && !sim_->finished()) {
-        const float ps = 13 * s, pw = ui_width("IN PAUSA", ps, true);
-        if (right_limit - pw > x + 80 * s) ui_text("IN PAUSA", right_limit - pw, mid + 5 * s, ps, kBad, true);
-    }
-
-    // Indicators of the governed state: real values only (game::strategic_indicators).
+const Application::PlayerView& Application::player_view(bool fresh) {
     const std::string player = sim_ ? sim_->state().player : std::string{};
-    const world::Nation* nation = campaign_ && !player.empty() ? campaign_->nation(player) : nullptr;
-    if (!nation) {
-        ui_text(sim_ ? "Osservatore: nessuno Stato governato" : "Nessuna campagna in corso", x, mid + 6 * s, 16 * s, kTextDim);
-        return;
-    }
-    const game::ScreenBox emblem{x, mid - 15 * s, x + 30 * s, mid + 15 * s};
-    if (const auto sym = state_symbols_.find(player); sym != state_symbols_.end()) {
-        draw_symbol_box(sym->second, emblem.x0, emblem.y0, 30 * s, 30 * s, 1.0f, kGoldDim, false);
-    } else {
-        renderer_->overlay_rect(emblem.x0, emblem.y0, 30 * s, 30 * s, render::Rgba{nation->color[0], nation->color[1], nation->color[2], 255});
-    }
-    hud_hit(emblem, [this, player] { open_nation_panel(player, "Panoramica"); }, nation->name, "Lo Stato governato: un clic apre il suo pannello.");
-    x = emblem.x1 + 14 * s;
-    const auto indicators = game::strategic_indicators(sim_->state(), economy_rules_ ? &*economy_rules_ : nullptr, player);
-    const float vs = 21 * s, ds = 15 * s, icon = 25 * s;
-    for (const game::Indicator& ind : indicators) {
-        const float vw = ui_width(ind.value, vs), dwid = ind.delta.empty() ? 0.0f : ui_width(ind.delta, ds) + 5 * s;
-        const float need = icon + 7 * s + vw + dwid;
-        if (x + need > right_limit - 70 * s) break;  // narrow window: the last ones give way to the date
-        const HudIcon kind = [&] {
-            switch (ind.icon) {
-                case game::IndicatorIcon::Treasury: return HudIcon::Coin;
-                case game::IndicatorIcon::Stability: return HudIcon::Scales;
-                case game::IndicatorIcon::Debt: return HudIcon::Debt;
-                case game::IndicatorIcon::Provinces: return HudIcon::Banner;
-                case game::IndicatorIcon::Army: return HudIcon::Swords;
-                case game::IndicatorIcon::Wars: return HudIcon::War;
+    const Uint64 now = SDL_GetTicks();
+    const std::size_t log = sim_ ? sim_->state().log.size() : 0;
+    // Phase 2.11: the titles of the state played's tabs. Until 2.10 the whole model was built for them every 2 s while
+    // the log grew (12–14 ms in one frame, with the panel closed too). Now, when due as before (the log grew and 2 s
+    // passed, another state played, a fresh view asked): the panel's model when it shows that state; otherwise the base
+    // (header, facts, symbol, diplomacy: a tenth of a millisecond) and, since 2.12, only the titles of the other parts
+    // (card_part_titles: the builders' own conditions). Until 2.12 those parts were built, one per frame, for their
+    // titles alone: the war part of a large state at war is 4-5 ms, the bar's p99.
+    const bool due = fresh || player != player_view_.player || player_view_.built_at == 0 || (now - player_view_.built_at >= 2000 && log != player_view_.log_size);
+    const Uint64 t0 = SDL_GetPerformanceCounter();
+    std::vector<std::string> tabs;
+    bool have_tabs = false;
+    const auto titles_of = [&](const game::StateCard& card) {
+        tabs.clear();
+        if (card.is_state) tabs.emplace_back("Panoramica");
+        for (const game::CardTab& t : card.tabs) tabs.push_back(t.title);
+        have_tabs = true;
+    };
+    if (!player.empty() && campaign_) {
+        if (const auto at = nation_province(player)) {
+            const game::StateSelection sel{at, player, true, 0};
+            if (!card_cache_on_ || !card_parts_on_) {  // as in 2.10 (scripts "card cache off|whole"): the whole model
+                if (due) {
+                    game::StateCard whole;
+                    if (build_card(whole, sel)) titles_of(whole);
+                }
+            } else if (panel_slide_.visible() && card_shown_.owner == player && card_parts_.built[0]) {
+                if (due || player_view_model_builds_ != card_cache_.builds) titles_of(card_model_);  // no copy of the model
+                player_view_model_builds_ = card_cache_.builds;
+            } else if (due && build_card_part(player_parts_, game::CardPart::Base, sel)) {
+                for (std::size_t i = 1; i < game::kCardParts; ++i) {
+                    std::vector<game::CardTab>& out = player_parts_.tabs[i];
+                    out.clear();
+                    for (std::string& title : card_part_titles(player_parts_, static_cast<game::CardPart>(i))) out.push_back(game::CardTab{std::move(title), {}, {}});
+                }
+                titles_of(compose_card(player_parts_));
             }
-            return HudIcon::Coin;
-        }();
-        const game::ScreenBox box{x - 6 * s, 6 * s, x + need + 6 * s, bar - 6 * s};
-        if (inside(box, mouse_x_, mouse_y_)) renderer_->overlay_rect(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0, render::Rgba{70, 50, 28, 120});
-        draw_hud_icon(kind, x + icon * 0.5f, mid, icon, kGold);
-        float tx = x + icon + 7 * s;
-        tx += ui_text(ind.value, tx, mid + 6.5f * s, vs, kText);
-        if (!ind.delta.empty()) ui_text(ind.delta, tx + 5 * s, mid + 6 * s, ds, ind.trend > 0 ? kGood : (ind.trend < 0 ? kBad : kTextDim));
-        hud_hit(box, nullptr, ind.title, ind.tooltip);
-        x += need + 20 * s;
+        }
+    }
+    const bool tabs_changed = have_tabs && tabs != player_view_.tabs;
+    if (!due && !tabs_changed) return player_view_;
+    if (!have_tabs) tabs = player_view_.tabs;
+    PlayerView v;
+    v.player = player;
+    v.built_at = now | 1;
+    v.log_size = log;
+    v.tabs = std::move(tabs);
+    if (!player.empty() && campaign_) {
+        if (sim_ && dynasty_rules_) {
+            const game::CourtView court = game::court_view(sim_->state(), *dynasty_rules_, player);
+            if (court.ruler) v.ruler = court.ruler->name + (court.ruler->title.empty() ? std::string() : ", " + court.ruler->title);
+            else if (court.government) v.ruler = court.government->full_name;
+        }
+        if (v.ruler.empty())
+            if (const world::Nation* n = campaign_->nation(player)) v.ruler = n->ruler;
+    }
+    player_view_ = std::move(v);
+    player_view_ms_ = static_cast<double>(SDL_GetPerformanceCounter() - t0) * 1000.0 / static_cast<double>(SDL_GetPerformanceFrequency());
+    return player_view_;
+}
+
+// --- chrome: bar, column, minimap ----------------------------------------------------------
+
+namespace {
+
+ui::Rect rect_of(const game::ScreenBox& b) { return ui::Rect{b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0}; }
+
+// Where each indicator leads: the tab of the national panel that explains it.
+const char* indicator_tab(game::IndicatorIcon icon) {
+    switch (icon) {
+        case game::IndicatorIcon::Treasury:
+        case game::IndicatorIcon::Debt: return "Economia";
+        case game::IndicatorIcon::Stability: return "Politica";
+        case game::IndicatorIcon::Provinces: return "Panoramica";
+        case game::IndicatorIcon::Army:
+        case game::IndicatorIcon::Wars: return "Guerra";
+    }
+    return "Panoramica";
+}
+
+const char* indicator_icon(game::IndicatorIcon icon) {
+    switch (icon) {
+        case game::IndicatorIcon::Treasury: return "hud.treasury";
+        case game::IndicatorIcon::Stability: return "hud.stability";
+        case game::IndicatorIcon::Debt: return "hud.debt";
+        case game::IndicatorIcon::Provinces: return "hud.provinces";
+        case game::IndicatorIcon::Army: return "hud.army";
+        case game::IndicatorIcon::Wars: return "hud.wars";
+    }
+    return "hud.treasury";
+}
+
+// The indicator's own name (its title also carries the value).
+const char* indicator_name(game::IndicatorIcon icon) {
+    switch (icon) {
+        case game::IndicatorIcon::Treasury: return "Tesoro";
+        case game::IndicatorIcon::Stability: return "Stabilità";
+        case game::IndicatorIcon::Debt: return "Debito";
+        case game::IndicatorIcon::Provinces: return "Province";
+        case game::IndicatorIcon::Army: return "Esercito";
+        case game::IndicatorIcon::Wars: return "Guerre";
+    }
+    return "";
+}
+
+// Secondary indicators: grouped under «Altro» when the bar is compact (below 1366 logical units).
+bool secondary(game::IndicatorIcon icon) { return icon == game::IndicatorIcon::Provinces || icon == game::IndicatorIcon::Army; }
+
+}  // namespace
+
+void Application::draw_chrome() {
+    if (!ui_) return;
+    const Uint64 t0 = SDL_GetPerformanceCounter();
+    ui::Context& c = *ui_;
+    const ui::Layer was = c.layer();
+    c.set_layer(ui::Layer::Hud);
+    identity_emblem_ = {0, 0, 0, 0};
+    hud_report_ = HudReport{};
+    draw_top_bar();
+    if (!editing()) {
+        draw_navigation();
+        draw_minimap_chrome();
+    }
+    c.set_layer(was);
+    // Drawn now, under the native panels that follow (journal, army, war, legends, the old national panel).
+    renderer_->flush_overlay();
+    ui::RendererCanvas canvas(*renderer_, ui_fonts_, c.scale());
+    c.draw_layer_now(canvas, ui::Layer::Hud);
+    // The emblem of the state played: an image of the heraldry, drawn by the native panel's code over the bar.
+    if (identity_emblem_.x1 > identity_emblem_.x0) {
+        const float s = c.scale();
+        if (const auto sym = state_symbols_.find(player_view_.player); sym != state_symbols_.end()) {
+            draw_symbol_box(sym->second, identity_emblem_.x0 * s, identity_emblem_.y0 * s, (identity_emblem_.x1 - identity_emblem_.x0) * s,
+                            (identity_emblem_.y1 - identity_emblem_.y0) * s, 1.0f, kGoldDim, false);
+        }
+    }
+    chrome_cpu_ms_ = static_cast<double>(SDL_GetPerformanceCounter() - t0) * 1000.0 / static_cast<double>(SDL_GetPerformanceFrequency());
+}
+
+void Application::draw_top_bar() {
+    ui::Context& c = *ui_;
+    const ui::Theme& t = ui_theme_;
+    const ui::Rect bar = rect_of(chrome_.top_bar);
+    c.block("hud.bar", bar);
+    c.fill(bar, t.color("surface.primary"));
+    c.fill(ui::Rect{0, bar.h - 1, bar.w, 1}, t.color("accent.gold", 0.85f));
+    const float pad = t.size("space.3"), gap = t.size("space.2"), ctrl = t.size("control.compact");
+    const float cy = (bar.h - ctrl) * 0.5f;
+    const float body = t.size("font.md"), small = t.size("font.xs");
+
+    // The right group (messages, date, time, menu) is measured first and drawn last: the middle gets what is left, and
+    // the Tab order reads left to right.
+    const bool campaign = sim_.has_value();
+    const int unread = inbox_.unread();
+    const std::string count = unread > 99 ? std::string("99+") : std::to_string(unread);
+    const float badge = unread > 0 ? c.text_width(ui::Face::UiBold, small, count) + 8 : 0.0f;
+    const int speed = clock_.speed(), speeds = clock_.speed_count();
+    const bool finished = campaign && sim_->finished();
+    const std::string date = campaign ? sim::format_it(sim_->state().date()) : std::string("—");
+    std::string status;
+    if (!campaign) status = "Nessuna campagna";
+    else if (finished) status = "Campagna conclusa";
+    else if (clock_.paused()) status = "In pausa · velocità " + std::to_string(speed) + " di " + std::to_string(speeds);
+    else status = clock_.current().name + " · " + std::to_string(speed) + " di " + std::to_string(speeds);
+    const float dw = std::max(c.text_width(ui::Face::UiBold, body, date, true), c.text_width(ui::Face::UiBold, small, status)) + gap;
+    const float s1 = t.size("space.1"), s3 = t.size("space.3"), s4 = t.size("space.4");
+    const float right_w = (ctrl + badge) + s4 + dw + s3 + (3 * ctrl + 2 * s1) + s4 + ctrl + pad;
+    const float right_limit = bar.w - right_w - s4;
+    draw_bar_state(right_limit);
+
+    // --- right: messages, date, time, menu ---
+    float rx = right_limit + s4;
+    {
+        // Messages: the envelope and how many are unread.
+        const float w = ctrl + badge;
+        const ui::Rect box{rx, cy, w, ctrl};
+        const ui::Interaction in = c.interact("hud.messages", box, campaign, true);
+        const bool open = c.menu_open("hud.messages");
+        if (open || in.hovered) c.fill(box, t.color(open ? "surface.raised" : "surface.secondary"), t.size("radius.control"));
+        c.icon("hud.messages", ui::Rect{rx + (ctrl - t.size("icon.md")) * 0.5f, cy + (ctrl - t.size("icon.md")) * 0.5f, t.size("icon.md"), t.size("icon.md")},
+               t.color(campaign ? "text.gold" : "text.disabled"));
+        if (unread > 0) {
+            const ui::Rect b{rx + ctrl - 2, cy + 3, badge, c.line_height(ui::Face::UiBold, small)};
+            c.fill(b, t.color("button.gold"), t.size("radius.control"));
+            c.text(ui::Face::UiBold, small, count, b.x + 4, c.centred_baseline(ui::Face::UiBold, small, b.y, b.h), t.color("ink.document"));
+        }
+        ui::focus_ring(c, "hud.messages", box);
+        ui::TooltipContent tip;
+        tip.title = "Messaggi";
+        tip.text = !campaign ? std::string("Nessuna campagna in corso.")
+                   : unread == 0 ? std::string("Nessun messaggio non letto.")
+                                 : std::to_string(unread) + (unread == 1 ? " messaggio non letto." : " messaggi non letti.");
+        tip.consequence = "Un clic mostra gli ultimi avvenimenti; il registro completo è sotto.";
+        tip.shortcut = "ui.messages";
+        c.tooltip("hud.messages", std::move(tip));
+        if (in.triggered()) toggle_messages();
+        rx += w + s4;
+    }
+    {
+        // Date and the state of time, two lines.
+        const ui::Rect dbox{rx, 6, dw, bar.h - 12};
+        (void)c.interact("hud.date", dbox, true, false);
+        const float lh = c.line_height(ui::Face::UiBold, body), sh = c.line_height(ui::Face::UiBold, small);
+        const float top = (bar.h - lh - sh) * 0.5f;
+        c.text(ui::Face::UiBold, body, date, rx, c.centred_baseline(ui::Face::UiBold, body, top, lh), t.color("text.primary"), true);
+        c.text(ui::Face::UiBold, small, status, rx, c.centred_baseline(ui::Face::UiBold, small, top + lh, sh),
+               t.color(clock_.paused() && campaign && !finished ? "status.warning" : "text.secondary"));
+        ui::TooltipContent tip;
+        tip.title = date;
+        tip.text = campaign ? (clock_.paused() ? std::string("Il tempo è fermo.") : status + ", " + std::to_string(static_cast<int>(clock_.current().days_per_second)) +
+                                                                                      " giorni al secondo.")
+                            : std::string("Nessuna campagna in corso.");
+        if (campaign_) tip.consequence = "Campagna: " + campaign_->name + " (" + campaign_->status + ").";
+        tip.shortcut = "game.pause";
+        c.tooltip("hud.date", std::move(tip));
+        rx += dw + s3;
+    }
+    {
+        // Time: slower, pause or resume, faster; the levels of SimulationClock only.
+        ui::ButtonOptions slower = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+        slower.enabled = campaign && speed > 1;
+        slower.reason = !campaign ? "Nessuna campagna in corso." : "È già la velocità più bassa.";
+        slower.description = speed > 1 ? "Passa a «" + clock_.config().speeds[static_cast<std::size_t>(speed - 2)].name + "»." : std::string();
+        slower.command = "game.slower";
+        if (ui::icon_button(c, "hud.time.slower", "time.slower", ui::Rect{rx, cy, ctrl, ctrl}, slower)) clock_.slower();
+        rx += ctrl + s1;
+        ui::ButtonOptions pause = ui::ButtonOptions::of(clock_.paused() ? ui::ButtonStyle::Primary : ui::ButtonStyle::Secondary);
+        pause.enabled = campaign && !finished;
+        pause.reason = !campaign ? "Nessuna campagna in corso." : "La campagna è conclusa.";
+        pause.description = clock_.paused() ? "I giorni riprendono a scorrere." : "Ferma lo scorrere dei giorni.";
+        pause.command = "game.pause";
+        if (ui::icon_button(c, "hud.time.pause", clock_.paused() ? "time.play" : "time.pause", ui::Rect{rx, cy, ctrl, ctrl}, pause)) clock_.toggle_pause();
+        rx += ctrl + s1;
+        ui::ButtonOptions faster = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+        faster.enabled = campaign && speed < speeds;
+        faster.reason = !campaign ? "Nessuna campagna in corso." : "È già la velocità più alta.";
+        faster.description = speed < speeds ? "Passa a «" + clock_.config().speeds[static_cast<std::size_t>(speed)].name + "»." : std::string();
+        faster.command = "game.faster";
+        if (ui::icon_button(c, "hud.time.faster", "time.faster", ui::Rect{rx, cy, ctrl, ctrl}, faster)) clock_.faster();
+        rx += ctrl + s4;
+    }
+    {
+        ui::ButtonOptions o = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+        o.description = "Ferma il tempo e apre il menu: riprendi, salva, opzioni, abbandona la partita.";
+        o.command = "game.menu";
+        if (ui::icon_button(c, "hud.menu", "app.options", ui::Rect{rx, cy, ctrl, ctrl}, o)) open_pause();
     }
 }
 
-// --- left bar ------------------------------------------------------------------------------
+// The left and the middle of the bar: the state played (or the observer), its indicators, «Altro».
+void Application::draw_bar_state(float right_limit) {
+    ui::Context& c = *ui_;
+    const ui::Theme& t = ui_theme_;
+    const ui::Rect bar = rect_of(chrome_.top_bar);
+    const float pad = t.size("space.3"), gap = t.size("space.2"), ctrl = t.size("control.compact");
+    const float cy = (bar.h - ctrl) * 0.5f;
+    const float body = t.size("font.md"), small = t.size("font.xs");
+    const bool campaign = sim_.has_value();
 
-void Application::draw_rail() {
-    const std::string player = sim_ ? sim_->state().player : std::string{};
-    if (hud_.rail.empty() || player.empty() || !campaign_ || !campaign_->nation(player)) return;
-    const float s = hud_.scale;
-    hud_blockers_.push_back(hud_.rail_box);
-    draw_ornate_frame(hud_.rail_box, kGround, s);
+    // --- left: the state played (emblem, name, ruler), or the observer ---
+    float x = pad;
+    const PlayerView& pv = player_view();
+    const world::Nation* nation = campaign_ && !pv.player.empty() ? campaign_->nation(pv.player) : nullptr;
+    const float name_size = t.size("font.lg");
+    const float max_identity = chrome_.compact ? 210.0f : 300.0f;
+    if (nation) {
+        const float ew = 36, eh = 26;
+        const float tw = std::min(max_identity - ew - gap, std::max(c.text_width(ui::Face::Historic, name_size, nation->name), c.text_width(ui::Face::Ui, small, pv.ruler)));
+        const ui::Rect box{x - 4, 5, ew + gap + tw + 8, bar.h - 10};
+        const ui::Interaction in = c.interact("hud.identity", box, true, true);
+        if (in.hovered) c.fill(box, t.color("surface.raised"), t.size("radius.control"));
+        const ui::Rect emblem{x, (bar.h - eh) * 0.5f, ew, eh};
+        if (state_symbols_.contains(pv.player)) identity_emblem_ = {emblem.x, emblem.y, emblem.x + emblem.w, emblem.y + emblem.h};
+        else c.fill(emblem, ui::Rgba{nation->color[0], nation->color[1], nation->color[2], 255});
+        c.frame(emblem, 1, t.color("accent.gold"));
+        const float tx = x + ew + gap;
+        const float nh = c.line_height(ui::Face::Historic, name_size, "title"), rh = c.line_height(ui::Face::Ui, small);
+        const float top = (bar.h - nh - (pv.ruler.empty() ? 0 : rh)) * 0.5f;
+        c.text(ui::Face::Historic, name_size, c.ellipsize(ui::Face::Historic, name_size, nation->name, tw), tx,
+               c.centred_baseline(ui::Face::Historic, name_size, top, nh), t.color("text.gold"));
+        if (!pv.ruler.empty())
+            c.text(ui::Face::Ui, small, c.ellipsize(ui::Face::Ui, small, pv.ruler, tw), tx, c.centred_baseline(ui::Face::Ui, small, top + nh, rh), t.color("text.secondary"));
+        ui::focus_ring(c, "hud.identity", box);
+        ui::TooltipContent tip;
+        tip.title = nation->name;
+        tip.text = pv.ruler.empty() ? std::string("Il sovrano non è documentato.") : pv.ruler;
+        tip.consequence = "Un clic apre il pannello dello Stato.";
+        c.tooltip("hud.identity", std::move(tip));
+        const std::string player = pv.player;
+        if (in.triggered()) open_nation_panel(player, "Panoramica");
+        hud_report_.identity = player;
+        x = box.x + box.w + t.size("space.4");
+    } else {
+        const ui::Rect box{x, 5, std::min(max_identity, 260.0f), bar.h - 10};
+        (void)c.interact("hud.identity", box, true, false);
+        c.icon("hud.observer", ui::Rect{x, (bar.h - 20) * 0.5f, 20, 20}, t.color("text.secondary"));
+        const float lh = c.line_height(ui::Face::UiBold, body), rh = c.line_height(ui::Face::Ui, small);
+        const float top = (bar.h - lh - rh) * 0.5f;
+        c.text(ui::Face::UiBold, body, campaign ? "Osservatore" : "Nessuna campagna", x + 28, c.centred_baseline(ui::Face::UiBold, body, top, lh), t.color("text.primary"));
+        c.text(ui::Face::Ui, small, campaign ? "Nessuno Stato governato" : "Torna al menu per iniziarne una", x + 28,
+               c.centred_baseline(ui::Face::Ui, small, top + lh, rh), t.color("text.secondary"));
+        ui::TooltipContent tip;
+        tip.title = campaign ? "Modalità osservatore" : "Nessuna campagna";
+        tip.text = campaign ? "Il mondo procede senza uno Stato governato: gli indicatori e le schede dello Stato non ci sono; registro e messaggi sì."
+                            : "Nessuna campagna è in corso.";
+        c.tooltip("hud.identity", std::move(tip));
+        hud_report_.identity = campaign ? "observer" : "none";
+        x = box.x + box.w + t.size("space.4");
+    }
+    c.fill(ui::Rect{x - t.size("space.2"), 12, 1, bar.h - 24}, t.color("line.subtle"));
+    if (!nation || !sim_) return;
+
+    // --- middle: the indicators, real values only; what does not fit goes into «Altro (N)» ---
+    const auto indicators = game::strategic_indicators(sim_->state(), economy_rules_ ? &*economy_rules_ : nullptr, pv.player);
+    const float icon = t.size("icon.md"), value_size = body, delta_size = small;
+    std::vector<std::size_t> inline_items, overflow_items;
+    std::vector<float> widths;
+    std::vector<std::size_t> candidates;
+    for (std::size_t i = 0; i < indicators.size(); ++i) {
+        if (chrome_.compact && secondary(indicators[i].icon)) {
+            overflow_items.push_back(i);
+            continue;
+        }
+        const game::Indicator& ind = indicators[i];
+        float w = icon + t.size("space.2") + c.text_width(ui::Face::UiBold, value_size, ind.value, true);
+        if (!ind.delta.empty()) w += t.size("space.1") + c.text_width(ui::Face::Ui, delta_size, ind.delta, true);
+        widths.push_back(w + 2 * t.size("space.2"));
+        candidates.push_back(i);
+    }
+    const float more_w = ctrl + c.text_width(ui::Face::UiBold, small, "Altro (6)") + t.size("space.3");
+    const float avail = right_limit - x - (overflow_items.empty() ? 0.0f : more_w + t.size("space.2"));
+    const game::FitResult fit = game::fit_items(widths, t.size("space.2"), avail, overflow_items.empty() ? more_w : 0.0f);
+    for (int k = 0; k < static_cast<int>(candidates.size()); ++k) {
+        if (k < fit.shown) inline_items.push_back(candidates[static_cast<std::size_t>(k)]);
+        else overflow_items.push_back(candidates[static_cast<std::size_t>(k)]);
+    }
+    std::sort(overflow_items.begin(), overflow_items.end());
+    for (const std::size_t i : inline_items) hud_report_.inline_indicators.push_back(std::string(indicator_name(indicators[i].icon)) + " " + indicators[i].value);
+    for (const std::size_t i : overflow_items) hud_report_.overflow_indicators.push_back(std::string(indicator_name(indicators[i].icon)) + " " + indicators[i].value);
+    const std::vector<std::string>& tabs = pv.tabs;
+    const auto has_tab = [&](const std::string& tab) { return std::find(tabs.begin(), tabs.end(), tab) != tabs.end(); };
+    const auto indicator_tip = [&](const game::Indicator& ind) {
+        ui::TooltipContent tip;
+        tip.title = ind.title;
+        tip.text = ind.tooltip;
+        const std::string tab = indicator_tab(ind.icon);
+        if (has_tab(tab)) tip.consequence = "Un clic apre la scheda «" + tab + "» del tuo Stato.";
+        else tip.reason = "Il pannello del tuo Stato non ha la scheda «" + tab + "».";
+        return tip;
+    };
+    for (std::size_t n = 0; n < inline_items.size(); ++n) {
+        const game::Indicator& ind = indicators[inline_items[n]];
+        const float w = widths[n];
+        const std::string id = std::string("hud.ind.") + indicator_icon(ind.icon);
+        const ui::Rect box{x, cy, w, ctrl};
+        const std::string tab = indicator_tab(ind.icon);
+        const ui::Interaction in = c.interact(id, box, has_tab(tab), true);
+        if (in.hovered) c.fill(box, t.color("surface.raised"), t.size("radius.control"));
+        float ix = x + t.size("space.2");
+        c.icon(indicator_icon(ind.icon), ui::Rect{ix, cy + (ctrl - icon) * 0.5f, icon, icon}, t.color(ind.icon == game::IndicatorIcon::Wars && ind.value != "0" ? "status.danger" : "text.gold"));
+        ix += icon + t.size("space.2");
+        ix += c.text_width(ui::Face::UiBold, value_size, ind.value, true);
+        c.text(ui::Face::UiBold, value_size, ind.value, ix - c.text_width(ui::Face::UiBold, value_size, ind.value, true), c.centred_baseline(ui::Face::UiBold, value_size, cy, ctrl),
+               t.color("text.primary"), true);
+        if (!ind.delta.empty())
+            c.text(ui::Face::Ui, delta_size, ind.delta, ix + t.size("space.1"), c.centred_baseline(ui::Face::Ui, value_size, cy, ctrl),
+                   t.color(ind.trend > 0 ? "status.success" : ind.trend < 0 ? "status.danger" : "text.secondary"), true);
+        ui::focus_ring(c, id, box);
+        c.tooltip(id, indicator_tip(ind));
+        if (in.triggered()) open_player_panel(tab);
+        x += w + t.size("space.2");
+    }
+    if (overflow_items.empty()) return;
+    // «Altro (N)»: the indicators that do not fit, in a menu; nothing disappears.
+    const std::string more_label = "Altro (" + std::to_string(overflow_items.size()) + ")";
+    const ui::Rect more{x, cy, ctrl + c.text_width(ui::Face::UiBold, small, more_label) + t.size("space.2"), ctrl};
+    const bool open = c.menu_open("hud.more");
+    const ui::Interaction in = c.interact("hud.more", more, true, true);
+    c.fill(more, t.color(open ? "surface.raised" : in.hovered ? "surface.secondary" : "surface.primary"), t.size("radius.control"));
+    c.frame(more, 1, t.color("line.subtle"), t.size("radius.control"));
+    c.icon("hud.more", ui::Rect{more.x + 4, cy + (ctrl - icon) * 0.5f, icon, icon}, t.color("text.secondary"));
+    c.text(ui::Face::UiBold, small, more_label, more.x + 4 + icon + 4, c.centred_baseline(ui::Face::UiBold, small, cy, ctrl), t.color("text.secondary"));
+    ui::focus_ring(c, "hud.more", more);
+    ui::TooltipContent tip;
+    tip.title = "Altri indicatori";
+    for (const std::size_t i : overflow_items)
+        tip.rows.push_back(std::string(indicator_name(indicators[i].icon)) + ": " + indicators[i].value + (indicators[i].delta.empty() ? "" : " " + indicators[i].delta));
+    c.tooltip("hud.more", std::move(tip));
+    if (in.triggered()) {
+        if (open) c.close_menu();
+        else c.open_menu("hud.more");
+    }
+    if (!c.menu_open("hud.more")) return;
+    // The menu: one row per indicator, with its icon, value and the tab it opens.
+    c.set_layer(ui::Layer::Overlay);
+    const float row = t.size("control.standard"), mw = 300;
+    const ui::Rect menu{std::min(more.x, bar.w - mw - pad), bar.h + 2, mw, row * static_cast<float>(overflow_items.size()) + 2 * t.size("space.1")};
+    c.block("hud.more.menu", menu);
+    c.fill(menu, t.color("surface.primary"), t.size("radius.control"));
+    c.frame(menu, 1, t.color("accent.gold"), t.size("radius.control"));
+    float y = menu.y + t.size("space.1");
+    for (const std::size_t i : overflow_items) {
+        const game::Indicator& ind = indicators[i];
+        const std::string id = std::string("hud.more.") + indicator_icon(ind.icon);
+        const std::string tab = indicator_tab(ind.icon);
+        const ui::Rect r{menu.x + 2, y, menu.w - 4, row};
+        const ui::Interaction ri = c.interact(id, r, has_tab(tab), true);
+        if (ri.hovered) c.fill(r, t.color("surface.raised"));
+        c.icon(indicator_icon(ind.icon), ui::Rect{r.x + t.size("space.2"), r.y + (row - icon) * 0.5f, icon, icon}, t.color("text.gold"));
+        c.text(ui::Face::Ui, t.size("font.sm"), indicator_name(ind.icon), r.x + t.size("space.2") + icon + t.size("space.3"), c.centred_baseline(ui::Face::Ui, t.size("font.sm"), r.y, row),
+               t.color("text.secondary"));
+        const std::string value = ind.value + (ind.delta.empty() ? "" : "  " + ind.delta);
+        c.text(ui::Face::UiBold, body, value, r.x + r.w - t.size("space.3") - c.text_width(ui::Face::UiBold, body, value, true), c.centred_baseline(ui::Face::UiBold, body, r.y, row),
+               t.color("text.primary"), true);
+        ui::focus_ring(c, id, r);
+        c.tooltip(id, indicator_tip(ind));
+        if (ri.triggered()) {
+            c.close_menu();
+            open_player_panel(tab);
+        }
+        y += row;
+    }
+    c.set_layer(ui::Layer::Hud);
+}
+
+void Application::draw_navigation() {
+    ui::Context& c = *ui_;
+    const ui::Theme& t = ui_theme_;
+    const ui::Rect rail = rect_of(chrome_.rail);
+    c.block("hud.rail", rail);
+    c.fill(rail, t.color("surface.primary"));
+    c.fill(ui::Rect{rail.x + rail.w - 1, rail.y, 1, rail.h}, t.color("line.subtle"));
     struct Entry {
-        HudIcon icon;
-        const char* tab;  // panel tab, or "" for the journal
+        const char* icon;
+        const char* tab;    // panel tab, or "" for the journal
         const char* title;
-        const char* tip;
+        const char* text;
+        const char* missing;  // why a state may not have the tab
     };
     static const Entry entries[kRailButtons] = {
-        {HudIcon::Crown, "Governo", "Governo", "Forma di governo e Stato superiore del tuo Stato."},
-        {HudIcon::People, "Società", "Società", "Religione, cultura e lingue della corte."},
-        {HudIcon::Coin, "Economia", "Economia", "Conti del mese, tasse, prestiti, investimenti e reclutamento."},
-        {HudIcon::Swords, "Guerra", "Guerra ed eserciti", "Guerre in corso, province occupate, dichiarazioni e paci."},
-        {HudIcon::Seal, "Diplomazia", "Diplomazia", "Rapporti politici registrati nello scenario."},
-        {HudIcon::Book, "", "Registro", "Gli avvenimenti dello Stato e del mondo (J)."},
+        {"nav.government", "Governo", "Governo", "Forma di governo e Stato superiore del tuo Stato.", "lo scenario non documenta il governo di questo Stato"},
+        {"nav.society", "Società", "Società", "Religione, cultura e lingue della corte.", "lo scenario non registra religione, cultura o lingue di questo Stato"},
+        {"nav.economy", "Economia", "Economia", "Conti del mese, tasse, prestiti, investimenti e reclutamento.", "le regole economiche non sono caricate"},
+        {"nav.war", "Guerra", "Guerra ed eserciti", "Guerre in corso, province occupate, dichiarazioni e paci.", "le regole militari non sono caricate"},
+        {"nav.diplomacy", "Diplomazia", "Diplomazia", "Alleanze, patti, rivalità e proposte.", "lo scenario non registra rapporti politici per questo Stato"},
+        {"nav.journal", "", "Registro", "Gli avvenimenti dello Stato e del mondo, dal più recente.", ""},
     };
-    for (std::size_t i = 0; i < hud_.rail.size() && i < std::size(entries); ++i) {
-        const game::ScreenBox& b = hud_.rail[i];
-        const Entry& e = entries[i];
+    const PlayerView& pv = player_view();
+    const bool observer = pv.player.empty();
+    const bool campaign = sim_.has_value();
+    const auto entry_state = [&](const Entry& e, bool& enabled, std::string& reason, bool& active) {
         const bool journal = e.tab[0] == '\0';
-        const bool active = journal ? journal_open_ : (state_.open && state_.owner == player && card_tab_title_ == e.tab);
-        const bool hover = inside(b, mouse_x_, mouse_y_);
-        const float cx = (b.x0 + b.x1) * 0.5f, cy = (b.y0 + b.y1) * 0.5f, r = (b.x1 - b.x0) * 0.5f;
-        disc(*renderer_, cx, cy, r, active ? kWine : (hover ? kBronze : kGroundSoft), 32);
-        ring(*renderer_, cx, cy, r, 1.6f * s, active || hover ? kGoldBright : kGold, 40);
-        ring(*renderer_, cx, cy, r - 3.5f * s, 0.8f * s, kGoldDim, 40);
-        draw_hud_icon(e.icon, cx, cy, r * 1.05f, active ? kGoldBright : kGold);
-        const std::string tab = e.tab;
-        hud_hit(b,
-                [this, journal, tab, active] {
-                    if (journal) {
-                        journal_open_ = !journal_open_;
-                    } else if (active) {
-                        close_state_card();
-                    } else {
-                        open_player_panel(tab);
-                    }
-                },
-                e.title, e.tip);
+        active = journal ? journal_open_ : (state_.open && state_.owner == pv.player && card_tab_title_ == e.tab);
+        enabled = true;
+        if (!campaign) {
+            enabled = false;
+            reason = "Nessuna campagna in corso.";
+        } else if (!journal && observer) {
+            enabled = false;
+            reason = "Sei in modalità osservatore: nessuno Stato governato.";
+        } else if (!journal && std::find(pv.tabs.begin(), pv.tabs.end(), e.tab) == pv.tabs.end()) {
+            enabled = false;
+            reason = std::string("Il pannello del tuo Stato non ha questa scheda: ") + e.missing + ".";
+        }
+    };
+    const auto run = [this](const Entry& e, bool active) {
+        if (e.tab[0] == '\0') journal_open_ = !journal_open_;
+        else if (active) close_state_card();
+        else {
+            player_view(true);  // the tabs as they are now
+            open_player_panel(e.tab);
+        }
+    };
+    for (std::size_t i = 0; i < chrome_.rail_buttons.size() && i < std::size(entries); ++i) {
+        const Entry& e = entries[i];
+        bool enabled = true, active = false;
+        std::string reason;
+        entry_state(e, enabled, reason, active);
+        const ui::Rect r = rect_of(chrome_.rail_buttons[i]);
+        ui::ButtonOptions o = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+        o.enabled = enabled;
+        o.reason = reason;
+        o.selected = active;
+        o.description = e.text;
+        o.consequence = active ? "Un clic chiude il pannello." : std::string();
+        if (e.tab[0] == '\0') o.command = "ui.journal";
+        const std::string id = std::string("hud.nav.") + (e.tab[0] == '\0' ? "registro" : e.tab);
+        if (active) c.fill(ui::Rect{0, r.y + 4, 3, r.h - 8}, t.color("accent.gold"));  // the open one, also without colour: a mark at the edge
+        if (ui::icon_button(c, id, e.icon, r, o)) run(e, active);
+        hud_report_.rail.push_back(std::string(e.title) + (enabled ? (active ? ": open" : ": on") : ": off (" + reason + ")"));
     }
+    for (std::size_t i = chrome_.rail_buttons.size(); i < std::size(entries); ++i) hud_report_.rail.push_back(std::string(entries[i].title) + ": in «Altro»");
+    if (chrome_.rail_overflow <= 0) return;
+    // The entries the column cannot hold (a short window at a large scale): an «Altro» menu, never dropped.
+    const ui::Rect more = rect_of(chrome_.rail_more);
+    ui::ButtonOptions o = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+    o.description = std::to_string(chrome_.rail_overflow) + (chrome_.rail_overflow == 1 ? " voce non entra nella colonna." : " voci non entrano nella colonna.");
+    o.selected = c.menu_open("hud.navmore");
+    if (ui::icon_button(c, "hud.navmore", "nav.overflow", more, o)) {
+        if (c.menu_open("hud.navmore")) c.close_menu();
+        else c.open_menu("hud.navmore");
+    }
+    if (!c.menu_open("hud.navmore")) return;
+    c.set_layer(ui::Layer::Overlay);
+    const float row = t.size("control.standard"), mw = 220;
+    const std::size_t first = chrome_.rail_buttons.size();
+    const ui::Rect menu{more.x + more.w + 8, more.y, mw, row * static_cast<float>(kRailButtons - static_cast<int>(first)) + 8};
+    c.block("hud.navmore.menu", menu);
+    c.fill(menu, t.color("surface.primary"), t.size("radius.control"));
+    c.frame(menu, 1, t.color("accent.gold"), t.size("radius.control"));
+    float y = menu.y + 4;
+    for (std::size_t i = first; i < std::size(entries); ++i) {
+        const Entry& e = entries[i];
+        bool enabled = true, active = false;
+        std::string reason;
+        entry_state(e, enabled, reason, active);
+        ui::ButtonOptions mo = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+        mo.enabled = enabled;
+        mo.reason = reason;
+        mo.selected = active;
+        mo.icon = e.icon;
+        mo.description = e.text;
+        if (ui::button(c, std::string("hud.navmore.") + e.title, e.title, ui::Rect{menu.x + 4, y, menu.w - 8, row}, mo)) {
+            c.close_menu();
+            run(e, active);
+        }
+        y += row;
+    }
+    c.set_layer(ui::Layer::Hud);
 }
-
-// --- minimap -------------------------------------------------------------------------------
 
 void Application::minimap_jump(float x, float y) {
     game::MinimapGeometry g{hud_.minimap, projection_->world_width(), projection_->min_y(), projection_->max_y()};
     camera_->set_center(g.to_world(std::clamp(x, hud_.minimap.x0, hud_.minimap.x1), std::clamp(y, hud_.minimap.y0, hud_.minimap.y1)));
 }
 
-void Application::draw_minimap() {
+void Application::draw_minimap_chrome() {
     if (!projection_) return;
-    const float s = hud_.scale;
-    hud_blockers_.push_back(hud_.minimap_frame);
-    draw_ornate_frame(hud_.minimap_frame, kGround, s);
-    const game::ScreenBox& m = hud_.minimap;
-    if (minimap_texture_ != 0) renderer_->overlay_image(minimap_texture_, m.x0, m.y0, m.x1 - m.x0, m.y1 - m.y0);
-    else renderer_->overlay_rect(m.x0, m.y0, m.x1 - m.x0, m.y1 - m.y0, render::Rgba{24, 40, 60, 255});
-    renderer_->overlay_rect(m.x0, m.y0, m.x1 - m.x0, 1.0f * s, kGoldDim);
-    renderer_->overlay_rect(m.x0, m.y1 - 1.0f * s, m.x1 - m.x0, 1.0f * s, kGoldDim);
-    // The view of the main map, split in two where it crosses the date line.
-    game::MinimapGeometry g{m, projection_->world_width(), projection_->min_y(), projection_->max_y()};
-    for (const game::ScreenBox& v : g.view(camera_->left(), camera_->right(), camera_->bottom(), camera_->top())) {
-        const float vw = std::max(v.x1 - v.x0, 3 * s), vh = std::max(v.y1 - v.y0, 3 * s);
-        for (const auto& [c, t] : {std::pair{render::Rgba{16, 12, 8, 220}, 3.0f * s}, std::pair{kGoldBright, 1.4f * s}}) {
-            renderer_->overlay_line(v.x0, v.y0, v.x0 + vw, v.y0, t, c);
-            renderer_->overlay_line(v.x0, v.y0 + vh, v.x0 + vw, v.y0 + vh, t, c);
-            renderer_->overlay_line(v.x0, v.y0, v.x0, v.y0 + vh, t, c);
-            renderer_->overlay_line(v.x0 + vw, v.y0, v.x0 + vw, v.y0 + vh, t, c);
-        }
+    ui::Context& c = *ui_;
+    const ui::Theme& t = ui_theme_;
+    const float s = c.scale();
+    const ui::Rect frame = rect_of(chrome_.minimap_frame);
+    c.block("hud.minimap", frame);
+    // A dark green surface with a thin gold rule: the minimap is a tool, not an ornament.
+    c.fill(frame, t.color("surface.primary"), t.size("radius.control"));
+    c.frame(frame, 1, t.color("accent.gold", 0.8f), t.size("radius.control"));
+    const ui::Rect m = rect_of(chrome_.minimap);
+    if (minimap_texture_ != 0) c.image(minimap_texture_, m);
+    else c.fill(m, t.color("surface.sunken"));
+    c.frame(m, 1, t.color("line.subtle"));
+    // Press and drag: the view follows the pointer (router, phase 2.5; the old native path is gone).
+    const ui::Interaction in = c.interact("hud.minimap.map", m, true, false);
+    if (c.dragging("hud.minimap.map")) {
+        minimap_drag_ = true;
+        minimap_jump(c.mouse_x() * s, c.mouse_y() * s);
+    } else {
+        minimap_drag_ = false;
+        // A click whose press and release came between two frames: the view goes where it was released.
+        if (in.clicked) minimap_jump(c.mouse_x() * s, c.mouse_y() * s);
     }
-    hud_hit(m, nullptr, "", "");  // the jump is done on press (drag to move the view)
-    // Controls under the map: layers and views (the map modes are in the selector, draw_map_lens).
+    if (in.hovered && !c.mouse_down()) {
+        ui::TooltipContent tip;
+        tip.title = "Minimappa";
+        tip.text = "Il mondo intero; il riquadro è la vista della mappa.";
+        tip.consequence = "Clic o trascinamento: sposta la vista.";
+        c.tooltip("hud.minimap.map", std::move(tip));
+    }
+    // The view of the main map, split in two where it crosses the date line.
+    game::MinimapGeometry g{hud_.minimap, projection_->world_width(), projection_->min_y(), projection_->max_y()};
+    c.push_clip(m);
+    for (const game::ScreenBox& v : g.view(camera_->left(), camera_->right(), camera_->bottom(), camera_->top())) {
+        const ui::Rect r{v.x0 / s, v.y0 / s, std::max((v.x1 - v.x0) / s, 3.0f), std::max((v.y1 - v.y0) / s, 3.0f)};
+        c.frame(ui::Rect{r.x - 1, r.y - 1, r.w + 2, r.h + 2}, 1, ui::Rgba{11, 17, 14, 200});
+        c.frame(r, 1.5f, t.color("text.gold"));
+    }
+    c.pop_clip();
+    // Controls: layers and views (the map modes are in the selector, draw_map_lens).
+    const bool political_mode = mode_ == render::MapMode::Political, physical_mode = mode_ == render::MapMode::Physical;
+    const bool legend_on = political_mode ? show_legend_ : !physical_mode && show_mode_legend_;
     struct Control {
-        HudIcon icon;
+        const char* id;
+        const char* icon;
         bool active;
-        std::function<void()> action;
-        const char* title;
-        const char* tip;
+        bool enabled;
+        const char* text;
+        const char* reason;
+        const char* command;
     };
     const Control controls[kMinimapControls] = {
-        {HudIcon::Shield, show_emblems_, [this] { show_emblems_ = !show_emblems_; }, "Stemmi sulla mappa", "Tasto C"},
-        {HudIcon::Legend, show_legend_, [this] { show_legend_ = !show_legend_; }, "Legenda", "Colori, capitali, occupazioni"},
-        {HudIcon::Home, false, [this] { camera_->fit_world(); }, "Vista del mondo", "Tasto H"},
-        {HudIcon::Help, show_help_, [this] { show_help_ = !show_help_; }, "Comandi", "F1: tasti e mouse"},
+        {"hud.minimap.emblems", "minimap.emblems", show_emblems_, true, "Mostra o nasconde gli stemmi sulla mappa.", "", "map.emblems"},
+        {"hud.minimap.legend", "minimap.legend", legend_on, !physical_mode,
+         political_mode ? "Colori, capitali, occupazioni." : "Classi e colori della mappa mostrata.",
+         "La mappa fisica non ha una legenda: i colori sono quelli del terreno.", ""},
+        {"hud.minimap.world", "minimap.world", false, true, "Inquadra il mondo intero.", "", "map.world"},
+        {"hud.minimap.help", "minimap.help", show_help_, true, "Tasti e mouse.", "", "ui.help"},
+        {"hud.layers", "minimap.map", c.menu_open("hud.layers"), true, "Livelli della mappa: confini delle province, occupazioni, stemmi, fiumi.", "", ""},
     };
-    for (std::size_t i = 0; i < hud_.minimap_controls.size(); ++i) {
-        const game::ScreenBox& b = hud_.minimap_controls[i];
-        const Control& c = controls[i];
-        const bool hover = inside(b, mouse_x_, mouse_y_);
-        renderer_->overlay_rect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, c.active ? kWine : (hover ? kBronze : kGroundSoft));
-        renderer_->overlay_rect(b.x0, b.y1 - 1.2f * s, b.x1 - b.x0, 1.2f * s, c.active ? kGoldBright : kGoldDim);
-        draw_hud_icon(c.icon, (b.x0 + b.x1) * 0.5f, (b.y0 + b.y1) * 0.5f, 18 * s, c.active ? kGoldBright : kGold);
-        hud_hit(b, c.action, c.title, c.tip);
+    for (std::size_t i = 0; i < chrome_.minimap_controls.size() && i < std::size(controls); ++i) {
+        const Control& k = controls[i];
+        ui::ButtonOptions o = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+        o.selected = k.active;
+        o.enabled = k.enabled;
+        o.reason = k.reason;
+        o.description = k.text;
+        o.command = k.command;
+        if (!ui::icon_button(c, k.id, k.icon, rect_of(chrome_.minimap_controls[i]), o)) continue;
+        switch (i) {
+            case 0: show_emblems_ = !show_emblems_; break;
+            case 1:
+                if (political_mode) show_legend_ = !show_legend_;
+                else show_mode_legend_ = !show_mode_legend_;
+                break;
+            case 2: camera_->fit_world(); break;
+            case 3: show_help_ = !show_help_; break;
+            default:
+                if (c.menu_open("hud.layers")) c.close_menu();
+                else c.open_menu("hud.layers");
+                break;
+        }
     }
+    if (!c.menu_open("hud.layers") || chrome_.minimap_controls.size() < std::size(controls)) return;
+    // Phase 2.6, «Livelli»: the layers the player can hide, each a switch that says its state, with its key.
+    struct Layer {
+        const char* id;
+        const char* label;
+        bool* value;
+        const char* command;
+    };
+    const Layer layers[] = {
+        {"hud.layers.provinces", "Confini delle province", &show_province_borders_, "map.province_borders"},
+        {"hud.layers.occupation", "Occupazioni", &show_occupation_, "map.occupation"},
+        {"hud.layers.emblems", "Stemmi", &show_emblems_, "map.emblems"},
+        {"hud.layers.rivers", "Fiumi", &show_rivers_, "map.rivers"},
+    };
+    c.set_layer(ui::Layer::Overlay);
+    const float row = t.size("control.standard"), pad = t.size("space.3"), mw = 300;
+    const float mh = row * static_cast<float>(std::size(layers)) + 2 * pad + c.line_height(ui::Face::UiBold, t.size("font.sm"));
+    const ui::Rect menu{chrome_.minimap_frame.x0, std::max(chrome_.top_bar.y1 + 4, chrome_.minimap_frame.y0 - mh - 6), mw, mh};
+    c.block("hud.layers.menu", menu);
+    c.fill(menu, t.color("surface.primary"), t.size("radius.panel"));
+    c.frame(menu, 1, t.color("accent.gold"), t.size("radius.panel"));
+    c.text(ui::Face::UiBold, t.size("font.sm"), "Livelli della mappa", menu.x + pad,
+           c.centred_baseline(ui::Face::UiBold, t.size("font.sm"), menu.y + pad * 0.5f, c.line_height(ui::Face::UiBold, t.size("font.sm"))), t.color("text.gold"));
+    float y = menu.y + pad * 0.5f + c.line_height(ui::Face::UiBold, t.size("font.sm")) + pad * 0.5f;
+    for (const Layer& l : layers) {
+        const std::string keys = shortcuts_.keys_label(l.command);
+        const std::string text = std::string(l.label) + (keys.empty() ? "" : "  (" + keys + ")");
+        c.text(ui::Face::Ui, t.size("font.md"), text, menu.x + pad, c.centred_baseline(ui::Face::Ui, t.size("font.md"), y, row), t.color("text.primary"));
+        const float tw = 120;
+        (void)ui::toggle(c, l.id, ui::Rect{menu.x + menu.w - pad - tw, y + 4, tw, row - 8}, *l.value);
+        y += row;
+    }
+    c.set_layer(ui::Layer::Hud);
+}
+
+// --- messages and toasts -------------------------------------------------------------------
+
+void Application::toggle_messages() {
+    if (!ui_ || !sim_) return;
+    if (ui_->menu_open("hud.messages")) ui_->close_menu();
+    else ui_->open_menu("hud.messages");
+}
+
+void Application::toast(const std::string& text, ui::ToastSeverity severity, const std::string& action, const std::string& action_label) {
+    if (text.empty()) return;
+    // Phase 2.10: the names of the provinces, not their ids (the message in the inbox keeps the original text).
+    toasts_.push(ui::ToastSpec{place_names_.humanize(text), severity, action, action_label, 0}, static_cast<double>(SDL_GetTicksNS()) / 1e9);
+}
+
+void Application::run_hud_action(const std::string& action) {
+    if (action == "messages") {
+        if (ui_ && !ui_->menu_open("hud.messages")) toggle_messages();
+    } else if (action == "journal") {
+        journal_open_ = true;
+    }
+}
+
+void Application::draw_messages() {
+    messages_cpu_ms_ = 0;
+    messages_open_ = ui_ && ui_->menu_open("hud.messages");
+    if (!messages_open_ || !sim_) return;
+    const Uint64 t0 = SDL_GetPerformanceCounter();
+    ui::Context& c = *ui_;
+    const ui::Theme& t = ui_theme_;
+    const ui::Layer was = c.layer();
+    c.set_layer(ui::Layer::Overlay);
+    const auto anchor = c.box("hud.messages");
+    const ui::Rect vp = c.viewport();
+    const float w = std::min(400.0f, vp.w - 24), pad = t.size("space.3");
+    const float x = std::clamp(anchor ? anchor->x + anchor->w - w : vp.w - w - 12, 12.0f, vp.w - w - 12);
+    const float y = chrome_.top_bar.y1 + 4;
+    const std::vector<const game::Message*> recent = inbox_.recent(12);
+    const float small = t.size("font.xs"), text_size = t.size("font.sm");
+    const float lh = c.line_height(ui::Face::Ui, text_size), dh = c.line_height(ui::Face::UiBold, small);
+    const float head = t.size("control.standard") + pad, foot = t.size("control.standard") + pad;
+    // Rows: the date line, then up to two lines of text.
+    std::vector<std::vector<std::string>> lines;
+    float rows_h = 0;
+    for (const game::Message* m : recent) {
+        auto l = c.wrap(ui::Face::Ui, text_size, place_names_.humanize(m->notice.text), w - 2 * pad - 14);  // phase 2.10: names
+        if (l.size() > 2) {
+            l.resize(2);
+            l[1] = c.ellipsize(ui::Face::Ui, text_size, l[1] + " …", w - 2 * pad - 14);
+        }
+        rows_h += dh + lh * static_cast<float>(std::max<std::size_t>(1, l.size())) + t.size("space.2") * 2;
+        lines.push_back(std::move(l));
+    }
+    if (recent.empty()) rows_h = lh * 2;
+    const float max_h = vp.h - y - 16;
+    const float h = std::min(max_h, head + rows_h + foot);
+    const ui::Rect box{x, y, w, h};
+    c.block("hud.messages.panel", box);
+    c.fill(box, t.color("surface.primary"), t.size("radius.panel"));
+    c.frame(box, 1, t.color("accent.gold"), t.size("radius.panel"));
+    // Header: the title, how many are unread, mark all.
+    const int unread = inbox_.unread();
+    c.text(ui::Face::UiBold, t.size("font.lg"), "Messaggi", x + pad, c.centred_baseline(ui::Face::UiBold, t.size("font.lg"), y + pad * 0.5f, t.size("control.standard")),
+           t.color("text.gold"));
+    const std::string count = unread == 0 ? std::string("tutti letti") : std::to_string(unread) + (unread == 1 ? " non letto" : " non letti");
+    c.text(ui::Face::Ui, small, count, x + pad + c.text_width(ui::Face::UiBold, t.size("font.lg"), "Messaggi") + t.size("space.3"),
+           c.centred_baseline(ui::Face::UiBold, t.size("font.lg"), y + pad * 0.5f, t.size("control.standard")), t.color("text.secondary"));
+    {
+        ui::ButtonOptions o = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+        o.enabled = unread > 0;
+        o.reason = "Nessun messaggio da segnare.";
+        o.description = "Segna come letti tutti i messaggi di questa sessione.";
+        const float bw = c.text_width(ui::Face::UiBold, t.size("font.sm"), "Segna tutti letti") + 2 * t.size("space.3");
+        if (ui::button(c, "hud.messages.all", "Segna tutti letti", ui::Rect{x + w - pad - bw, y + pad * 0.5f + 4, bw, t.size("control.compact")}, o)) inbox_.mark_all_read();
+    }
+    c.fill(ui::Rect{x + pad, y + head - 1, w - 2 * pad, 1}, t.color("line.subtle"));
+    // The list: newest first; unread ones have a mark and bold dates (not only colour).
+    const ui::Rect list{x, y + head, w, h - head - foot};
+    const ui::Scroll scroll = ui::begin_scroll(c, "hud.messages.list", list, rows_h);
+    float ry = scroll.view.y - scroll.offset;
+    if (recent.empty()) {
+        c.text(ui::Face::Ui, text_size, "Ancora nessun messaggio.", x + pad, c.centred_baseline(ui::Face::Ui, text_size, ry + 4, lh), t.color("text.secondary"));
+    }
+    for (std::size_t i = 0; i < recent.size(); ++i) {
+        const game::Message& m = *recent[i];
+        const float rh = dh + lh * static_cast<float>(std::max<std::size_t>(1, lines[i].size())) + t.size("space.2") * 2;
+        const ui::Rect r{scroll.view.x, ry, scroll.view.w, rh};
+        if (ry + rh >= scroll.view.y && ry <= scroll.view.y + scroll.view.h) {
+            const std::string id = "hud.messages.row." + std::to_string(i);
+            const ui::Interaction in = c.interact(id, r, true, true);
+            if (in.hovered) c.fill(r, t.color("surface.raised"));
+            const float tx = r.x + pad + 14;
+            float ty = r.y + t.size("space.2");
+            if (!m.read) c.fill(ui::Rect{r.x + pad, ty + dh * 0.5f - 3, 6, 6}, t.color("text.gold"));  // unread
+            if (m.notice.warning) c.icon("status.warning", ui::Rect{r.x + r.w - pad - 16, ty, 16, 16}, t.color("status.warning"));
+            std::string when = sim::format_it(sim::from_serial(m.notice.day));
+            if (!m.read) when += " · nuovo";
+            if (m.notice.warning) when += " · avviso";
+            c.text(m.read ? ui::Face::Ui : ui::Face::UiBold, small, when, tx, c.centred_baseline(ui::Face::UiBold, small, ty, dh),
+                   t.color(m.notice.warning ? "status.warning" : "text.secondary"));
+            ty += dh;
+            for (const std::string& l : lines[i]) {
+                c.text(ui::Face::Ui, text_size, l, tx, c.centred_baseline(ui::Face::Ui, text_size, ty, lh), t.color(m.read ? "text.secondary" : "text.primary"));
+                ty += lh;
+            }
+            ui::focus_ring(c, id, r);
+            ui::TooltipContent tip;
+            tip.title = when;
+            tip.text = place_names_.humanize(m.notice.text);
+            tip.consequence = m.read ? std::string("Già letto.") : std::string("Un clic lo segna come letto.");
+            c.tooltip(id, std::move(tip));
+            if (in.triggered()) inbox_.mark_read(m.key);
+        }
+        ry += rh;
+    }
+    ui::end_scroll(c, scroll);
+    // Footer: the whole story is in the journal.
+    c.fill(ui::Rect{x + pad, y + h - foot, w - 2 * pad, 1}, t.color("line.subtle"));
+    {
+        ui::ButtonOptions o = ui::ButtonOptions::of(ui::ButtonStyle::Secondary);
+        o.command = "ui.journal";
+        o.description = "Il registro della campagna, con gli avvenimenti dello Stato e del mondo.";
+        o.icon = "nav.journal";
+        const float bw = std::min(w - 2 * pad, 220.0f);
+        if (ui::button(c, "hud.messages.journal", "Apri il registro", ui::Rect{x + pad, y + h - foot + pad * 0.5f, bw, t.size("control.compact")}, o)) {
+            journal_open_ = true;
+            c.close_menu();
+        }
+    }
+    c.set_layer(was);
+    messages_cpu_ms_ = static_cast<double>(SDL_GetPerformanceCounter() - t0) * 1000.0 / static_cast<double>(SDL_GetPerformanceFrequency());
+}
+
+void Application::draw_toast_area() {
+    if (!ui_) return;
+    const Uint64 t0 = SDL_GetPerformanceCounter();
+    ui::Context& c = *ui_;
+    const ui::Rect vp = c.viewport();
+    toasts_.set_limit(vp.h < 600 ? 2 : ui::ToastQueue::kVisible);  // a short window keeps room for the map
+    toasts_.update(c.now(), animations_);
+    // Bottom centre of the free map: between the minimap and the national panel (or the window's edge).
+    float left = chrome_.minimap_frame.x1 + 12;
+    for (const game::ScreenBox& b : {journal_box_, army_box_, war_box_})  // phase 2.8: clear of the left column
+        if (b.x1 > b.x0) left = std::max(left, b.x1 / c.scale() + 12);
+    float right = card_drawn_ ? card_box_.x0 / c.scale() - 12 : vp.w - 110;  // the compass stands at the bottom right
+    if (province_on_right_ && province_box_.x1 > province_box_.x0) right = std::min(right, province_box_.x0 / c.scale() - 12);
+    const float width = std::clamp(right - left, 240.0f, 420.0f);
+    const float centre = std::clamp((left + right) * 0.5f, left + width * 0.5f, std::max(left + width * 0.5f, right - width * 0.5f));
+    const std::string action = ui::draw_toasts(c, toasts_, centre, vp.h - 16, width);
+    if (!action.empty()) run_hud_action(action);
+    toasts_cpu_ms_ = static_cast<double>(SDL_GetPerformanceCounter() - t0) * 1000.0 / static_cast<double>(SDL_GetPerformanceFrequency());
 }
 
 // --- tooltip -------------------------------------------------------------------------------
@@ -561,22 +1141,9 @@ void Application::open_nation_panel(const std::string& tag, const std::string& t
     if (!campaign_ || !world_) return;
     const world::Nation* n = campaign_->nation(tag);
     if (!n) return;
-    // The panel shows a state through one of its provinces: the capital if it holds it.
-    std::optional<std::uint32_t> at;
-    const auto index_of = [&](const std::string& id) -> std::optional<std::uint32_t> {
-        if (const world::ProvinceRecord* p = world_->province(id)) return static_cast<std::uint32_t>(p - world_->provinces.data());
-        return std::nullopt;
-    };
-    if (const world::ProvinceState* cap = campaign_->state(n->capital); cap && cap->owner == tag) at = index_of(n->capital);
+    const std::optional<std::uint32_t> at = nation_province(tag);
     if (!at) {
-        for (const auto& [id, st] : campaign_->provinces)
-            if (st.owner == tag) {
-                at = index_of(id);
-                if (at) break;
-            }
-    }
-    if (!at) {
-        notify(n->name + ": nessuna provincia nello scenario, il pannello non ha un territorio da mostrare.");
+        toast(n->name + ": nessuna provincia nello scenario, il pannello non ha un territorio da mostrare.", ui::ToastSeverity::Warning);
         return;
     }
     state_.province = at;
@@ -584,8 +1151,24 @@ void Application::open_nation_panel(const std::string& tag, const std::string& t
     state_.open = true;
     state_.tab = 0;
     card_tab_request_ = tab;
-    card_scroll_ = 0;
+    reset_card_scroll();
     update_state_highlight();
+}
+
+// The panel shows a state through one of its provinces: the capital if it holds it, otherwise the first it holds.
+std::optional<std::uint32_t> Application::nation_province(const std::string& tag) const {
+    const world::Nation* n = campaign_ && world_ ? campaign_->nation(tag) : nullptr;
+    if (!n) return std::nullopt;
+    const auto index_of = [&](const std::string& id) -> std::optional<std::uint32_t> {
+        if (const world::ProvinceRecord* p = world_->province(id)) return static_cast<std::uint32_t>(p - world_->provinces.data());
+        return std::nullopt;
+    };
+    if (const world::ProvinceState* cap = campaign_->state(n->capital); cap && cap->owner == tag)
+        if (auto at = index_of(n->capital)) return at;
+    for (const auto& [id, st] : campaign_->provinces)
+        if (st.owner == tag)
+            if (auto at = index_of(id)) return at;
+    return std::nullopt;
 }
 
 void Application::open_player_panel(const std::string& tab) {

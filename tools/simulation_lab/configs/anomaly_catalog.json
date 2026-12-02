@@ -1,0 +1,698 @@
+{
+  "_doc": "Catalogo dei rilevatori della fase 1.5 (anomaly.js). Ogni soglia sta qui, non nel codice: sono scelte di progetto configurabili, giustificate nel campo 'why' o nel rapporto PHASE_1_5_REPORT.md, non leggi del gioco. Il sistema diagnostica e non corregge: nessuna regola del motore legge questo file.",
+  "schema": "aeternum-anomaly-catalog/1",
+  "categories": {
+    "technical": { "letter": "A", "name": "Anomalie tecniche", "meaning": "Errori reali del motore o dei dati" },
+    "economic": { "letter": "B", "name": "Anomalie economiche", "meaning": "Difficoltà o comportamenti economici anomali" },
+    "military": { "letter": "C", "name": "Anomalie militari e logistiche", "meaning": "Eserciti, guerre e assedi che non si sostengono" },
+    "political": { "letter": "D", "name": "Anomalie politiche e dinastiche", "meaning": "Troni, successioni, alleanze e Stati subordinati" },
+    "geopolitical": { "letter": "E", "name": "Anomalie geopolitiche e strategiche", "meaning": "Ciò che si vede solo guardando il mondo intero" }
+  },
+  "outcomes": {
+    "technical_error": { "name": "Technical Error", "meaning": "Errore tecnico verificato" },
+    "invariant_violation": { "name": "Invariant Violation", "meaning": "Violazione di una regola di consistenza" },
+    "economic_distress": { "name": "Economic Distress", "meaning": "Difficoltà economica" },
+    "military_distress": { "name": "Military Distress", "meaning": "Difficoltà militare" },
+    "political_crisis": { "name": "Political Crisis", "meaning": "Crisi politica" },
+    "strategic_anomaly": { "name": "Strategic Anomaly", "meaning": "Comportamento strategico sospetto" },
+    "world_stagnation": { "name": "World Stagnation", "meaning": "Stagnazione di più sistemi insieme" },
+    "historical_outcome": { "name": "Historical Outcome", "meaning": "Conseguenza plausibile della simulazione" },
+    "data_limitation": { "name": "Data Limitation", "meaning": "Informazione insufficiente" },
+    "informational_warning": { "name": "Informational Warning", "meaning": "Segnale da monitorare" }
+  },
+  "severities": [
+    { "level": 0, "name": "Information", "meaning": "Informazione utile" },
+    { "level": 1, "name": "Low", "meaning": "Anomalia lieve" },
+    { "level": 2, "name": "Medium", "meaning": "Problema da monitorare" },
+    { "level": 3, "name": "High", "meaning": "Problema significativo" },
+    { "level": 4, "name": "Critical", "meaning": "Problema tecnico o collasso gravissimo" }
+  ],
+  "confidences": {
+    "confirmed": { "name": "Confirmed", "meaning": "Fatto verificato in modo esatto sui dati (controlli tecnici, eventi registrati)" },
+    "high": { "name": "High confidence", "meaning": "Almeno 'high_from' rilevazioni consecutive, o ripetuto nella maggioranza dei seed" },
+    "medium": { "name": "Medium confidence", "meaning": "Almeno 'medium_from' rilevazioni consecutive" },
+    "low": { "name": "Low confidence", "meaning": "Una sola rilevazione, o un segnale indiretto" },
+    "insufficient": { "name": "Insufficient data", "meaning": "La corsa non ha i dati necessari" }
+  },
+  "_confidence_doc": "La confidenza dice quanto la diagnosi è sostenuta dai dati raccolti; non è una probabilità statistica e non viene mai calcolata come tale.",
+  "statuses": {
+    "open": "Ancora presente all'ultima rilevazione della corsa",
+    "resolved": "Presente e poi non più rilevato",
+    "historical": "Fatto concluso (una guerra finita, un regno finito): si registra, non si risolve",
+    "unconfirmed": "Confidenza bassa o dati insufficienti"
+  },
+  "defaults": {
+    "confidence": { "medium_from": 2, "high_from": 3 },
+    "unconfirmed_below": "medium",
+    "_why": "Gli Stati sono osservati ogni dieci anni: due rilevazioni consecutive coprono almeno dieci anni, tre almeno venti. Le serie annuali del mondo usano le soglie della regola."
+  },
+  "correlation": {
+    "window_years": 10,
+    "min_categories": 2,
+    "crisis_categories": 3,
+    "min_severity": 1,
+    "exclude_rules": ["ECO-DEV", "ECO-LIQ", "GEO-INACT", "GEO-POWER", "ECO-MKT", "POL-DYN"],
+    "_exclude_why": "Queste regole misurano le criticità strutturali A e B, condivise da quasi tutti gli Stati: messe nelle correlazioni legherebbero ogni Stato a ogni altro. Restano nei loro episodi e nel registro delle criticità.",
+    "_why": "Due episodi dello stesso Stato sono correlati se si sovrappongono nel tempo, con dieci anni di tolleranza (un intervallo tra due rilevazioni). Tre categorie insieme fanno un possibile episodio di crisi nazionale multidimensionale. Una correlazione non è una causa."
+  },
+  "recurrence": {
+    "classes": [
+      { "id": "isolated", "name": "Episodio isolato", "rule": "in un solo seed" },
+      { "id": "recurrent", "name": "Episodio ricorrente", "rule": "in almeno due seed, meno della metà" },
+      { "id": "majority", "name": "Presente nella maggioranza dei seed", "rule": "almeno la metà dei seed" },
+      { "id": "systematic", "name": "Fenomeno sistematico", "rule": "in tutti i seed, e i seed sono almeno 'systematic_min_seeds'" }
+    ],
+    "systematic_min_seeds": 5,
+    "_why": "Con tre seed un fenomeno presente ovunque resta 'maggioranza': tre corse non bastano per chiamarlo sistematico."
+  },
+  "economic_classes": {
+    "order": ["stable", "under_pressure", "distress", "severe", "insolvent", "collapsed"],
+    "names": { "stable": "Stable", "under_pressure": "Under Pressure", "distress": "Economic Distress", "severe": "Severe Economic Crisis", "insolvent": "Insolvent", "collapsed": "Collapsed", "insufficient": "Dati insufficienti" },
+    "rules": {
+      "collapsed": "Lo Stato perde tutte le terre nel periodo ed era almeno in Economic Distress alla rilevazione precedente",
+      "insolvent": "Una bancarotta nel periodo (contatore cumulato cresciuto), o credito sospeso alla data",
+      "severe": "Tesoro negativo con disavanzo; o interessi >= severe_interest_share delle entrate; o debito >= severe_debt_years anni di entrate",
+      "distress": "Disavanzo a questa e alla rilevazione precedente con tesoro in calo; o tesoro negativo; o interessi >= distress_interest_share; o debito >= distress_debt_years anni di entrate",
+      "under_pressure": "Disavanzo alla data; o tesoro sceso di almeno pressure_treasury_fall; o debito in crescita",
+      "stable": "Nessuna delle condizioni precedenti",
+      "insufficient": "Entrate e uscite non registrate"
+    },
+    "params": { "severe_interest_share": 0.4, "severe_debt_years": 3, "distress_interest_share": 0.2, "distress_debt_years": 1, "pressure_treasury_fall": 0.5 }
+  },
+  "rules": [
+    {
+      "id": "TEC-INV", "name": "Invarianti del motore violati", "category": "technical", "outcome": "technical_error", "kind": "event",
+      "description": "Il motore controlla i suoi invarianti ogni mese (src/sim/invariants.cpp) e il laboratorio scrive ogni violazione in anomalies.jsonl.",
+      "metrics": ["anomalies.jsonl", "result.invariant_violations", "result.months_checked"], "requires": ["run_files"],
+      "formula": "una riga di anomalies.jsonl", "trigger": "almeno una riga; righe uguali in mesi consecutivi formano un episodio",
+      "window": "mensile", "severity": { "base": 4 }, "confidence": "confirmed",
+      "false_positives": "Nessuno noto: l'invariante è una regola del motore.", "resolution": "La violazione non compare più nei mesi successivi.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "TEC-RUN", "name": "Esito della corsa", "category": "technical", "outcome": "technical_error", "kind": "event",
+      "description": "Una corsa fallita o con errori; una corsa interrotta è un limite dei dati, non un errore del motore.",
+      "metrics": ["result.status", "result.errors", "metadata.sources_newer_than_binary"], "requires": ["run_files"],
+      "formula": "status, errors, sources_newer_than_binary", "trigger": "status failed o errors non vuoto (errore); interrupted (limite dei dati); sorgenti più recenti del binario (avviso)",
+      "window": "intera corsa", "severity": { "base": 3 }, "confidence": "confirmed",
+      "false_positives": "Una corsa interrotta dall'operatore non è un errore del motore.", "resolution": "Non si risolve: si ripete la corsa.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "TEC-REC", "name": "Ricostruzione diversa dai conteggi della corsa", "category": "technical", "outcome": "invariant_violation", "kind": "series",
+      "description": "Relazioni e province ricostruite dallo scenario e dagli eventi non coincidono con quanto la corsa ha contato quel giorno.",
+      "metrics": ["report.snapshot.checks"], "requires": ["snapshots"],
+      "formula": "differenze tra ricostruzione (report.js) e conteggi della corsa", "trigger": "almeno una differenza a una data",
+      "window": "ogni rilevazione", "severity": { "base": 2 }, "confidence": "medium",
+      "false_positives": "Può essere un limite della ricostruzione e non del motore: per questo è un avviso, non un errore.", "resolution": "Le date successive coincidono.", "reliability": "Media",
+      "params": {}
+    },
+    {
+      "id": "TEC-CAL", "name": "Integrità temporale", "category": "technical", "outcome": "technical_error", "kind": "event",
+      "description": "Anni mancanti o ripetuti, eventi fuori dalla finestra dell'esperimento o nel futuro, date impossibili, righe fuori ordine.",
+      "metrics": ["activity.jsonl", "events.jsonl", "states.jsonl", "wars.jsonl", "sieges.jsonl", "reigns.jsonl", "armies.jsonl"], "requires": ["years"],
+      "formula": "anni consecutivi dal primo all'ultimo; ogni data valida e compresa tra l'inizio e la fine della corsa; eventi in ordine", "trigger": "una violazione",
+      "window": "intera corsa", "severity": { "base": 3 }, "confidence": "confirmed",
+      "false_positives": "Un regno iniziato prima del 1444 ha inizio sconosciuto, non anteriore: non è contato.", "resolution": "Non si risolve: è un difetto dei file.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "TEC-RANGE", "name": "Valori fuori scala o non finiti", "category": "technical", "outcome": "technical_error", "kind": "event",
+      "description": "Numeri non finiti, quantità negative dove non ammesse, fatica e rifornimento fuori scala, contatori cumulati che calano, merci che non tornano.",
+      "metrics": ["states.jsonl", "armies.jsonl", "markets.jsonl", "activity.jsonl"], "requires": ["snapshots"],
+      "formula": "province, sviluppo, uomini, eserciti, prestiti, debito >= 0; bancarotte non decrescenti; fatica 0-100000; rifornimento 0-1000; mancato = domanda - consumato; consumato <= domanda; prezzi > 0",
+      "trigger": "una violazione", "window": "ogni riga", "severity": { "base": 3 }, "confidence": "confirmed",
+      "false_positives": "Un tesoro negativo è uno stato economico valido e non è contato qui.", "resolution": "Non si risolve: è un difetto dei dati.", "reliability": "Alta",
+      "params": { "fatigue_max": 100000, "supply_max": 1000 }
+    },
+    {
+      "id": "TEC-REF", "name": "Riferimenti inesistenti nei file della corsa", "category": "technical", "outcome": "technical_error", "kind": "event",
+      "description": "Stati e province nominati da righe ed eventi che lo scenario non conosce.",
+      "metrics": ["states.jsonl", "events.jsonl", "wars.jsonl", "sieges.jsonl", "reigns.jsonl", "armies.jsonl"], "requires": ["snapshots"],
+      "formula": "ogni tag tra le nazioni dello scenario; ogni provincia tra le sue province", "trigger": "un riferimento sconosciuto",
+      "window": "intera corsa", "severity": { "base": 3 }, "confidence": "confirmed",
+      "false_positives": "Uno Stato nato durante la partita non è nello scenario: viene accettato se un evento state_new lo annuncia.", "resolution": "Non si risolve.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "TEC-INT", "name": "Intervalli invertiti o incoerenti", "category": "technical", "outcome": "invariant_violation", "kind": "event",
+      "description": "Guerre, assedi, regni e alleanze che finiscono prima di iniziare; durate diverse dalle date; legami chiusi senza essere aperti.",
+      "metrics": ["wars.jsonl", "sieges.jsonl", "reigns.jsonl", "events.jsonl"], "requires": ["events"],
+      "formula": "fine >= inizio; duration_days = fine - inizio; bond_ended preceduto da bond_new o dallo scenario", "trigger": "una violazione",
+      "window": "intera corsa", "severity": { "base": 3 }, "confidence": "confirmed",
+      "false_positives": "Un legame aperto due volte è un avviso, non un errore: il registro mensile può vedere due volte lo stesso stato.", "resolution": "Non si risolve.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "TEC-DUP", "name": "Dati duplicati", "category": "technical", "outcome": "technical_error", "kind": "event",
+      "description": "Righe ripetute per la stessa chiave: Stato e data, esercito e data, guerra, regno, assedio, mercato e data.",
+      "metrics": ["states.jsonl", "armies.jsonl", "wars.jsonl", "reigns.jsonl", "sieges.jsonl", "markets.jsonl"], "requires": ["snapshots"],
+      "formula": "chiavi uniche", "trigger": "una chiave ripetuta", "window": "intera corsa", "severity": { "base": 3 }, "confidence": "confirmed",
+      "false_positives": "Nessuno noto.", "resolution": "Non si risolve.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "TEC-LOSS", "name": "Perdite superiori alle forze", "category": "technical", "outcome": "invariant_violation", "kind": "event",
+      "description": "Guarnigioni che finiscono sopra l'organico o perdono più di quanto avevano; perdite annue del mondo superiori agli uomini disponibili.",
+      "metrics": ["sieges.jsonl", "activity.military.lost_*", "activity.world.men"], "requires": ["years"],
+      "formula": "garrison_end <= garrison_full; garrison_losses <= garrison_start + garrison_full; perdite dell'anno <= uomini a inizio anno + reggimenti reclutati x organico",
+      "trigger": "una violazione", "window": "assedio, anno", "severity": { "base": 2 }, "confidence": "medium",
+      "false_positives": "Le guarnigioni si rinforzano durante l'assedio e l'organico di un reggimento varia: per questo è un avviso.", "resolution": "Non si risolve.", "reliability": "Media",
+      "params": { "men_per_regiment": 1000 }
+    },
+    {
+      "id": "TEC-CHK", "name": "Checksum inattesi", "category": "technical", "outcome": "technical_error", "kind": "archive",
+      "description": "Due corse con la stessa identità (chiave di configurazione) e lo stesso seed devono avere gli stessi checksum anno per anno.",
+      "metrics": ["activity.checksum", "metadata.config_key"], "requires": ["years"],
+      "formula": "checksum uguali sugli anni comuni", "trigger": "una differenza a parità di chiave e seed (critico); a chiave diversa una differenza è solo informazione",
+      "window": "anni comuni", "severity": { "base": 4 }, "confidence": "confirmed",
+      "false_positives": "Con chiavi diverse il motore è cambiato: una differenza è attesa e non è un errore.", "resolution": "Non si risolve.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "TEC-SAVE", "name": "Integrità del salvataggio finale", "category": "technical", "outcome": "technical_error", "kind": "event",
+      "description": "Sul salvataggio finale: province con proprietari o controllori inesistenti, relazioni con partecipanti inesistenti o con se stessi, relazioni duplicate, trattati e tregue invertiti, corti con sovrani o eredi inesistenti o morti, personaggi di nazioni inesistenti. Dalla fase 1.9: identificativi ripetuti od oltre il loro contatore (personaggi, eserciti, reggimenti, comandanti, trattati), comandanti, riparazioni, cessioni, città e controlli con riferimenti inesistenti, tregue scadute ancora registrate.",
+      "metrics": ["final.save.json"], "requires": ["save"],
+      "formula": "riferimenti risolti nel salvataggio", "trigger": "un riferimento rotto (errore) o un'incoerenza dubbia (avviso)",
+      "window": "fine della corsa", "severity": { "base": 3 }, "confidence": "confirmed",
+      "false_positives": "Un sovrano 0 è una corte senza dati nello scenario, non un riferimento rotto.", "resolution": "Non si risolve.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "TEC-FROZEN", "name": "Valore aggregato bloccato", "category": "technical", "outcome": "informational_warning", "kind": "series",
+      "description": "Un totale del mondo che dovrebbe variare resta identico per molti anni di fila. È il caso dei 240.000 uomini rimasto aperto nella fase 1.2.",
+      "metrics": ["activity.world.men", "activity.world.treasuries_dc"], "requires": ["years"],
+      "formula": "valore uguale a quello dell'anno precedente", "trigger": "almeno min_years anni consecutivi uguali",
+      "window": "annuale", "severity": { "base": 1 }, "confidence": "low",
+      "false_positives": "Gli uomini si contano a fine anno con i reggimenti al completo: valori tondi e ripetuti sono attesi. Per questo è solo un avviso.", "resolution": "Il valore cambia.", "reliability": "Bassa",
+      "params": { "min_years": 5, "fields": ["men", "treasuries_dc"] }
+    },
+    {
+      "id": "ECO-DEF", "name": "Disavanzo persistente", "category": "economic", "outcome": "economic_distress", "kind": "series",
+      "description": "Uscite superiori alle entrate a più rilevazioni consecutive.",
+      "metrics": ["states.income_dc", "states.expenses_dc", "states.treasury_dc"], "requires": ["snapshots"],
+      "formula": "expenses_dc > income_dc nell'ultimo mese prima della rilevazione", "trigger": "a una rilevazione; persistente da 2",
+      "window": "decennale", "severity": { "base": 1, "by_observations": [[2, 2], [3, 3]] }, "confidence": "computed",
+      "false_positives": "Un solo mese per decennio: un disavanzo isolato può essere una spesa una tantum. Una sola rilevazione resta Low e non confermata.", "resolution": "Entrate di nuovo superiori alle uscite.", "reliability": "Media",
+      "params": {}
+    },
+    {
+      "id": "ECO-NEG", "name": "Tesoro negativo", "category": "economic", "outcome": "economic_distress", "kind": "series",
+      "description": "Tesoro sotto zero alla data.",
+      "metrics": ["states.treasury_dc"], "requires": ["snapshots"],
+      "formula": "treasury_dc < 0", "trigger": "a una rilevazione; persistente da 2",
+      "window": "decennale", "severity": { "base": 2, "by_observations": [[2, 3]] }, "confidence": "computed",
+      "false_positives": "Un saldo negativo è ammesso dal modello: è una difficoltà, non un errore.", "resolution": "Tesoro di nuovo positivo.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "ECO-DEBT", "name": "Debito crescente", "category": "economic", "outcome": "economic_distress", "kind": "series",
+      "description": "Debito bancario in crescita tra due rilevazioni e già rilevante rispetto alle entrate.",
+      "metrics": ["states.debt_dc", "states.income_dc"], "requires": ["debt"],
+      "formula": "debt_dc(t) > debt_dc(t-1) e debt_dc / (income_dc x 12) >= min_debt_years", "trigger": "a una rilevazione",
+      "window": "decennale", "severity": { "base": 1, "by_observations": [[2, 2], [3, 3]], "by_value": [[1, 2], [3, 3]] }, "confidence": "computed",
+      "false_positives": "Un prestito per una guerra vinta è un investimento: per questo serve la persistenza.", "resolution": "Il debito smette di crescere.", "reliability": "Media",
+      "params": { "min_debt_years": 0.25 }
+    },
+    {
+      "id": "ECO-INT", "name": "Interessi sproporzionati", "category": "economic", "outcome": "economic_distress", "kind": "series",
+      "description": "Gli interessi del mese assorbono una quota alta delle entrate.",
+      "metrics": ["states.interest_dc_month", "states.income_dc"], "requires": ["debt"],
+      "formula": "interest_dc_month / income_dc", "trigger": ">= min_share",
+      "window": "decennale", "severity": { "base": 2, "by_value": [[0.4, 3]] }, "confidence": "computed",
+      "false_positives": "Nessuno noto.", "resolution": "Quota sotto la soglia.", "reliability": "Media",
+      "params": { "min_share": 0.2 }
+    },
+    {
+      "id": "ECO-BANK", "name": "Bancarotta", "category": "economic", "outcome": "economic_distress", "kind": "series",
+      "description": "Il contatore cumulato delle bancarotte cresce tra due rilevazioni.",
+      "metrics": ["states.bankruptcies", "states.credit_until"], "requires": ["snapshots"],
+      "formula": "bankruptcies(t) - bankruptcies(t-1)", "trigger": "> 0",
+      "window": "decennale", "severity": { "base": 3 }, "confidence": "confirmed",
+      "false_positives": "Una bancarotta isolata è un problema serio ma non una violazione tecnica, né un collasso.", "resolution": "Nessuna nuova bancarotta alla rilevazione successiva.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "ECO-LIQ", "name": "Eccesso di liquidità di uno Stato", "category": "economic", "outcome": "strategic_anomaly", "kind": "series",
+      "description": "Tesoro molto superiore alle esigenze: accumulo continuo o mancanza strutturale di spesa (criticità B).",
+      "metrics": ["states.treasury_dc", "states.income_dc", "states.expenses_dc"], "requires": ["snapshots"],
+      "formula": "mesi = treasury_dc / income_dc; spesa = expenses_dc / income_dc", "trigger": "mesi >= high_months e (tesoro cresciuto di almeno growth, o spesa < low_spend)",
+      "window": "decennale", "severity": { "base": 1, "by_value": [[240, 2], [480, 3]] }, "confidence": "computed",
+      "false_positives": "Un tesoro grande con spesa normale è ricchezza giustificabile: classificato come tale e non contato. Entrate nulle: dato insufficiente.", "resolution": "Mesi sotto la soglia, o tesoro che smette di crescere con spesa normale.", "reliability": "Media",
+      "params": { "high_months": 120, "growth": 0.1, "low_spend": 0.5, "peer_groups": 5 },
+      "why": "120 mesi sono dieci anni di entrate senza spendere nulla: nessuna esigenza operativa del modello li richiede."
+    },
+    {
+      "id": "ECO-LIQ-W", "name": "Accumulo delle tesorerie nel mondo", "category": "economic", "outcome": "strategic_anomaly", "kind": "series",
+      "description": "Il tesoro mediano degli Stati, in mesi di entrate, supera la soglia (criticità B).",
+      "metrics": ["report.economy_stock.treasury_in_months_of_income_median"], "requires": ["snapshots"],
+      "formula": "mediana tra gli Stati con entrate di treasury_dc / income_dc", "trigger": ">= high_months",
+      "window": "decennale", "severity": { "base": 1, "by_value": [[240, 2], [400, 3]] }, "confidence": "computed",
+      "false_positives": "All'inizio i tesori dello scenario sono già alti: per questo serve la persistenza.", "resolution": "Mediana sotto la soglia.", "reliability": "Alta",
+      "params": { "high_months": 120 }
+    },
+    {
+      "id": "ECO-DEV", "name": "Sviluppo fermo con risorse disponibili", "category": "economic", "outcome": "strategic_anomaly", "kind": "series",
+      "description": "Lo sviluppo di uno Stato non cresce tra due rilevazioni anche se il tesoro basterebbe a investire (criticità A).",
+      "metrics": ["states.development", "states.treasury_dc", "states.income_dc"], "requires": ["snapshots"],
+      "formula": "development(t) <= development(t-1), senza province guadagnate, e treasury_dc / income_dc >= min_resources_months", "trigger": "a una rilevazione",
+      "window": "decennale", "severity": { "base": 1, "by_observations": [[3, 2], [5, 3]], "at_cap": 1 }, "confidence": "computed",
+      "false_positives": "Uno Stato senza denaro non investe per mancanza di mezzi: escluso. Lo sviluppo perso per guerra non è stagnazione: escluso se lo Stato ha perso province. Uno Stato con tutte le province al livello del tetto è fermo per la causa nota della criticità A: tenuto a parte, Low.", "resolution": "Lo sviluppo torna a crescere.", "reliability": "Media",
+      "params": { "min_resources_months": 24, "cap_level": 5, "cap_tolerance": 0.05 }
+    },
+    {
+      "id": "ECO-DEV-W", "name": "Arresto dello sviluppo nel mondo", "category": "economic", "outcome": "strategic_anomaly", "kind": "world_dev",
+      "description": "L'ultimo anno con un guadagno di sviluppo significativo, e quanto resta fermo dopo (criticità A). Con il salvataggio finale: province ferme a ogni livello e differenze regionali.",
+      "metrics": ["activity.economic.development_gained", "final.save.json economy.provinces"], "requires": ["years"],
+      "formula": "ultimo anno con development_gained >= min_gain; anni fermi = fine - quell'anno", "trigger": "anni fermi >= window_years",
+      "window": "annuale", "severity": { "base": 2, "by_value": [[50, 3]] }, "confidence": "computed",
+      "false_positives": "Una corsa breve non può mostrare l'arresto: dato insufficiente.", "resolution": "Un nuovo anno con guadagno >= min_gain.", "reliability": "Alta",
+      "params": { "min_gain": 5, "window_years": 20, "cap_level": 5 },
+      "why": "Cinque punti l'anno su tutto il mondo sono la soglia usata nella fase 1.2 (sectors_by_seed.md)."
+    },
+    {
+      "id": "ECO-MKT", "name": "Mercato inattivo", "category": "economic", "outcome": "informational_warning", "kind": "series",
+      "description": "Un mercato senza scambi in nessuna merce.",
+      "metrics": ["markets.jsonl traded"], "requires": ["markets"],
+      "formula": "somma di traded su tutte le merci", "trigger": "= 0 a una rilevazione",
+      "window": "decennale", "severity": { "base": 0, "by_observations": [[2, 1]] }, "confidence": "computed",
+      "false_positives": "Un mercato isolato può non avere scambi per ragioni geografiche.", "resolution": "Scambi di nuovo positivi.", "reliability": "Media",
+      "params": {}
+    },
+    {
+      "id": "ECO-UNMET", "name": "Domanda mancata persistente", "category": "economic", "outcome": "informational_warning", "kind": "series",
+      "description": "Una merce la cui domanda resta in larga parte insoddisfatta nel mondo per molti anni.",
+      "metrics": ["activity.goods.demand", "activity.goods.unmet"], "requires": ["years"],
+      "formula": "unmet / demand per merce", "trigger": ">= min_share per almeno min_years anni consecutivi",
+      "window": "annuale", "severity": { "base": 1 }, "confidence": "computed",
+      "high_from": 20, "medium_from": 10,
+      "false_positives": "La scala dei cereali e delle merci è un limite noto del modello (E4.5.2): segnale da monitorare, non un errore.", "resolution": "Quota sotto la soglia.", "reliability": "Media",
+      "params": { "min_share": 0.5, "min_years": 5 }
+    },
+    {
+      "id": "ECO-CONC", "name": "Concentrazione della liquidità", "category": "economic", "outcome": "informational_warning", "kind": "series",
+      "description": "Quota dei tesori nei primi dieci Stati e indice di Gini dei tesori tra gli Stati; non è una disuguaglianza sociale, che senza demografia non si misura.",
+      "metrics": ["states.treasury_dc"], "requires": ["snapshots"],
+      "formula": "quota dei primi 10; Gini dei tesori positivi", "trigger": "quota >= top10_share o Gini cresciuto di almeno gini_rise dalla prima rilevazione",
+      "window": "decennale", "severity": { "base": 0, "by_value": [[0.7, 1]] }, "confidence": "computed",
+      "false_positives": "Grandi Stati hanno grandi tesori: l'indice dice quanto, non se è sbagliato.", "resolution": "Sotto le soglie.", "reliability": "Media",
+      "params": { "top10_share": 0.5, "gini_rise": 0.1 }
+    },
+    {
+      "id": "MIL-SUP", "name": "Eserciti a corto di rifornimenti", "category": "military", "outcome": "military_distress", "kind": "series",
+      "description": "Quota dei mesi-esercito a corto di rifornimenti nel mondo, anno per anno.",
+      "metrics": ["activity.logistics.army_months_short", "activity.logistics.army_months", "activity.logistics.supply_x_men"], "requires": ["logistics"],
+      "formula": "army_months_short / army_months", "trigger": ">= min_share",
+      "window": "annuale", "severity": { "base": 1, "by_observations": [[3, 2], [6, 3]] }, "confidence": "computed",
+      "high_from": 5, "medium_from": 3,
+      "false_positives": "Un anno di guerra invernale alza la quota senza un problema strutturale.", "resolution": "Quota sotto la soglia.", "reliability": "Media",
+      "params": { "min_share": 0.25 }
+    },
+    {
+      "id": "MIL-SUPA", "name": "Esercito senza rifornimento", "category": "military", "outcome": "military_distress", "kind": "series",
+      "description": "Un esercito con rifornimento basso alla rilevazione.",
+      "metrics": ["armies.supply"], "requires": ["armies"],
+      "formula": "supply in millesimi", "trigger": "< max_supply",
+      "window": "decennale", "severity": { "base": 1, "by_observations": [[2, 2]] }, "confidence": "computed",
+      "false_positives": "Una sola lettura ogni dieci anni: un esercito a corto quel giorno può rifornirsi il giorno dopo.", "resolution": "Rifornimento sopra la soglia.", "reliability": "Bassa",
+      "params": { "max_supply": 500 }
+    },
+    {
+      "id": "MIL-HUN", "name": "Perdite per fame elevate", "category": "military", "outcome": "military_distress", "kind": "series",
+      "description": "Uomini morti di fame in un anno, rispetto agli uomini in armi.",
+      "metrics": ["activity.military.lost_hunger", "activity.military.lost_battle", "activity.world.men"], "requires": ["years"],
+      "formula": "lost_hunger / uomini a inizio anno", "trigger": ">= min_share",
+      "window": "annuale", "severity": { "base": 1, "by_observations": [[3, 2], [10, 3]] }, "confidence": "computed",
+      "high_from": 5, "medium_from": 3,
+      "false_positives": "Nelle guerre d'età moderna la fame e le malattie uccidevano più delle battaglie: che la fame superi le battaglie non basta.", "resolution": "Quota sotto la soglia.", "reliability": "Media",
+      "params": { "min_share": 0.05 }
+    },
+    {
+      "id": "MIL-CLI", "name": "Perdite climatiche ricorrenti", "category": "military", "outcome": "military_distress", "kind": "series",
+      "description": "Uomini persi per freddo e caldo, rispetto agli uomini in armi.",
+      "metrics": ["activity.military.lost_climate", "activity.world.men"], "requires": ["years"],
+      "formula": "lost_climate / uomini a inizio anno", "trigger": ">= min_share",
+      "window": "annuale", "severity": { "base": 1, "by_observations": [[5, 2]] }, "confidence": "computed",
+      "high_from": 5, "medium_from": 3,
+      "false_positives": "Campagne invernali isolate.", "resolution": "Quota sotto la soglia.", "reliability": "Media",
+      "params": { "min_share": 0.02 }
+    },
+    {
+      "id": "MIL-FAT", "name": "Fatica eccessiva", "category": "military", "outcome": "military_distress", "kind": "series",
+      "description": "Quota degli uomini-mese oltre 50 punti di fatica nel mondo.",
+      "metrics": ["activity.logistics.men_months_fatigue_over_50", "activity.logistics.men_months"], "requires": ["logistics"],
+      "formula": "men_months_fatigue_over_50 / men_months", "trigger": ">= min_share",
+      "window": "annuale", "severity": { "base": 1, "by_observations": [[3, 2]] }, "confidence": "computed",
+      "high_from": 5, "medium_from": 3,
+      "false_positives": "Una campagna lunga affatica senza che l'esercito sia in crisi.", "resolution": "Quota sotto la soglia.", "reliability": "Media",
+      "params": { "min_share": 0.25 }
+    },
+    {
+      "id": "MIL-STUCK", "name": "Esercito fermo e senza rifornimento in guerra", "category": "military", "outcome": "military_distress", "kind": "series",
+      "description": "Lo stesso esercito nella stessa provincia, fermo, con il proprietario in guerra e il rifornimento basso a due rilevazioni consecutive.",
+      "metrics": ["armies.province", "armies.moving", "armies.supply", "wars.jsonl"], "requires": ["armies", "wars"],
+      "formula": "stessa provincia, moving falso, supply < max_supply, proprietario in guerra, a due rilevazioni", "trigger": "seconda rilevazione",
+      "window": "decennale", "severity": { "base": 2 }, "confidence": "computed",
+      "false_positives": "Una guarnigione ferma in pace è normale e non è contata. L'isolamento (nessuna via di rifornimento) non è misurabile con i dati registrati.", "resolution": "L'esercito si muove o si rifornisce.", "reliability": "Bassa",
+      "params": { "max_supply": 500 }
+    },
+    {
+      "id": "MIL-DEC", "name": "Declino militare di uno Stato", "category": "military", "outcome": "military_distress", "kind": "series",
+      "description": "Uomini in armi in calo forte a rilevazioni consecutive, senza ricostituzione.",
+      "metrics": ["states.men"], "requires": ["snapshots"],
+      "formula": "men(t) <= men(t-1) x (1 - min_fall), con men(t-1) >= min_men", "trigger": "a una rilevazione; collasso se persiste",
+      "window": "decennale", "severity": { "base": 1, "by_observations": [[2, 2], [3, 3]] }, "confidence": "computed",
+      "false_positives": "Una smobilitazione dopo la pace riduce gli uomini senza crisi: se la rilevazione successiva risale, è una sconfitta temporanea (episodio risolto).", "resolution": "Uomini di nuovo in crescita.", "reliability": "Media",
+      "params": { "min_fall": 0.25, "min_men": 5000 }
+    },
+    {
+      "id": "MIL-ZERO", "name": "Forze armate perdute in guerra", "category": "military", "outcome": "military_distress", "kind": "series",
+      "description": "Uno Stato che aveva un esercito e alla rilevazione non ha più uomini, mentre è in guerra.",
+      "metrics": ["states.men", "guerre ricostruite dagli eventi"], "requires": ["snapshots", "events"],
+      "formula": "men(t-1) >= min_men, men(t) = 0, in guerra alla data", "trigger": "a una rilevazione",
+      "window": "decennale", "severity": { "base": 3 }, "confidence": "computed",
+      "false_positives": "Uno Stato in pace che smobilita non è contato.", "resolution": "Uomini di nuovo sopra zero.", "reliability": "Media",
+      "params": { "min_men": 5000 }
+    },
+    {
+      "id": "MIL-OCC", "name": "Territorio nazionale occupato", "category": "military", "outcome": "military_distress", "kind": "series",
+      "description": "Quota delle province possedute controllate da altri; per gli Stati grandi è anche un impero che non controlla i propri territori.",
+      "metrics": ["states.provinces", "states.controlled", "states.held_not_owned"], "requires": ["held"],
+      "formula": "1 - (controlled - |held_not_owned|) / provinces", "trigger": ">= min_share",
+      "window": "decennale", "severity": { "base": 1, "by_observations": [[2, 2], [3, 3]], "large_state_bonus": 1, "scenario_control": 1 }, "confidence": "computed",
+      "false_positives": "Un'occupazione breve durante una guerra vinta. Le province tenute dal controllore scritto nello scenario sono la classe ScenarioControl del motore (military_report.cpp): controllo di fatto voluto, classificato a parte come avviso.", "resolution": "Quota sotto la soglia.", "reliability": "Media",
+      "params": { "min_share": 0.3, "large_state_provinces": 20 }
+    },
+    {
+      "id": "MIL-SPEND", "name": "Spesa militare sproporzionata nel mondo", "category": "military", "outcome": "economic_distress", "kind": "series",
+      "description": "Spese militari dell'anno rispetto alle entrate dell'anno, su tutti gli Stati.",
+      "metrics": ["activity.military_spending_dc", "activity.income_dc"], "requires": ["years"],
+      "formula": "military_spending_dc / income_dc", "trigger": ">= min_share",
+      "window": "annuale", "severity": { "base": 1, "by_observations": [[3, 2]] }, "confidence": "computed",
+      "high_from": 5, "medium_from": 3,
+      "false_positives": "Un anno di grandi guerre.", "resolution": "Quota sotto la soglia.", "reliability": "Media",
+      "params": { "min_share": 0.5 },
+      "why": "La spesa militare per Stato non è registrata: solo il totale del mondo."
+    },
+    {
+      "id": "MIL-WAR-IDLE", "name": "Guerra senza capacità di combattere", "category": "military", "outcome": "strategic_anomaly", "kind": "event",
+      "description": "Guerre finite per inattività o con nessuno dei due in grado di combattere.",
+      "metrics": ["wars.reason", "wars.detail", "wars.men_a", "wars.men_b"], "requires": ["wars"],
+      "formula": "reason = idle, o detail = unarmed, o men_a = men_b = 0 alla fine", "trigger": "una guerra; nel mondo se la quota sulle guerre concluse >= world_share",
+      "window": "guerra", "severity": { "base": 1, "world": 2 }, "confidence": "confirmed",
+      "false_positives": "Una pace bianca tra due Stati lontani è un esito plausibile.", "resolution": "È un fatto concluso.", "reliability": "Alta",
+      "params": { "world_share": 0.2 }
+    },
+    {
+      "id": "MIL-WAR-LONG", "name": "Guerra lunga senza cambiamenti", "category": "military", "outcome": "strategic_anomaly", "kind": "event",
+      "description": "Guerre che durano molti anni con poche battaglie e nessuna provincia ceduta; con battaglie sono una guerra lunga e basta.",
+      "metrics": ["wars.duration_days", "wars.accrued_days", "wars.battles_won_a", "wars.battles_won_b", "wars.ceded"], "requires": ["events"],
+      "formula": "durata >= min_years; battaglie <= max_battles; ceded = 0", "trigger": "una guerra",
+      "window": "guerra", "severity": { "base": 2 }, "confidence": "computed",
+      "false_positives": "Una guerra lunga non è anomala da sola: senza il registro delle guerre (prima della 1.4) le battaglie non si sanno e la diagnosi resta non confermata.", "resolution": "Fine della guerra.", "reliability": "Media",
+      "params": { "min_years": 10, "max_battles": 2 }
+    },
+    {
+      "id": "MIL-SIEGE-AB", "name": "Assedi abbandonati ripetutamente", "category": "military", "outcome": "military_distress", "kind": "event",
+      "description": "Lo stesso assediante lascia più volte la stessa provincia.",
+      "metrics": ["sieges.outcome", "sieges.besieger", "sieges.province"], "requires": ["sieges"],
+      "formula": "assedi con outcome = abandoned per coppia assediante-provincia", "trigger": ">= min_repeats",
+      "window": "intera corsa", "severity": { "base": 2 }, "confidence": "confirmed",
+      "false_positives": "Un assedio abbandonato una volta non è una sconfitta né un'anomalia. Pace, soccorso, conquista e abbandono sono esiti distinti.", "resolution": "È un fatto concluso.", "reliability": "Alta",
+      "params": { "min_repeats": 2 }
+    },
+    {
+      "id": "MIL-SIEGE-STALL", "name": "Assedio senza avanzamenti", "category": "military", "outcome": "military_distress", "kind": "event",
+      "description": "Un assedio lungo che non avanza: continua nonostante l'impossibilità pratica di prenderlo.",
+      "metrics": ["sieges.days", "sieges.progress_max"], "requires": ["sieges"],
+      "formula": "days >= min_days e progress_max <= max_progress", "trigger": "un assedio",
+      "window": "assedio", "severity": { "base": 1 }, "confidence": "confirmed",
+      "false_positives": "Un blocco lungo può essere una scelta (fame della guarnigione).", "resolution": "Fine dell'assedio.", "reliability": "Media",
+      "params": { "min_days": 365, "max_progress": 200 }
+    },
+    {
+      "id": "MIL-NOTGT", "name": "Guerre senza bersagli raggiungibili", "category": "military", "outcome": "strategic_anomaly", "kind": "series",
+      "description": "Quota dei mesi-esercito di guerra in cui l'IA non trova un bersaglio raggiungibile.",
+      "metrics": ["ai war_army_months:no_target_within_reach", "ai war_army_months:*"], "requires": ["ai"],
+      "formula": "no_target_within_reach / somma dei mesi-esercito di guerra per motivo", "trigger": ">= min_share nel decennio",
+      "window": "decennale", "severity": { "base": 1, "by_observations": [[2, 2]] }, "confidence": "computed",
+      "false_positives": "Una guerra tra Stati lontani non ha bersagli raggiungibili per ragioni geografiche.", "resolution": "Quota sotto la soglia.", "reliability": "Media",
+      "params": { "min_share": 0.3 }
+    },
+    {
+      "id": "POL-VAC", "name": "Trono vacante", "category": "political", "outcome": "political_crisis", "kind": "series",
+      "description": "Uno Stato che aveva un sovrano e alla rilevazione non ne ha.",
+      "metrics": ["states.ruler", "reigns.how_ended"], "requires": ["courts"],
+      "formula": "ruler vuoto dopo una rilevazione con ruler", "trigger": "a una rilevazione",
+      "window": "decennale", "severity": { "base": 2, "by_observations": [[2, 3]] }, "confidence": "computed",
+      "false_positives": "Gli Stati senza sovrano fin dallo scenario non hanno dati di corte: sono un limite dei dati, non una crisi.", "resolution": "Un sovrano alla rilevazione successiva.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "POL-REG", "name": "Reggenza prolungata", "category": "political", "outcome": "political_crisis", "kind": "series",
+      "description": "La stessa reggenza, con lo stesso sovrano, a rilevazioni consecutive.",
+      "metrics": ["states.regency", "states.ruler"], "requires": ["courts"],
+      "formula": "regency vero con lo stesso ruler", "trigger": "da 2 rilevazioni (almeno dieci anni)",
+      "window": "decennale", "severity": { "base": 0, "by_observations": [[2, 2], [3, 3]] }, "confidence": "computed",
+      "false_positives": "Una reggenza per un re bambino dura fino a 15-18 anni: due rilevazioni sono plausibili, tre (almeno venti anni) no.", "resolution": "Fine della reggenza o nuovo sovrano.", "reliability": "Media",
+      "params": {}
+    },
+    {
+      "id": "POL-CON", "name": "Successione contestata persistente", "category": "political", "outcome": "political_crisis", "kind": "series",
+      "description": "Un trono conteso dallo stesso pretendente a rilevazioni consecutive; in guerra civile è più grave.",
+      "metrics": ["states.contest"], "requires": ["courts"],
+      "formula": "contest con lo stesso claimant", "trigger": "a una rilevazione",
+      "window": "decennale", "severity": { "base": 1, "by_observations": [[2, 2], [3, 3]], "civil_war_bonus": 1 }, "confidence": "computed",
+      "false_positives": "Un pretendente che dura poco è parte della politica.", "resolution": "Contesa chiusa.", "reliability": "Media",
+      "params": {}
+    },
+    {
+      "id": "POL-CAP", "name": "Sovrano prigioniero", "category": "political", "outcome": "political_crisis", "kind": "series",
+      "description": "Il sovrano è prigioniero alla rilevazione.",
+      "metrics": ["states.ruler_captive"], "requires": ["courts"],
+      "formula": "ruler_captive", "trigger": "a una rilevazione",
+      "window": "decennale", "severity": { "base": 1, "by_observations": [[2, 2]] }, "confidence": "computed",
+      "false_positives": "Una prigionia breve dopo una battaglia.", "resolution": "Sovrano libero.", "reliability": "Media",
+      "params": {}
+    },
+    {
+      "id": "POL-TURN", "name": "Cambi di sovrano frequenti", "category": "political", "outcome": "political_crisis", "kind": "event",
+      "description": "Più regni finiti nello stesso Stato in pochi anni.",
+      "metrics": ["reigns.end", "reigns.tag"], "requires": ["reigns"],
+      "formula": "regni finiti nella finestra di window_years", "trigger": ">= min_reigns",
+      "window": "mobile, window_years", "severity": { "base": 2 }, "confidence": "confirmed",
+      "false_positives": "Epidemie e guerre possono uccidere più re di seguito.", "resolution": "È un fatto concluso.", "reliability": "Alta",
+      "params": { "min_reigns": 3, "window_years": 10 }
+    },
+    {
+      "id": "POL-SUCC", "name": "Successione incoerente", "category": "political", "outcome": "invariant_violation", "kind": "event",
+      "description": "Successore uguale al predecessore, regni dello stesso Stato che si sovrappongono, morti senza data, età impossibili.",
+      "metrics": ["reigns.jsonl"], "requires": ["reigns"],
+      "formula": "successor != ruler; inizio di un regno >= fine del precedente; death presente se how_ended = death; 0 <= età <= max_age", "trigger": "una violazione",
+      "window": "regno", "severity": { "base": 3, "doubtful": 2 }, "confidence": "confirmed",
+      "false_positives": "Le date di nascita stimate dal motore rendono le età solo indicative: un'età fuori scala è un avviso.", "resolution": "Non si risolve.", "reliability": "Alta",
+      "params": { "max_age": 100 }
+    },
+    {
+      "id": "POL-DYN", "name": "Interruzione dinastica", "category": "political", "outcome": "historical_outcome", "kind": "event",
+      "description": "Il successore è di un'altra dinastia.",
+      "metrics": ["reigns.dynasty", "reigns.successor"], "requires": ["reigns"],
+      "formula": "dinastia del regno successivo diversa", "trigger": "una successione",
+      "window": "regno", "severity": { "base": 0 }, "confidence": "confirmed",
+      "false_positives": "Non è un errore: le dinastie si estinguono.", "resolution": "È un fatto concluso.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "POL-CIV", "name": "Guerra civile persistente", "category": "political", "outcome": "political_crisis", "kind": "series",
+      "description": "Relazioni di guerra civile attive nel mondo per molti anni di fila.",
+      "metrics": ["activity.world.relations.civil_war"], "requires": ["years"],
+      "formula": "civil_war > 0", "trigger": "per almeno min_years anni consecutivi",
+      "window": "annuale", "severity": { "base": 1, "by_observations": [[20, 2], [50, 3]] }, "confidence": "computed",
+      "high_from": 10, "medium_from": 5,
+      "false_positives": "Le guerre civili lunghe esistono (le Due Rose durano trent'anni): oltre cinquant'anni nessun caso storico regge.", "resolution": "Nessuna guerra civile.", "reliability": "Media",
+      "params": { "min_years": 10 }
+    },
+    {
+      "id": "POL-CAPLOST", "name": "Perdita della capitale", "category": "political", "outcome": "political_crisis", "kind": "event",
+      "description": "La provincia capitale passa a un altro proprietario.",
+      "metrics": ["events.province_owner", "scenario e events.capital_changed"], "requires": ["events"],
+      "formula": "province_owner con province = capitale di from alla data", "trigger": "un evento",
+      "window": "evento", "severity": { "base": 2 }, "confidence": "confirmed",
+      "false_positives": "Prima della fase 1.3 i cambi di capitale non sono registrati: la capitale è quella dello scenario.", "resolution": "È un fatto concluso.", "reliability": "Alta",
+      "params": {}
+    },
+    {
+      "id": "POL-FRAG", "name": "Disgregazione politica", "category": "political", "outcome": "historical_outcome", "kind": "series",
+      "description": "Separazioni di sudditi, Stati nuovi, regimi cambiati, rivoluzioni e colpi di Stato nel decennio.",
+      "metrics": ["activity.political.subordinates_separated", "activity.territorial.states_new", "activity.political.revolution", "activity.political.coup"], "requires": ["years"],
+      "formula": "somma nel decennio", "trigger": ">= min_events",
+      "window": "decennale", "severity": { "base": 0 }, "confidence": "confirmed",
+      "false_positives": "Una disgregazione è una storia possibile, non un errore.", "resolution": "Nessun nuovo evento.", "reliability": "Alta",
+      "params": { "min_events": 1 }
+    },
+    {
+      "id": "POL-ALL", "name": "Alleanza molto longeva", "category": "political", "outcome": "strategic_anomaly", "kind": "event",
+      "description": "Un'alleanza in vigore da molti anni, e quante generazioni di sovrani ha attraversato.",
+      "metrics": ["alleanze ricostruite dallo scenario e dagli eventi", "reigns.jsonl"], "requires": ["events"],
+      "formula": "età dell'alleanza; regni finiti dei due Stati durante l'alleanza", "trigger": "età >= min_years",
+      "window": "alleanza", "severity": { "base": 0, "by_value": [[100, 1]], "generations_bonus_from": 2 }, "confidence": "high",
+      "false_positives": "Esistono alleanze storiche di secoli (Inghilterra-Portogallo): una sola alleanza longeva è un'informazione.", "resolution": "L'alleanza finisce.", "reliability": "Media",
+      "params": { "min_years": 50 }
+    },
+    {
+      "id": "POL-ALL-W", "name": "Alleanze mai interrotte", "category": "political", "outcome": "strategic_anomaly", "kind": "world_alliances",
+      "description": "Nessuna alleanza finisce in tutta la corsa (criticità D).",
+      "metrics": ["alleanze ricostruite", "activity.diplomatic.alliance_ended"], "requires": ["events"],
+      "formula": "alleanze finite dall'inizio", "trigger": "= 0 con almeno min_alliances alleanze e almeno min_years anni di corsa",
+      "window": "intera corsa", "severity": { "base": 3 }, "confidence": "computed",
+      "false_positives": "In una corsa breve è normale che nessuna alleanza finisca.", "resolution": "Un'alleanza finisce.", "reliability": "Alta",
+      "params": { "min_alliances": 10, "min_years": 50 }
+    },
+    {
+      "id": "POL-BLOCK", "name": "Guerre impedite dai legami", "category": "political", "outcome": "strategic_anomaly", "kind": "world_block",
+      "description": "Crescita dei rifiuti di dichiarazione di guerra per un legame diplomatico, decennio su decennio (criticità D).",
+      "metrics": ["ai war_gate:refused:c'è", "ai war_gate:had_a_target", "ai war_gate:declared"], "requires": ["ai"],
+      "formula": "rifiuti dell'ultimo decennio / rifiuti del primo", "trigger": ">= min_ratio",
+      "window": "decennale", "severity": { "base": 2, "by_value": [[3, 3]] }, "confidence": "computed",
+      "false_positives": "Un mondo con più alleanze rifiuta più guerre per costruzione: è il meccanismo, non un errore. Va letto con POL-ALL-W.", "resolution": "Rapporto sotto la soglia.", "reliability": "Media",
+      "params": { "min_ratio": 2 }
+    },
+    {
+      "id": "POL-SUB", "name": "Stato subordinato che non si libera", "category": "political", "outcome": "strategic_anomaly", "kind": "event",
+      "description": "Un legame di dipendenza in vigore da molti anni; nel mondo, nessuna separazione mentre le valutazioni d'indipendenza risultano quasi sempre 'troppo deboli'.",
+      "metrics": ["relazioni ricostruite", "ai independence:looked", "ai independence:too_weak", "activity.political.subordinates_separated"], "requires": ["events"],
+      "formula": "età del legame; too_weak / looked", "trigger": "età >= min_years; nel mondo too_weak / looked >= world_share",
+      "window": "legame", "severity": { "base": 0, "world": 2 }, "confidence": "high",
+      "false_positives": "Molti legami dello scenario (Impero, confederazioni) sono stabili per secoli nella storia reale.", "resolution": "Il legame finisce.", "reliability": "Media",
+      "params": { "min_years": 100, "world_share": 0.9, "types": ["vassal", "tributary", "appanage", "imperial_estate", "confederation_member", "nominal_suzerainty", "dominance"] }
+    },
+    {
+      "id": "GEO-TERR", "name": "Stagnazione territoriale", "category": "geopolitical", "outcome": "strategic_anomaly", "kind": "series",
+      "description": "In finestre di window_years anni: quasi nessun cambio di proprietario. Con molte guerre è un'anomalia (guerre senza effetto territoriale); con poche guerre è un equilibrio (criticità C).",
+      "metrics": ["activity.territorial.owner_changes", "activity.military.wars_started"], "requires": ["years"],
+      "formula": "somma dei cambi di proprietario e delle guerre iniziate nella finestra", "trigger": "cambi <= max_changes",
+      "window": "mobile, window_years anni a passi di 10", "severity": { "base": 2, "by_observations": [[3, 3]] }, "confidence": "computed",
+      "false_positives": "Un mondo in equilibrio senza guerre non è bloccato: classificato come equilibrio, Information.", "resolution": "Cambi sopra la soglia.", "reliability": "Media",
+      "params": { "window_years": 50, "max_changes": 5, "min_wars": 10 }
+    },
+    {
+      "id": "GEO-CLAUSE", "name": "Uso delle clausole di pace", "category": "geopolitical", "outcome": "strategic_anomaly", "kind": "world_clauses",
+      "description": "Quali clausole i trattati usano e quali mai; prevalenza degli obiettivi di vassallaggio (criticità C).",
+      "metrics": ["wars.clauses", "wars.goal"], "requires": ["wars"],
+      "formula": "conteggio per tipo di clausola; quota delle guerre con obiettivo vassalize", "trigger": "clausole mai usate (informazione); quota vassalize >= vassalize_share (anomalia)",
+      "window": "intera corsa", "severity": { "base": 1 }, "confidence": "computed",
+      "false_positives": "Una clausola rara non è un errore.", "resolution": "Non si risolve: è una misura della corsa.", "reliability": "Media",
+      "params": { "vassalize_share": 0.3, "known_clauses": ["cede_province", "return_province", "liberate_state", "vassalize", "personal_union", "annex", "reparations", "ransom", "status_quo"] },
+      "why": "I tipi di clausola sono quelli di src/sim/war_peace.cpp (validate_terms, terms_cost, describe_treaty)."
+    },
+    {
+      "id": "GEO-SNOW", "name": "Concentrazione del potere", "category": "geopolitical", "outcome": "strategic_anomaly", "kind": "series",
+      "description": "Quota delle province, della superficie, degli uomini e delle entrate del primo Stato; indice di Herfindahl delle province; Stati indipendenti.",
+      "metrics": ["states.provinces", "states.men", "states.income_dc", "derived/province_area.json", "report.world.independent"], "requires": ["snapshots"],
+      "formula": "quota del primo; HHI = somma delle quote al quadrato; crescita = quota / quota alla prima rilevazione", "trigger": "quota >= share e crescita >= growth (patologica); quota >= share stabile (predominio); crescita senza quota (legittima)",
+      "window": "decennale", "severity": { "base": 2, "by_observations": [[3, 3]] }, "confidence": "computed",
+      "false_positives": "Un impero molto grande non è anomalo da solo: serve la concentrazione e la sua crescita.", "resolution": "Quota o crescita sotto le soglie.", "reliability": "Media",
+      "params": { "share": 0.15, "growth": 1.5, "independent_fall": 0.3 },
+      "why": "Nel 1444 il primo Stato ha 109 province su 2934 (3,7%): il 15% vuol dire un impero quattro volte più grande del maggiore dello scenario."
+    },
+    {
+      "id": "GEO-GONE", "name": "Stati che scompaiono troppo rapidamente", "category": "geopolitical", "outcome": "strategic_anomaly", "kind": "series",
+      "description": "Stati con terre scomparsi nel periodo, rispetto a quelli che c'erano.",
+      "metrics": ["states.provinces", "events.state_gone"], "requires": ["snapshots"],
+      "formula": "Stati con terre alla data precedente senza terre alla data / Stati con terre alla data precedente", "trigger": ">= share",
+      "window": "decennale", "severity": { "base": 2 }, "confidence": "computed",
+      "false_positives": "La scomparsa di uno Stato per annessione è una storia possibile, non un collasso: ogni scomparsa singola è Historical Outcome.", "resolution": "Quota sotto la soglia.", "reliability": "Media",
+      "params": { "share": 0.05 }
+    },
+    {
+      "id": "GEO-INACT", "name": "IA inattiva", "category": "geopolitical", "outcome": "strategic_anomaly", "kind": "series",
+      "description": "Uno Stato che per un intero periodo non investe, non cambia esercito, non fa guerre, non cambia legami e non cambia territorio.",
+      "metrics": ["states.development", "states.men", "events", "guerre ricostruite"], "requires": ["snapshots", "events"],
+      "formula": "sviluppo invariato; uomini entro men_tolerance; nessuna guerra, legame o cambio di provincia che lo riguardi", "trigger": "un periodo intero",
+      "window": "decennale", "severity": { "base": 0, "by_observations": [[2, 1], [3, 2]] }, "confidence": "computed",
+      "false_positives": "Uno Stato subordinato o senza denaro manca di opportunità, non di decisioni: classificato come tale e tenuto a Information. Lo sviluppo fermo dipende anche dalla regola dei 240 mesi (criticità A).", "resolution": "Un'attività nel periodo.", "reliability": "Bassa",
+      "params": { "men_tolerance": 0.05, "means_months": 24 }
+    },
+    {
+      "id": "GEO-POWER", "name": "Grande potenza inattiva", "category": "geopolitical", "outcome": "strategic_anomaly", "kind": "series",
+      "description": "Come GEO-INACT, per le prime top_n potenze per sviluppo alla data.",
+      "metrics": ["come GEO-INACT"], "requires": ["snapshots", "events"],
+      "formula": "come GEO-INACT, rango per sviluppo <= top_n", "trigger": "un periodo intero",
+      "window": "decennale", "severity": { "base": 1, "by_observations": [[2, 2], [3, 3]] }, "confidence": "computed",
+      "false_positives": "Come GEO-INACT.", "resolution": "Un'attività nel periodo.", "reliability": "Bassa",
+      "params": { "top_n": 10, "men_tolerance": 0.05, "means_months": 24 }
+    },
+    {
+      "id": "GEO-STASIS", "name": "Stasi del mondo", "category": "geopolitical", "outcome": "world_stagnation", "kind": "world_stasis",
+      "description": "Più categorie indipendenti quiete insieme per anni, secondo configs/stasis.json; la confidenza viene dalle varianti delle soglie.",
+      "metrics": ["World Activity: political, military, economic, territorial, diplomatic"], "requires": ["years"],
+      "formula": "configs/stasis.json", "trigger": "almeno min_quiet_categories categorie quiete per almeno window_years anni",
+      "window": "annuale", "severity": { "base": 3 }, "confidence": "computed",
+      "false_positives": "La sola assenza di guerre non è mai stasi: il catalogo rifiuta min_quiet_categories < 2.", "resolution": "Meno categorie quiete.", "reliability": "Media",
+      "params": { "variants": { "quiet_share": [0.1, 0.25, 0.5], "min_quiet_categories": [2, 3], "window_years": [10, 20] } }
+    },
+    {
+      "id": "GEO-SECTOR", "name": "Stasi settoriale", "category": "geopolitical", "outcome": "strategic_anomaly", "kind": "world_sector",
+      "description": "Esattamente le categorie quiete insieme per almeno window_years, quando non bastano per la stasi generale: il mondo 'bloccato nella sua forma' della fase 1.2.",
+      "metrics": ["World Activity, con il territorio senza i cambi di controllore"], "requires": ["years"],
+      "formula": "come configs/stasis.json, con min_categories categorie e la misura territoriale dei soli proprietari", "trigger": "un periodo",
+      "window": "annuale", "severity": { "base": 2 }, "confidence": "computed",
+      "false_positives": "Due categorie quiete in un mondo attivo nelle altre tre: un settore fermo, non un mondo fermo.", "resolution": "Una delle categorie si muove.", "reliability": "Media",
+      "params": { "min_categories": 2, "territorial_fields": ["territorial.owner_changes", "territorial.states_new", "territorial.states_gone"] }
+    },
+    {
+      "id": "GEO-PEACE", "name": "Mondo in pace ma attivo", "category": "geopolitical", "outcome": "historical_outcome", "kind": "world_peace",
+      "description": "La categoria militare è quieta mentre le altre si muovono: non è stasi. Esiste per escludere esplicitamente il falso positivo.",
+      "metrics": ["World Activity"], "requires": ["years"],
+      "formula": "militare quieta, almeno min_active altre categorie attive", "trigger": "per almeno window_years anni",
+      "window": "annuale", "severity": { "base": 0 }, "confidence": "computed",
+      "false_positives": "È il falso positivo stesso.", "resolution": "Ripresa delle guerre.", "reliability": "Alta",
+      "params": { "min_active": 3, "window_years": 10 }
+    },
+    {
+      "id": "GEO-TREND", "name": "Mondo progressivamente statico", "category": "geopolitical", "outcome": "informational_warning", "kind": "world_trend",
+      "description": "Per ogni categoria, la mediana degli ultimi anni rispetto alla mediana dei primi.",
+      "metrics": ["World Activity"], "requires": ["years"],
+      "formula": "mediana degli ultimi window_years / mediana dei primi baseline_years", "trigger": "almeno min_categories categorie sotto max_ratio",
+      "window": "intera corsa", "severity": { "base": 1 }, "confidence": "computed",
+      "false_positives": "Un mondo che si assesta dopo i primi anni caotici: è una tendenza, non un verdetto.", "resolution": "Non si risolve: è una misura.", "reliability": "Bassa",
+      "params": { "window_years": 30, "baseline_years": 30, "max_ratio": 0.25, "min_categories": 3 }
+    }
+  ],
+  "structural": [
+    {
+      "id": "A", "name": "Arresto dello sviluppo", "rules": ["ECO-DEV-W", "ECO-DEV", "GEO-INACT"],
+      "baseline": { "cap_level": 5, "stop_year_median": 1488, "stop_year_range": [1475, 1515], "payback_months": 240, "seeds": 10 },
+      "source": "PHASE_1_2_REPORT.md §13",
+      "cause": { "level": "verified", "text": "L'IA investe solo se l'investimento si ripaga entro 240 mesi (AiEconomyPolicy::max_payback_months); con il prezzo di economy.json la condizione vale solo fino a un punto sopra la base 3. Verificata nel codice nella fase 1.2." }
+    },
+    {
+      "id": "B", "name": "Accumulo eccessivo delle tesorerie", "rules": ["ECO-LIQ-W", "ECO-LIQ", "ECO-CONC"],
+      "baseline": { "treasury_months_median_1544": 470, "treasuries_max_dc_1821": 1360000 },
+      "source": "PHASE_1_2_REPORT.md §13, campagna completa",
+      "cause": { "level": "probable", "text": "Conseguenza della criticità A: senza investimenti non c'è una spesa che assorba il denaro. Relazione dedotta nella fase 1.2, non isolata con un esperimento." }
+    },
+    {
+      "id": "C", "name": "Immobilità territoriale", "rules": ["GEO-TERR", "GEO-CLAUSE", "GEO-SECTOR"],
+      "baseline": { "states_with_land_1821": 259, "owner_changes_1544_1821": 5, "annexations_by_ai": 0, "prevalent_goal": "vassalize" },
+      "source": "PHASE_1_2_REPORT.md §13",
+      "cause": { "level": "verified", "text": "Le paci smettono di cedere province, l'obiettivo prevalente diventa vassalize e l'IA non sceglie mai l'annessione (war_peace.cpp, E4.5.2). Misurato e verificato nel codice nella fase 1.2." }
+    },
+    {
+      "id": "D", "name": "Alleanze permanenti", "rules": ["POL-ALL-W", "POL-ALL", "POL-BLOCK"],
+      "baseline": { "alliances_ended_10_seeds": 0, "war_refusals_by_bond_ratio": 3.7 },
+      "source": "PHASE_1_2_REPORT.md §13",
+      "cause": { "level": "verified", "text": "break_alliance è chiamata solo dal pannello del giocatore (economy_card.cpp); can_declare_war rifiuta in caso di alleanza, vassallaggio o unione personale (military.cpp). Verificata nel codice nella fase 1.2." }
+    }
+  ],
+  "relations": [
+    { "rules": ["ECO-DEF", "ECO-NEG"], "level": "possible", "text": "Un disavanzo persistente svuota il tesoro." },
+    { "rules": ["ECO-NEG", "ECO-BANK"], "level": "possible", "text": "Un tesoro negativo precede una bancarotta." },
+    { "rules": ["ECO-DEBT", "ECO-INT"], "level": "possible", "text": "Più debito, più interessi." },
+    { "rules": ["MIL-OCC", "MIL-DEC"], "level": "possible", "text": "Un territorio occupato recluta meno." },
+    { "rules": ["MIL-ZERO", "POL-CAPLOST"], "level": "possible", "text": "Senza esercito la capitale cade." },
+    { "rules": ["ECO-DEV-W", "ECO-LIQ-W"], "level": "probable", "text": "Criticità B come conseguenza della A (fase 1.2)." },
+    { "rules": ["POL-ALL-W", "POL-BLOCK"], "level": "verified", "text": "can_declare_war rifiuta la guerra tra alleati (military.cpp, fase 1.2)." },
+    { "rules": ["POL-BLOCK", "GEO-TERR"], "level": "possible", "text": "Meno bersagli, meno conquiste." }
+  ]
+}

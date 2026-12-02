@@ -6,6 +6,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "sim/numbers.hpp"
 #include "sim/currency.hpp"
 #include "sim/date.hpp"
 #include "sim/diplomacy.hpp"
@@ -17,7 +18,7 @@ using json = nlohmann::json;
 
 namespace {
 
-int permille(double v) { return static_cast<int>(std::llround(v * 1000.0)); }
+int permille(double v) { return scaled_rule_int(v, 1000.0); }
 
 int add_months(int day, int months) {
     const Date d = from_serial(day);
@@ -177,8 +178,10 @@ ActionResult grant_concession(GameState& s, const PolicyRules& r, const std::str
     const Money fee = in_fee(r, months);
     // The fee: from the beneficiary's capital into the grantor's treasury, once.
     m.capital -= convert(s, {fee, ""}, m.currency)->value;
+    trace_capital(s, m, "concession_fee_paid", -convert(s, {fee, ""}, m.currency)->value);
     const Money to_treasury = convert(s, {fee, ""}, g.currency)->value;
     g.treasury += to_treasury;
+    trace_treasury(s, g, "concession_fee", to_treasury);
     Concession c;
     c.id = s.next_concession_id++;
     c.grantor = grantor;

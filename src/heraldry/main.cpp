@@ -10,8 +10,11 @@
 //   --registry another registry (a sample of build.js --only), files relative to the root
 //   --only     check only these nations (the sample)
 //
+//   aeternum_heraldry decode IN OUT   (phase 2.12) an image as raw RGBA for scripts/heraldry/archive_cutout.js
+//
 // Exit codes: 0 ok (warnings allowed), 1 errors, 2 usage.
 
+#include <cstdint>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -47,8 +50,30 @@ std::string read(const fs::path& p) {
 
 int main(int argc, char** argv) {
     std::vector<std::string> args(argv + 1, argv + argc);
+    // Phase 2.12: "decode IN OUT": an image (PNG or JPEG, the game's own decoder) as raw pixels for the heraldic
+    // pipeline (scripts/heraldry/archive_cutout.js): "RGBA", width and height as 32-bit little-endian, then the rows.
+    if (args.size() == 3 && args[0] == "decode") {
+        std::string error;
+        const auto img = her::decode_image(args[1], error);
+        if (!img) {
+            std::cerr << error << "\n";
+            return 1;
+        }
+        std::ofstream out(args[2], std::ios::binary);
+        const auto u32 = [&](std::uint32_t v) {
+            const char b[4] = {static_cast<char>(v & 0xFFu), static_cast<char>((v >> 8) & 0xFFu), static_cast<char>((v >> 16) & 0xFFu),
+                               static_cast<char>((v >> 24) & 0xFFu)};
+            out.write(b, 4);
+        };
+        out.write("RGBA", 4);
+        u32(static_cast<std::uint32_t>(img->width));
+        u32(static_cast<std::uint32_t>(img->height));
+        out.write(reinterpret_cast<const char*>(img->rgba.data()), static_cast<std::streamsize>(img->rgba.size()));
+        return out ? 0 : 1;
+    }
     if (args.empty() || args[0] == "--help" || args[0] == "-h" || args[0] != "check") {
-        std::cout << "usage: aeternum_heraldry check [--root DIR] [--campaign ID] [--no-decode] [--report] [--registry FILE] [--only id,id]\n";
+        std::cout << "usage: aeternum_heraldry check [--root DIR] [--campaign ID] [--no-decode] [--report] [--registry FILE] [--only id,id]\n"
+                     "       aeternum_heraldry decode IN OUT   (an image as raw RGBA, for scripts/heraldry/archive_cutout.js)\n";
         return (args.empty() || args[0] != "--help") ? 2 : 0;
     }
     fs::path root = find_root(fs::current_path());
@@ -97,7 +122,7 @@ int main(int argc, char** argv) {
     for (const auto& issue : log.items())
         std::cout << (issue.severity == aeternum::geo::Severity::Error ? "ERROR " : "warn  ") << issue.code << "  " << issue.message << "\n";
     std::cout << "nations " << c.entities << ", with symbol " << c.with_symbol << " (state " << c.state_symbol << ", house only "
-              << c.house_only << "), verified " << c.verified << ", missing " << c.missing << ", images " << c.images << "\n";
+              << c.house_only << ", original emblems " << c.original << "), verified " << c.verified << ", missing " << c.missing << ", images " << c.images << "\n";
     std::cout << "historical status:";
     for (const auto& [k, n] : c.by_historical) std::cout << " " << k << " " << n;
     std::cout << "\n" << log.error_count() << " errors, " << log.warning_count() << " warnings\n";
@@ -115,6 +140,7 @@ int main(int argc, char** argv) {
                             {"with_symbol", c.with_symbol},
                             {"state_symbol", c.state_symbol},
                             {"house_only", c.house_only},
+                            {"original_emblems", c.original},
                             {"verified", c.verified},
                             {"candidates", c.candidates},
                             {"missing", c.missing},

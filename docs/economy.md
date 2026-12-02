@@ -35,6 +35,25 @@ lo stesso calcolo; la scheda dell'economia usa le stesse funzioni
 | Interessi | debito × 5 % ÷ 12 (`monthly_interest`), una volta al mese |
 | Esercito | Σ mantenimento per tipo di reggimento (fanteria 0,5, cavalleria 1,2, artiglieria 1,0) + 0,2 per comandante |
 | Rinforzi | per ogni reggimento rinforzabile: prezzo di reclutamento × uomini aggiunti ÷ organico pieno × 1,0 (al più 10 % dell'organico al mese) |
+| Riscossione (P0.3) | 15 % delle tasse del mese (dopo politica, stabilità e approvvigionamento): la parte che resta a esattori e appaltatori |
+| Manutenzione (P0.3) | 0,03 × punti di sviluppo sopra la base (3), sommati sulle province: città, strade e porti |
+
+**Spese verso la gente dello Stato (P0.3.2).** Con l'economia privata (`docs/goods.md`), corte, amministrazione, riscossione, manutenzione, esercito e rinforzi diventano entrate dell'economia privata dello stesso Stato, nella sua valuta e con lo stesso importo, convertito una volta sola. Lo stesso vale per reclutamento, comandanti e investimenti. Gli interessi vanno ai banchieri, fuori dal modello. Il rimborso di un addestramento annullato torna dall'economia privata, per quanto ne ha. Senza economia privata ogni spesa esce dal modello, come prima.
+
+**Imposte pagate dalla gente (P0.3.3).** Con l'economia privata le **tasse** del mese (`Ledger::tax`, cioè le imposte dovute) passano dall'economia privata al tesoro, al più quanto essa ha. L'ordine nel primo giorno del mese è questo:
+1. chiusura dei conti: lo Stato paga la sua gente, la produzione entra nel tesoro, le tasse restano in sospeso (`CountryEconomy::tax_pending`);
+2. mercati: la gente compra ciò che le serve;
+3. riscossione (`collect_taxes`, alla fine del sistema dei mercati).
+
+Ciò che manca è `Ledger::uncollected`: le tasse non riscosse sono **perse**, non diventano un debito della gente, e riducono `income()`. Il controllo del disavanzo conta le tasse in sospeso come entrata; un ammanco si vede il mese dopo.
+
+La **produzione** (`Ledger::production`) non è un'imposta: è la rendita dello Stato su ciò che producono le sue province, e nel modello nessuno la paga. Resta quindi denaro nuovo, che entra dall'esterno. Il report la classifica come creazione (`money_kind`).
+
+Riscossione e manutenzione sono in `expenses` di `economy.json` (`tax_collection_share`,
+`upkeep_per_development_above_base_monthly`; assenti = 0) e sono destinate fuori dal
+modello, come corte e amministrazione. Formule, motivazioni e misure:
+`docs/audit/ECONOMY_REBALANCING_REPORT.md`. I salvataggi di formato 16 le conservano nei
+conti dell'ultimo mese; quelli di formato 15 le leggono come zero.
 
 Esercito e rinforzi (Macrofase 4, fase 4.4A, [military.md](military.md)) sono
 nella sezione `military` di `economy.json`: prezzi e mantenimento per tipo
@@ -50,7 +69,8 @@ diventerebbero negativi, quel mese non arrivano e la voce vale zero.
 - **Investimento** (un punto di sviluppo in una provincia propria e non
   occupata): costo = **guadagno nominale del punto × tempo di rientro**.
   - Guadagno nominale: ciò che il punto aggiunge al saldo mensile con tasse
-    normali e stabilità zero (tasse + produzione − corte), calcolato con le stesse
+    normali e stabilità zero (tasse + produzione − corte − riscossione delle sue tasse −
+    manutenzione, se il punto è sopra la base), calcolato con le stesse
     formule dei conti; il prezzo non cambia con la politica fiscale del titolare.
   - Tempo di rientro: 144 mesi (12 anni) allo sviluppo base, più metà di questo
     per ogni punto sopra la base: sviluppo 4 → 18 anni, 6 → 30, 10 → 54,
@@ -74,7 +94,7 @@ diventerebbero negativi, quel mese non arrivano e la voce vale zero.
 |---|---|---|---|---|---|---|
 | Tasse basse | livello diverso dall'attuale | — | −25 % sulle tasse | +0,05 di stabilità al mese: entrate più alte nel lungo periodo | finché restano | «le tasse sono già a questo livello» |
 | Tasse alte | idem | — | −0,08 di stabilità al mese | +30 % sulle tasse | finché la stabilità non scende | idem |
-| Investimento | provincia propria, non occupata, sviluppo < 20, tesoro ≥ costo | guadagno × rientro | corte +0,02 al mese | +1 sviluppo: tasse e produzione | permanente | «servono X ducati, il tesoro ne ha Y» e gli altri requisiti |
+| Investimento | provincia propria, non occupata, sviluppo < 20, tesoro ≥ costo | guadagno × rientro | corte +0,02, manutenzione +0,03 e riscossione delle tasse del punto, al mese | +1 sviluppo: tasse e produzione | permanente | «servono X ducati, il tesoro ne ha Y» e gli altri requisiti |
 | Prestito | province, credito aperto, meno di 5 prestiti | — | interessi 5 % annuo | 12 mesi di entrate subito | fino al rimborso | «nessun banchiere presta oltre 5 prestiti», «dopo la bancarotta nessun banchiere presta fino al …» |
 | Rimborso | un prestito, tesoro ≥ suo capitale | il capitale | — | niente più interessi su quel prestito | — | «servono X ducati per rimborsare il prestito più vecchio, il tesoro ne ha Y» |
 

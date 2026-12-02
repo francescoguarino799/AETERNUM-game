@@ -1,0 +1,10 @@
+{
+ "seed": 7,
+ "snapshots_with_hungry_armies": 15,
+ "asked_t": 3088,
+ "best_same_market_t": 29,
+ "best_any_market_t": 41,
+ "share_same_market": 0.009,
+ "share_any_market": 0.013,
+ "engine_regional_share_of_need": 0.028
+}

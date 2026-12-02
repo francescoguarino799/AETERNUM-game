@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per stati_shan: pennone, pennone a coda di rondine, banda all'asta, con una losanga. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M5,6L286,51L228,100L286,149L5,194Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,48L234,100L300,152L0,200Z"/>
+  <path fill="#81373f" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L60,0L60,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M114,64.12L137.92,100L114,135.88L90.08,100Z"/>
+</svg>

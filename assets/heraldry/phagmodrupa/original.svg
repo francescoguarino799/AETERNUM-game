@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per phagmodrupa: sigillo quadrato, due losanghe concentriche entro una doppia cornice. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <path fill="#545a2f" fill-rule="evenodd" d="M0,0L240,0L240,240L0,240ZM16,224L224,224L224,16L16,16Z"/>
+  <path fill="#545a2f" fill-rule="evenodd" d="M26,26L214,26L214,214L26,214ZM31,209L209,209L209,31L31,31Z"/>
+  <path fill="#545a2f" fill-rule="evenodd" d="M120,45L195,120L120,195L45,120ZM59,120L120,181L181,120L120,59ZM120,78L162,120L120,162L78,120ZM92,120L120,148L148,120L120,92Z"/>
+</svg>

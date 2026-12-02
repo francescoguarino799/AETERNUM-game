@@ -99,4 +99,66 @@ struct StateCard {
 [[nodiscard]] StateCard build_state_card(const world::Campaign& campaign, const world::WorldMap& map,
                                          const PoliticalMap* political, const StateSelection& selection);
 
+// Phase 2.9: when the national panel's model (the card with its tabs, built from the simulation) can be reused instead
+// of built again. The card changes with the game, not with the frame: the key holds what the card is built from or is
+// changed by (the game session, the days simulated, the length of the log, the state played, the province and holder
+// shown, the person or family in focus, a revision the interface moves on every action it takes); and the model is
+// never older than kMaxAgeNs, so a change that reached the game by a path the key does not see shows within that
+// time. Layout, scale, window size and tab are not in the key: the page is laid out every frame from the model.
+struct CardModelKey {
+    std::uint64_t session = 0, days = 0, log = 0, revision = 0;
+    std::int64_t province = -1;
+    std::string owner, player, focus;
+    int range = 0;
+    friend bool operator==(const CardModelKey&, const CardModelKey&) = default;
+};
+// Phase 2.11 (docs/reports/gui/PHASE_2_11_PERFORMANCE.md): the model in parts, each rebuilt on its own, so that a frame
+// never rebuilds the whole model (12–14 ms for a large state at war) because the game moved on or time passed. The
+// base (header, facts, the symbol, diplomacy: cheap) and the part whose tab is shown are rebuilt as soon as the game
+// changes or kMaxAgeNs passes; a hidden part (only its tab's title is seen) when its age reaches a longer limit, one per
+// frame and only in a frame that built no other part, and at once, as the part shown, when its tab is opened. A new
+// state, game session, player or focus rebuilds every part at once.
+enum class CardPart : std::uint8_t { Base, Economy, War, Trade, Court, Politics };
+inline constexpr std::size_t kCardParts = 6;
+[[nodiscard]] const char* card_part_name(CardPart part);
+struct CardParts {
+    std::array<bool, kCardParts> built{};             // the part holds a model of the current state (identity)
+    std::array<bool, kCardParts> stale{};             // the game changed since it was built
+    std::array<std::uint64_t, kCardParts> built_at{};  // when (ns)
+    std::array<std::vector<CardTab>, kCardParts> tabs;  // the tabs each part adds (Base: unused, its tabs are in base)
+    StateCard base;                                    // header, facts, notes and the base's own tabs
+    CardModelKey key;                                  // what the parts were built for
+    std::uint64_t builds = 0;                          // parts built since the start (script "card cache")
+};
+// The key's fields that make it another card (not the same card later in the game).
+[[nodiscard]] bool same_card_identity(const CardModelKey& a, const CardModelKey& b);
+// What to rebuild this frame (pure, tests/test_card_parts.cpp). `visible`: the part of the tab shown, or -1 (no tab
+// shown: the bar's view of the state played). `identity`: everything is rebuilt. max_age_ns for the base and the part
+// shown, hidden_max_age_ns for the others.
+[[nodiscard]] std::vector<CardPart> card_parts_due(const CardParts& parts, int visible, std::uint64_t now_ns, std::uint64_t max_age_ns,
+                                                   std::uint64_t hidden_max_age_ns, bool identity);
+// The part that adds the tab with this title (Base when the base card has it or for "Panoramica"), or -1.
+[[nodiscard]] int card_part_of(const CardParts& parts, const std::string& tab_title);
+
+class CardModelCache {
+public:
+    static constexpr std::uint64_t kMaxAgeNs = 250'000'000;  // a quarter of a second
+    static constexpr std::uint64_t kHiddenMaxAgeNs = 2'000'000'000;  // phase 2.11: a hidden tab (its title only is seen)
+    [[nodiscard]] bool fresh(const CardModelKey& key, std::uint64_t now_ns) const {
+        return valid_ && key == key_ && now_ns >= stored_at_ && now_ns - stored_at_ < kMaxAgeNs;
+    }
+    void store(const CardModelKey& key, std::uint64_t now_ns) {
+        key_ = key;
+        stored_at_ = now_ns;
+        valid_ = true;
+    }
+    void clear() { valid_ = false; }
+    std::uint64_t hits = 0, builds = 0;
+
+private:
+    CardModelKey key_;
+    std::uint64_t stored_at_ = 0;
+    bool valid_ = false;
+};
+
 }  // namespace aeternum::game

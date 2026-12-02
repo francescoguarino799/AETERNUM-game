@@ -13,6 +13,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "game/court_view.hpp"
 #include "game/politics_card.hpp"
 #include "sim/diplomacy.hpp"
 #include "sim/dynasty.hpp"
@@ -836,4 +837,30 @@ TEST(Politics, NeighboursSeeAStateInTurmoilAsWeaker) {
     EXPECT_EQ(sim::internal_weakness(s, *dr, "FRA"), 400) << "a civil war splits the armies";
     s.polities.erase("ENG");
     EXPECT_EQ(sim::internal_weakness(s, *dr, "ENG"), 0) << "without politics, nothing changes";
+}
+
+// Phase 2.12: the bar reads the titles of the tabs from game::has_*_tab without building the tabs. For every nation
+// of 1444, and for a header that is not a state, the predicate says exactly whether the builder adds its tab.
+TEST(Politics, TheTabPredicatesSayExactlyWhenTheBuildersAddTheirTabs) {
+    sim::Simulation g = game_1444("VEN");
+    const sim::GameState& s = g.state();
+    int politics_tabs = 0, court_tabs = 0;
+    for (const world::Nation& n : s.campaign.nations)
+        for (const bool state : {true, false}) {
+            game::StateCard card;
+            card.is_state = state;
+            card.tag = n.tag;
+            game::add_politics_tab(card, s, politics(), "VEN", "");
+            EXPECT_EQ(game::has_politics_tab(card, s), card.tabs.size() == 1) << n.tag;
+            politics_tabs += static_cast<int>(card.tabs.size());
+            game::StateCard court;
+            court.is_state = state;
+            court.tag = n.tag;
+            const game::CourtView v = game::court_view(s, dynasty(), n.tag);
+            game::add_court_tab(court, v);
+            EXPECT_EQ(game::has_court_tab(court, v), court.tabs.size() == 1) << n.tag;
+            court_tabs += static_cast<int>(court.tabs.size());
+        }
+    EXPECT_GT(politics_tabs, 0);
+    EXPECT_GT(court_tabs, 0);
 }

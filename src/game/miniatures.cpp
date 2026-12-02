@@ -443,8 +443,166 @@ void bombard(Builder& b, const Palette& c) {
     foot_soldier(b, c, {-0.75f, 0, -0.2f}, Foot::Gunner);
 }
 
+// --- the scenery of a siege (docs/military.md, "Battaglie e assedi sulla mappa") ----------------
+// A city of the 1440s as a miniature: curtain walls with merlons, round corner towers with
+// conical roofs, a gatehouse, a keep, a few houses; the camp's pavilion, a counterweight
+// trebuchet, a siege tower. Metres, standing on y = 0, the front towards +z. The holder's
+// flag on the keep and the besieger's canvas are dyed cloth (the state's colour).
+struct StonePalette {
+    int stone, dark_stone, roof, wood, canvas, cloth, leather, iron, plaster, soot;
+    explicit StonePalette(Builder& b)
+        : stone(b.material("pietra", {0.56f, 0.52f, 0.45f}, 0.0f, 0.92f)),
+          dark_stone(b.material("pietra scura", {0.38f, 0.35f, 0.31f}, 0.0f, 0.95f)),
+          roof(b.material("coppi", {0.52f, 0.25f, 0.15f}, 0.0f, 0.8f)),
+          wood(b.material("legno", {0.40f, 0.27f, 0.15f}, 0.0f, 0.75f)),
+          canvas(b.material("tela", {0.80f, 0.76f, 0.66f}, 0.0f, 0.95f)),
+          cloth(b.material("drappo (colore dello Stato)", {0.72f, 0.70f, 0.66f}, 0.0f, 0.88f, true)),
+          leather(b.material("cuoio", {0.29f, 0.18f, 0.10f}, 0.0f, 0.7f)),
+          iron(b.material("ferro", {0.21f, 0.21f, 0.22f}, 0.9f, 0.5f)),
+          plaster(b.material("intonaco", {0.74f, 0.68f, 0.56f}, 0.0f, 0.9f)),
+          soot(b.material("fuliggine", {0.12f, 0.11f, 0.10f}, 0.0f, 1.0f)) {}
+};
+
+// A gabled roof over a box house: the triangle of the gable as a prism along z.
+void house(Builder& b, const StonePalette& c, V3 at, float w, float h, float d, float yaw) {
+    const Xf turn = rotation({0, 1, 0}, yaw, at);
+    b.box(c.plaster, turn.point({0, h * 0.5f, 0}), {w * 0.5f, h * 0.5f, d * 0.5f}, rotation({0, 1, 0}, yaw));
+    const Xf roof = rotation({0, 1, 0}, yaw, turn.point({0, h, 0}));
+    b.prism(c.roof, {{-w * 0.58f, 0.0f}, {w * 0.58f, 0.0f}, {0.0f, w * 0.45f}}, d * 1.08f, roof);
+}
+
+void fortress(Builder& b, const StonePalette& c, int detail, bool breached) {
+    constexpr float half = 4.0f, wall_h = 2.6f, thick = 0.25f;
+    const float merlon_step = detail == 0 ? 0.55f : 0.0f;  // no merlons at the far level
+    // Curtain walls, each side from tower to tower. The breach: the front-right stretch is down.
+    struct Stretch {
+        V3 a, b;
+    };
+    const Stretch sides[4] = {{{-half, 0, half}, {half, 0, half}}, {{half, 0, half}, {half, 0, -half}}, {{half, 0, -half}, {-half, 0, -half}},
+                              {{-half, 0, -half}, {-half, 0, half}}};
+    for (int s = 0; s < 4; ++s) {
+        const V3 a = sides[s].a, e = sides[s].b;
+        const V3 dir = norm(e - a);
+        const float len = std::sqrt(dot(e - a, e - a));
+        const float yaw = std::atan2(dir.x, dir.z);
+        auto segment = [&](float t0, float t1, float height) {
+            const V3 mid = a + dir * ((t0 + t1) * 0.5f);
+            b.box(c.stone, {mid.x, height * 0.5f, mid.z}, {thick, height * 0.5f, (t1 - t0) * 0.5f}, rotation({0, 1, 0}, yaw));
+            if (merlon_step > 0)
+                for (float t = t0 + 0.3f; t + 0.15f < t1; t += merlon_step) {
+                    const V3 m = a + dir * t;
+                    b.box(c.stone, {m.x, height + 0.16f, m.z}, {thick * 0.9f, 0.16f, 0.14f}, rotation({0, 1, 0}, yaw));
+                }
+        };
+        if (breached && s == 0) {
+            // The gap and its rubble; the stones fallen outwards.
+            segment(0.0f, len * 0.55f, wall_h);
+            segment(len * 0.82f, len, wall_h);
+            const V3 gap = a + dir * (len * 0.685f);
+            b.box(c.dark_stone, {gap.x, 0.35f, gap.z + 0.5f}, {0.9f, 0.35f, 0.6f}, rotation({0, 1, 0}, 0.3f));
+            b.box(c.stone, {gap.x - 0.5f, 0.2f, gap.z + 0.9f}, {0.4f, 0.2f, 0.3f}, rotation({0, 1, 0}, -0.5f));
+            b.box(c.stone, {gap.x + 0.6f, 0.25f, gap.z + 0.7f}, {0.35f, 0.25f, 0.3f}, rotation({0, 1, 0}, 0.9f));
+            b.box(c.soot, {gap.x - 1.4f, 1.6f, gap.z + thick + 0.01f}, {0.5f, 0.6f, 0.01f});
+        } else if (s == 0) {
+            // The gatehouse in the middle of the front wall, with its dark arch.
+            segment(0.0f, len * 0.4f, wall_h);
+            segment(len * 0.6f, len, wall_h);
+            b.box(c.stone, {0, 1.7f, half}, {0.95f, 1.7f, 0.55f});
+            b.box(c.soot, {0, 0.75f, half + 0.56f}, {0.42f, 0.75f, 0.01f});
+            b.lathe(c.roof, {{1.05f, 3.4f}, {0.0f, 4.4f}}, scaled({1, 1, 0.65f}, {0, 0, half}));
+        } else {
+            segment(0.0f, len, wall_h);
+        }
+    }
+    // Corner towers: round, a little taller than the walls, with conical roofs. Breached: the
+    // front-right one has lost its top.
+    for (const float x : {-half, half})
+        for (const float z : {-half, half}) {
+            const bool broken = breached && x > 0 && z > 0;
+            const float h = broken ? 2.2f : 3.6f;
+            b.lathe(c.stone, {{0.95f, 0.0f}, {0.88f, h}}, at({x, 0, z}));
+            if (broken) {
+                b.box(c.dark_stone, {x + 0.5f, 0.3f, z + 1.0f}, {0.5f, 0.3f, 0.4f}, rotation({0, 1, 0}, 0.6f));
+                b.box(c.soot, {x, h - 0.4f, z + 0.89f}, {0.5f, 0.4f, 0.01f});
+            } else {
+                b.lathe(c.roof, {{1.05f, h}, {0.0f, h + 1.6f}}, at({x, 0, z}));
+            }
+        }
+    // The keep and its flag (the holder's colour), the houses.
+    b.box(c.stone, {-0.8f, 2.5f, -1.2f}, {1.1f, 2.5f, 1.1f});
+    b.prism(c.roof, {{-1.3f, 0.0f}, {1.3f, 0.0f}, {0.0f, 1.3f}}, 2.4f, at({-0.8f, 5.0f, -1.2f}));
+    b.tube(c.wood, {-0.8f, 6.0f, -1.2f}, {-0.8f, 7.4f, -1.2f}, 0.04f, 0.035f);
+    b.box(c.cloth, {-0.35f, 7.05f, -1.2f}, {0.45f, 0.3f, 0.02f});
+    house(b, c, {1.6f, 0, -1.6f}, 1.4f, 1.3f, 1.8f, 0.2f);
+    house(b, c, {1.8f, 0, 1.3f}, 1.2f, 1.1f, 1.6f, -0.15f);
+    house(b, c, {-2.0f, 0, 1.6f}, 1.3f, 1.2f, 1.5f, 1.4f);
+    if (detail == 0) house(b, c, {0.2f, 0, 0.6f}, 1.0f, 1.0f, 1.3f, 0.6f);
+}
+
+void pavilion(Builder& b, const StonePalette& c) {
+    // A round pavilion: canvas wall, a roof in the state's colour, a valance, a pole.
+    b.lathe(c.canvas, {{1.0f, 0.0f}, {1.0f, 1.25f}}, at({}), false);
+    b.lathe(c.cloth, {{1.12f, 1.2f}, {0.55f, 1.85f}, {0.0f, 2.45f}}, at({}), false);
+    b.lathe(c.cloth, {{1.13f, 1.0f}, {1.12f, 1.22f}}, at({}), false);  // the scalloped valance
+    b.tube(c.wood, {0, 2.3f, 0}, {0, 2.95f, 0}, 0.035f, 0.03f);
+    b.ellipsoid(c.iron, {0, 2.97f, 0}, {0.06f, 0.06f, 0.06f});
+    b.box(c.soot, {0, 0.6f, 1.0f}, {0.32f, 0.6f, 0.01f});  // the open door
+    for (const float a : {0.5f, 2.2f, 3.8f, 5.3f}) b.tube(c.leather, {std::cos(a) * 1.0f, 1.2f, std::sin(a) * 1.0f}, {std::cos(a) * 1.7f, 0.0f, std::sin(a) * 1.7f}, 0.01f, 0.01f);
+}
+
+void trebuchet(Builder& b, const StonePalette& c) {
+    // A counterweight trebuchet, at rest after a shot: the long arm up and forward (+z).
+    for (const float x : {-0.7f, 0.7f}) {
+        b.box(c.wood, {x, 0.15f, 0}, {0.12f, 0.12f, 1.8f});  // ground rails
+        for (const float z : {-1.4f, 1.4f}) b.tube(c.wood, {x, 0.25f, z}, {x * 0.9f, 3.1f, 0}, 0.09f, 0.08f);  // the A-frame
+        b.tube(c.wood, {x, 0.25f, 0}, {x * 0.9f, 3.1f, 0}, 0.08f, 0.08f);
+    }
+    for (const float z : {-1.6f, 0.0f, 1.6f}) b.box(c.wood, {0, 0.18f, z}, {0.82f, 0.1f, 0.1f});
+    b.tube(c.iron, {-0.75f, 3.1f, 0}, {0.75f, 3.1f, 0}, 0.07f, 0.07f);  // axle
+    const V3 pivot{0, 3.1f, 0};
+    const V3 tip = pivot + V3{0, std::sin(1.05f), std::cos(1.05f)} * 4.2f, heel = pivot - V3{0, std::sin(1.05f), std::cos(1.05f)} * 1.3f;
+    b.tube(c.wood, heel, tip, 0.14f, 0.07f);
+    b.box(c.wood, heel - V3{0, 0.75f, 0}, {0.5f, 0.45f, 0.45f});  // counterweight box
+    b.box(c.iron, heel - V3{0, 0.32f, 0}, {0.52f, 0.04f, 0.47f});
+    b.tube(c.leather, tip, tip + V3{0, -1.6f, 0.2f}, 0.015f, 0.015f);  // the sling hanging
+    b.ellipsoid(c.leather, tip + V3{0, -1.65f, 0.2f}, {0.12f, 0.08f, 0.12f});
+}
+
+void siege_tower(Builder& b, const StonePalette& c) {
+    // Three storeys of planks narrowing upwards, raw hides on the front, four wheels,
+    // the bridge raised at the top.
+    constexpr float storey = 1.9f;
+    for (int k = 0; k < 3; ++k) {
+        const float half = 1.2f - 0.12f * static_cast<float>(k), y = storey * static_cast<float>(k);
+        b.box(c.wood, {0, y + storey * 0.5f + 0.25f, 0}, {half, storey * 0.5f, half});
+        b.box(c.leather, {0, y + storey * 0.5f + 0.25f, half + 0.03f}, {half * 0.95f, storey * 0.48f, 0.03f});  // hides
+        b.box(c.wood, {0, y + 0.25f, 0}, {half + 0.08f, 0.06f, half + 0.08f});
+    }
+    const float top = storey * 3 + 0.25f;
+    for (const float x : {-0.8f, -0.27f, 0.27f, 0.8f}) b.box(c.wood, {x, top + 0.25f, 0.85f}, {0.14f, 0.25f, 0.06f});  // breastwork
+    b.box(c.wood, {0, top - 0.3f, 1.05f}, {0.7f, 0.9f, 0.05f}, rotation({1, 0, 0}, 0.12f));  // the bridge, raised
+    for (const float x : {-1.25f, 1.25f})
+        for (const float z : {-0.8f, 0.8f}) b.lathe(c.wood, {{0.32f, -0.06f}, {0.32f, 0.06f}}, rotation({0, 0, 1}, kPi * 0.5f, {x, 0.32f, z}));
+}
+
 MiniMesh build(const std::string& category, int detail) {
     Builder b(detail);
+    if (category == "fortress" || category == "fortress_breached" || category == "tent" || category == "trebuchet" || category == "siege_tower") {
+        const StonePalette c(b);
+        if (category == "fortress") fortress(b, c, detail, false);
+        else if (category == "fortress_breached") fortress(b, c, detail, true);
+        else if (category == "tent") pavilion(b, c);
+        else if (category == "trebuchet") trebuchet(b, c);
+        else siege_tower(b, c);
+        MiniMesh m = b.take();
+        for (std::size_t i = m.primitives.size(); i-- > 0;)
+            if (m.primitives[i].indices.empty()) {
+                m.primitives.erase(m.primitives.begin() + static_cast<std::ptrdiff_t>(i));
+                m.materials.erase(m.materials.begin() + static_cast<std::ptrdiff_t>(i));
+            }
+        for (std::size_t i = 0; i < m.primitives.size(); ++i) m.primitives[i].material = static_cast<int>(i);
+        return m;
+    }
     const Palette c(b);
     if (category == "infantry") foot_soldier(b, c, {}, Foot::Spearman);
     else if (category == "standard_bearer") foot_soldier(b, c, {}, Foot::Bearer);
@@ -485,9 +643,17 @@ const std::vector<std::string>& generated_categories() {
     return c;
 }
 
+const std::vector<std::string>& generated_structures() {
+    static const std::vector<std::string> c = {"fortress", "fortress_breached", "tent", "trebuchet", "siege_tower"};
+    return c;
+}
+
 std::optional<MiniModel> generate_model(const std::string& category, int levels) {
     const auto& cats = generated_categories();
-    if (std::find(cats.begin(), cats.end(), category) == cats.end() || levels < 1) return std::nullopt;
+    const auto& structures = generated_structures();
+    if ((std::find(cats.begin(), cats.end(), category) == cats.end() && std::find(structures.begin(), structures.end(), category) == structures.end()) ||
+        levels < 1)
+        return std::nullopt;
     MiniModel m;
     m.category = category;
     for (int d = 0; d < levels; ++d) m.lod.push_back(build(category, d));
@@ -817,6 +983,20 @@ std::optional<ModelManifest> load_model_manifest(const std::filesystem::path& fi
             r.banner_scale = f.value("banner_scale", r.banner_scale);
             if (r.symbols_to_ppd >= r.symbols_from_ppd) throw std::runtime_error("formation: symbols_to_ppd deve essere minore di symbols_from_ppd");
             if (r.figure_pixels_min <= 0 || r.figure_pixels_max < r.figure_pixels_min) throw std::runtime_error("formation: figure_pixels_min e max non validi");
+        }
+        if (j.contains("war_scenes")) {
+            const json& f = j["war_scenes"];
+            WarSceneRules& r = m.war;
+            r.max_full_battles = f.value("max_full_battles", r.max_full_battles);
+            r.max_full_sieges = f.value("max_full_sieges", r.max_full_sieges);
+            r.structure_scale = f.value("structure_scale", r.structure_scale);
+            r.battle_gap = f.value("battle_gap", r.battle_gap);
+            r.max_fallen = f.value("max_fallen", r.max_fallen);
+            r.tent_men = f.value("tent_men", r.tent_men);
+            r.max_tents = f.value("max_tents", r.max_tents);
+            r.camp_radius = f.value("camp_radius", r.camp_radius);
+            if (r.structure_scale <= 0 || r.battle_gap <= 0 || r.max_fallen < 0 || r.tent_men <= 0 || r.max_tents < 1 || r.camp_radius <= 0)
+                throw std::runtime_error("war_scenes: valori fuori intervallo");
         }
     } catch (const std::exception& ex) {
         error = file.generic_string() + ": " + ex.what();

@@ -21,6 +21,7 @@
 #include "sim/economy.hpp"
 #include "sim/goods.hpp"
 #include "sim/merchants.hpp"
+#include "sim/money_report.hpp"
 #include "sim/policy.hpp"
 #include "sim/save.hpp"
 #include "sim/trade.hpp"
@@ -569,6 +570,69 @@ TEST(Integration, DeterminismAndSavesWithCrises) {
     }
     EXPECT_EQ(back->checksum(), a.checksum()) << "no crisis, duty or instalment repeated";
     EXPECT_EQ(back->state().crises.size(), a.state().crises.size());
+}
+
+// P0.3.2: what the private sector of each state would need against what its treasury holds
+// on the first day (recorded, to choose and check the starting transfer).
+TEST(Integration, PrivateEconomyStartMeasures) {
+    auto s = game_1444();
+    const auto gr = goods_rules();
+    std::vector<double> months_of_treasury;  // treasury / expected monthly purchases
+    std::vector<sim::Money> purchases;
+    int none = 0;
+    for (const auto& [tag, c] : s.state().countries) {
+        if (sim::provinces_held(s.state(), tag) == 0) continue;
+        const sim::Money p = sim::expected_purchases(s.state(), gr, tag);
+        const sim::Money t = sim::treasury_account(s.state(), tag);
+        purchases.push_back(p);
+        if (p == 0) {
+            ++none;
+            continue;
+        }
+        months_of_treasury.push_back(static_cast<double>(t) / static_cast<double>(p));
+    }
+    std::sort(months_of_treasury.begin(), months_of_treasury.end());
+    std::sort(purchases.begin(), purchases.end());
+    ASSERT_FALSE(months_of_treasury.empty());
+    const auto at = [](const auto& v, double q) { return v[static_cast<std::size_t>(q * static_cast<double>(v.size() - 1))]; };
+    RecordProperty("states_with_land", static_cast<int>(purchases.size()));
+    RecordProperty("states_buying_nothing", none);
+    RecordProperty("expected_purchases_median_milli", static_cast<int>(at(purchases, 0.5)));
+    RecordProperty("expected_purchases_p90_milli", static_cast<int>(at(purchases, 0.9)));
+    RecordProperty("treasury_in_months_of_purchases_p10_x100", static_cast<int>(at(months_of_treasury, 0.1) * 100));
+    RecordProperty("treasury_in_months_of_purchases_median_x100", static_cast<int>(at(months_of_treasury, 0.5) * 100));
+    RecordProperty("treasury_in_months_of_purchases_p90_x100", static_cast<int>(at(months_of_treasury, 0.9) * 100));
+    RecordProperty("treasury_in_months_of_purchases_min_x100", static_cast<int>(months_of_treasury.front() * 100));
+}
+
+// The money report (aeternum_sim run --report) only observes: the same checksum with and
+// without it, and every treasury's change is the sum of its traced causes, to the thousandth.
+TEST(Integration, MoneyReportReconcilesAndChangesNothing) {
+    auto plain = game_1444(), traced = game_1444();
+    sim::MoneyReport report(traced.state(), {3, {"VEN", "KOT"}});
+    for (int d = 0; d < 200; ++d) {
+        plain.advance(1);
+        traced.advance(1);
+        report.observe(traced.state());
+    }
+    report.finish(traced.state());
+    EXPECT_EQ(plain.checksum(), traced.checksum());
+    EXPECT_TRUE(report.reconciled());
+    ASSERT_FALSE(report.rows().empty());
+    EXPECT_FALSE(report.monthly().empty());
+    bool traded = false;
+    for (const sim::MoneyWorldRow& w : report.world()) {
+        EXPECT_EQ(w.states_unreconciled, 0);
+        EXPECT_EQ(w.private_unreconciled, 0);
+        EXPECT_EQ(w.merchants_unreconciled, 0);
+        EXPECT_EQ(w.private_negative, 0);
+        // P0.3.2: goods are bought and sold by the provinces' private economies, not the treasuries.
+        EXPECT_EQ(w.causes_dc.count("goods_in_market") + w.causes_dc.count("goods_with_merchants"), 0u);
+        // Inside a market the economies only pay each other: half a thousandth per conversion at most.
+        if (const auto it = w.private_causes_dc.find("goods_in_market"); it != w.private_causes_dc.end()) EXPECT_LE(std::abs(it->second), 300);
+        traded = traded || w.private_causes_dc.count("goods_with_merchants") > 0;
+    }
+    EXPECT_TRUE(traded) << "merchants carried goods between markets";
 }
 
 // A format 14 save: its prices twenty times smaller; the migration brings them to the new scale.

@@ -6,6 +6,12 @@ Licenze: solo contenuti liberi (pubblico dominio, CC0, CC BY, CC BY-SA, Attribut
 
 Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/niemela/flags) di Fredrik Niemelä (metadati CC BY-SA 4.0): l'immagine usata è sempre quella del file di Commons indicato, con la sua licenza.
 
+Dalla fase 2.12 alcune immagini vengono direttamente dalla digitalizzazione dell'istituzione che conserva il documento (IIIF), non da Commons: per queste sono indicati istituzione, segnatura, posizione nel documento, condizioni d'uso della riproduzione e il ritaglio fatto dal progetto.
+
+Dalla fase 2.12.2 alcune immagini sono disegni del progetto (`scripts/heraldry/design.js`), fatti da una blasonatura che una fonte riporta, quando non esiste un'immagine con licenza libera: geometria scritta a mano dall'assistente, nessun generatore di immagini, nessun materiale di terzi. Accanto al PNG c'è l'SVG da cui viene.
+
+Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico documentabile hanno un **emblema originale AETERNUM** (`scripts/heraldry/originals.js`): forma scelta dalla tradizione dei simboli del tipo di Stato, colore dello Stato sulla mappa, figura geometrica astratta; nessun generatore di immagini, nessun simbolo storico ripreso. **Non sono simboli storici** e il gioco li chiama così.
+
 ## assets/heraldry/savoia/coat_of_arms.png
 
 - Entità: Ducato di Savoia
@@ -79,6 +85,15 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: Samhanin
 - Fonte indicata su Commons: Own work , #1
 - Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
+
+## assets/heraldry/ferrara/coat_of_arms-dynastic.png
+
+- Entità: Marchesato di Ferrara (Este)
+- File: [File:Coat of arms of the House of Este (1431).svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_House_of_Este_(1431).svg)
+- Autore: F l a n k e r
+- Fonte indicata su Commons: www.heraldique-europeenne.org an image
+- Licenza: Public domain
+- Restrizioni indicate su Commons: insignia
 
 ## assets/heraldry/genova/flag.png
 
@@ -155,6 +170,24 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Licenza: Public domain
 - Restrizioni indicate su Commons: insignia
 
+## assets/heraldry/sforza_marca/coat_of_arms-dynastic.png
+
+- Entità: Dominio di Francesco Sforza nella Marca
+- File: [File:CoA Sforza.svg](https://commons.wikimedia.org/wiki/File:CoA_Sforza.svg)
+- Autore: Katepanomegas
+- Fonte indicata su Commons: Own work , elements by Sodacan This W3C-unspecified vector image was created with Adobe Illustrator .
+- Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
+- Restrizioni indicate su Commons: insignia
+
+## assets/heraldry/rimini/coat_of_arms-dynastic.png
+
+- Entità: Signoria dei Malatesta (Rimini)
+- File: [File:Stemma della famiglia Malatesta di Rimini.svg](https://commons.wikimedia.org/wiki/File:Stemma_della_famiglia_Malatesta_di_Rimini.svg)
+- Autore: Roberto.Amerighi
+- Fonte indicata su Commons: Rimondini, Giovanni (1994) L'araldica malatestiana , Verucchio : Pazzini, p. 20 "Bandato di sei pezzi, tre dei quali scaccati d'oro e di rosso e gli altri d'argento, circondato di bordura indentata d'oro e di nero" . Litta, Pompeo (1835) Famiglie celebri d'Italia. Malatesta di Rimini , Turin .
+- Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
+- Restrizioni indicate su Commons: insignia
+
 ## assets/heraldry/bologna/coat_of_arms-dynastic.png
 
 - Entità: Bologna (Bentivoglio)
@@ -170,6 +203,25 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: See File history below for details.
 - Fonte indicata su Commons: see Carlino and [1] . See also: ( Tavola Strozzi , 1472)
 - Licenza: Public domain
+- Restrizioni indicate su Commons: insignia
+
+## assets/heraldry/san_marino/coat_of_arms.png
+
+- Entità: Repubblica di San Marino
+- Origine: AETERNUM, disegno del progetto (assets/heraldry/san_marino/coat_of_arms.svg), dalla blasonatura: d'azzurro, a tre monti di verde, ciascuno sormontato da una torre d'argento finestrata di nero, con una piuma di struzzo d'argento per banderuola
+- Sorgente del disegno: assets/heraldry/san_marino/coat_of_arms.svg
+- Fonte della blasonatura: https://en.wikipedia.org/w/index.php?oldid=1342761310
+- Scelte del disegno: i sigilli del XIV e XV secolo mostrano le tre torri con le piume sui monti, ma non hanno colori: gli smalti sono quelli dello stemma moderno; corona, rami e motto sono successivi e mancano
+- Strumento: scripts/heraldry/design.js (geometria scritta dall'assistente); modello di immagini: nessuno: nessun modello di immagini
+- Licenza: opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/monaco/coat_of_arms.png
+
+- Entità: Signoria di Monaco
+- File: [File:Blason Monaco.svg](https://commons.wikimedia.org/wiki/File:Blason_Monaco.svg)
+- Autore: Henrysalome (caricatore su Commons; nessun autore indicato nella descrizione)
+- Fonte indicata su Commons: Own work
+- Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
 - Restrizioni indicate su Commons: insignia
 
 ## assets/heraldry/trento/coat_of_arms.png
@@ -274,7 +326,7 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 
 - Entità: Emirato di Granada
 - File: [File:Coat of Arms of Nasrid Granada (modern emblazonment).svg](https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Nasrid_Granada_(modern_emblazonment).svg)
-- Autore: (non indicato su Commons)
+- Autore: 23PowerZ (caricatore su Commons; nessun autore indicato nella descrizione)
 - Fonte indicata su Commons: Own work Wernigeroder Wappenbuch, p. 24 v. A Complete Guide to Heraldry, p. 13 detail of the Alhambra palace
 - Licenza: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
 
@@ -336,11 +388,35 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Fonte indicata su Commons: Own work
 - Licenza: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
 
+## assets/heraldry/borbone/coat_of_arms.png
+
+- Entità: Ducato di Borbone
+- File: [File:Blason duche fr Bourbon (moderne).svg](https://commons.wikimedia.org/wiki/File:Blason_duche_fr_Bourbon_(moderne).svg)
+- Autore: Syryatsu
+- Fonte indicata su Commons: This SVG coat of arms includes elements from this coat of arms :
+- Licenza: Public domain
+
+## assets/heraldry/orleans/coat_of_arms.png
+
+- Entità: Ducato d'Orléans
+- File: [File:Blason duché fr Orléans (moderne).svg](https://commons.wikimedia.org/wiki/File:Blason_duch%C3%A9_fr_Orl%C3%A9ans_(moderne).svg)
+- Autore: Syryatsu
+- Fonte indicata su Commons: This SVG coat of arms includes elements from this coat of arms :
+- Licenza: Public domain
+
+## assets/heraldry/armagnac/coat_of_arms.png
+
+- Entità: Contea d'Armagnac
+- File: [File:Blason comte fr Armagnac.svg](https://commons.wikimedia.org/wiki/File:Blason_comte_fr_Armagnac.svg)
+- Autore: Syryatsu (caricatore su Commons; nessun autore indicato nella descrizione)
+- Fonte indicata su Commons: This SVG coat of arms includes elements that have been taken or adapted from this CoA element:
+- Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
+
 ## assets/heraldry/foix_bearn/coat_of_arms.png
 
 - Entità: Contea di Foix e viscontea di Béarn
 - File: [File:Blason du comté de Foix.svg](https://commons.wikimedia.org/wiki/File:Blason_du_comt%C3%A9_de_Foix.svg)
-- Autore: (non indicato su Commons)
+- Autore: Peter17 (caricatore su Commons; nessun autore indicato nella descrizione)
 - Fonte indicata su Commons: Own work
 - Licenza: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
 
@@ -361,6 +437,15 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Licenza: CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/) — condividi allo stesso modo
 - Restrizioni indicate su Commons: insignia
 
+## assets/heraldry/signoria_isole/coat_of_arms.png
+
+- Entità: Signoria delle Isole
+- File: [File:Arms of the Lord of the Isles.svg](https://commons.wikimedia.org/wiki/File:Arms_of_the_Lord_of_the_Isles.svg)
+- Autore: Sodacan
+- Fonte indicata su Commons: Own work
+- Licenza: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) — condividi allo stesso modo
+- Restrizioni indicate su Commons: insignia
+
 ## assets/heraldry/signoria_irlanda/coat_of_arms.png
 
 - Entità: Signoria d'Irlanda
@@ -377,6 +462,23 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Fonte indicata su Commons: Own work
 - Licenza: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
 
+## assets/heraldry/desmond/coat_of_arms-dynastic.png
+
+- Entità: Contea di Desmond
+- File: [File:Blason famille ie Fitzgerald de Desmond.svg](https://commons.wikimedia.org/wiki/File:Blason_famille_ie_Fitzgerald_de_Desmond.svg)
+- Autore: Kontributor 2K (caricatore su Commons; nessun autore indicato nella descrizione)
+- Fonte indicata su Commons: Own work using: Blason-hermine-plain.svg : and Type pièce Sautoir.svg :
+- Licenza: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) — condividi allo stesso modo
+- Restrizioni indicate su Commons: insignia
+
+## assets/heraldry/ormond/coat_of_arms-dynastic.png
+
+- Entità: Contea di Ormond
+- File: [File:WalterArms.png](https://commons.wikimedia.org/wiki/File:WalterArms.png)
+- Autore: ( Lobsterthermidor ( talk ) 17:57, 2 December 2013 (UTC))
+- Fonte indicata su Commons: Own work
+- Licenza: Public domain
+
 ## assets/heraldry/tir_eoghain/coat_of_arms-dynastic.png
 
 - Entità: Tír Eoghain (O'Neill)
@@ -392,6 +494,22 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: MostEpic
 - Fonte indicata su Commons: Own work
 - Licenza: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) — condividi allo stesso modo
+
+## assets/heraldry/clanricarde/coat_of_arms-dynastic.png
+
+- Entità: Clanricarde (de Burgh)
+- File: [File:Blason famille ie Burke de Clanricard.svg](https://commons.wikimedia.org/wiki/File:Blason_famille_ie_Burke_de_Clanricard.svg)
+- Autore: Jpgibert (caricatore su Commons; nessun autore indicato nella descrizione)
+- Fonte indicata su Commons: This SVG coat of arms includes elements from this coat of arms :
+- Licenza: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+
+## assets/heraldry/mann/coat_of_arms.jpg
+
+- Entità: Regno di Mann
+- File: [File:King of Mann (coat of arms, Armorial Wijnbergen).jpg](https://commons.wikimedia.org/wiki/File:King_of_Mann_(coat_of_arms,_Armorial_Wijnbergen).jpg)
+- Autore: Unknown who the author of the image is.
+- Fonte indicata su Commons: From the following website: [1] .
+- Licenza: Public domain
 
 ## assets/heraldry/liegi/coat_of_arms.png
 
@@ -416,6 +534,14 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: Sir Iain
 - Fonte indicata su Commons: Own work
 - Licenza: Public domain
+
+## assets/heraldry/gheldria/coat_of_arms.png
+
+- Entità: Ducato di Gheldria
+- File: [File:Armoiries Gueldre.svg](https://commons.wikimedia.org/wiki/File:Armoiries_Gueldre.svg)
+- Autore: Manassas~commonswiki (caricatore su Commons; nessun autore indicato nella descrizione)
+- Fonte indicata su Commons: Own work
+- Licenza: CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/) — condividi allo stesso modo
 
 ## assets/heraldry/sacro_romano_impero/coat_of_arms.png
 
@@ -442,6 +568,19 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Fonte indicata su Commons: Based on File:Flag of Austria.svg
 - Licenza: Public domain
 
+## assets/heraldry/austria_interna/coat_of_arms.png
+
+- Entità: Austria interna (Stiria, Carinzia, Carniola)
+- Origine: AETERNUM, disegno generato con Figma AI nel file «AETERNUM — HERALDRY STUDIO» (austria_interna · A), dalla blasonatura: di verde alla pantera d'argento cornata e armata di rosso, che getta fuoco
+- File Figma: https://www.figma.com/design/EM4CqJQNYx7jVZNrntKOFE?node-id=5-88 (pagina «B — Heraldic Studio (concepts by region)», nodo 5:88)
+- Sorgente vettoriale: assets/heraldry/austria_interna/coat_of_arms.svg
+- Strumento: Figma AI — generate_vector_illustration (server MCP di Figma), kind «icon», 480×560; modello: non dichiarato da Figma: la strategia di generazione è scelta dal server; data: 2026-11-30
+- Prompt: Medieval coat of arms of the Duchy of Styria, 15th century, heraldic vector illustration. Heater shield with a green (vert) field. One heraldic panther rampant in silver-white, facing dexter: the medieval heraldic panther is a fantastic beast with a horse-like head bearing small red horns, red claws, and red flames issuing from its mouth and ears; long curving tail. Flat tinctures only: green, silver-white, red, with a firm dark brown outline. The panther fills the shield. Clean editable vector paths, readable at small sizes. Transparent background. No crown, no ducal hat, no text, no letters, no realistic leopard or big cat spots, no supporters, no gradients, no shadows, no 3D.
+- Scelte del disegno: le armi della Stiria, ducato principale e sede di Graz, per l'insieme dell'Austria interna (scelta dichiarata); scelta la direzione A, silhouette più piena e leggibile; la B, gotica, resta come alternativa
+- Alternative: 5:109 austria_interna · B: alternativa conservata: resa gotica più angolosa, meno leggibile in piccolo
+- Modifica: esportato da Figma (SVG e PNG, scala 1) e ripulito del contesto della tela da scripts/heraldry/figma_export_clean.js: tolti dallo SVG i tre rettangoli di sfondo, reso trasparente nel PNG il colore del riquadro fuori dal contorno dello scudo; il disegno è invariato
+- Condizioni: Figma AI Terms (versione del 30 ottobre 2026), sezione 2: l'output appartiene al cliente; nessuna licenza commerciale esplicita né divieto; sezione 6: nessuna garanzia di unicità né di non violazione, verifica dei diritti a carico del cliente. Da rivedere legalmente prima della distribuzione commerciale
+
 ## assets/heraldry/tirolo/coat_of_arms.png
 
 - Entità: Contea del Tirolo
@@ -465,6 +604,14 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: David Liuzzo
 - Fonte indicata su Commons: Own work
 - Licenza: Attribution
+
+## assets/heraldry/cilli/coat_of_arms-dynastic.png
+
+- Entità: Contea di Celje (Cilli)
+- File: [File:Counts of Celje coat of arms (1-4).svg](https://commons.wikimedia.org/wiki/File:Counts_of_Celje_coat_of_arms_(1-4).svg)
+- Autore: SVG-conversion: User:Dbc334
+- Fonte indicata su Commons: Image:Counts of Celje coat of arms (2-3).png Description: (in Slovene) [1] (Celjski zbornik, 1990. Vol. 26, No. 1. Pg. 55.) (in Slovene) [2] (Tancik, Ferdinand. "Grbi v kapeli sv. Jurija na Ljubljanskem gradu." Kronika (Ljubljana). Vol. 18. No. 3 (1970). Pg. 166.)
+- Licenza: Public domain
 
 ## assets/heraldry/gorizia/coat_of_arms-dynastic.png
 
@@ -583,7 +730,7 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 
 - Entità: Contea di Württemberg
 - File: [File:Armoiries Wurtemberg.svg](https://commons.wikimedia.org/wiki/File:Armoiries_Wurtemberg.svg)
-- Autore: (non indicato su Commons)
+- Autore: Odejea (caricatore su Commons; nessun autore indicato nella descrizione)
 - Fonte indicata su Commons: This vector image includes elements that have been taken or adapted from this file:
 - Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
 - Restrizioni indicate su Commons: insignia
@@ -595,6 +742,23 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: Kaiser Torikka +elements from the work of Sodacan
 - Fonte indicata su Commons: Own work based on: Brunswick-Lüneburg Arms.svg
 - Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
+- Restrizioni indicate su Commons: insignia
+
+## assets/heraldry/holstein/coat_of_arms-dynastic.png
+
+- Entità: Contea di Holstein e ducato di Schleswig
+- File: [File:Schaumburg Holstein Nesselblatt Wappen coat of arms.svg](https://commons.wikimedia.org/wiki/File:Schaumburg_Holstein_Nesselblatt_Wappen_coat_of_arms.svg)
+- Autore: BjKa
+- Fonte indicata su Commons: Own work
+- Licenza: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) — condividi allo stesso modo
+
+## assets/heraldry/meclemburgo/coat_of_arms-dynastic.png
+
+- Entità: Ducati di Meclemburgo
+- File: [File:Mecklenburg Arms.svg](https://commons.wikimedia.org/wiki/File:Mecklenburg_Arms.svg)
+- Autore: Ipankonin
+- Fonte indicata su Commons: This file was derived from: Coat of arms of Mecklenburg-Western Pomerania (great).svg :
+- Licenza: CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/) — condividi allo stesso modo
 - Restrizioni indicate su Commons: insignia
 
 ## assets/heraldry/pomerania/flag.png
@@ -622,6 +786,15 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Fonte indicata su Commons: Own work
 - Licenza: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) — condividi allo stesso modo
 
+## assets/heraldry/strasburgo/coat_of_arms.png
+
+- Entità: Città libera di Strasburgo
+- File: [File:FRA Strasbourg (lesser arms) COA.svg](https://commons.wikimedia.org/wiki/File:FRA_Strasbourg_(lesser_arms)_COA.svg)
+- Autore: Fränsmer (caricatore su Commons; nessun autore indicato nella descrizione)
+- Fonte indicata su Commons: emblemes.free.fr/site/index.php?option=com_content&amp;view=article&amp;id=159:armoiries-de-strasbourg&amp;catid=116:strasbourg Armoiries de Strasbourg, Emblèmes de France Chartes et sceaux de la Ville de Strasbourg. — P. Reiber, Insignia Civitatis Argentoratensis, Strasbourg, 1878.
+- Licenza: Public domain
+- Restrizioni indicate su Commons: insignia
+
 ## assets/heraldry/lega_anseatica/flag.png
 
 - Entità: Lega anseatica
@@ -629,6 +802,34 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: N3MO
 - Fonte indicata su Commons: Image:Hanseatenwimpel.png
 - Licenza: Public domain
+
+## assets/heraldry/zurigo/coat_of_arms.png
+
+- Entità: Città e repubblica di Zurigo
+- File: [File:Wappen Zürich matt.svg](https://commons.wikimedia.org/wiki/File:Wappen_Z%C3%BCrich_matt.svg)
+- Autore: Sa-se (caricatore su Commons; nessun autore indicato nella descrizione)
+- Fonte indicata su Commons: Schweizer Armee (2007) Reglement 51.340 d: Der Umgang mit Fahnen, Standarten und Fanions (Fahnenreglement) . Archived from the original on 6 November 2011. Retrieved on 12 September 2023.
+- Licenza: Public domain
+- Restrizioni indicate su Commons: insignia
+
+## assets/heraldry/vallese/coat_of_arms.png
+
+- Entità: Principato vescovile di Sion (Vallese)
+- Origine: AETERNUM, disegno del progetto (assets/heraldry/vallese/coat_of_arms.svg), dalla blasonatura: partito d'argento e di rosso (Per pale argent and gules), senza le stelle
+- Sorgente del disegno: assets/heraldry/vallese/coat_of_arms.svg
+- Fonte della blasonatura: https://en.wikipedia.org/w/index.php?oldid=1367093651
+- Scelte del disegno: la fonte dice «vessillo di guerra partito rosso e bianco» dei vescovi di Sion dal 1220 circa senza dire quale colore stia a destra: è seguito l'ordine dello stemma moderno (argento a destra, rosso a sinistra); le stelle sono del XVI secolo e mancano
+- Strumento: scripts/heraldry/design.js (geometria scritta dall'assistente); modello di immagini: nessuno: nessun modello di immagini
+- Licenza: opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/san_gallo/coat_of_arms.png
+
+- Entità: Abbazia di San Gallo
+- File: [File:Coa Abbey Saint Gall.svg](https://commons.wikimedia.org/wiki/File:Coa_Abbey_Saint_Gall.svg)
+- Autore: sidonius 12:36, 12 February 2007 (UTC)
+- Fonte indicata su Commons: coat of arms of the city of St. Gall; Color modification of Coa stgallen.svg by Filzstift
+- Licenza: Public domain
+- Restrizioni indicate su Commons: insignia
 
 ## assets/heraldry/danimarca/flag.png
 
@@ -647,11 +848,24 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Fonte indicata su Commons: Own work d'après l'Armorial de Gelre Folio 65v
 - Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
 
+## assets/heraldry/norvegia/coat_of_arms.png
+
+- Entità: Regno di Norvegia
+- Origine: AETERNUM, disegno generato con Figma AI nel file «AETERNUM — HERALDRY STUDIO» (norvegia · C), dalla blasonatura: di rosso al leone d'oro coronato, che tiene un'ascia d'oro dalla lama d'argento
+- File Figma: https://www.figma.com/design/EM4CqJQNYx7jVZNrntKOFE?node-id=5-132 (pagina «B — Heraldic Studio (concepts by region)», nodo 5:132)
+- Sorgente vettoriale: assets/heraldry/norvegia/coat_of_arms.svg
+- Strumento: Figma AI — generate_vector_illustration (server MCP di Figma), kind «icon», 480×560; modello: non dichiarato da Figma: la strategia di generazione è scelta dal server; data: 2026-11-30
+- Prompt: Heraldic lion rampant exactly as in a 14th–15th century armorial such as the Gelre Armorial, for the arms of Norway. Heater shield, red field. A golden lion rampant shown in pure side profile facing dexter (viewer's left), its body a slim diagonal rising from lower right to upper left, leaning forward: the left hind leg planted near the base of the shield, the right hind leg raised forward, both forepaws raised high with claws open. No round haunches, no sitting pose: lean muscular heraldic silhouette. Tail rises from the rump and curves up in an S over the back, ending in a tuft. Small open golden medieval crown on the head. In its forepaws it holds upright a golden axe on a long golden staff, the blade silver-white, the staff running parallel to the lion's body. Lion fills the shield. Flat tinctures only: red, gold, silver-white, firm dark brown outline. Clean editable vector paths, legible at small sizes. Transparent background. No text, no supporters, no helmet, no modern crown, no cartoon features, no gradients, no shadows, no 3D.
+- Scelte del disegno: composizione e smalti della blasonatura; corona aperta medievale e ascia diritta (l'alabarda curva è del 1500); scelta la direzione C, rampante di profilo come negli armoriali, dopo due direzioni con il leone seduto
+- Alternative: 2:2 norvegia · A: scartata: leone seduto, posteriore tondo, anatomia non araldica | 5:2 norvegia · B: scartata: stesso difetto della A, appena attenuato
+- Modifica: esportato da Figma (SVG e PNG, scala 1) e ripulito del contesto della tela da scripts/heraldry/figma_export_clean.js: tolti dallo SVG i tre rettangoli di sfondo, reso trasparente nel PNG il colore del riquadro fuori dal contorno dello scudo; il disegno è invariato
+- Condizioni: Figma AI Terms (versione del 30 ottobre 2026), sezione 2: l'output appartiene al cliente; nessuna licenza commerciale esplicita né divieto; sezione 6: nessuna garanzia di unicità né di non violazione, verifica dei diritti a carico del cliente. Da rivedere legalmente prima della distribuzione commerciale
+
 ## assets/heraldry/polonia/coat_of_arms.png
 
 - Entità: Regno di Polonia
 - File: [File:Herb Polska (Alex K).svg](https://commons.wikimedia.org/wiki/File:Herb_Polska_(Alex_K).svg)
-- Autore: (non indicato su Commons)
+- Autore: Alex Tora (caricatore su Commons; nessun autore indicato nella descrizione)
 - Fonte indicata su Commons: Own work based on: Bielski, Marcin (1597) Kronika Polska , Kraków
 - Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
 
@@ -662,6 +876,18 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: Poznaniak
 - Fonte indicata su Commons: File:Chorągiew Mazowsza.svg
 - Licenza: CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5) — condividi allo stesso modo
+
+## assets/heraldry/ungheria/coat_of_arms.png
+
+- Entità: Regno d'Ungheria
+- Documento: Schweizerisches Nationalmuseum, Zürich, AG 2760 — [scheda](https://www.e-codices.unifr.ch/en/list/one/snm/AG002760), [manifesto IIIF](https://www.e-codices.unifr.ch/metadata/iiif/snm-AG002760/manifest.json)
+- Posizione: parte 2, recto (canvas «2r» del manifesto), riga superiore, scudo con la scritta «VNGERN» fra «BEHAN» (Boemia) e «KÄRNDE» (Carinzia); regione 5000,2200,1600,1300 della pagina (59724×6389 px)
+- Autore dell'opera: anonimo (area del lago di Costanza, circa 1330–1345)
+- Riproduzione digitale: e-codices, DOI 10.5076/e-codices-snm-AG002760
+- Licenza: Public domain (CC0 1.0) (https://creativecommons.org/publicdomain/zero/1.0/)
+- Condizioni d'uso verificate: scheda e-codices del 27 novembre 2026: immagini con il contrassegno «Public Domain» (per le condizioni d'uso di e-codices utilizzabili senza restrizioni, anche a scopo commerciale, senza altri permessi); manifesto IIIF: licenza CC0 1.0
+- Immagine richiesta: https://media.e-codices.ch/iip/snm/snm-AG002760/snm-AG002760_002r.jp2/5000,2200,1600,1300/600,/0/default.jpg
+- Modifica: ritaglio lungo il contorno dello scudo (scripts/heraldry/archive_cutout.js): regione 5000,2200,1600,1300 della pagina, larghezza 600 px, inchiostro sotto luminanza 80, chiusura 4 px, contorno 5 px; fuori dallo scudo trasparente, colori dell'archivio invariati
 
 ## assets/heraldry/boemia/flag.png
 
@@ -679,11 +905,24 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Fonte indicata su Commons: Own work , source: Moravská orlice s klenotem.jpg
 - Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
 
+## assets/heraldry/slesia/coat_of_arms.png
+
+- Entità: Ducati di Slesia
+- Origine: AETERNUM, disegno generato con Figma AI nel file «AETERNUM — HERALDRY STUDIO» (slesia · A), dalla blasonatura: d'oro all'aquila di nero caricata di una mezzaluna trilobata sormontata da una croce patente d'argento
+- File Figma: https://www.figma.com/design/EM4CqJQNYx7jVZNrntKOFE?node-id=5-25 (pagina «B — Heraldic Studio (concepts by region)», nodo 5:25)
+- Sorgente vettoriale: assets/heraldry/slesia/coat_of_arms.svg
+- Strumento: Figma AI — generate_vector_illustration (server MCP di Figma), kind «icon», 480×560; modello: non dichiarato da Figma: la strategia di generazione è scelta dal server; data: 2026-11-30
+- Prompt: Medieval coat of arms of the duchies of Silesia, 15th century, heraldic vector illustration. Heater shield with a gold (or) field. One black eagle displayed (single head, facing dexter, wings spread wide and symmetrical, legs spread, red tongue). Across the eagle's breast and wings a thin silver-white crescent with trefoil (three-leaf) ends, and rising from the middle of the crescent a small silver-white cross pattée. Flat tinctures only: gold, black, silver-white, with a firm dark brown outline. The eagle fills the shield. Clean editable vector paths, readable at small sizes. Transparent background. No crown, no text, no letters, no double-headed eagle, no white Polish eagle, no supporters, no helmet, no gradients, no shadows, no 3D.
+- Scelte del disegno: composizione e smalti della blasonatura; scelta la direzione A, la più leggibile in piccolo; nel 1444 i ducati sono molti e l'aquila è il loro simbolo comune per tradizione
+- Alternative: 5:49 slesia · B: scartata: artigli rossi non nella fonte, piume più affollate
+- Modifica: esportato da Figma (SVG e PNG, scala 1) e ripulito del contesto della tela da scripts/heraldry/figma_export_clean.js: tolti dallo SVG i tre rettangoli di sfondo, reso trasparente nel PNG il colore del riquadro fuori dal contorno dello scudo; il disegno è invariato
+- Condizioni: Figma AI Terms (versione del 30 ottobre 2026), sezione 2: l'output appartiene al cliente; nessuna licenza commerciale esplicita né divieto; sezione 6: nessuna garanzia di unicità né di non violazione, verifica dei diritti a carico del cliente. Da rivedere legalmente prima della distribuzione commerciale
+
 ## assets/heraldry/ordine_teutonico/emblem.png
 
 - Entità: Stato dell'Ordine teutonico
 - File: [File:Insignia Germany Order Teutonic.svg](https://commons.wikimedia.org/wiki/File:Insignia_Germany_Order_Teutonic.svg)
-- Autore: (non indicato su Commons)
+- Autore: Madboy74 (caricatore su Commons; nessun autore indicato nella descrizione)
 - Fonte indicata su Commons: Own work
 - Licenza: Public domain
 
@@ -767,6 +1006,15 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Fonte indicata su Commons: Template:1375OttomanflagCatalanatlas.jpg Catalan atlas
 - Licenza: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) — condividi allo stesso modo
 
+## assets/heraldry/serbia/coat_of_arms.png
+
+- Entità: Despotato di Serbia
+- File: [File:Serbia, Wernigeroder Schaffhausensches Wappenbuch.gif](https://commons.wikimedia.org/wiki/File:Serbia,_Wernigeroder_Schaffhausensches_Wappenbuch.gif)
+- Autore: Unknown author Unknown author
+- Fonte indicata su Commons: Wernigeroder Schaffhausensches Wappenbuch
+- Licenza: Public domain
+- Modifica: GIF originale (un solo fotogramma) convertito in PNG RGBA senza perdite da scripts/heraldry/gif_to_png.js: colori della palette invariati, indice trasparente come alfa 0
+
 ## assets/heraldry/bosnia/flag.png
 
 - Entità: Regno di Bosnia
@@ -782,6 +1030,14 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: Samhanin
 - Fonte indicata su Commons: Own work , source is rodoslovlje.com site's image.
 - Licenza: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+
+## assets/heraldry/kosaca/coat_of_arms-dynastic.png
+
+- Entità: Terre di Stefano Vukčić Kosača (Hum)
+- File: [File:Coat of arms Kosaca XV c AD p2.png](https://commons.wikimedia.org/wiki/File:Coat_of_arms_Kosaca_XV_c_AD_p2.png)
+- Autore: Bratislav
+- Fonte indicata su Commons: Own work
+- Licenza: CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/) — condividi allo stesso modo
 
 ## assets/heraldry/ragusa/flag.png
 
@@ -839,6 +1095,15 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Fonte indicata su Commons: Own work Reference: This is a vectorized version of the image from https://www.crwflags.com/fotw/flags/ro-mold.html
 - Licenza: Public domain
 
+## assets/heraldry/atene/coat_of_arms-dynastic.png
+
+- Entità: Ducato d'Atene
+- File: [File:Armoiries Famille Acciaiuoli.svg](https://commons.wikimedia.org/wiki/File:Armoiries_Famille_Acciaiuoli.svg)
+- Autore: Odejea (caricatore su Commons; nessun autore indicato nella descrizione)
+- Fonte indicata su Commons: This vector image includes elements from this file:
+- Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
+- Restrizioni indicate su Commons: insignia
+
 ## assets/heraldry/epiro/coat_of_arms-dynastic.png
 
 - Entità: Despotato d'Epiro (Tocco)
@@ -846,6 +1111,24 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: Constantine Plakidas
 - Fonte indicata su Commons: Own work based on: Arms of Robert de Tarente.svg and Device of the Palaiologos Dynasty.svg Source and historical background: Brendan Osswald (2018), « Les armoiries des Tocco de Céphalonie dans la citadelle intérieure de la forteresse d’Arta », Bulletin de correspondance hellénique, 142.2, DOI : https://doi.org/10.4000/bch.689
 - Licenza: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) — condividi allo stesso modo
+
+## assets/heraldry/nasso/coat_of_arms.png
+
+- Entità: Ducato dell'Arcipelago
+- File: [File:Francesco I Crispo Coat of Arms.svg](https://commons.wikimedia.org/wiki/File:Francesco_I_Crispo_Coat_of_Arms.svg)
+- Autore: Diafora
+- Fonte indicata su Commons: Own work
+- Licenza: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) — condividi allo stesso modo
+- Restrizioni indicate su Commons: insignia
+
+## assets/heraldry/cavalieri_rodi/flag.png
+
+- Entità: Cavalieri Ospitalieri (Rodi)
+- File: [File:Flag of the Order of St. John (various).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Order_of_St._John_(various).svg)
+- Autore: Zscout370
+- Fonte indicata su Commons: http://www.orderofmalta.int/government/flags-emblems/ (original upload: en:Image:Flag of the Sovereign Military Order of Malta.svg )
+- Licenza: Public domain
+- Restrizioni indicate su Commons: insignia
 
 ## assets/heraldry/maona_chio/coat_of_arms-dynastic.png
 
@@ -997,7 +1280,7 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 
 - Entità: Beilicato dei Ramadanidi
 - File: [File:Yuregir.svg](https://commons.wikimedia.org/wiki/File:Yuregir.svg)
-- Autore: (non indicato su Commons)
+- Autore: Ruzgar~commonswiki (caricatore su Commons; nessun autore indicato nella descrizione)
 - Fonte indicata su Commons: (non indicata)
 - Licenza: Public domain
 
@@ -1073,6 +1356,14 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Fonte indicata su Commons: Bengal in correspondence to the rest of the subcontinent in the Catalan Atlas Bengal in the Catalan Atlas The city labelled as Bangala in the Catalan Atlas Flags of the Bengal Sultanate in the Catalan Atlas The Catalan Atlas depicts the Sultanate of Bengal east of the Delhi Sultanate and west of China and south of Chagatai. It is visibly located at the mouth of the Bengal river Delta and the main city of the region is depicted as "Bangala". The flag consists of a red lion on a white field. The lion was a prominent icon in the Bengal Sultanate and has been found in an inscription and many coins
 - Licenza: Public domain
 
+## assets/heraldry/vijayanagara/emblem.jpg
+
+- Entità: Impero di Vijayanagara
+- File: [File:Varaha emblem of Vijayanagar.jpg](https://commons.wikimedia.org/wiki/File:Varaha_emblem_of_Vijayanagar.jpg)
+- Autore: Anonymous Unknown author
+- Fonte indicata su Commons: Vijayanagara Sexcentenary Commemoration Volume by P N Bengeri Publication date 1936 https://archive.org/details/in.ernet.dli.2015.282482/
+- Licenza: Public domain
+
 ## assets/heraldry/ashikaga/emblem-dynastic.png
 
 - Entità: Shogunato Ashikaga (Muromachi)
@@ -1144,3 +1435,1425 @@ Alcuni file sono stati trovati tramite il [Flags Repository](https://github.com/
 - Autore: Mabarlabin
 - Fonte indicata su Commons: Own work
 - Licenza: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) — condividi allo stesso modo
+
+## assets/heraldry/andorra/original.png
+
+- Entità: Co-principato d'Andorra
+- Origine: AETERNUM, emblema originale (assets/heraldry/andorra/original.svg): scudo araldico, partito. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/andorra/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (verde, #8eb497), rafforzato in #358347 e argento. Figura: partito, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/canari_gran_canaria/original.png
+
+- Entità: Guanartemati di Gran Canaria
+- Origine: AETERNUM, emblema originale (assets/heraldry/canari_gran_canaria/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con una stella a cinque punte. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/canari_gran_canaria/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (rosso, #b49394), rafforzato in #7f383a e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/menceyatos_tenerife/original.png
+
+- Entità: Menceyati di Tenerife
+- Origine: AETERNUM, emblema originale (assets/heraldry/menceyatos_tenerife/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con tre tondi. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/menceyatos_tenerife/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (porpora, #b893a0), rafforzato in #833450 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/provenza/original.png
+
+- Entità: Contea di Provenza
+- Origine: AETERNUM, emblema originale (assets/heraldry/provenza/original.svg): scudo araldico, alla bordura, con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/provenza/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (porpora, #ae6ba0), rafforzato in #91277b e oro. Figura: alla bordura, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/angio/original.png
+
+- Entità: Ducato d'Angiò
+- Origine: AETERNUM, emblema originale (assets/heraldry/angio/original.svg): scudo araldico, interzato in scaglione. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/angio/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (porpora, #aa6e9b), rafforzato in #8c2c74 e oro. Figura: interzato in scaglione, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/nevers/original.png
+
+- Entità: Contea di Nevers
+- Origine: AETERNUM, emblema originale (assets/heraldry/nevers/original.svg): scudo araldico, al palo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/nevers/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9f7e7a), rafforzato in #7f4039 e argento. Figura: al palo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/thomond/original.png
+
+- Entità: Regno di Thomond (O'Brien)
+- Origine: AETERNUM, emblema originale (assets/heraldry/thomond/original.svg): scudo araldico, trinciato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/thomond/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (azzurro, #7a8dae), rafforzato in #2f5089 e oro. Figura: trinciato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/signorie_gaeliche_midlands/original.png
+
+- Entità: Signorie gaeliche delle Midlands
+- Origine: AETERNUM, emblema originale (assets/heraldry/signorie_gaeliche_midlands/original.svg): scudo araldico, alla banda. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/signorie_gaeliche_midlands/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (verde acqua, #88abaf), rafforzato in #367a82 e argento. Figura: alla banda, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/frisia/original.png
+
+- Entità: Frisia libera
+- Origine: AETERNUM, emblema originale (assets/heraldry/frisia/original.svg): scudo araldico, al capo, con un triangolo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/frisia/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #96a37b), rafforzato in #687f39 e argento. Figura: al capo, con un triangolo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/groninga/original.png
+
+- Entità: Città di Groninga e Ommelanden
+- Origine: AETERNUM, emblema originale (assets/heraldry/groninga/original.svg): scudo araldico, partito. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/groninga/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9c97b4), rafforzato in #45397f e argento. Figura: partito, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/confederazione_svizzera/original.png
+
+- Entità: Confederazione elvetica (otto cantoni)
+- Origine: AETERNUM, emblema originale (assets/heraldry/confederazione_svizzera/original.svg): scudo araldico, alla bordura, con un anello con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/confederazione_svizzera/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #ada38a), rafforzato in #8d773f e argento. Figura: alla bordura, con un anello con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tre_leghe/original.png
+
+- Entità: Tre Leghe (Grigioni)
+- Origine: AETERNUM, emblema originale (assets/heraldry/tre_leghe/original.svg): scudo araldico, tagliato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tre_leghe/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (arancio, #9c7e6d), rafforzato in #815137 e argento. Figura: tagliato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/friburgo/original.png
+
+- Entità: Friburgo
+- Origine: AETERNUM, emblema originale (assets/heraldry/friburgo/original.svg): scudo araldico, inquartato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/friburgo/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #998cab), rafforzato in #56397f e oro. Figura: inquartato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/unione_kalmar/original.png
+
+- Entità: Unione di Kalmar
+- Origine: AETERNUM, emblema originale (assets/heraldry/unione_kalmar/original.svg): scudo araldico, al palo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/unione_kalmar/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (porpora, #b785a6), rafforzato in #8b2c6b e argento. Figura: al palo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/jiskra/original.png
+
+- Entità: Capitanato di Giovanni Jiskra (Alta Ungheria)
+- Origine: AETERNUM, emblema originale (assets/heraldry/jiskra/original.svg): scudo araldico, al palo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/jiskra/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (verde, #9eb77b), rafforzato in #659127 e oro. Figura: al palo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/confederazione_livonia/original.png
+
+- Entità: Confederazione livoniana
+- Origine: AETERNUM, emblema originale (assets/heraldry/confederazione_livonia/original.svg): scudo araldico, al capo, con un triangolo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/confederazione_livonia/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #a49e7f), rafforzato in #8d803f e oro. Figura: al capo, con un triangolo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/ordine_livoniano/original.png
+
+- Entità: Ordine livoniano
+- Origine: AETERNUM, emblema originale (assets/heraldry/ordine_livoniano/original.svg): scudo araldico, fasciato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/ordine_livoniano/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (ocra, #a2a664), rafforzato in #969d2f e oro. Figura: fasciato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/zeta/original.png
+
+- Entità: Zeta
+- Origine: AETERNUM, emblema originale (assets/heraldry/zeta/original.svg): scudo araldico, al palo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/zeta/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (viola, #978ebe), rafforzato in #3d2a8d e argento. Figura: al palo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/gattilusi/original.png
+
+- Entità: Signoria dei Gattilusio (Lesbo)
+- Origine: AETERNUM, emblema originale (assets/heraldry/gattilusi/original.svg): scudo araldico, interzato in scaglione. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/gattilusi/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (ocra, #b8b77f), rafforzato in #a09e2c e argento. Figura: interzato in scaglione, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/vjatka/original.png
+
+- Entità: Terra di Vjatka
+- Origine: AETERNUM, emblema originale (assets/heraldry/vjatka/original.svg): sigillo rotondo, un quadrato entro un anello di 8 punti. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/vjatka/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo rotondo, perché le repubbliche e i principati della Rus' si rappresentavano con sigilli (bolle) rotondi. Colori: il colore dello Stato sulla mappa (arancio, #c1b090), rafforzato in #624e28, come inchiostro sulla piastrina di pergamena. Figura: un quadrato entro un anello di 8 punti, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/orda_grande/original.png
+
+- Entità: Grande Orda (Orda d'Oro)
+- Origine: AETERNUM, emblema originale (assets/heraldry/orda_grande/original.svg): tamga, un tratto verticale, una traversa in alto, un ramo obliquo, un tratto a destra. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/orda_grande/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (verde, #b1ba87), rafforzato in #576129, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, una traversa in alto, un ramo obliquo, un tratto a destra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/gazaria/original.png
+
+- Entità: Gazaria genovese (Caffa)
+- Origine: AETERNUM, emblema originale (assets/heraldry/gazaria/original.svg): scudo araldico, campo pieno, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/gazaria/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (ocra, #a69768), rafforzato in #9b8131 e argento. Figura: campo pieno, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/nogai/original.png
+
+- Entità: Orda Nogai
+- Origine: AETERNUM, emblema originale (assets/heraldry/nogai/original.svg): tamga, un tratto verticale, un anello in alto, un uncino, un tratto a destra. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/nogai/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (azzurro, #6c85a7), rafforzato in #2b415f, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un anello in alto, un uncino, un tratto a destra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/circassi/original.png
+
+- Entità: Principati circassi
+- Origine: AETERNUM, emblema originale (assets/heraldry/circassi/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/circassi/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (ocra, #b4b28d), rafforzato in #928d3a e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/shamkhalato/original.png
+
+- Entità: Shamkhalato di Kazikumukh
+- Origine: AETERNUM, emblema originale (assets/heraldry/shamkhalato/original.svg): vessillo, banda all'asta, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/shamkhalato/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (arancio, #b8a093), rafforzato in #835034 e argento. Figura: banda all'asta, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/dotawo/original.png
+
+- Entità: Regno di Dotawo (Nubia)
+- Origine: AETERNUM, emblema originale (assets/heraldry/dotawo/original.svg): vessillo, campo pieno, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/dotawo/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché le carte nautiche e i libri di viaggio del XIV–XV secolo danno vessilli, non stemmi, ai regni cristiani del Caucaso e della Nubia. Colori: il colore dello Stato sulla mappa (azzurro, #918bb6), rafforzato in #3d3187 e argento. Figura: campo pieno, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tunjur/original.png
+
+- Entità: Regno tunjur (Darfur)
+- Origine: AETERNUM, emblema originale (assets/heraldry/tunjur/original.svg): vessillo, tre fasce. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tunjur/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #a490bb), rafforzato in #592f89 e oro. Figura: tre fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/etiopia/original.png
+
+- Entità: Impero etiopico
+- Origine: AETERNUM, emblema originale (assets/heraldry/etiopia/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con tre tondi. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/etiopia/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #626da7), rafforzato in #29398f e argento. Figura: disco di metallo con anello interno entro un orlo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/adal/original.png
+
+- Entità: Sultanato di Adal
+- Origine: AETERNUM, emblema originale (assets/heraldry/adal/original.svg): vessillo, cantone. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/adal/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (arancio, #bbab95), rafforzato in #856232 e argento. Figura: cantone, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/medri_bahri/original.png
+
+- Entità: Medri Bahri
+- Origine: AETERNUM, emblema originale (assets/heraldry/medri_bahri/original.svg): insegna rotonda, disco di metallo entro un orlo, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/medri_bahri/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (rosso, #b68692), rafforzato in #8a2e45 e oro. Figura: disco di metallo entro un orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/hadiya/original.png
+
+- Entità: Sultanato di Hadiya
+- Origine: AETERNUM, emblema originale (assets/heraldry/hadiya/original.svg): vessillo, banda all'asta. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/hadiya/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #b0bb8b), rafforzato in #839b31 e oro. Figura: banda all'asta, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/ajuran/original.png
+
+- Entità: Sultanato di Ajuran
+- Origine: AETERNUM, emblema originale (assets/heraldry/ajuran/original.svg): vessillo, due fasce. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/ajuran/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #909c73), rafforzato in #6a7f39 e oro. Figura: due fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/mogadiscio/original.png
+
+- Entità: Sultanato di Mogadiscio
+- Origine: AETERNUM, emblema originale (assets/heraldry/mogadiscio/original.svg): vessillo, campo pieno, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/mogadiscio/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #a4af88), rafforzato in #6c8236 e oro. Figura: campo pieno, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/mali/original.png
+
+- Entità: Impero del Mali
+- Origine: AETERNUM, emblema originale (assets/heraldry/mali/original.svg): vessillo, banda all'asta. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/mali/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #838baf), rafforzato in #334285 e argento. Figura: banda all'asta, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/songhai/original.png
+
+- Entità: Regno songhai di Gao
+- Origine: AETERNUM, emblema originale (assets/heraldry/songhai/original.svg): vessillo, cantone. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/songhai/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #a17881), rafforzato in #7f3948 e oro. Figura: cantone, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/timbuctu_tuareg/original.png
+
+- Entità: Timbuctù sotto i tuareg (Akil)
+- Origine: AETERNUM, emblema originale (assets/heraldry/timbuctu_tuareg/original.svg): vessillo, bordo, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/timbuctu_tuareg/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (porpora, #ae82b0), rafforzato in #833186 e argento. Figura: bordo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/air/original.png
+
+- Entità: Sultanato di Aïr (Agadez)
+- Origine: AETERNUM, emblema originale (assets/heraldry/air/original.svg): vessillo, bordo, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/air/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #879d6c), rafforzato in #608235 e argento. Figura: bordo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/bornu/original.png
+
+- Entità: Regno di Bornu (Sayfawa)
+- Origine: AETERNUM, emblema originale (assets/heraldry/bornu/original.svg): vessillo, tre fasce, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/bornu/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #6895ac), rafforzato in #276d90 e oro. Figura: tre fasce, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/bulala/original.png
+
+- Entità: Regno dei Bulala (Kanem)
+- Origine: AETERNUM, emblema originale (assets/heraldry/bulala/original.svg): vessillo, banda all'asta, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/bulala/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #9386ac), rafforzato in #503780 e oro. Figura: banda all'asta, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kano/original.png
+
+- Entità: Sultanato di Kano
+- Origine: AETERNUM, emblema originale (assets/heraldry/kano/original.svg): vessillo, tre fasce, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kano/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #8470a9), rafforzato in #4e2e8a e oro. Figura: tre fasce, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/katsina/original.png
+
+- Entità: Regno di Katsina
+- Origine: AETERNUM, emblema originale (assets/heraldry/katsina/original.svg): vessillo, palo al battente. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/katsina/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #9c78a5), rafforzato in #733582 e argento. Figura: palo al battente, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/zazzau/original.png
+
+- Entità: Regno di Zazzau (Zaria)
+- Origine: AETERNUM, emblema originale (assets/heraldry/zazzau/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/zazzau/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #acb68b), rafforzato in #7f9636 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/gobir/original.png
+
+- Entità: Regno di Gobir
+- Origine: AETERNUM, emblema originale (assets/heraldry/gobir/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/gobir/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #81a5b1), rafforzato in #307288 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/nupe/original.png
+
+- Entità: Regno di Nupe
+- Origine: AETERNUM, emblema originale (assets/heraldry/nupe/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con una stella a cinque punte. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/nupe/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde acqua, #89beb7), rafforzato in #279082 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kwararafa/original.png
+
+- Entità: Kwararafa (Jukun)
+- Origine: AETERNUM, emblema originale (assets/heraldry/kwararafa/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kwararafa/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9a7f74), rafforzato in #7f4d39 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/mossi/original.png
+
+- Entità: Regni mossi (Wogodogo)
+- Origine: AETERNUM, emblema originale (assets/heraldry/mossi/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/mossi/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (ocra, #9aa267), rafforzato in #8a9834 e argento. Figura: disco di metallo con anello interno entro un orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/jolof/original.png
+
+- Entità: Impero del Jolof
+- Origine: AETERNUM, emblema originale (assets/heraldry/jolof/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/jolof/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (viola, #9b90c1), rafforzato in #3f288f e argento. Figura: disco del colore dello Stato entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kaabu/original.png
+
+- Entità: Kaabu
+- Origine: AETERNUM, emblema originale (assets/heraldry/kaabu/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con una stella a cinque punte. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kaabu/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #85a073), rafforzato in #548137 e argento. Figura: disco del colore dello Stato entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/bono/original.png
+
+- Entità: Regno di Bono
+- Origine: AETERNUM, emblema originale (assets/heraldry/bono/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/bono/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #72a175), rafforzato in #35823a e argento. Figura: disco di metallo con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/dagbon/original.png
+
+- Entità: Regno di Dagbon
+- Origine: AETERNUM, emblema originale (assets/heraldry/dagbon/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/dagbon/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #6686a9), rafforzato in #295a8f e argento. Figura: disco di metallo con anello interno entro un orlo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/benin/original.png
+
+- Entità: Regno del Benin
+- Origine: AETERNUM, emblema originale (assets/heraldry/benin/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/benin/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #829c73), rafforzato in #527f39 e oro. Figura: disco del colore dello Stato con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/oyo/original.png
+
+- Entità: Regno di Oyo
+- Origine: AETERNUM, emblema originale (assets/heraldry/oyo/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/oyo/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (viola, #806da2), rafforzato in #503286 e oro. Figura: disco del colore dello Stato con anello interno entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/ife/original.png
+
+- Entità: Regno di Ife
+- Origine: AETERNUM, emblema originale (assets/heraldry/ife/original.svg): insegna rotonda, disco di metallo entro un orlo, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/ife/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (viola, #a67db0), rafforzato in #772e89 e oro. Figura: disco di metallo entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/igala/original.png
+
+- Entità: Regno di Igala
+- Origine: AETERNUM, emblema originale (assets/heraldry/igala/original.svg): insegna rotonda, disco di metallo entro un orlo, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/igala/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #a1b998), rafforzato in #4b8137 e oro. Figura: disco di metallo entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/nri/original.png
+
+- Entità: Regno di Nri
+- Origine: AETERNUM, emblema originale (assets/heraldry/nri/original.svg): insegna rotonda, disco di metallo entro un orlo, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/nri/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #a0a880), rafforzato in #7e8f3d e argento. Figura: disco di metallo entro un orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kongo/original.png
+
+- Entità: Regno del Kongo
+- Origine: AETERNUM, emblema originale (assets/heraldry/kongo/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kongo/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #8ea2af), rafforzato in #39637f e argento. Figura: disco del colore dello Stato entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/loango/original.png
+
+- Entità: Regno di Loango
+- Origine: AETERNUM, emblema originale (assets/heraldry/loango/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/loango/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (ocra, #bdaf93), rafforzato in #896b2f e oro. Figura: disco di metallo con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tio/original.png
+
+- Entità: Regno di Tio (Anziku)
+- Origine: AETERNUM, emblema originale (assets/heraldry/tio/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con tre tondi. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tio/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #8aa1b2), rafforzato in #346283 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kitara/original.png
+
+- Entità: Impero di Kitara
+- Origine: AETERNUM, emblema originale (assets/heraldry/kitara/original.svg): insegna rotonda, disco di metallo entro un orlo, con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kitara/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #747caa), rafforzato in #2f3c89 e argento. Figura: disco di metallo entro un orlo, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/buganda/original.png
+
+- Entità: Regno di Buganda
+- Origine: AETERNUM, emblema originale (assets/heraldry/buganda/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/buganda/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #a8b597), rafforzato in #607f39 e oro. Figura: disco del colore dello Stato entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/ruanda/original.png
+
+- Entità: Regno del Ruanda
+- Origine: AETERNUM, emblema originale (assets/heraldry/ruanda/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/ruanda/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #8ebeaa), rafforzato in #2a8d64 e argento. Figura: disco di metallo con anello interno entro un orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kilwa/original.png
+
+- Entità: Sultanato di Kilwa
+- Origine: AETERNUM, emblema originale (assets/heraldry/kilwa/original.svg): vessillo, tre fasce, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kilwa/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #818eb1), rafforzato in #304888 e argento. Figura: tre fasce, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/mombasa/original.png
+
+- Entità: Città-stato di Mombasa
+- Origine: AETERNUM, emblema originale (assets/heraldry/mombasa/original.svg): vessillo, tre fasce, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/mombasa/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #adb394), rafforzato in #7e8d3f e argento. Figura: tre fasce, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/zanzibar_citta/original.png
+
+- Entità: Città swahili di Zanzibar e Pemba
+- Origine: AETERNUM, emblema originale (assets/heraldry/zanzibar_citta/original.svg): vessillo, cantone. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/zanzibar_citta/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #83aa64), rafforzato in #569127 e oro. Figura: cantone, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/mutapa/original.png
+
+- Entità: Regno di Mutapa
+- Origine: AETERNUM, emblema originale (assets/heraldry/mutapa/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/mutapa/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #b1ba91), rafforzato in #819636 e oro. Figura: disco del colore dello Stato entro un orlo, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/candar/original.png
+
+- Entità: Beilicato di Candar (Isfendiyaridi)
+- Origine: AETERNUM, emblema originale (assets/heraldry/candar/original.svg): vessillo, banda all'asta, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/candar/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (rosso, #a7626d), rafforzato in #8f2939 e oro. Figura: banda all'asta, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/dulkadir/original.png
+
+- Entità: Beilicato di Dulkadir
+- Origine: AETERNUM, emblema originale (assets/heraldry/dulkadir/original.svg): vessillo, tre fasce. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/dulkadir/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #698fa5), rafforzato in #2d688a e argento. Figura: tre fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/emirati_curdi/original.png
+
+- Entità: Emirati curdi
+- Origine: AETERNUM, emblema originale (assets/heraldry/emirati_curdi/original.svg): vessillo, due fasce. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/emirati_curdi/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (porpora, #ad85a4), rafforzato in #823671 e oro. Figura: due fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/sharifato_mecca/original.png
+
+- Entità: Sharifato della Mecca
+- Origine: AETERNUM, emblema originale (assets/heraldry/sharifato_mecca/original.svg): vessillo, banda all'asta. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/sharifato_mecca/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #8997b3), rafforzato in #334e85 e oro. Figura: banda all'asta, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/jabridi/original.png
+
+- Entità: Emirato dei Jabridi
+- Origine: AETERNUM, emblema originale (assets/heraldry/jabridi/original.svg): vessillo, banda diagonale. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/jabridi/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #92b47e), rafforzato in #4f8c2b e argento. Figura: banda diagonale, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/imamato_zaydita/original.png
+
+- Entità: Imamato zaydita dello Yemen
+- Origine: AETERNUM, emblema originale (assets/heraldry/imamato_zaydita/original.svg): vessillo, banda diagonale. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/imamato_zaydita/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #84a3a9), rafforzato in #39737f e oro. Figura: banda diagonale, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kathiri/original.png
+
+- Entità: Sultanato kathiri dell'Hadramawt
+- Origine: AETERNUM, emblema originale (assets/heraldry/kathiri/original.svg): vessillo, tre fasce, con tre tondi. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kathiri/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #a690c1), rafforzato in #57288f e argento. Figura: tre fasce, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/mahra/original.png
+
+- Entità: Sultanato di Mahra
+- Origine: AETERNUM, emblema originale (assets/heraldry/mahra/original.svg): vessillo, banda diagonale. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/mahra/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #757cb3), rafforzato in #273390 e argento. Figura: banda diagonale, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/imamato_oman/original.png
+
+- Entità: Imamato ibadita dell'Oman
+- Origine: AETERNUM, emblema originale (assets/heraldry/imamato_oman/original.svg): vessillo, tre fasce. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/imamato_oman/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde acqua, #76a0ad), rafforzato in #2d748a e oro. Figura: tre fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/hormuz/original.png
+
+- Entità: Regno di Hormuz
+- Origine: AETERNUM, emblema originale (assets/heraldry/hormuz/original.svg): vessillo, bordo, con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/hormuz/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (ocra, #9d986c), rafforzato in #91883b e oro. Figura: bordo, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/samtskhe/original.png
+
+- Entità: Atabegato di Samtskhe
+- Origine: AETERNUM, emblema originale (assets/heraldry/samtskhe/original.svg): vessillo, banda all'asta. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/samtskhe/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché le carte nautiche e i libri di viaggio del XIV–XV secolo danno vessilli, non stemmi, ai regni cristiani del Caucaso e della Nubia. Colori: il colore dello Stato sulla mappa (verde, #8eb490), rafforzato in #358339 e oro. Figura: banda all'asta, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/shirvan/original.png
+
+- Entità: Shirvanshah
+- Origine: AETERNUM, emblema originale (assets/heraldry/shirvan/original.svg): vessillo, due fasce. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/shirvan/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (arancio, #b09b87), rafforzato in #835b34 e oro. Figura: due fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/abkhazia_principato/original.png
+
+- Entità: Principato di Abcasia
+- Origine: AETERNUM, emblema originale (assets/heraldry/abkhazia_principato/original.svg): vessillo, palo al battente. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/abkhazia_principato/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché le carte nautiche e i libri di viaggio del XIV–XV secolo danno vessilli, non stemmi, ai regni cristiani del Caucaso e della Nubia. Colori: il colore dello Stato sulla mappa (grigio-bruno, #79a080), rafforzato in #397f45 e oro. Figura: palo al battente, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/mushasha/original.png
+
+- Entità: Musha'sha'
+- Origine: AETERNUM, emblema originale (assets/heraldry/mushasha/original.svg): vessillo, campo pieno, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/mushasha/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #8881a7), rafforzato in #46397f e argento. Figura: campo pieno, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/mazandaran_signorie/original.png
+
+- Entità: Signorie del Mazandaran e del Gilan
+- Origine: AETERNUM, emblema originale (assets/heraldry/mazandaran_signorie/original.svg): vessillo, tre fasce, con tre tondi. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/mazandaran_signorie/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #958cba), rafforzato in #402d8a e oro. Figura: tre fasce, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/khanato_uzbeko/original.png
+
+- Entità: Khanato uzbeko (Abu'l-Khayr)
+- Origine: AETERNUM, emblema originale (assets/heraldry/khanato_uzbeko/original.svg): tamga, un tratto verticale, un ferro di cavallo in alto, un piede. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/khanato_uzbeko/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (azzurro, #939fb8), rafforzato in #303d5a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un ferro di cavallo in alto, un piede, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/moghulistan/original.png
+
+- Entità: Khanato di Moghulistan
+- Origine: AETERNUM, emblema originale (assets/heraldry/moghulistan/original.svg): tamga, un tratto verticale, un braccio piegato in alto, una traversa, un tratto a sinistra. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/moghulistan/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (azzurro, #8a86ac), rafforzato in #35305a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un braccio piegato in alto, una traversa, un tratto a sinistra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/badakhshan_signoria/original.png
+
+- Entità: Signoria del Badakhshan
+- Origine: AETERNUM, emblema originale (assets/heraldry/badakhshan_signoria/original.svg): vessillo, bordo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/badakhshan_signoria/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #a5b18b), rafforzato in #6a8236 e oro. Figura: bordo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/lodi_punjab/original.png
+
+- Entità: Domini di Bahlul Lodi (Sirhind e Lahore)
+- Origine: AETERNUM, emblema originale (assets/heraldry/lodi_punjab/original.svg): vessillo, palo al battente. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/lodi_punjab/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #7683a7), rafforzato in #324885 e argento. Figura: palo al battente, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/jaunpur/original.png
+
+- Entità: Sultanato di Jaunpur
+- Origine: AETERNUM, emblema originale (assets/heraldry/jaunpur/original.svg): vessillo, tre fasce, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/jaunpur/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (porpora, #aa78ab), rafforzato in #863087 e oro. Figura: tre fasce, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/gujarat/original.png
+
+- Entità: Sultanato del Gujarat
+- Origine: AETERNUM, emblema originale (assets/heraldry/gujarat/original.svg): vessillo, cantone. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/gujarat/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #776fa5), rafforzato in #3d3087 e oro. Figura: cantone, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/malwa/original.png
+
+- Entità: Sultanato del Malwa
+- Origine: AETERNUM, emblema originale (assets/heraldry/malwa/original.svg): vessillo, banda all'asta, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/malwa/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (ocra, #b5b587), rafforzato in #979735 e oro. Figura: banda all'asta, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/bahmanidi/original.png
+
+- Entità: Sultanato bahmanide
+- Origine: AETERNUM, emblema originale (assets/heraldry/bahmanidi/original.svg): vessillo, banda diagonale. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/bahmanidi/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #9fb57d), rafforzato in #678e2a e oro. Figura: banda diagonale, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/khandesh/original.png
+
+- Entità: Sultanato del Khandesh
+- Origine: AETERNUM, emblema originale (assets/heraldry/khandesh/original.svg): vessillo, palo al battente. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/khandesh/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (arancio, #b39e75), rafforzato in #906d27 e argento. Figura: palo al battente, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/gajapati/original.png
+
+- Entità: Impero Gajapati
+- Origine: AETERNUM, emblema originale (assets/heraldry/gajapati/original.svg): pennone, pennone triangolare, orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/gajapati/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (ocra, #b3b47e), rafforzato in #9a9c30 e argento. Figura: pennone triangolare, orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/reddi_rajahmundry/original.png
+
+- Entità: Regno Reddi di Rajahmundry
+- Origine: AETERNUM, emblema originale (assets/heraldry/reddi_rajahmundry/original.svg): pennone, pennone triangolare, con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/reddi_rajahmundry/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (viola, #9989b8), rafforzato in #4d2e8a e oro. Figura: pennone triangolare, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/mewar/original.png
+
+- Entità: Regno di Mewar
+- Origine: AETERNUM, emblema originale (assets/heraldry/mewar/original.svg): pennone, pennone a coda di rondine, banda all'asta, con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/mewar/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #81b69d), rafforzato in #2b8d5f e argento. Figura: pennone a coda di rondine, banda all'asta, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/gondwana/original.png
+
+- Entità: Regni gond
+- Origine: AETERNUM, emblema originale (assets/heraldry/gondwana/original.svg): pennone, pennone triangolare, orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/gondwana/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (grigio-bruno, #829ba6), rafforzato in #39697f e argento. Figura: pennone triangolare, orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kamata/original.png
+
+- Entità: Regno di Kamata
+- Origine: AETERNUM, emblema originale (assets/heraldry/kamata/original.svg): pennone, pennone triangolare, banda all'asta, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kamata/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #66a372), rafforzato in #2e8a40 e argento. Figura: pennone triangolare, banda all'asta, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/ahom/original.png
+
+- Entità: Regno Ahom
+- Origine: AETERNUM, emblema originale (assets/heraldry/ahom/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/ahom/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #9eb07d), rafforzato in #69892e e argento. Figura: disco del colore dello Stato entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/manipur/original.png
+
+- Entità: Regno di Manipur
+- Origine: AETERNUM, emblema originale (assets/heraldry/manipur/original.svg): pennone, pennone triangolare, orlo, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/manipur/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (ocra, #b8b593), rafforzato in #928b3a e argento. Figura: pennone triangolare, orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tripura/original.png
+
+- Entità: Regno di Tripura
+- Origine: AETERNUM, emblema originale (assets/heraldry/tripura/original.svg): pennone, pennone triangolare, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tripura/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (grigio-bruno, #7f94a4), rafforzato in #39617f e oro. Figura: pennone triangolare, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/malla_nepal/original.png
+
+- Entità: Regno Malla del Nepal
+- Origine: AETERNUM, emblema originale (assets/heraldry/malla_nepal/original.svg): pennone, pennone triangolare, orlo, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/malla_nepal/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (ocra, #a29771), rafforzato in #927e3a e oro. Figura: pennone triangolare, orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kotte/original.png
+
+- Entità: Regno di Kotte
+- Origine: AETERNUM, emblema originale (assets/heraldry/kotte/original.svg): pennone, pennone a coda di rondine, con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kotte/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (azzurro, #8097ac), rafforzato in #345e84 e argento. Figura: pennone a coda di rondine, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/jaffna/original.png
+
+- Entità: Regno di Jaffna
+- Origine: AETERNUM, emblema originale (assets/heraldry/jaffna/original.svg): pennone, pennone triangolare, banda all'asta, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/jaffna/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (grigio-bruno, #8ca781), rafforzato in #4d7f39 e oro. Figura: pennone triangolare, banda all'asta, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/zamorin/original.png
+
+- Entità: Calicut (zamorin)
+- Origine: AETERNUM, emblema originale (assets/heraldry/zamorin/original.svg): pennone, pennone triangolare, orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/zamorin/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (viola, #9c85ad), rafforzato in #613682 e argento. Figura: pennone triangolare, orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/samma/original.png
+
+- Entità: Sultanato Samma del Sindh
+- Origine: AETERNUM, emblema originale (assets/heraldry/samma/original.svg): vessillo, campo pieno, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/samma/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde acqua, #91bab8), rafforzato in #318783 e oro. Figura: campo pieno, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/maldive/original.png
+
+- Entità: Sultanato delle Maldive
+- Origine: AETERNUM, emblema originale (assets/heraldry/maldive/original.svg): vessillo, cantone. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/maldive/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #7677a2), rafforzato in #373881 e argento. Figura: cantone, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/ming/original.png
+
+- Entità: Impero Ming
+- Origine: AETERNUM, emblema originale (assets/heraldry/ming/original.svg): sigillo quadrato, tre quadrati concentrici entro una doppia cornice. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/ming/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo quadrato, perché nella Cina Ming, in Corea, in Vietnam e nel Tibet lo Stato si rappresentava con sigilli d'ufficio, non con stemmi né con bandiere nazionali; il disegno è un motivo geometrico, non una scrittura. Colori: il colore dello Stato sulla mappa (verde, #8ab795), rafforzato in #2c5d38, come inchiostro sulla piastrina di pergamena. Figura: tre quadrati concentrici entro una doppia cornice, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/oirati/original.png
+
+- Entità: Oirati (Esen Taishi)
+- Origine: AETERNUM, emblema originale (assets/heraldry/oirati/original.svg): tamga, un tratto verticale, una traversa in alto, un uncino, un tratto a sinistra. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/oirati/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (viola, #ae86bb), rafforzato in #542862, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, una traversa in alto, un uncino, un tratto a sinistra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/yuan_settentrionali/original.png
+
+- Entità: Yuan settentrionali
+- Origine: AETERNUM, emblema originale (assets/heraldry/yuan_settentrionali/original.svg): tamga, un tratto verticale, un braccio piegato in alto, un ramo obliquo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/yuan_settentrionali/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9b85a8), rafforzato in #4a305a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un braccio piegato in alto, un ramo obliquo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/phagmodrupa/original.png
+
+- Entità: Dinastia Phagmodrupa (Tibet)
+- Origine: AETERNUM, emblema originale (assets/heraldry/phagmodrupa/original.svg): sigillo quadrato, due losanghe concentriche entro una doppia cornice. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/phagmodrupa/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo quadrato, perché nella Cina Ming, in Corea, in Vietnam e nel Tibet lo Stato si rappresentava con sigilli d'ufficio, non con stemmi né con bandiere nazionali; il disegno è un motivo geometrico, non una scrittura. Colori: il colore dello Stato sulla mappa (ocra, #979e6b), rafforzato in #545a2f, come inchiostro sulla piastrina di pergamena. Figura: due losanghe concentriche entro una doppia cornice, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/guge/original.png
+
+- Entità: Regno di Guge
+- Origine: AETERNUM, emblema originale (assets/heraldry/guge/original.svg): sigillo quadrato, un reticolo di losanghe entro una doppia cornice. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/guge/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo quadrato, perché nella Cina Ming, in Corea, in Vietnam e nel Tibet lo Stato si rappresentava con sigilli d'ufficio, non con stemmi né con bandiere nazionali; il disegno è un motivo geometrico, non una scrittura. Colori: il colore dello Stato sulla mappa (ocra, #a09e6a), rafforzato in #5c5a2e, come inchiostro sulla piastrina di pergamena. Figura: un reticolo di losanghe entro una doppia cornice, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/jurchen_tribu/original.png
+
+- Entità: Tribù jurchen (Jianzhou, Haixi, selvagge)
+- Origine: AETERNUM, emblema originale (assets/heraldry/jurchen_tribu/original.svg): tamga, un tratto verticale, una forca in alto, un uncino, un tratto a sinistra. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/jurchen_tribu/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (grigio-bruno, #8b95ac), rafforzato in #303d5a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, una forca in alto, un uncino, un tratto a sinistra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/turfan/original.png
+
+- Entità: Principato di Turfan
+- Origine: AETERNUM, emblema originale (assets/heraldry/turfan/original.svg): tamga, un tratto verticale, un ferro di cavallo in alto, un uncino, un tratto a sinistra. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/turfan/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (grigio-bruno, #807099), rafforzato in #40305a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un ferro di cavallo in alto, un uncino, un tratto a sinistra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/hami/original.png
+
+- Entità: Principato di Hami (Kumul)
+- Origine: AETERNUM, emblema originale (assets/heraldry/hami/original.svg): tamga, un tratto verticale, un braccio piegato in alto, una forca rovesciata in basso. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/hami/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (azzurro, #8a87b0), rafforzato in #33305a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un braccio piegato in alto, una forca rovesciata in basso, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/joseon/original.png
+
+- Entità: Regno di Joseon
+- Origine: AETERNUM, emblema originale (assets/heraldry/joseon/original.svg): sigillo quadrato, cinque quadrati a quinconce entro una doppia cornice. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/joseon/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo quadrato, perché nella Cina Ming, in Corea, in Vietnam e nel Tibet lo Stato si rappresentava con sigilli d'ufficio, non con stemmi né con bandiere nazionali; il disegno è un motivo geometrico, non una scrittura. Colori: il colore dello Stato sulla mappa (verde, #9db889), rafforzato in #415f2b, come inchiostro sulla piastrina di pergamena. Figura: cinque quadrati a quinconce entro una doppia cornice, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kamakura_kubo/original.png
+
+- Entità: Kantō (Kamakura kubō e Uesugi)
+- Origine: AETERNUM, emblema originale (assets/heraldry/kamakura_kubo/original.svg): mon, 3 losanghe disposti in cerchio, entro un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kamakura_kubo/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: mon, perché il mon, emblema di casata a un solo colore entro un cerchio, è la forma propria dell'araldica giapponese. Colori: il colore dello Stato sulla mappa (verde, #9aae7e), rafforzato in #495c2d, come inchiostro sulla piastrina di pergamena. Figura: 3 losanghe disposti in cerchio, entro un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/ezo_ainu/original.png
+
+- Entità: Ainu di Ezo
+- Origine: AETERNUM, emblema originale (assets/heraldry/ezo_ainu/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/ezo_ainu/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #94a0b8), rafforzato in #354f83 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/dai_viet/original.png
+
+- Entità: Đại Việt (dinastia Lê posteriore)
+- Origine: AETERNUM, emblema originale (assets/heraldry/dai_viet/original.svg): sigillo quadrato, una losanga entro un quadrato entro una doppia cornice. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/dai_viet/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo quadrato, perché nella Cina Ming, in Corea, in Vietnam e nel Tibet lo Stato si rappresentava con sigilli d'ufficio, non con stemmi né con bandiere nazionali; il disegno è un motivo geometrico, non una scrittura. Colori: il colore dello Stato sulla mappa (azzurro, #80a4b3), rafforzato in #2b505f, come inchiostro sulla piastrina di pergamena. Figura: una losanga entro un quadrato entro una doppia cornice, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/champa/original.png
+
+- Entità: Champa
+- Origine: AETERNUM, emblema originale (assets/heraldry/champa/original.svg): pennone, pennone a coda di rondine, banda all'asta, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/champa/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #99a677), rafforzato in #6e8434 e oro. Figura: pennone a coda di rondine, banda all'asta, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/khmer/original.png
+
+- Entità: Regno khmer (post-Angkor)
+- Origine: AETERNUM, emblema originale (assets/heraldry/khmer/original.svg): pennone, pennone triangolare, banda all'asta, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/khmer/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (azzurro, #627da7), rafforzato in #29518f e oro. Figura: pennone triangolare, banda all'asta, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/lan_na/original.png
+
+- Entità: Regno di Lan Na
+- Origine: AETERNUM, emblema originale (assets/heraldry/lan_na/original.svg): pennone, pennone triangolare, orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/lan_na/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #82b085), rafforzato in #318637 e argento. Figura: pennone triangolare, orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/lan_xang/original.png
+
+- Entità: Regno di Lan Xang
+- Origine: AETERNUM, emblema originale (assets/heraldry/lan_xang/original.svg): pennone, pennone triangolare, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/lan_xang/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (porpora, #ab6d8c), rafforzato in #8d2a5c e oro. Figura: pennone triangolare, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/ava/original.png
+
+- Entità: Regno di Ava
+- Origine: AETERNUM, emblema originale (assets/heraldry/ava/original.svg): pennone, pennone a coda di rondine, orlo, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/ava/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (grigio-bruno, #b696ad), rafforzato in #7f386b e argento. Figura: pennone a coda di rondine, orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/mrauk_u/original.png
+
+- Entità: Regno di Mrauk U (Arakan)
+- Origine: AETERNUM, emblema originale (assets/heraldry/mrauk_u/original.svg): pennone, pennone triangolare, con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/mrauk_u/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #93aa74), rafforzato in #62892f e argento. Figura: pennone triangolare, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/stati_shan/original.png
+
+- Entità: Stati shan
+- Origine: AETERNUM, emblema originale (assets/heraldry/stati_shan/original.svg): pennone, pennone a coda di rondine, banda all'asta, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/stati_shan/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (rosso, #9e7075), rafforzato in #81373f e argento. Figura: pennone a coda di rondine, banda all'asta, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/pattani/original.png
+
+- Entità: Regno di Pattani
+- Origine: AETERNUM, emblema originale (assets/heraldry/pattani/original.svg): pennone, pennone a coda di rondine, orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/pattani/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #69ab74), rafforzato in #288f3a e argento. Figura: pennone a coda di rondine, orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/malacca/original.png
+
+- Entità: Sultanato di Malacca
+- Origine: AETERNUM, emblema originale (assets/heraldry/malacca/original.svg): vessillo, bordo, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/malacca/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9c9373), rafforzato in #8d7c3f e oro. Figura: bordo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/sunda/original.png
+
+- Entità: Regno di Sunda (Galuh)
+- Origine: AETERNUM, emblema originale (assets/heraldry/sunda/original.svg): pennone, pennone a coda di rondine, orlo, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/sunda/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde acqua, #64a0a6), rafforzato in #2a848d e argento. Figura: pennone a coda di rondine, orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/pasai/original.png
+
+- Entità: Sultanato di Samudera Pasai
+- Origine: AETERNUM, emblema originale (assets/heraldry/pasai/original.svg): vessillo, tre fasce. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/pasai/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (porpora, #b27ba4), rafforzato in #8c2b74 e oro. Figura: tre fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/brunei/original.png
+
+- Entità: Sultanato del Brunei
+- Origine: AETERNUM, emblema originale (assets/heraldry/brunei/original.svg): vessillo, campo pieno, con tre tondi. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/brunei/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #a38cb5), rafforzato in #613385 e oro. Figura: campo pieno, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/sulu/original.png
+
+- Entità: Sultanato di Sulu
+- Origine: AETERNUM, emblema originale (assets/heraldry/sulu/original.svg): vessillo, banda diagonale. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/sulu/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde acqua, #94b8bc), rafforzato in #317e87 e argento. Figura: banda diagonale, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/ternate/original.png
+
+- Entità: Regno di Ternate
+- Origine: AETERNUM, emblema originale (assets/heraldry/ternate/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con una stella a cinque punte. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/ternate/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde acqua, #87b5a6), rafforzato in #2f886b e argento. Figura: disco del colore dello Stato entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tidore/original.png
+
+- Entità: Regno di Tidore
+- Origine: AETERNUM, emblema originale (assets/heraldry/tidore/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tidore/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #7aae6f), rafforzato in #3b8f29 e argento. Figura: disco di metallo con anello interno entro un orlo, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/pagaruyung/original.png
+
+- Entità: Regno di Pagaruyung (Malayapura)
+- Origine: AETERNUM, emblema originale (assets/heraldry/pagaruyung/original.svg): pennone, pennone a coda di rondine, banda all'asta, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/pagaruyung/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9d7289), rafforzato in #7f385e e argento. Figura: pennone a coda di rondine, banda all'asta, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/bali_gelgel/original.png
+
+- Entità: Regno di Bali (Gelgel)
+- Origine: AETERNUM, emblema originale (assets/heraldry/bali_gelgel/original.svg): pennone, pennone a coda di rondine, banda all'asta, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/bali_gelgel/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #93a77b), rafforzato in #5f8235 e argento. Figura: pennone a coda di rondine, banda all'asta, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tondo/original.png
+
+- Entità: Tondo
+- Origine: AETERNUM, emblema originale (assets/heraldry/tondo/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tondo/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #6779a2), rafforzato in #2f4a89 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/cebu_rajahnate/original.png
+
+- Entità: Rajanato di Cebu
+- Origine: AETERNUM, emblema originale (assets/heraldry/cebu_rajahnate/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/cebu_rajahnate/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9d7290), rafforzato in #7f386a e oro. Figura: disco del colore dello Stato con anello interno entro un orlo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kedah/original.png
+
+- Entità: Kedah
+- Origine: AETERNUM, emblema originale (assets/heraldry/kedah/original.svg): vessillo, banda all'asta. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kedah/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (arancio, #b3a289), rafforzato in #856433 e argento. Figura: banda all'asta, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tjumen/original.png
+
+- Entità: Khanato di Tjumen'
+- Origine: AETERNUM, emblema originale (assets/heraldry/tjumen/original.svg): tamga, un tratto verticale, un anello in alto, un piede. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tjumen/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (verde, #8cae6b), rafforzato in #446327, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un anello in alto, un piede, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/haudenosaunee/original.png
+
+- Entità: Confederazione haudenosaunee (irochesi)
+- Origine: AETERNUM, emblema originale (assets/heraldry/haudenosaunee/original.svg): insegna rotonda, disco di metallo entro un orlo, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/haudenosaunee/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #9294b9), rafforzato in #323785 e oro. Figura: disco di metallo entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/huexotzinco/original.png
+
+- Entità: Huexotzinco e altepetl di Puebla
+- Origine: AETERNUM, emblema originale (assets/heraldry/huexotzinco/original.svg): insegna su asta, pannello quadrato su asta, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/huexotzinco/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (rosso, #b88c84), rafforzato in #8d3a2b e oro. Figura: pannello quadrato su asta, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tarasco/original.png
+
+- Entità: Stato tarasco (Irechecua)
+- Origine: AETERNUM, emblema originale (assets/heraldry/tarasco/original.svg): insegna su asta, pannello quadrato su asta con bordo, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tarasco/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (rosso, #b28e85), rafforzato in #864231 e argento. Figura: pannello quadrato su asta con bordo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tututepec/original.png
+
+- Entità: Regno mixteco di Tututepec
+- Origine: AETERNUM, emblema originale (assets/heraldry/tututepec/original.svg): insegna su asta, pannello quadrato su asta, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tututepec/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (viola, #7f6cac), rafforzato in #47298f e oro. Figura: pannello quadrato su asta, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/zaachila/original.png
+
+- Entità: Signoria zapoteca di Zaachila
+- Origine: AETERNUM, emblema originale (assets/heraldry/zaachila/original.svg): insegna su asta, pannello quadrato su asta, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/zaachila/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (viola, #9d77b1), rafforzato in #6b2a8d e argento. Figura: pannello quadrato su asta, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/kiche/original.png
+
+- Entità: Regno k'iche' (Q'umarkaj)
+- Origine: AETERNUM, emblema originale (assets/heraldry/kiche/original.svg): insegna su asta, pannello quadrato su asta con bordo, con tre tondi. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/kiche/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (arancio, #aa946e), rafforzato in #8c692c e argento. Figura: pannello quadrato su asta con bordo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/itza/original.png
+
+- Entità: Regno itzá di Nojpetén
+- Origine: AETERNUM, emblema originale (assets/heraldry/itza/original.svg): insegna su asta, pannello quadrato su asta, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/itza/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (viola, #a68eb4), rafforzato in #663583 e argento. Figura: pannello quadrato su asta, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/cuzcatlan/original.png
+
+- Entità: Signoria pipil di Cuzcatlán
+- Origine: AETERNUM, emblema originale (assets/heraldry/cuzcatlan/original.svg): insegna su asta, pannello quadrato su asta con bordo, con un anello. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/cuzcatlan/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (verde, #81b6a2), rafforzato in #2b8d68 e argento. Figura: pannello quadrato su asta con bordo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/inca/original.png
+
+- Entità: Impero inca (Tawantinsuyu)
+- Origine: AETERNUM, emblema originale (assets/heraldry/inca/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/inca/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (rosso, #b8938e), rafforzato in #873b31 e argento. Figura: disco del colore dello Stato entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/chimor/original.png
+
+- Entità: Regno di Chimor
+- Origine: AETERNUM, emblema originale (assets/heraldry/chimor/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con un tondo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/chimor/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #899d6c), rafforzato in #638235 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/chincha/original.png
+
+- Entità: Signoria di Chincha
+- Origine: AETERNUM, emblema originale (assets/heraldry/chincha/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con una stella a cinque punte. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/chincha/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (viola, #916eaf), rafforzato in #602790 e oro. Figura: disco di metallo con anello interno entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/ychsma/original.png
+
+- Entità: Signoria di Ychsma (Pachacamac)
+- Origine: AETERNUM, emblema originale (assets/heraldry/ychsma/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con una stella a cinque punte. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/ychsma/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #a47f8e), rafforzato in #7f3955 e oro. Figura: disco del colore dello Stato entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/chachapoya/original.png
+
+- Entità: Chachapoya
+- Origine: AETERNUM, emblema originale (assets/heraldry/chachapoya/original.svg): insegna rotonda, disco di metallo entro un orlo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/chachapoya/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #93a079), rafforzato in #677f39 e oro. Figura: disco di metallo entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/regni_aymara/original.png
+
+- Entità: Regni aymara (Colla, Lupaca, Pacajes)
+- Origine: AETERNUM, emblema originale (assets/heraldry/regni_aymara/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con tre tondi. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/regni_aymara/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #9dac77), rafforzato in #6f892f e argento. Figura: disco di metallo con anello interno entro un orlo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/canari/original.png
+
+- Entità: Cañari
+- Origine: AETERNUM, emblema originale (assets/heraldry/canari/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/canari/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde acqua, #74afab), rafforzato in #2a8d86 e argento. Figura: disco di metallo con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/quitu_cara/original.png
+
+- Entità: Quitu-Cara
+- Origine: AETERNUM, emblema originale (assets/heraldry/quitu_cara/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con un quadrato. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/quitu_cara/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #8392a5), rafforzato in #39587f e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/muisca/original.png
+
+- Entità: Confederazione muisca
+- Origine: AETERNUM, emblema originale (assets/heraldry/muisca/original.svg): insegna rotonda, disco del colore dello Stato con anello interno entro un orlo, con una losanga. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/muisca/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #7884ab), rafforzato in #304587 e oro. Figura: disco del colore dello Stato con anello interno entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tairona/original.png
+
+- Entità: Tairona
+- Origine: AETERNUM, emblema originale (assets/heraldry/tairona/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tairona/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #96b0bb), rafforzato in #336c85 e argento. Figura: disco del colore dello Stato entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/zenu/original.png
+
+- Entità: Zenú
+- Origine: AETERNUM, emblema originale (assets/heraldry/zenu/original.svg): insegna rotonda, disco di metallo entro un orlo, con tre tondi. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/zenu/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #7b7a9f), rafforzato in #3b397f e oro. Figura: disco di metallo entro un orlo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/tui_tonga/original.png
+
+- Entità: Impero del Tu’i Tonga
+- Origine: AETERNUM, emblema originale (assets/heraldry/tui_tonga/original.svg): insegna rotonda, disco del colore dello Stato entro un orlo, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/tui_tonga/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #92b172), rafforzato in #5d9028 e oro. Figura: disco del colore dello Stato entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/saudeleur/original.png
+
+- Entità: Dinastia Saudeleur (Pohnpei)
+- Origine: AETERNUM, emblema originale (assets/heraldry/saudeleur/original.svg): insegna rotonda, disco di metallo entro un orlo, con quattro losanghe in rombo. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/saudeleur/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #82ab8a), rafforzato in #368245 e argento. Figura: disco di metallo entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+
+## assets/heraldry/leluh/original.png
+
+- Entità: Regno di Leluh (Kosrae)
+- Origine: AETERNUM, emblema originale (assets/heraldry/leluh/original.svg): insegna rotonda, disco di metallo con anello interno entro un orlo, con due losanghe. Non è un simbolo storico.
+- Sorgente del disegno: assets/heraldry/leluh/original.svg
+- Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (viola, #8961a8), rafforzato in #622790 e argento. Figura: disco di metallo con anello interno entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
+- Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
+- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento

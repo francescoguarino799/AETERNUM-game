@@ -19,13 +19,14 @@ async function api(base, params) {
 }
 
 // files: names without "File:"; returns name -> info ({ missing: true } when absent).
-async function commons_info(files) {
+// opts.width (phase 2.12.2): a rendering that wide (as the files of the review) instead of 256 px high.
+async function commons_info(files, opts = {}) {
   const info = {};
   const list = [...new Set(files)];
   for (let i = 0; i < list.length; i += 50) {
     const batch = list.slice(i, i + 50).map(f => 'File:' + f);
     const j = await api('https://commons.wikimedia.org/w/api.php', {
-      action: 'query', redirects: '1', prop: 'imageinfo', iiprop: 'url|size|mime|sha1|extmetadata', iiurlheight: '256', titles: batch.join('|'),
+      action: 'query', redirects: '1', prop: 'imageinfo', iiprop: 'url|size|mime|sha1|extmetadata', ...(opts.width ? { iiurlwidth: String(opts.width) } : { iiurlheight: '256' }), titles: batch.join('|'),
     });
     const map = {};
     for (const n of [...(j.query.normalized || []), ...(j.query.redirects || [])]) map[n.from] = n.to;

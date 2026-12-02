@@ -1,0 +1,62 @@
+<rml>
+<head>
+    <title>AETERNUM UI 2.2</title>
+    <link type="text/rcss" href="components.rcss"/>
+</head>
+<body data-model="m" data-class-plex="plex">
+    <div id="hud">
+        <span class="brand">AETERNUM</span>
+        <img id="hud-emblem" data-attr-src="emblem"/>
+        <div class="ind" id="ind-treasury" data-attr-data-tip="t.treasury_tip">
+            <div class="ind-label">{{t.treasury}}</div>
+            <div class="ind-value">{{treasury}} <span class="delta">{{delta}}</span></div>
+        </div>
+        <div class="ind" id="ind-stability"><div class="ind-label">{{t.stability}}</div><div class="ind-value">{{stability}}</div></div>
+        <div class="ind" id="ind-army" data-attr-data-tip="t.army_tip"><div class="ind-label">{{t.army}}</div><div class="ind-value">{{men}}</div></div>
+        <div class="spacer"></div>
+        <span class="paused" data-if="paused">{{t.paused}}</span>
+        <div class="date">{{date}}</div>
+        <div id="pause" class="hbtn" data-class-danger="paused" data-event-click="act('pause')">{{paused ? '&gt;' : 'II'}}</div>
+        <div id="speed-1" class="hbtn" data-class-on="speed == 1" data-attr-data-tip="t.speed1" data-event-click="act('speed:1')">&gt;</div>
+        <div id="speed-2" class="hbtn" data-class-on="speed == 2" data-attr-data-tip="t.speed2" data-event-click="act('speed:2')">&gt;&gt;</div>
+        <div id="speed-3" class="hbtn" data-class-on="speed == 3" data-attr-data-tip="t.speed3" data-event-click="act('speed:3')">&gt;&gt;&gt;</div>
+        <div id="speed-4" class="hbtn" data-class-on="speed == 4" data-attr-data-tip="t.speed4" data-event-click="act('speed:4')">&gt;&gt;&gt;&gt;</div>
+        <div id="speed-5" class="hbtn" data-class-on="speed == 5" data-attr-data-tip="t.speed5" data-event-click="act('speed:5')">&gt;&gt;&gt;&gt;&gt;</div>
+    </div>
+
+    <div id="panel">
+        <div id="panel-header">
+            <img id="panel-emblem" data-attr-src="emblem"/>
+            <div class="titles"><div class="state">{{state_name}}</div><div class="subtitle">{{subtitle}}</div></div>
+            <div id="close" data-attr-data-tip="t.close">&#215;</div>
+        </div>
+        <div id="tabbar">
+            <div class="tab" id="tab-0" data-if="inline_count > 0" data-class-on="tab == 0" data-event-click="act('tab:0')">{{t.tab0}}</div>
+            <div class="tab" id="tab-1" data-if="inline_count > 1" data-class-on="tab == 1" data-event-click="act('tab:1')">{{t.tab1}}</div>
+            <div class="tab" id="tab-2" data-if="inline_count > 2" data-class-on="tab == 2" data-event-click="act('tab:2')">{{t.tab2}}</div>
+            <div class="tab" id="tab-3" data-if="inline_count > 3" data-class-on="tab == 3" data-event-click="act('tab:3')">{{t.tab3}}</div>
+            <div class="tab" id="tab-4" data-if="inline_count > 4" data-class-on="tab == 4" data-event-click="act('tab:4')">{{t.tab4}}</div>
+            <div class="tab more" id="tab-more" data-if="inline_count < 5" data-class-on="tab >= inline_count" data-event-click="act('more')">{{t.more}} &#187;</div>
+        </div>
+        <div id="more-menu" data-if="menu_open">
+            <div class="item" data-if="inline_count <= 0" data-event-click="act('tab:0')">{{t.tab0}}</div>
+            <div class="item" data-if="inline_count <= 1" data-event-click="act('tab:1')">{{t.tab1}}</div>
+            <div class="item" data-if="inline_count <= 2" data-event-click="act('tab:2')">{{t.tab2}}</div>
+            <div class="item" data-if="inline_count <= 3" data-event-click="act('tab:3')">{{t.tab3}}</div>
+            <div class="item" data-if="inline_count <= 4" data-event-click="act('tab:4')">{{t.tab4}}</div>
+        </div>
+        <div id="panel-body">
+            <div class="section" data-if="tab == 1">{{t.ledger}}</div>
+            <div id="panel-list" data-if="tab == 1">
+                <div class="row" data-for="row : rows" data-class-neg="row.tone &lt; 0"><span class="label">{{row.label}}</span><span class="value">{{row.value}}</span></div>
+            </div>
+            <div data-if="tab != 1"><div class="empty">{{t.empty}}</div><div>{{t.sample}}</div></div>
+        </div>
+        <div id="panel-footer">
+            <div id="disband" class="btn danger" data-event-click="act('disband.ask')">{{t.disband}}</div>
+            <div id="recruit" class="btn disabled" data-attr-data-tip="t.recruit_reason">{{t.recruit}}</div>
+        </div>
+    </div>
+    <div id="tip"></div>
+</body>
+</rml>

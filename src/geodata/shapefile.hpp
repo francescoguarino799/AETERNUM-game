@@ -1,7 +1,9 @@
 #pragma once
 // Minimal ESRI shapefile reader for reference datasets (polygon shapes, DBF
 // attributes, .prj coordinate system). Only what the reference importer
-// needs: types 5, 15 and 25 (Polygon, PolygonZ, PolygonM; Z and M ignored),
+// needs: types 5, 15 and 25 (Polygon, PolygonZ, PolygonM; Z and M ignored)
+// and 3, 13, 23 (PolyLine and its Z/M forms: river centrelines for the
+// environment import),
 // character and numeric DBF fields read as text, UTF-8 or ASCII text.
 //
 // The original files are never modified: the importer writes a separate,
@@ -21,6 +23,7 @@ namespace aeternum::geodata {
 struct ShapeRecord {
     std::map<std::string, std::string> fields;  // DBF values, trimmed
     geo::MultiPolygon polygons;                 // lon/lat, outer rings CCW, holes CW, open rings
+    std::vector<geo::Ring> lines;               // polyline parts (polyline files only), lon/lat
 };
 
 struct Shapefile {

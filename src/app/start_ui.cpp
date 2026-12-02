@@ -12,31 +12,17 @@
 #include <iostream>
 
 #include "game/politics.hpp"
+#include "ui/components.hpp"
+#include "ui/layout.hpp"
 
 namespace aeternum::app {
 
-namespace {
+// Phase 2.14: the old fixed colours are gone; every colour comes from the tokens of the theme (src/ui).
 
-constexpr render::Rgba kPanel{16, 13, 10, 236};
-constexpr render::Rgba kPanelSoft{24, 19, 14, 226};
-constexpr render::Rgba kRule{122, 92, 50, 255};
-constexpr render::Rgba kGoldS{196, 160, 88, 255};
-constexpr render::Rgba kGoldBright{226, 196, 128, 255};
-constexpr render::Rgba kInk{236, 224, 196, 255};
-constexpr render::Rgba kInkDim{170, 158, 128, 255};
-constexpr render::Rgba kInkFaint{118, 108, 88, 255};
-constexpr render::Rgba kWarnS{224, 132, 104, 255};
-constexpr render::Rgba kSelected{58, 44, 26, 240};
-constexpr render::Rgba kButtonS{34, 27, 19, 245};
-constexpr render::Rgba kPlay{122, 32, 26, 250};
-
-bool inside(const game::ScreenBox& b, float x, float y) { return x >= b.x0 && x < b.x1 && y >= b.y0 && y < b.y1; }
-
-}  // namespace
 
 // --- opening and closing ---------------------------------------------------------------------
 
-void Application::open_start_screen() {
+void Application::open_start_screen(int scenario) {
     geo::IssueLog log;
     scenarios_ = game::list_scenarios(options_.root, log);
     if (!start_rules_) {
@@ -44,8 +30,8 @@ void Application::open_start_screen() {
         start_rules_ = game::load_start_screen_rules(options_.root / "data/rules/start_screen.json", rlog);
         if (!start_rules_) start_rules_ = game::StartScreenRules{};  // the documented defaults
     }
-    saves_ = sim::list_saves(saves_dir_);
-    scene_ = Scene::Start;
+    refresh_saves();  // phase 2.13: the same scan (and cache) as the Load page
+    shell_.enter(Scene::Start);
     start_tab_ = 1;
     start_save_ = -1;
     start_notice_.clear();
@@ -55,8 +41,9 @@ void Application::open_start_screen() {
     int index = 0;
     for (std::size_t i = 0; i < scenarios_.size(); ++i)
         if (scenarios_[i].id == options_.campaign) index = static_cast<int>(i);
+    if (scenario >= 0 && scenario < static_cast<int>(scenarios_.size())) index = scenario;  // phase 2.13: chosen on the Scenarios page
+    if (scenario < 0) start_from_scenarios_ = false;
     start_select_scenario(index);
-    SDL_StartTextInput(window_);
     std::cout << "start screen opened: " << start_catalog_.entries().size() << " nations, " << start_catalog_.playable_count() << " playable" << std::endl;
 }
 
@@ -70,6 +57,13 @@ void Application::close_start_screen() {
     has_selection_ = false;
     apply_mode(render::MapMode::Political);
     open_menu();
+    // Phase 2.13: opened from the Scenarios page, "Indietro" goes back to it (the scenario still chosen).
+    if (start_from_scenarios_) {
+        const int index = scenario_index_;
+        open_scenarios(true);
+        scenario_index_ = index;
+        start_from_scenarios_ = false;
+    }
 }
 
 void Application::start_select_scenario(int index) {
@@ -164,7 +158,7 @@ bool Application::start_play() {
     if (!start_campaign()) {
         start_notice_ = menu_notice_.empty() ? std::string("Avvio non riuscito") : menu_notice_;
         // Back to a coherent screen: the scenario preview again, the same choice.
-        scene_ = Scene::Start;
+        shell_.enter(Scene::Start);
         start_select_scenario(scenario_index_);
         start_select_nation(tag, false);
         return false;
@@ -177,26 +171,34 @@ bool Application::start_play() {
 }
 
 // --- layout ----------------------------------------------------------------------------------
+// Phase 2.14: in logical units of the interface (window pixels divided by the interface scale), like the menu and the
+// pages: the same boxes at every size and scale. `s` is kept for the map's label blockers (pixels).
 
 Application::StartLayout Application::start_layout() const {
-    const float w = static_cast<float>(camera_->viewport_width()), h = static_cast<float>(camera_->viewport_height());
+    const float scale = ui_ ? ui_->scale() : 1.0f;
+    const float w = static_cast<float>(camera_->viewport_width()) / scale, h = static_cast<float>(camera_->viewport_height()) / scale;
     StartLayout l;
-    l.s = std::clamp(std::min(w / 1920.0f, h / 1080.0f), 0.62f, 2.0f);
-    const float s = l.s, m = 14 * s;
-    l.top = {0, 0, w, 58 * s};
-    l.left = {m, l.top.y1 + m, m + std::min(400 * s, w * 0.27f), h - m};
-    l.right = {w - m - std::min(430 * s, w * 0.29f), l.top.y1 + m, w - m, h - 150 * s - 2 * m};
-    l.bottom = {l.left.x1 + m, h - 150 * s - m, w - m, h - m};
+    l.s = scale;
+    const float m = 16.0f, bottom_h = std::clamp(h * 0.17f, 132.0f, 156.0f);
+    l.top = {0, 0, w, 52.0f};
+    l.left = {m, l.top.y1 + m, m + std::clamp(w * 0.27f, 300.0f, 400.0f), h - m};
+    l.right = {w - m - std::clamp(w * 0.28f, 300.0f, 430.0f), l.top.y1 + m, w - m, h - bottom_h - 2 * m};
+    l.bottom = {l.left.x1 + m, h - bottom_h - m, w - m, h - m};
     return l;
 }
+
+namespace {
+ui::Rect box_of(const game::ScreenBox& b) { return ui::Rect{b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0}; }
+}  // namespace
 
 // --- drawing ---------------------------------------------------------------------------------
 
 void Application::draw_start() {
+    // 1. The map of the scenario, with the political colours and its own labels (native: the map's renderer).
     const StartLayout l = start_layout();
-    const float s = l.s;
-    label_blockers_ = {l.top, l.left, l.right, l.bottom};
-    // 1. The map of the scenario, with the political colours and its own labels.
+    const float px = l.s;  // logical units -> pixels
+    const auto to_px = [px](const game::ScreenBox& b) { return game::ScreenBox{b.x0 * px, b.y0 * px, b.x1 * px, b.y1 * px}; };
+    label_blockers_ = {to_px(l.top), to_px(l.left), to_px(l.right), to_px(l.bottom)};
     render::FrameOptions options;
     options.mode = mode_;
     options.detail = map::choose_detail(camera_->pixels_per_unit() / pixel_scale_);
@@ -211,376 +213,396 @@ void Application::draw_start() {
     if (mode_ == render::MapMode::Political) draw_capitals();
     renderer_->flush_overlay();
     menu_hits_.clear();
+    // 2. Everything else with the interface components (phase 2.14): the language of the menu and of the pages.
+    if (ui_) {
+        ui_begin_frame();
+        draw_start_ui();
+        ui_end_frame();
+    }
+    renderer_->end_overlay();
+    // What changes the scene or the scenario runs after the frame, as it did from the events before phase 2.14.
+    if (start_deferred_) {
+        auto action = std::move(start_deferred_);
+        start_deferred_ = nullptr;
+        action();
+    }
+}
 
-    auto panel = [&](const game::ScreenBox& b) {
-        renderer_->overlay_rect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, kPanel);
-        renderer_->overlay_rect(b.x0, b.y0, b.x1 - b.x0, 1.5f * s, kGoldS);
-        renderer_->overlay_rect(b.x0, b.y1 - 1.0f * s, b.x1 - b.x0, 1.0f * s, kRule);
-    };
-    auto button = [&](const game::ScreenBox& b, const std::string& label, bool enabled, bool primary, std::function<void()> action) {
-        renderer_->overlay_rect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, primary && enabled ? kPlay : kButtonS);
-        const render::Rgba edge = enabled ? kGoldS : kInkFaint;
-        for (const float y : {b.y0, b.y1 - 1.2f * s}) renderer_->overlay_rect(b.x0, y, b.x1 - b.x0, 1.2f * s, edge);
-        for (const float x : {b.x0, b.x1 - 1.2f * s}) renderer_->overlay_rect(x, b.y0, 1.2f * s, b.y1 - b.y0, edge);
-        const float size = (primary ? 20 : 16) * s;
-        const float tw = ui_width(label, size, primary);
-        ui_text(label, (b.x0 + b.x1 - tw) * 0.5f, b.y1 - (b.y1 - b.y0 - size * 0.7f) * 0.5f, size, enabled ? kGoldBright : kInkFaint, primary);
-        if (enabled) menu_hits_.push_back({b, std::move(action)});
-    };
-    auto wrap = [&](const std::string& text, float width, float size) {
-        std::vector<std::string> lines;
-        std::string line, word;
-        auto flush_word = [&] {
-            if (word.empty()) return;
-            const std::string candidate = line.empty() ? word : line + " " + word;
-            if (!line.empty() && ui_width(candidate, size) > width) {
-                lines.push_back(line);
-                line = word;
-            } else {
-                line = candidate;
-            }
-            word.clear();
-        };
-        for (const char c : text) {
-            if (c == ' ') flush_word();
-            else word += c;
+void Application::draw_start_ui() {
+    ui::Context& c = *ui_;
+    const ui::Theme& t = ui_theme_;
+    const StartLayout l = start_layout();
+    const ui::TextStyle body = ui::text_style(c, ui::Face::Ui, "font.md", "text.primary");
+    const ui::TextStyle secondary = ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary");
+    const ui::TextStyle warning = ui::text_style(c, ui::Face::Ui, "font.sm", "status.warning");
+    const float lh_md = c.line_height(ui::Face::Ui, t.size("font.md")), lh_sm = c.line_height(ui::Face::Ui, t.size("font.sm"));
+    const auto emblem = [&](const std::string& tag, const ui::Rect& r, bool urgent) {
+        // The state's symbol, or its provisional mark (phase 2.12.1), on its plate (2.12.2); nothing while it decodes.
+        if (const EmblemTexture* mark = state_mark(tag, urgent); mark != nullptr && mark->texture != 0) {
+            const heraldry::Fit f = heraldry::fit_image(mark->width, mark->height, r.w, r.h);
+            const ui::Rect er{r.x + (r.w - f.width) * 0.5f, r.y + (r.h - f.height) * 0.5f, f.width, f.height};
+            if (const ui::Rgba plate = symbol_plate(tag); plate.a > 0) c.fill(er, plate);
+            c.image(mark->texture, er);
         }
-        flush_word();
-        if (!line.empty()) lines.push_back(line);
-        return lines;
     };
 
-    // 2. Top bar: title of the scenario, map controls that exist.
-    panel(l.top);
+    // 2a. Top bar: what the mouse does, the scenario's title, the map's controls.
+    c.set_layer(ui::Layer::Hud);
+    const ui::Rect top = box_of(l.top);
+    c.block("start.top", top);
+    c.fill(top, t.color("surface.primary", 0.96f));
+    c.fill(ui::Rect{top.x, top.y + top.h - 1.0f, top.w, 1.0f}, t.color("accent.gold", 0.7f));
     const game::ScenarioInfo* sc = scenarios_.empty() ? nullptr : &scenarios_[static_cast<std::size_t>(scenario_index_)];
     std::string title = sc ? sc->name : "Nessuno scenario";
     if (sc && start_rules_)
         if (const auto it = start_rules_->titles.find(sc->id); it != start_rules_->titles.end()) title = it->second;
-    std::string upper;
-    for (const char c : title) upper += static_cast<char>(c >= 'a' && c <= 'z' ? c - 32 : c);
-    const float tsize = 26 * s;
-    ui_text(upper, (l.top.x0 + l.top.x1 - ui_width(upper, tsize, true)) * 0.5f, l.top.y0 + 38 * s, tsize, kGoldBright, true);
+    const float tsize = t.size("font.xl");
+    float controls_x = top.x + top.w;  // where the map's controls begin (set below)
     {
-        float bx = l.top.x1 - 14 * s;
         struct Control {
-            std::string label;
+            const char* id;
+            const char* label;
             bool on;
             std::function<void()> act;
+            const char* what;
         };
         const std::vector<Control> controls = {
-            {"Vista iniziale", false, [this] { camera_->fit_world(); camera_->set_center(geo::Vec2{10.0, 25.0}); }},
-            {"Stemmi", show_emblems_, [this] { show_emblems_ = !show_emblems_; }},
-            {"Nomi", options_.state_labels, [this] { options_.state_labels = !options_.state_labels; }},
-            {"Fisica", mode_ == render::MapMode::Physical, [this] { apply_mode(render::MapMode::Physical); update_state_highlight(); }},
-            {"Politica", mode_ == render::MapMode::Political, [this] { apply_mode(render::MapMode::Political); update_state_highlight(); }},
+            {"start.map.reset", "Vista iniziale", false, [this] { camera_->fit_world(); camera_->set_center(geo::Vec2{10.0, 25.0}); }, "Rimette la vista sul mondo (tasto H)."},
+            {"start.map.emblems", "Stemmi", show_emblems_, [this] { show_emblems_ = !show_emblems_; }, "Mostra o nasconde gli stemmi sulla mappa."},
+            {"start.map.names", "Nomi", options_.state_labels, [this] { options_.state_labels = !options_.state_labels; }, "Mostra o nasconde i nomi degli Stati."},
+            {"start.map.physical", "Fisica", mode_ == render::MapMode::Physical, [this] { apply_mode(render::MapMode::Physical); update_state_highlight(); }, "La mappa fisica."},
+            {"start.map.political", "Politica", mode_ == render::MapMode::Political, [this] { apply_mode(render::MapMode::Political); update_state_highlight(); }, "La mappa politica dello scenario."},
         };
-        for (const Control& c : controls) {
-            const float bw = ui_width(c.label, 15 * s) + 22 * s;
-            const game::ScreenBox b{bx - bw, l.top.y0 + 13 * s, bx, l.top.y0 + 45 * s};
-            renderer_->overlay_rect(b.x0, b.y0, bw, b.y1 - b.y0, c.on ? kSelected : kButtonS);
-            renderer_->overlay_rect(b.x0, b.y1 - 2 * s, bw, 2 * s, c.on ? kGoldS : kRule);
-            ui_text(c.label, b.x0 + 11 * s, b.y0 + 22 * s, 15 * s, c.on ? kGoldBright : kInkDim);
-            menu_hits_.push_back({b, c.act});
-            bx -= bw + 6 * s;
+        // Drawn from left to right, as they read: the Tab order follows the eye (phase 2.14).
+        const float ch = t.size("control.compact");
+        float total = 0;
+        for (const Control& k : controls) total += c.text_width(ui::Face::UiBold, t.size("font.sm"), k.label) + t.size("space.3") * 2 + 4.0f + 6.0f;
+        float bx = top.x + top.w - 16.0f - total + 6.0f;
+        controls_x = bx;
+        for (auto it = controls.rbegin(); it != controls.rend(); ++it) {
+            const Control& k = *it;
+            const float bw = c.text_width(ui::Face::UiBold, t.size("font.sm"), k.label) + t.size("space.3") * 2 + 4.0f;
+            ui::ButtonOptions o = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+            o.selected = k.on;  // the switches that are on read as chosen (gold), not by colour alone: the label says it too
+            o.description = k.what;
+            if (ui::button(c, k.id, k.label, ui::Rect{bx, top.y + (top.h - ch) * 0.5f, bw, ch}, o)) k.act();
+            bx += bw + 6.0f;
         }
-        ui_text("Trascina: sposta · Rotella: zoom · Clic: scegli lo Stato", l.top.x0 + 18 * s, l.top.y0 + 36 * s, 14 * s, kInkFaint);
+    }
+    // Phase 2.14: the title centred when it fits between the help and the controls; otherwise at the left, without the
+    // help, cut with «…» if even that is too narrow (1280x720 at 150%: 853 units). Nothing overlaps.
+    {
+        const std::string help = "Trascina: sposta · Rotella: zoom · Clic: scegli lo Stato";
+        const float title_w = c.text_width(ui::Face::HistoricCaps, tsize, title);
+        const float help_w = c.text_width(ui::Face::Ui, t.size("font.sm"), help);
+        const float centred_x = top.x + (top.w - title_w) * 0.5f;
+        const float base = c.centred_baseline(ui::Face::HistoricCaps, tsize, top.y, top.h);
+        if (centred_x > top.x + 16.0f + help_w + 16.0f && centred_x + title_w < controls_x - 16.0f) {
+            ui::label(c, ui::Rect{top.x + 16.0f, top.y, help_w + 4.0f, top.h}, help, secondary);
+            c.text(ui::Face::HistoricCaps, tsize, title, centred_x, base, t.color("text.gold"));
+        } else {
+            const float room = std::max(0.0f, controls_x - 16.0f - (top.x + 16.0f));
+            c.text(ui::Face::HistoricCaps, tsize, c.ellipsize(ui::Face::HistoricCaps, tsize, title, room), top.x + 16.0f, base, t.color("text.gold"));
+        }
     }
 
-    // 3. Left panel: scenarios, nations, saves.
-    panel(l.left);
-    const char* tabs[] = {"Scenari", "Nazioni", "Salvataggi"};
+    // 2b. Left panel: scenarios, nations, saves.
+    const ui::Rect left_inner = ui::panel(c, "start.left", box_of(l.left));
+    ui::Rect left = left_inner;
     {
-        const float tw = (l.left.x1 - l.left.x0) / 3.0f;
-        for (int i = 0; i < 3; ++i) {
-            const game::ScreenBox b{l.left.x0 + tw * static_cast<float>(i), l.left.y0, l.left.x0 + tw * static_cast<float>(i + 1), l.left.y0 + 44 * s};
-            const bool on = start_tab_ == i;
-            if (on) renderer_->overlay_rect(b.x0, b.y1 - 2.5f * s, b.x1 - b.x0, 2.5f * s, kWarnS);
-            const float lw = ui_width(tabs[i], 17 * s, true);
-            ui_text(tabs[i], (b.x0 + b.x1 - lw) * 0.5f, b.y0 + 28 * s, 17 * s, on ? kGoldBright : kInkDim, true);
-            menu_hits_.push_back({b, [this, i] {
-                                      start_tab_ = i;
-                                      start_scroll_ = 0;
-                                  }});
+        const ui::TabBarResult tabs = ui::tab_bar(c, "start.tabs", std::vector<std::string>{"Scenari", "Nazioni", "Salvataggi"}, start_tab_,
+                                                  ui::take_top(left, t.size("control.standard"), t.size("space.3")), "Altre");
+        if (tabs.clicked >= 0 && tabs.clicked != start_tab_) {
+            start_tab_ = tabs.clicked;
+            start_scroll_ = 0;
+            if (start_tab_ == 2) refresh_saves();
         }
-        renderer_->overlay_rect(l.left.x0, l.left.y0 + 44 * s, l.left.x1 - l.left.x0, 1 * s, kRule);
     }
-    const float px = l.left.x0 + 16 * s, pw = l.left.x1 - l.left.x0 - 32 * s;
-    float y = l.left.y0 + 60 * s;
     if (start_tab_ == 0) {
-        for (std::size_t i = 0; i < scenarios_.size(); ++i) {
-            const auto& sci = scenarios_[i];
-            const game::ScreenBox row{px, y, px + pw, y + 72 * s};
-            const bool on = static_cast<int>(i) == scenario_index_;
-            renderer_->overlay_rect(row.x0, row.y0, pw, row.y1 - row.y0, on ? kSelected : kPanelSoft);
-            if (on) renderer_->overlay_rect(row.x0, row.y0, 3 * s, row.y1 - row.y0, kGoldBright);
-            ui_text(sci.name, row.x0 + 14 * s, row.y0 + 27 * s, 19 * s, on ? kGoldBright : kInk);
-            ui_text(sci.start_date + " · " + std::to_string(sci.nations) + " Stati · " + (sci.status == "draft" ? "bozza" : sci.status == "demo" ? "dimostrativo" : sci.status),
-                    row.x0 + 14 * s, row.y0 + 52 * s, 14 * s, kInkDim);
-            menu_hits_.push_back({row, [this, i] { start_select_scenario(static_cast<int>(i)); }});
-            y += 80 * s;
-        }
-        if (start_preview_) {
-            y += 10 * s;
-            ui_text("Nota sui dati dello scenario", px, y + 14 * s, 15 * s, kGoldS, true);
-            y += 22 * s;
-            for (const std::string& line : wrap(start_preview_->description.empty() ? "Nessuna descrizione nel file dello scenario." : start_preview_->description, pw, 14 * s)) {
-                if (y > l.left.y1 - 70 * s) break;
-                y += 19 * s;
-                ui_text(line, px, y, 14 * s, kInkDim);
+        const float row_h = 62.0f;
+        const ui::Rect list = ui::take_top(left, std::min(row_h * static_cast<float>(scenarios_.size()), row_h * 3.0f), t.size("space.3"));
+        ui::list(c, "start.scenarios", list, static_cast<int>(scenarios_.size()), row_h, [&](int i, const ui::Rect& row) {
+            const game::ScenarioInfo& s = scenarios_[static_cast<std::size_t>(i)];
+            const std::string id = "start.scenario." + std::to_string(i);
+            const ui::Rect box{row.x, row.y + 1.0f, row.w, row.h - 2.0f};
+            const ui::Interaction in = c.interact(id, box, s.available);
+            const bool on = i == scenario_index_;
+            if (on || in.hovered) c.fill(box, t.color(on ? "surface.secondary" : "button.secondary.hover"), t.size("radius.control"));
+            if (on) c.fill(ui::Rect{box.x, box.y + 6.0f, 3.0f, box.h - 12.0f}, t.color("accent.gold"));
+            const ui::Rect inner = ui::inset(box, ui::Insets{t.size("space.4"), t.size("space.2"), t.size("space.3"), t.size("space.2")});
+            const float lt = c.line_height(ui::Face::Historic, t.size("font.lg"), "title");
+            ui::label(c, ui::Rect{inner.x, inner.y, inner.w, lt}, s.name,
+                      ui::TextStyle{ui::Face::Historic, t.size("font.lg"), t.color(on ? "text.gold" : "text.primary"), ui::Align::Start, true});
+            ui::label(c, ui::Rect{inner.x, inner.y + lt, inner.w, lh_sm}, s.start_date + " · " + std::to_string(s.nations) + " Stati · " + game::scenario_status_label(s.status),
+                      ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary", ui::Align::Start, true));
+            ui::focus_ring(c, id, box);
+            if (in.triggered() && i != scenario_index_) {
+                c.cue("ui.select");
+                start_deferred_ = [this, i] { start_select_scenario(i); };
             }
-            y += 30 * s;
-            ui_text(std::to_string(start_catalog_.entries().size()) + " nazioni: " + std::to_string(start_catalog_.playable_count()) + " avviabili, " +
-                        std::to_string(start_catalog_.entries().size() - start_catalog_.playable_count()) + " senza territorio",
-                    px, y, 15 * s, kInk);
-            y += 22 * s;
-            ui_text("Descrizione storica: non presente nei dati.", px, y, 14 * s, kInkFaint);
+        });
+        if (start_preview_) {
+            const std::string note = start_preview_->description.empty() ? "Nessuna descrizione nel file dello scenario." : start_preview_->description;
+            const std::string counts = std::to_string(start_catalog_.entries().size()) + " nazioni: " + std::to_string(start_catalog_.playable_count()) + " avviabili, " +
+                                       std::to_string(start_catalog_.entries().size() - start_catalog_.playable_count()) + " senza territorio.";
+            const float content = lh_md + ui::paragraph_height(c, ui::scroll_view_width(left.w), note, secondary) + t.size("space.3") + lh_md * 2;
+            const ui::Scroll sc2 = ui::begin_scroll(c, "start.scenario.note", left, content);
+            float y = sc2.view.y - sc2.offset;
+            ui::label(c, ui::Rect{sc2.view.x, y, sc2.view.w, lh_md}, "Nota sui dati dello scenario", ui::text_style(c, ui::Face::UiBold, "font.md", "text.gold"));
+            y += lh_md;
+            y += ui::paragraph(c, ui::Rect{sc2.view.x, y, sc2.view.w, sc2.view.h}, note, secondary) + t.size("space.3");
+            (void)ui::paragraph(c, ui::Rect{sc2.view.x, y, sc2.view.w, sc2.view.h}, counts, body);
+            ui::end_scroll(c, sc2);
         }
     } else if (start_tab_ == 1) {
-        // Search box: typed text goes here (SDL text input), the list follows each letter.
-        const game::ScreenBox field{px, y, px + pw, y + 36 * s};
-        renderer_->overlay_rect(field.x0, field.y0, pw, field.y1 - field.y0, kPanelSoft);
-        renderer_->overlay_rect(field.x0, field.y1 - 1.5f * s, pw, 1.5f * s, start_search_focus_ ? kGoldBright : kRule);
-        const bool empty = start_filter_.query.empty();
-        const bool caret = start_search_focus_ && (SDL_GetTicks() / 500) % 2 == 0;
-        ui_text(empty && !start_search_focus_ ? std::string("Cerca per nome, sigla o capitale…") : start_filter_.query + (caret ? "|" : ""), field.x0 + 10 * s,
-                field.y0 + 24 * s, 16 * s, empty && !start_search_focus_ ? kInkFaint : kInk);
-        menu_hits_.push_back({field, [this] { start_search_focus_ = true; }});
-        y += 46 * s;
-        // Filters: values of the data only.
+        // Search: a text field (phase 2.14: caret, selection, clipboard); the list follows every letter.
+        ui::TextFieldOptions so;
+        so.placeholder = "Cerca per nome, sigla o capitale…";
+        const ui::TextFieldResult typed = ui::text_field(c, "start.search", ui::take_top(left, t.size("control.standard"), t.size("space.3")), start_filter_.query, so);
+        if (typed.changed) start_refilter();
+        if (typed.submitted && !start_rows_.empty()) start_select_nation(start_catalog_.entries()[start_rows_.front()].tag, true);
+        // Filters: the values of the data only.
         const std::vector<std::string> regions = start_catalog_.regions();
-        const std::string region = start_filter_.region.empty() ? "tutte le regioni" : game::region_label(start_filter_.region);
-        const std::string land = start_filter_.territory == game::StartFilter::Territory::Any ? "con e senza territorio"
-                                 : start_filter_.territory == game::StartFilter::Territory::WithTerritory ? "con territorio"
-                                                                                                          : "senza territorio";
-        const std::vector<std::pair<std::string, std::function<void()>>> chips = {
-            {region,
-             [this, regions] {
-                 auto it = std::find(regions.begin(), regions.end(), start_filter_.region);
-                 start_filter_.region = start_filter_.region.empty() ? (regions.empty() ? "" : regions.front())
-                                        : (it == regions.end() || it + 1 == regions.end()) ? std::string{}
-                                                                                           : *(it + 1);
-                 start_refilter();
-             }},
-            {land,
-             [this] {
-                 using T = game::StartFilter::Territory;
-                 start_filter_.territory = start_filter_.territory == T::Any ? T::WithTerritory : start_filter_.territory == T::WithTerritory ? T::WithoutTerritory : T::Any;
-                 start_refilter();
-             }},
-        };
-        float cx = px;
-        for (const auto& [label, act] : chips) {
-            const float cw = ui_width(label, 14 * s) + 18 * s;
-            const game::ScreenBox b{cx, y, cx + cw, y + 26 * s};
-            renderer_->overlay_rect(b.x0, b.y0, cw, b.y1 - b.y0, kButtonS);
-            renderer_->overlay_rect(b.x0, b.y1 - 1.5f * s, cw, 1.5f * s, kRule);
-            ui_text(label, b.x0 + 9 * s, b.y0 + 18 * s, 14 * s, kInkDim);
-            menu_hits_.push_back({b, act});
-            cx += cw + 6 * s;
+        std::vector<std::string> region_values{"Tutte le regioni"};
+        for (const std::string& r : regions) region_values.push_back(game::region_label(r));
+        int region = 0;
+        for (std::size_t i = 0; i < regions.size(); ++i)
+            if (regions[i] == start_filter_.region) region = static_cast<int>(i) + 1;
+        // One filter per row: their values are read whole (no label cut).
+        const ui::Rect region_box = ui::take_top(left, t.size("control.compact"), t.size("space.2"));
+        const ui::Rect filters = ui::take_top(left, t.size("control.compact"), t.size("space.3"));
+        if (ui::choice(c, "start.region", region_box, region_values, region)) {
+            start_filter_.region = region == 0 ? std::string() : regions[static_cast<std::size_t>(region - 1)];
+            start_refilter();
         }
-        y += 34 * s;
-        ui_text(std::to_string(start_rows_.size()) + " di " + std::to_string(start_catalog_.entries().size()) + " nazioni", px, y + 14 * s, 13 * s, kInkFaint);
-        y += 22 * s;
-        // The list: only the rows in view are drawn.
-        const float row_h = 46 * s;
-        const game::ScreenBox list{px, y, px + pw, l.left.y1 - 12 * s};
-        start_list_box_ = list;
-        const int visible = std::max(1, static_cast<int>((list.y1 - list.y0) / row_h));
-        start_scroll_ = std::clamp(start_scroll_, 0.0f, static_cast<float>(std::max(0, static_cast<int>(start_rows_.size()) - visible)));
-        const int first = static_cast<int>(start_scroll_);
-        if (start_rows_.empty())
-            ui_text("Nessuna nazione corrisponde alla ricerca.", px, y + 26 * s, 15 * s, kInkDim);
-        for (int k = 0; k < visible && first + k < static_cast<int>(start_rows_.size()); ++k) {
-            const game::NationEntry& e = start_catalog_.entries()[start_rows_[static_cast<std::size_t>(first + k)]];
-            const float ry = list.y0 + static_cast<float>(k) * row_h;
-            const game::ScreenBox row{px, ry, px + pw, ry + row_h - 4 * s};
-            const bool on = e.tag == chosen_tag_;
-            if (on) {
-                renderer_->overlay_rect(row.x0, row.y0, pw, row.y1 - row.y0, kSelected);
-                renderer_->overlay_rect(row.x0, row.y0, 3 * s, row.y1 - row.y0, kGoldBright);
-            }
-            const auto sym = state_symbols_.find(e.tag);
-            if (sym != state_symbols_.end()) draw_symbol_box(sym->second, row.x0 + 8 * s, ry + 6 * s, 30 * s, 30 * s, 1.0f, kInkFaint, false);
-            std::string name = e.name;
-            while (name.size() > 6 && ui_width(name, 16 * s) > pw - 60 * s) name = name.substr(0, name.size() - 4) + "…";
-            ui_text(name, row.x0 + 48 * s, ry + 19 * s, 16 * s, on ? kGoldBright : (e.playable ? kInk : kInkDim));
-            const std::string sub = e.playable ? (e.capital.empty() ? "capitale non documentata" : e.capital) + " · " + std::to_string(e.provinces) + " province"
-                                               : "senza territorio: non avviabile";
-            ui_text(sub, row.x0 + 48 * s, ry + 37 * s, 13 * s, e.playable ? kInkFaint : kWarnS);
-            menu_hits_.push_back({row, [this, tag = e.tag] { start_select_nation(tag, true); }});
+        using T = game::StartFilter::Territory;
+        int land = start_filter_.territory == T::Any ? 0 : start_filter_.territory == T::WithTerritory ? 1 : 2;
+        if (ui::choice(c, "start.territory", filters, {"Con e senza territorio", "Con territorio", "Senza territorio"}, land)) {
+            start_filter_.territory = land == 0 ? T::Any : land == 1 ? T::WithTerritory : T::WithoutTerritory;
+            start_refilter();
+        }
+        ui::label(c, ui::take_top(left, lh_sm, t.size("space.2")),
+                  std::to_string(start_rows_.size()) + " di " + std::to_string(start_catalog_.entries().size()) + " nazioni", secondary, "start.count");
+        if (start_rows_.empty()) {
+            (void)ui::paragraph(c, left, "Nessuna nazione corrisponde alla ricerca.", body);
+        } else {
+            const float row_h = 50.0f;
+            ui::list(c, "start.nations", left, static_cast<int>(start_rows_.size()), row_h, [&](int i, const ui::Rect& row) {
+                const game::NationEntry& e = start_catalog_.entries()[start_rows_[static_cast<std::size_t>(i)]];
+                const std::string id = "start.nation." + e.tag;
+                const ui::Rect box{row.x, row.y + 1.0f, row.w, row.h - 2.0f};
+                const ui::Interaction in = c.interact(id, box);
+                const bool on = e.tag == chosen_tag_;
+                if (on || in.hovered) c.fill(box, t.color(on ? "surface.secondary" : "button.secondary.hover"), t.size("radius.control"));
+                if (on) c.fill(ui::Rect{box.x, box.y + 6.0f, 3.0f, box.h - 12.0f}, t.color("accent.gold"));
+                emblem(e.tag, ui::Rect{box.x + 8.0f, box.y + 6.0f, box.h - 12.0f, box.h - 12.0f}, false);
+                const float x = box.x + box.h + 4.0f;
+                ui::label(c, ui::Rect{x, box.y + 4.0f, box.x + box.w - x - 8.0f, lh_md}, e.name,
+                          ui::text_style(c, ui::Face::UiBold, "font.md", on ? "text.gold" : e.playable ? "text.primary" : "text.secondary", ui::Align::Start, true));
+                const std::string sub = e.playable ? (e.capital.empty() ? "capitale non documentata" : e.capital) + " · " + std::to_string(e.provinces) + " province"
+                                                   : "senza territorio: non avviabile";
+                ui::label(c, ui::Rect{x, box.y + 4.0f + lh_md, box.x + box.w - x - 8.0f, lh_sm}, sub,
+                          ui::text_style(c, ui::Face::Ui, "font.sm", e.playable ? "text.secondary" : "status.warning", ui::Align::Start, true));
+                ui::focus_ring(c, id, box);
+                if (!e.playable) {
+                    ui::TooltipContent tip;
+                    tip.title = e.name;
+                    tip.reason = e.blocked_reason;
+                    c.tooltip(id, std::move(tip));
+                }
+                if (in.triggered()) {
+                    c.cue("ui.select");
+                    start_select_nation(e.tag, true);
+                }
+            });
         }
     } else {
         if (saves_.empty()) {
-            for (const std::string& line : wrap("Nessuna partita salvata in " + saves_dir_.generic_string() + ". Durante una partita: F5 salva, il salvataggio automatico si regola nelle Opzioni.", pw, 15 * s)) {
-                y += 21 * s;
-                ui_text(line, px, y, 15 * s, kInkDim);
-            }
-        }
-        for (std::size_t i = 0; i < saves_.size() && y < l.left.y1 - 80 * s; ++i) {
-            const sim::SaveInfo& sv = saves_[i];
-            const game::ScreenBox row{px, y, px + pw, y + 70 * s};
-            const bool on = static_cast<int>(i) == start_save_;
-            renderer_->overlay_rect(row.x0, row.y0, pw, row.y1 - row.y0, on ? kSelected : kPanelSoft);
-            if (on) renderer_->overlay_rect(row.x0, row.y0, 3 * s, row.y1 - row.y0, kGoldBright);
-            ui_text(sv.path.stem().string(), row.x0 + 12 * s, row.y0 + 22 * s, 16 * s, sv.loadable ? kInk : kInkDim);
-            const std::string who = sv.meta.player_name.empty() ? (sv.meta.player.empty() ? std::string("osservatore") : sv.meta.player) : sv.meta.player_name;
-            ui_text(who + " · " + sv.meta.game_date + " · " + sv.meta.scenario, row.x0 + 12 * s, row.y0 + 42 * s, 13 * s, kInkDim);
-            ui_text(sv.loadable ? "salvato " + sv.meta.saved_at.substr(0, 16) + " · " + sv.meta.label : "non caricabile: " + sv.problem, row.x0 + 12 * s,
-                    row.y0 + 60 * s, 12 * s, sv.loadable ? kInkFaint : kWarnS);
-            menu_hits_.push_back({row, [this, i] { start_save_ = static_cast<int>(i); }});
-            y += 78 * s;
+            (void)ui::paragraph(c, left, "Nessuna partita salvata in " + game::utf8_path(saves_dir_) + ". Durante una partita: «Salva» nel menu di pausa, F5 per il salvataggio rapido.", body);
+        } else {
+            const float row_h = 72.0f;
+            ui::list(c, "start.saves", left, static_cast<int>(saves_.size()), row_h, [&](int i, const ui::Rect& row) {
+                const sim::SaveInfo& sv = saves_[static_cast<std::size_t>(i)];
+                const std::string id = "start.save." + std::to_string(i);
+                const ui::Rect box{row.x, row.y + 1.0f, row.w, row.h - 2.0f};
+                const ui::Interaction in = c.interact(id, box);
+                const bool on = i == start_save_;
+                if (on || in.hovered) c.fill(box, t.color(on ? "surface.secondary" : "button.secondary.hover"), t.size("radius.control"));
+                if (on) c.fill(ui::Rect{box.x, box.y + 6.0f, 3.0f, box.h - 12.0f}, t.color("accent.gold"));
+                const ui::Rect inner = ui::inset(box, ui::Insets{t.size("space.4"), t.size("space.2"), t.size("space.3"), t.size("space.2")});
+                ui::label(c, ui::Rect{inner.x, inner.y, inner.w, lh_md}, game::save_title(sv),
+                          ui::text_style(c, ui::Face::UiBold, "font.md", sv.loadable ? "text.primary" : "status.danger", ui::Align::Start, true));
+                const std::string who = sv.meta.player_name.empty() ? (sv.meta.player.empty() ? std::string("osservatore") : sv.meta.player) : sv.meta.player_name;
+                ui::label(c, ui::Rect{inner.x, inner.y + lh_md, inner.w, lh_sm}, sv.loadable ? who + " · " + sv.meta.game_date + " · " + sv.meta.scenario : sv.problem,
+                          ui::text_style(c, ui::Face::Ui, "font.sm", sv.loadable ? "text.secondary" : "status.danger", ui::Align::Start, true));
+                ui::focus_ring(c, id, box);
+                if (in.triggered()) {
+                    c.cue("ui.select");
+                    start_save_ = i;
+                }
+            });
         }
     }
 
-    // 4. Right panel: the selected nation, from its data only.
-    panel(l.right);
+    // 2c. Right panel: the nation chosen, or the save chosen, from the data only.
+    const ui::Rect right_inner = ui::panel(c, "start.right", box_of(l.right));
     const world::Nation* n = campaign_ ? campaign_->nation(chosen_tag_) : nullptr;
     const game::NationEntry* entry = start_catalog_.find(chosen_tag_);
-    const float rx = l.right.x0 + 20 * s, rw = l.right.x1 - l.right.x0 - 40 * s;
-    float ry = l.right.y0 + 20 * s;
+    std::vector<std::pair<std::string, std::string>> facts;
+    std::string heading, kind_line, caption_line, warn_line;
+    bool caption_missing = false;
     if (start_save_ >= 0 && start_save_ < static_cast<int>(saves_.size())) {
         const sim::SaveInfo& sv = saves_[static_cast<std::size_t>(start_save_)];
-        ui_text("Partita salvata", rx, ry + 22 * s, 24 * s, kGoldBright, true);
-        ry += 50 * s;
-        for (const auto& [k, v] : std::vector<std::pair<std::string, std::string>>{{"Stato", sv.meta.player_name.empty() ? sv.meta.player : sv.meta.player_name},
-                                                                                {"Data della campagna", sv.meta.game_date},
-                                                                                {"Scenario", sv.meta.scenario},
-                                                                                {"Salvata il", sv.meta.saved_at},
-                                                                                {"Tipo", sv.meta.label}}) {
-            ui_text(k, rx, ry + 14 * s, 13 * s, kInkFaint);
-            ui_text(v.empty() ? "—" : v, rx + 150 * s, ry + 14 * s, 15 * s, kInk);
-            ry += 26 * s;
-        }
-        if (!sv.loadable) ui_text("Non caricabile: " + sv.problem, rx, ry + 20 * s, 14 * s, kWarnS);
-    } else if (!n || !entry) {
-        for (const std::string& line : wrap("Scegli uno Stato cliccando sulla mappa, nell'elenco «Nazioni» o tra i consigliati qui sotto.", rw, 16 * s)) {
-            ry += 24 * s;
-            ui_text(line, rx, ry, 16 * s, kInkDim);
-        }
-    } else {
+        heading = "Partita salvata";
+        facts = {{"Nome", game::save_title(sv)},
+                 {"Stato", sv.meta.player_name.empty() ? sv.meta.player : sv.meta.player_name},
+                 {"Data della campagna", sv.meta.game_date},
+                 {"Scenario", sv.meta.scenario},
+                 {"Salvata il", game::local_time_label(sv.meta.saved_at)},
+                 {"Tipo", sv.loadable ? game::save_kind_label(game::save_kind(sv.meta)) : "non caricabile"}};
+        if (!sv.loadable) warn_line = "Non caricabile: " + sv.problem + ".";
+    } else if (n && entry) {
         const auto sym = state_symbols_.find(n->tag);
         const game::CardSymbol symbol = sym != state_symbols_.end() ? sym->second : game::CardSymbol{};
-        draw_symbol_box(symbol, rx, ry, 112 * s, 112 * s, 1.0f, kInkDim, true);
-        const float hx = rx + 128 * s, hw = rw - 128 * s;
-        float hy = ry;
-        for (const std::string& line : wrap(n->name, hw, 25 * s)) {
-            hy += 28 * s;
-            ui_text(line, hx, hy, 25 * s, kGoldBright);
-        }
-        hy += 22 * s;
-        ui_text(game::entity_type_label(n->entity_type), hx, hy, 15 * s, kInk);
-        renderer_->overlay_rect(hx, hy + 10 * s, 36 * s, 8 * s, render::Rgba{n->color[0], n->color[1], n->color[2], 255});
-        ui_text("colore politico", hx + 44 * s, hy + 19 * s, 12 * s, kInkFaint);
-        for (const std::string& line : wrap(symbol.caption + " · " + symbol.status, hw, 13 * s)) {
-            hy += 18 * s;
-            ui_text(line, hx, hy + 18 * s, 13 * s, symbol.present ? kInkDim : kWarnS);
-        }
-        ry = std::max(ry + 124 * s, hy + 34 * s);
-        renderer_->overlay_rect(rx, ry, rw, 1 * s, kRule);
-        ry += 8 * s;
-        auto fact = [&](const std::string& label, const std::string& value, bool missing = false) {
-            if (ry > l.right.y1 - 40 * s) return;
-            ui_text(label, rx, ry + 16 * s, 13 * s, kInkFaint);
-            float fy = ry;
-            for (const std::string& line : wrap(missing ? "non documentato" : value, rw - 150 * s, 15 * s)) {
-                ui_text(line, rx + 150 * s, fy + 16 * s, 15 * s, missing ? kInkFaint : kInk);
-                fy += 20 * s;
-            }
-            ry = std::max(ry + 24 * s, fy + 4 * s);
-        };
-        fact("Capitale", n->capital_name, n->capital_name.empty());
+        heading = n->name;
+        kind_line = game::entity_type_label(n->entity_type);
+        caption_line = symbol.present ? symbol.caption + " · " + symbol.status : "Simbolo non documentato · segnaposto provvisorio";
+        caption_missing = !symbol.present;
+        facts.push_back({"Capitale", n->capital_name.empty() ? "non documentata" : n->capital_name});
         const std::string ruler = n->head.name.empty() ? n->ruler : n->head.name + (n->head.title.empty() ? "" : ", " + n->head.title);
-        fact("Capo politico", ruler, ruler.empty());
-        if (!n->head.reign_start.empty()) fact("In carica dal", n->head.reign_start + (n->head.reign_end.empty() ? "" : " al " + n->head.reign_end));
-        fact("Governo", n->government, n->government.empty());
-        fact("Data dello scenario", start_preview_ ? start_preview_->start_date : std::string{});
-        fact("Province", std::to_string(entry->provinces));
-        if (!n->religions.empty()) fact("Religione", n->religions.front());
-        if (!n->cultures.empty()) fact("Cultura", n->cultures.front());
+        facts.push_back({"Capo politico", ruler.empty() ? "non documentato" : ruler});
+        if (!n->head.reign_start.empty()) facts.push_back({"In carica dal", n->head.reign_start + (n->head.reign_end.empty() ? "" : " al " + n->head.reign_end)});
+        facts.push_back({"Governo", n->government.empty() ? "non documentato" : n->government});
+        facts.push_back({"Data dello scenario", start_preview_ ? start_preview_->start_date : std::string("—")});
+        facts.push_back({"Province", std::to_string(entry->provinces)});
+        if (!n->religions.empty()) facts.push_back({"Religione", n->religions.front()});
+        if (!n->cultures.empty()) facts.push_back({"Cultura", n->cultures.front()});
         const std::string certainty = n->confidence == "high" ? "alta" : n->confidence == "medium" ? "media" : n->confidence == "low" ? "bassa" : n->confidence;
-        fact("Dati", (n->status == "draft" ? std::string("bozza") : n->status) + (certainty.empty() ? "" : ", certezza " + certainty));
-        if (!n->notes.empty()) fact("Nota del dataset", n->notes);
-        if (!entry->playable) {
-            ry += 6 * s;
-            for (const std::string& line : wrap("Non avviabile: " + entry->blocked_reason + ".", rw, 15 * s)) {
-                ry += 20 * s;
-                ui_text(line, rx, ry, 15 * s, kWarnS);
-            }
+        facts.push_back({"Dati", (n->status == "draft" ? std::string("bozza") : n->status) + (certainty.empty() ? "" : ", certezza " + certainty)});
+        if (!n->notes.empty()) facts.push_back({"Nota del dataset", n->notes});
+        if (!entry->playable) warn_line = "Non avviabile: " + entry->blocked_reason + ".";
+    }
+    if (heading.empty()) {
+        (void)ui::paragraph(c, right_inner, "Scegli uno Stato cliccando sulla mappa, nell'elenco «Nazioni» o tra i consigliati qui sotto.", body);
+    } else {
+        const float key_w = std::min(150.0f, right_inner.w * 0.38f), val_w = ui::scroll_view_width(right_inner.w) - key_w - t.size("space.3");
+        // Phase 2.14: the head of a nation as tall as its name, type, colour and caption wrapped at this width.
+        const float head_w = ui::scroll_view_width(right_inner.w) - 118.0f;
+        const ui::TextStyle head_name{ui::Face::Historic, t.size("font.xl"), t.color("text.gold"), ui::Align::Start, false};
+        const float head_h = n && entry && start_save_ < 0
+                                 ? std::max(110.0f, ui::paragraph_height(c, head_w, heading, head_name) + lh_md + lh_sm +
+                                                        ui::paragraph_height(c, head_w, caption_line, caption_missing ? warning : secondary) + t.size("space.2"))
+                                 : c.line_height(ui::Face::Historic, t.size("font.xl"), "title") + t.size("space.3");
+        float content = head_h + t.size("space.3");
+        for (const auto& [k, v] : facts) content += std::max(lh_md, ui::paragraph_height(c, val_w, v, body)) + t.size("space.2");
+        if (!warn_line.empty()) content += ui::paragraph_height(c, ui::scroll_view_width(right_inner.w), warn_line, warning) + t.size("space.3");
+        const ui::Scroll card = ui::begin_scroll(c, "start.card", right_inner, content);
+        float y = card.view.y - card.offset;
+        if (n && entry && start_save_ < 0) {
+            emblem(n->tag, ui::Rect{card.view.x, y, 104.0f, 104.0f}, true);
+            const float hx = card.view.x + 118.0f, hw = card.view.w - 118.0f;
+            float hy = y;
+            const ui::TextStyle name_style{ui::Face::Historic, t.size("font.xl"), t.color("text.gold"), ui::Align::Start, false};
+            hy += ui::paragraph(c, ui::Rect{hx, hy, hw, 80.0f}, heading, name_style);
+            ui::label(c, ui::Rect{hx, hy, hw, lh_md}, kind_line, body);
+            hy += lh_md;
+            c.fill(ui::Rect{hx, hy + 4.0f, 28.0f, 10.0f}, ui::Rgba{n->color[0], n->color[1], n->color[2], 255});
+            ui::label(c, ui::Rect{hx + 36.0f, hy, hw - 36.0f, lh_sm}, "colore politico", secondary);
+            hy += lh_sm;
+            (void)ui::paragraph(c, ui::Rect{hx, hy, hw, head_h}, caption_line, caption_missing ? warning : secondary);
+            y += head_h;
+        } else {
+            ui::label(c, ui::Rect{card.view.x, y, card.view.w, head_h}, heading,
+                      ui::TextStyle{ui::Face::Historic, t.size("font.xl"), t.color("text.gold"), ui::Align::Start, true});
+            y += head_h;
         }
+        c.fill(ui::Rect{card.view.x, y, card.view.w, 1.0f}, t.color("line.subtle"));
+        y += t.size("space.3");
+        for (const auto& [k, v] : facts) {
+            const float hgt = std::max(lh_md, ui::paragraph_height(c, val_w, v, body));
+            ui::label(c, ui::Rect{card.view.x, y, key_w, lh_md}, k, secondary);
+            (void)ui::paragraph(c, ui::Rect{card.view.x + key_w + t.size("space.3"), y, val_w, hgt}, v,
+                                v.starts_with("non documentat") ? secondary : body);
+            y += hgt + t.size("space.2");
+        }
+        if (!warn_line.empty()) (void)ui::paragraph(c, ui::Rect{card.view.x, y + t.size("space.2"), card.view.w, 80.0f}, warn_line, warning);
+        ui::end_scroll(c, card);
     }
 
-    // 5. Bottom: recommended nations (a stated criterion), commands.
-    panel(l.bottom);
-    {
-        const float bx = l.bottom.x0 + 16 * s;
-        ui_text("Consigliati", bx, l.bottom.y0 + 24 * s, 15 * s, kGoldS, true);
-        ui_text("con almeno " + std::to_string(start_rules_ ? start_rules_->min_provinces : 0) + " province e un simbolo documentato (data/rules/start_screen.json)", bx + 110 * s,
-                l.bottom.y0 + 24 * s, 12 * s, kInkFaint);
-        float cx = bx;
-        const float cy = l.bottom.y0 + 38 * s, cs = 64 * s;
-        const float limit = l.bottom.x1 - 520 * s;
-        for (const std::string& tag : start_recommended_) {
-            if (cx + cs > limit) break;
-            const game::ScreenBox b{cx, cy, cx + cs, cy + cs + 30 * s};
-            const bool on = tag == chosen_tag_;
-            renderer_->overlay_rect(b.x0, b.y0, cs, b.y1 - b.y0, on ? kSelected : kPanelSoft);
-            if (on) renderer_->overlay_rect(b.x0, b.y1 - 2.5f * s, cs, 2.5f * s, kGoldBright);
-            if (const auto sym = state_symbols_.find(tag); sym != state_symbols_.end())
-                draw_symbol_box(sym->second, b.x0 + 10 * s, b.y0 + 6 * s, cs - 20 * s, cs - 18 * s, 1.0f, kInkFaint, false);
-            std::string label = tag;
-            if (const game::NationEntry* e = start_catalog_.find(tag)) label = e->tag;
-            ui_text(label, b.x0 + (cs - ui_width(label, 13 * s)) * 0.5f, b.y1 - 9 * s, 13 * s, on ? kGoldBright : kInkDim);
-            menu_hits_.push_back({b, [this, tag] { start_select_nation(tag, true); }});
-            cx += cs + 8 * s;
-        }
-        if (start_recommended_.empty()) ui_text("Nessuna nazione soddisfa il criterio in questo scenario.", bx, cy + 30 * s, 14 * s, kInkDim);
-        // Commands, right to left.
-        const float by1 = l.bottom.y1 - 16 * s, by0 = by1 - 50 * s;
-        float x = l.bottom.x1 - 16 * s;
-        const game::NationEntry* chosen = start_catalog_.find(chosen_tag_);
-        const bool save_mode = start_save_ >= 0 && start_save_ < static_cast<int>(saves_.size());
-        const bool can_play = save_mode ? saves_[static_cast<std::size_t>(start_save_)].loadable : (chosen && chosen->playable);
-        const game::ScreenBox play{x - 190 * s, by0, x, by1};
-        button(play, save_mode ? "Carica" : "Gioca", can_play, true, [this] { start_play(); });
-        x = play.x0 - 10 * s;
-        const game::ScreenBox back{x - 120 * s, by0 + 8 * s, x, by1};
-        button(back, "Indietro", true, false, [this] { close_start_screen(); });
-        x = back.x0 - 8 * s;
-        const game::ScreenBox random{x - 160 * s, by0 + 8 * s, x, by1};
-        button(random, "Nazione casuale", start_catalog_.playable_count() > 0, false, [this] {
-            start_select_nation(game::random_nation(start_catalog_, start_random_seed_++), true);
-        });
-        // Why "Gioca" is off, or what went wrong.
-        std::string why = start_notice_;
-        if (why.empty() && !can_play)
-            why = save_mode ? "Salvataggio non caricabile." : chosen ? chosen->name + ": " + chosen->blocked_reason : "Scegli una nazione per iniziare.";
-        if (!why.empty()) {
-            const auto lines = wrap(why, play.x1 - random.x0, 13 * s);
-            float wy = by0 - 10 * s - 17 * s * static_cast<float>(lines.size() - 1);
-            for (const std::string& line : lines) {
-                ui_text(line, random.x0, wy, 13 * s, kWarnS);
-                wy += 17 * s;
-            }
-        }
+    // 2d. Bottom bar: the recommended nations (a stated criterion) and the commands.
+    const ui::Rect bottom = box_of(l.bottom);
+    c.block("start.bottom", bottom);
+    c.fill(bottom, t.color("surface.primary", 0.96f), t.size("radius.control"));
+    c.frame(bottom, t.size("border.hairline"), t.color("line.subtle"), t.size("radius.control"));
+    const ui::Rect bi = ui::inset(bottom, ui::Insets::all(t.size("space.4")));
+    ui::label(c, ui::Rect{bi.x, bi.y, 120.0f, lh_md}, "Consigliati", ui::text_style(c, ui::Face::UiBold, "font.md", "text.gold"));
+    ui::label(c, ui::Rect{bi.x + 120.0f, bi.y, bi.w - 120.0f, lh_md},
+              "con almeno " + std::to_string(start_rules_ ? start_rules_->min_provinces : 0) + " province e un simbolo documentato (data/rules/start_screen.json)", secondary);
+    // Commands, right to left; the reason "Gioca" is off, above them.
+    const game::NationEntry* chosen = start_catalog_.find(chosen_tag_);
+    const bool save_mode = start_save_ >= 0 && start_save_ < static_cast<int>(saves_.size());
+    const bool can_play = save_mode ? saves_[static_cast<std::size_t>(start_save_)].loadable : (chosen && chosen->playable);
+    std::string why = start_notice_;
+    if (why.empty() && !can_play) why = save_mode ? "Salvataggio non caricabile." : chosen ? chosen->name + ": " + chosen->blocked_reason : "Scegli una nazione per iniziare.";
+    const float ch = t.size("control.prominent");
+    float x = bi.x + bi.w;
+    const auto command = [&](const char* id, const std::string& label, ui::ButtonStyle style, bool enabled, const std::string& reason, const std::string& what) {
+        const float bw = c.text_width(ui::Face::UiBold, t.size("font.md"), label) + t.size("space.6") * 2;
+        ui::ButtonOptions o = ui::ButtonOptions::of(style);
+        o.enabled = enabled;
+        o.reason = reason;
+        o.description = what;
+        x -= bw;
+        const bool hit = ui::button(c, id, label, ui::Rect{x, bi.y + bi.h - ch, bw, ch}, o);
+        x -= t.size("space.3");
+        return hit;
+    };
+    if (command("start.play", save_mode ? "Carica" : "Gioca", ui::ButtonStyle::Primary, can_play, why,
+                save_mode ? "Carica la partita salvata scelta." : "Avvia la partita con la nazione scelta, dallo scenario riletto da capo."))
+        start_deferred_ = [this] { (void)start_play(); };
+    if (command("start.back", "Indietro", ui::ButtonStyle::Secondary, true, "", start_from_scenarios_ ? "Torna agli scenari." : "Torna al menu principale."))
+        start_deferred_ = [this] { close_start_screen(); };
+    if (command("start.random", "Nazione casuale", ui::ButtonStyle::Secondary, start_catalog_.playable_count() > 0, "Nessuna nazione avviabile in questo scenario.",
+                "Una nazione avviabile a caso (sequenza riproducibile)."))
+        start_select_nation(game::random_nation(start_catalog_, start_random_seed_++), true);
+    const float commands_x = x;
+    if (!why.empty()) {
+        const float ww = bi.x + bi.w - commands_x - t.size("space.3");
+        (void)ui::paragraph(c, ui::Rect{commands_x + t.size("space.3"), bi.y + lh_md + t.size("space.1"), ww, bi.h - ch - lh_md - t.size("space.2")}, why, warning);
     }
+    // The recommended nations, as many as fit left of the commands.
+    const float cs = std::min(64.0f, bi.h - lh_md - t.size("space.2") - lh_sm - 4.0f);
+    float cx = bi.x;
+    const float cy = bi.y + lh_md + t.size("space.2");
+    for (const std::string& tag : start_recommended_) {
+        if (cx + cs > commands_x - t.size("space.4")) break;
+        const std::string id = "start.recommended." + tag;
+        const ui::Rect b{cx, cy, cs, cs + lh_sm};
+        const ui::Interaction in = c.interact(id, b);
+        const bool on = tag == chosen_tag_;
+        if (on || in.hovered) c.fill(b, t.color(on ? "surface.secondary" : "button.secondary.hover"), t.size("radius.control"));
+        if (on) c.fill(ui::Rect{b.x, b.y + b.h - 2.0f, b.w, 2.0f}, t.color("accent.gold"));
+        emblem(tag, ui::Rect{b.x + 8.0f, b.y + 4.0f, cs - 16.0f, cs - 12.0f}, false);
+        ui::label(c, ui::Rect{b.x, b.y + cs - 6.0f, b.w, lh_sm}, tag, ui::text_style(c, ui::Face::UiBold, "font.xs", on ? "text.gold" : "text.secondary", ui::Align::Center));
+        ui::focus_ring(c, id, b);
+        ui::TooltipContent tip;
+        if (const game::NationEntry* e = start_catalog_.find(tag)) tip.title = e->name;
+        c.tooltip(id, std::move(tip));
+        if (in.triggered()) {
+            c.cue("ui.select");
+            start_select_nation(tag, true);
+        }
+        cx += cs + 8.0f;
+    }
+    if (start_recommended_.empty()) ui::label(c, ui::Rect{bi.x, cy, commands_x - bi.x, lh_md}, "Nessuna nazione soddisfa il criterio in questo scenario.", secondary);
 
-    // 6. Tooltip of the province under the cursor (only over the map).
+    // 2e. The province under the cursor, over the map only: the components' tooltip.
     if (start_hover_.province && !start_tooltip_.empty()) {
-        float tw = 0;
-        for (const std::string& line : start_tooltip_) tw = std::max(tw, ui_width(line, 14 * s));
-        const float th = 12 * s + 20 * s * static_cast<float>(start_tooltip_.size());
-        float tx = start_mouse_x_ + 18 * s, ty = start_mouse_y_ + 18 * s;
-        if (tx + tw + 24 * s > static_cast<float>(w)) tx = start_mouse_x_ - tw - 36 * s;
-        if (ty + th > static_cast<float>(h)) ty = start_mouse_y_ - th - 10 * s;
-        renderer_->overlay_rect(tx, ty, tw + 24 * s, th, render::Rgba{12, 10, 8, 240});
-        renderer_->overlay_rect(tx, ty, tw + 24 * s, 1.2f * s, kGoldS);
-        float ly = ty + 20 * s;
-        for (std::size_t i = 0; i < start_tooltip_.size(); ++i) {
-            ui_text(start_tooltip_[i], tx + 12 * s, ly, 14 * s, i == 0 ? kGoldBright : kInk);
-            ly += 20 * s;
-        }
+        ui::TooltipContent tip;
+        tip.title = start_tooltip_.front();
+        tip.rows.assign(start_tooltip_.begin() + 1, start_tooltip_.end());
+        c.cursor_tooltip(std::move(tip));
     }
-    renderer_->end_overlay();
 }
 
 // The tooltip of a province: its name, its holder, an occupier if any, from the scenario data.
@@ -598,72 +620,42 @@ void Application::start_update_tooltip() {
 }
 
 // --- input -----------------------------------------------------------------------------------
+// Phase 2.14: the components first (panels, lists, the search field, the buttons: InputRouter, focus and Tab); what
+// they leave is the map's: drag, wheel, a click on a province.
 
 bool Application::start_handle(const SDL_Event& event) {
-    const StartLayout l = start_layout();
+    const bool taken = ui_handle(event);
     const float ps = pixel_scale_;
-    auto on_panels = [&](float x, float y) { return inside(l.top, x, y) || inside(l.left, x, y) || inside(l.right, x, y) || inside(l.bottom, x, y); };
     switch (event.type) {
-        case SDL_EVENT_TEXT_INPUT:
-            if (start_tab_ == 1 && start_search_focus_) {
-                start_filter_.query += event.text.text;
-                start_refilter();
-            }
-            return true;
         case SDL_EVENT_KEY_DOWN:
+            if (taken) return true;
             if (event.key.key == SDLK_ESCAPE) {
-                if (start_search_focus_) start_search_focus_ = false;
-                else close_start_screen();
-            } else if (event.key.key == SDLK_BACKSPACE && start_tab_ == 1 && start_search_focus_) {
-                std::string& q = start_filter_.query;
-                while (!q.empty() && (static_cast<unsigned char>(q.back()) & 0xC0) == 0x80) q.pop_back();  // a whole UTF-8 letter
-                if (!q.empty()) q.pop_back();
-                start_refilter();
+                close_start_screen();
             } else if (event.key.key == SDLK_RETURN || event.key.key == SDLK_KP_ENTER) {
-                if (start_search_focus_ && !start_rows_.empty()) start_select_nation(start_catalog_.entries()[start_rows_.front()].tag, true);
-                else start_play();
-            } else if (event.key.key == SDLK_H && !start_search_focus_) {
+                (void)start_play();
+            } else if (event.key.key == SDLK_H) {
                 camera_->fit_world();
             }
             return true;
-        case SDL_EVENT_MOUSE_WHEEL: {
-            const float x = event.wheel.mouse_x * ps, y = event.wheel.mouse_y * ps;
-            if (inside(start_list_box_, x, y) && start_tab_ == 1) {
-                start_scroll_ = std::max(0.0f, start_scroll_ - event.wheel.y * 3.0f);
-            } else if (!on_panels(x, y) && event.wheel.y != 0.0f) {
-                camera_->zoom_at(geo::Vec2{x, y}, std::pow(1.2, static_cast<double>(event.wheel.y)));
-            }
+        case SDL_EVENT_MOUSE_WHEEL:
+            if (!taken && event.wheel.y != 0.0f)
+                camera_->zoom_at(geo::Vec2{event.wheel.mouse_x * ps, event.wheel.mouse_y * ps}, std::pow(1.2, static_cast<double>(event.wheel.y)));
             return true;
-        }
-        case SDL_EVENT_MOUSE_BUTTON_DOWN: {
-            const float x = event.button.x * ps, y = event.button.y * ps;
-            // A press on a panel belongs to the panel: no map drag starts there.
-            dragging_ = !on_panels(x, y);
+        case SDL_EVENT_MOUSE_BUTTON_DOWN:
+            dragging_ = !taken;  // a press on a panel belongs to the panel: no map drag starts there
             drag_moved_ = false;
             drag_start_x_ = event.button.x;
             drag_start_y_ = event.button.y;
             return true;
-        }
         case SDL_EVENT_MOUSE_BUTTON_UP: {
-            const float x = event.button.x * ps, y = event.button.y * ps;
-            const bool was_drag = drag_moved_;
+            const bool was_drag = drag_moved_, from_map = dragging_;
             dragging_ = false;
-            if (event.button.button != SDL_BUTTON_LEFT || was_drag) return true;
-            if (on_panels(x, y)) {
-                start_search_focus_ = false;
-                for (const MenuHit& hit : menu_hits_)
-                    if (inside(hit.box, x, y)) {
-                        auto action = hit.action;  // the action may rebuild menu_hits_
-                        action();
-                        break;
-                    }
-                return true;
-            }
+            if (taken || !from_map || event.button.button != SDL_BUTTON_LEFT || was_drag) return true;
             // On the map: the province, its holder in the scenario, that state.
-            start_search_focus_ = false;
             const game::PickResult pick = query_->pick(to_lonlat(event.button.x, event.button.y));
             const game::StateSelection sel = game::select_state(campaign_, *world_, pick);
             if (sel.open && !sel.owner.empty()) {
+                play_cue("ui.select");
                 start_select_nation(sel.owner, false);
                 state_.province = sel.province;  // the card follows the province clicked
                 start_notice_.clear();
@@ -673,22 +665,17 @@ bool Application::start_handle(const SDL_Event& event) {
             return true;
         }
         case SDL_EVENT_MOUSE_MOTION: {
-            const float x = event.motion.x * ps, y = event.motion.y * ps;
-            start_mouse_x_ = x;
-            start_mouse_y_ = y;
+            start_mouse_x_ = event.motion.x * ps;
+            start_mouse_y_ = event.motion.y * ps;
             if (dragging_) {
                 if (std::abs(event.motion.x - drag_start_x_) + std::abs(event.motion.y - drag_start_y_) > 4.0f) drag_moved_ = true;
                 if (drag_moved_) camera_->pan_pixels(event.motion.xrel * ps, event.motion.yrel * ps);
             }
-            if (on_panels(x, y)) {
-                start_hover_ = {};
-            } else {
-                start_hover_ = query_->pick(to_lonlat(event.motion.x, event.motion.y));
-            }
+            start_hover_ = taken ? game::PickResult{} : query_->pick(to_lonlat(event.motion.x, event.motion.y));
             start_update_tooltip();
             return true;
         }
-        default: return false;
+        default: return taken;
     }
 }
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per khmer: pennone, pennone triangolare, banda all'asta, con un quadrato. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M5,8L282,100L5,192Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,100L0,200Z"/>
+  <path fill="#29518f" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L60,0L60,200L0,200Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M90.08,76.08L137.92,76.08L137.92,123.92L90.08,123.92Z"/>
+</svg>

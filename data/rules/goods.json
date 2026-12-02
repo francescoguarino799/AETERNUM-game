@@ -12,7 +12,14 @@
     "price_smoothing": 0.25,
     "price_min": 0.25,
     "price_max": 4.0,
-    "shortage_income_loss": 0.3
+    "shortage_income_loss": 0.3,
+    "private_economy": {
+      "_doc": "P0.3.2 (docs/audit/ECONOMY_REBALANCING_REPORT.md): i produttori e i consumatori delle province di uno Stato come un solo conto, nella sua valuta. Incassano cio' che le province vendono (nel mercato e ai mercanti, trasporto compreso: i vettori sono loro), pagano cio' che comprano, ricevono cio' che lo Stato spende per la sua gente (corte, amministrazione, riscossione, manutenzione, soldo e rinforzi, reclutamento, comandanti, investimenti). Con questa sezione import_budget_of_treasury non si usa piu'. market_dues: diritto di mercato sulle vendite delle province, allo Stato (scelta di progetto, sul modello di alcabala e gabelle; nessuna aliquota storica nei dati). purchase_budget_of_money: in un mese si spende al piu' questa quota del conto, che quindi non scende mai sotto zero. Capitale iniziale: start_months_of_expected_purchases mesi di cio' che le province comprerebbero (domanda non coperta dalla propria produzione, a prezzi base), pagati dal tesoro, al piu' start_max_share_of_treasury del tesoro. Misura del 1444: il tesoro vale da 6,7 a 21 mesi di questi acquisti (mediana 14,4), quindi 3 mesi prendono al piu' il 45% di un tesoro e nessuno Stato tocca il limite.",
+      "market_dues": 0.1,
+      "purchase_budget_of_money": 0.5,
+      "start_months_of_expected_purchases": 3.0,
+      "start_max_share_of_treasury": 0.5
+    }
   },
   "catalog": [
     {

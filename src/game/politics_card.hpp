@@ -17,6 +17,9 @@ namespace aeternum::game {
 // it is), family, culture, office, faction, interests, temper, career.
 [[nodiscard]] std::string person_tip(const sim::GameState& state, const sim::PoliticsRules& rules, std::uint64_t id);
 
+// Phase 2.12: whether the builder below adds its tab (its only condition), for the titles of the tabs without the tab
+// (the bar: Application::player_view).
+[[nodiscard]] bool has_politics_tab(const StateCard& card, const sim::GameState& state);
 // `focus`: "person:<id>" or "family:<id>" selected by the player, or "".
 void add_politics_tab(StateCard& card, const sim::GameState& state, const sim::PoliticsRules& rules, const std::string& player, const std::string& focus);
 

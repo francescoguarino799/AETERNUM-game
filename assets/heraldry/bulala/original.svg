@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per bulala: vessillo, banda all'asta, con quattro losanghe in rombo. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M4,4L296,4L296,196L4,196Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#503780" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L78,0L78,200L0,200Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M189,51.9L202,71.4L189,90.9L176,71.4ZM217.6,80.5L230.6,100L217.6,119.5L204.6,100ZM189,109.1L202,128.6L189,148.1L176,128.6ZM160.4,80.5L173.4,100L160.4,119.5L147.4,100Z"/>
+</svg>

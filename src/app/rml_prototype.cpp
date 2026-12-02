@@ -127,7 +127,7 @@ void Application::rml_stop() {
 // Members are destroyed in reverse order: manager, renderer, system interface.
 void RmlPrototypeDeleter::operator()(RmlPrototype* p) const { delete p; }
 
-bool Application::rml_active() const { return rml_ != nullptr && scene_ == Scene::Map && !editing(); }
+bool Application::rml_active() const { return rml_ != nullptr && shell_.scene() == Scene::Map && shell_.pages().empty() && !editing(); }
 
 float Application::rml_bar_height() const { return 47.0f * pixel_scale_; }
 

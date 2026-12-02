@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per hormuz: vessillo, bordo, con un tondo. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M4,4L296,4L296,196L4,196Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#91883b" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200ZM18,182L282,182L282,18L18,18Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M191.6,100L191.24,105.43L190.18,110.77L188.43,115.92L186.03,120.8L183,125.32L179.42,129.42L175.32,133L170.8,136.03L165.92,138.43L160.77,140.18L155.43,141.24L150,141.6L144.57,141.24L139.23,140.18L134.08,138.43L129.2,136.03L124.68,133L120.58,129.42L117,125.32L113.97,120.8L111.57,115.92L109.82,110.77L108.76,105.43L108.4,100L108.76,94.57L109.82,89.23L111.57,84.08L113.97,79.2L117,74.68L120.58,70.58L124.68,67L129.2,63.97L134.08,61.57L139.23,59.82L144.57,58.76L150,58.4L155.43,58.76L160.77,59.82L165.92,61.57L170.8,63.97L175.32,67L179.42,70.58L183,74.68L186.03,79.2L188.43,84.08L190.18,89.23L191.24,94.57Z"/>
+</svg>

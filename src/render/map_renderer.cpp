@@ -1,5 +1,7 @@
 #include "render/map_renderer.hpp"
 
+#include "map/line_lod.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <stb_easy_font.h>
@@ -17,6 +19,7 @@ constexpr Rgba kRiver{52, 84, 98, 200};
 constexpr Rgba kCoast{28, 26, 24, 235};
 constexpr Rgba kCoastHalo{196, 214, 206, 44};  // pale shore line on both sides of the coast
 constexpr Rgba kProvinceBorder{54, 38, 26, 120};
+constexpr Rgba kPhysicalProvinceBorder{40, 30, 24, 72};  // on the physical map: readable, under the morphology
 constexpr Rgba kGroupBorder{84, 22, 16, 235};      // international border (political map): heavier than coasts
 constexpr Rgba kTerritoryLine{252, 244, 214, 110};  // provinces of the selected state
 constexpr Rgba kTerritoryBorder{214, 172, 82, 235}; // land boundary of the selected state
@@ -30,9 +33,16 @@ constexpr int kStylePlain = 0;
 constexpr int kStylePaper = 1;   // parchment grain over the colour
 constexpr int kStyleOcean = 2;   // petrol water with slow variation
 constexpr int kStyleHatch = 3;   // diagonal engraving for mountain ranges
+// Selection and hover (phase 2.4): the selection is a clear wash with a bright outline; the hover a fainter wash with a
+// thin pale outline, so the two never read the same.
 constexpr Rgba kSelectionLine{255, 252, 240, 255};
 constexpr Rgba kSelectionFill{255, 250, 232, 70};
-constexpr Rgba kHoverFill{255, 250, 232, 60};
+constexpr Rgba kHoverFill{255, 250, 232, 34};
+constexpr Rgba kHoverLine{250, 240, 210, 150};
+// Phase 2.6: a province of the state played, selected (the gold of the interface), and the neighbours of the selection.
+constexpr Rgba kOwnSelectionLine{226, 194, 120, 255};
+constexpr Rgba kOwnSelectionFill{214, 188, 134, 72};
+constexpr Rgba kNeighbourLine{246, 236, 206, 120};
 
 constexpr const char* kMapVertex = R"(#version 330 core
 layout(location = 0) in vec2 a_position;
@@ -69,18 +79,43 @@ uniform float u_hatch;  // spacing of the lines, in pixels
 uniform sampler2D u_terrain;
 uniform sampler2D u_sea;
 uniform int u_has_terrain;
+uniform sampler2D u_fine_relief;
+uniform int u_has_fine_relief;
 uniform float u_lon_scale;
 uniform float u_landcover;   // 0..1
 uniform float u_relief;      // 0..1
 uniform float u_sea_detail;  // 0..1
 in vec2 v_world;
 out vec4 o_color;
+// B-spline from four bilinear taps: magnified, the relief has no diamonds of plain bilinear.
+float fine_relief(vec2 uv) {
+    vec2 size = vec2(textureSize(u_fine_relief, 0));
+    vec2 dx = dFdx(uv), dy = dFdy(uv);
+    vec2 p = uv * size - 0.5;
+    vec2 f = fract(p);
+    vec2 f2 = f * f, f3 = f2 * f;
+    vec2 w0 = (1.0 - 3.0 * f + 3.0 * f2 - f3) / 6.0;
+    vec2 w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0;
+    vec2 w3 = f3 / 6.0;
+    vec2 g0 = w0 + w1, g1 = 1.0 - g0;
+    vec2 base = floor(p) + 0.5;
+    vec2 a = (base - 1.0 + w1 / g0) / size, b = (base + 1.0 + w3 / g1) / size;
+    return g0.y * (g0.x * textureGrad(u_fine_relief, a, dx, dy).r + g1.x * textureGrad(u_fine_relief, vec2(b.x, a.y), dx, dy).r) +
+           g1.y * (g0.x * textureGrad(u_fine_relief, vec2(a.x, b.y), dx, dy).r + g1.x * textureGrad(u_fine_relief, b, dx, dy).r);
+}
+
 vec2 terrain_uv() {
     float lon = v_world.x / u_lon_scale;
     lon -= 360.0 * floor((lon + 180.0) / 360.0);
     return vec2((lon + 180.0) / 360.0, clamp((90.0 - v_world.y) / 180.0, 0.0, 1.0));
 }
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// No sin() of large numbers: drivers round i + 1 and the next cell's i differently,
+// the sine amplifies it, and the noise breaks along its cells (rectangles on the pale ice).
+float hash(vec2 p) {
+    vec3 q = fract(vec3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+}
 float noise(vec2 p) {
     vec2 i = floor(p), f = fract(p);
     vec2 u = f * f * (3.0 - 2.0 * f);
@@ -98,9 +133,14 @@ void main() {
         color = texelFetch(u_palette, ivec2(index % u_palette_width, index / u_palette_width), 0);
         if (u_occupation == 1 && color.a > 0.0) {
             vec4 occupier = texelFetch(u_occupier, ivec2(index % u_occupier_width, index / u_occupier_width), 0);
-            // Lines from bottom left to top right, the other way from the mountain engraving.
+            // Lines from bottom left to top right, the other way from the mountain engraving: a stripe a third of
+            // the period wide, its edges faded over one pixel (no stair steps), a little darker than the occupier's
+            // colour so it reads on a light owner too. Between the stripes the owner's colour stays.
             float t = fract((gl_FragCoord.x - gl_FragCoord.y) / u_hatch);
-            if (occupier.a > 0.0 && t < 0.36) color.rgb = mix(color.rgb, occupier.rgb, occupier.a);
+            float half_stripe = 0.17 * u_hatch;
+            float from_centre = abs(fract(t - 0.17 + 0.5) - 0.5) * u_hatch;  // pixels to the nearest stripe's centre
+            float coverage = clamp(half_stripe + 0.5 - from_centre, 0.0, 1.0);
+            if (occupier.a > 0.0) color.rgb = mix(color.rgb, occupier.rgb * 0.82, occupier.a * coverage);
         }
     }
     if (color.a <= 0.0) discard;
@@ -110,9 +150,12 @@ void main() {
             // Land colours of the raster toned to the parchment, then the shaded relief:
             // flat ground is the raster's 206, slopes away from the light are darker.
             vec4 t = texture(u_terrain, terrain_uv());
-            vec3 ground = t.rgb * vec3(0.98, 0.93, 0.80) + vec3(0.02, 0.02, 0.0);
+            vec3 ground = t.rgb * vec3(0.99, 0.97, 0.93) + vec3(0.01, 0.01, 0.0);
             color.rgb = mix(color.rgb, ground, u_landcover);
-            float shade = clamp((t.a - 0.808) / 0.19, -1.0, 0.6);
+            float relief_value = u_has_fine_relief == 1 ? fine_relief(terrain_uv()) : t.a;
+            float shade = clamp((relief_value - 0.808) / 0.19, -1.0, 0.6);
+            // One or two levels of 255 on near-flat ground are noise, seen on the ice as faint rectangles.
+            if (u_has_fine_relief == 1) shade *= smoothstep(0.02, 0.07, abs(shade));
             color.rgb *= 1.0 + u_relief * (shade < 0.0 ? 0.62 : 0.28) * shade;
             float stain = fbm(v_world * 0.35);
             color.rgb *= mix(0.93, 1.03, stain) * (0.97 + 0.04 * fibre);
@@ -129,9 +172,10 @@ void main() {
             // flat tint, 171, is shelves and enclosed seas: no change there), and a
             // band of lighter water along the coast that fades out in ~12 pixels.
             vec3 sea = texture(u_sea, terrain_uv()).rgb;
-            float basin = clamp((0.670 - sea.r) / 0.10, 0.0, 1.0);
+            // R grows towards shallow water: physical_sea has depth on a square-root scale.
+            float deep = clamp((1.0 - sea.r) / 0.7, 0.0, 1.0);
             float coast = exp(-sea.g * 255.0 / 5.0) * sea.b;
-            color.rgb *= (0.90 + 0.14 * slow + 0.03 * grain) * (1.0 - 0.16 * u_sea_detail * basin);
+            color.rgb *= (0.90 + 0.14 * slow + 0.03 * grain) * mix(1.0, mix(1.9, 0.75, deep), u_sea_detail);
             color.rgb = mix(color.rgb, color.rgb * 1.55 + vec3(0.03, 0.06, 0.06), 0.42 * u_sea_detail * coast);
         } else {
             color.rgb *= 0.82 + 0.32 * slow + 0.04 * grain;
@@ -142,6 +186,86 @@ void main() {
         color.a *= (stripe < 0.32 ? 0.30 : 0.06) * (0.6 + 0.6 * rough);
     }
     o_color = color;
+}
+)";
+
+// Wide lines (phase 2.4): the core profile draws lines one pixel wide, and shifted passes give widths that change with
+// the direction of the line. Here the geometry shader turns every segment of GL_LINES (the same buffers as the thin
+// lines) into a quad of the asked width in screen pixels, a little longer at both ends so consecutive segments join;
+// the fragment shader fades the last pixel on each side (antialiasing without multisampling).
+constexpr const char* kLineVertex = R"(#version 330 core
+layout(location = 0) in vec2 a_position;
+uniform vec4 u_view;
+uniform float u_offset;
+void main() { gl_Position = vec4((a_position + vec2(u_offset, 0.0) - u_view.xy) * u_view.zw, 0.0, 1.0); }
+)";
+
+constexpr const char* kLineGeometry = R"(#version 330 core
+layout(lines) in;
+layout(triangle_strip, max_vertices = 4) out;
+uniform vec2 u_viewport;  // pixels
+uniform float u_half;     // half the width, pixels
+out float g_across;       // pixels from the centre line, signed
+void corner(vec2 p, float across) {
+    gl_Position = vec4(p / (0.5 * u_viewport), 0.0, 1.0);
+    g_across = across;
+    EmitVertex();
+}
+void main() {
+    vec2 a = gl_in[0].gl_Position.xy * 0.5 * u_viewport;
+    vec2 b = gl_in[1].gl_Position.xy * 0.5 * u_viewport;
+    vec2 d = b - a;
+    float len = length(d);
+    vec2 dir = len > 1e-4 ? d / len : vec2(1.0, 0.0);
+    vec2 n = vec2(-dir.y, dir.x);
+    float w = u_half + 1.0;           // one more pixel for the fading edge
+    float ext = min(u_half, 1.5);     // closes the joints of polylines without long spikes
+    a -= dir * ext;
+    b += dir * ext;
+    corner(a + n * w, w);
+    corner(a - n * w, -w);
+    corner(b + n * w, w);
+    corner(b - n * w, -w);
+    EndPrimitive();
+}
+)";
+
+// The same wide lines for long static lists (borders between states, the selected state's boundary): each segment is
+// six vertices built once on the CPU (this end, the other end, which side, which edge), widened in the vertex shader.
+// Measured (phase 2.4): on an integrated GPU the geometry shader over the ~all borders of the world cost about 20 ms
+// a frame; the vertex shader does the same for a fraction of it.
+constexpr const char* kQuadLineVertex = R"(#version 330 core
+layout(location = 0) in vec2 a_position;  // this end
+layout(location = 1) in vec2 a_other;     // the other end of the segment
+layout(location = 2) in vec2 a_side;      // x: side of the offset from this end; y: side of the edge (for the fade)
+uniform vec4 u_view;
+uniform float u_offset;
+uniform vec2 u_viewport;
+uniform float u_half;
+out float g_across;
+vec2 pixels(vec2 w) { return (w + vec2(u_offset, 0.0) - u_view.xy) * u_view.zw * 0.5 * u_viewport; }
+void main() {
+    vec2 p = pixels(a_position), q = pixels(a_other);
+    vec2 d = q - p;
+    float len = length(d);
+    vec2 dir = len > 1e-4 ? d / len : vec2(1.0, 0.0);
+    vec2 n = vec2(-dir.y, dir.x);
+    float w = u_half + 1.0;
+    vec2 at = p + n * a_side.x * w - dir * min(u_half, 1.5);
+    gl_Position = vec4(at / (0.5 * u_viewport), 0.0, 1.0);
+    g_across = a_side.y * w;
+}
+)";
+
+constexpr const char* kLineFragment = R"(#version 330 core
+in float g_across;
+uniform vec4 u_color;
+uniform float u_half;
+out vec4 o_color;
+void main() {
+    float coverage = clamp(u_half + 0.5 - abs(g_across), 0.0, 1.0);
+    if (coverage <= 0.0) discard;
+    o_color = vec4(u_color.rgb, u_color.a * coverage);
 }
 )";
 
@@ -203,7 +327,7 @@ struct Vertex {
     std::uint32_t feature;
 };
 
-std::string compile(gl::GLuint& program, const char* vertex_source, const char* fragment_source) {
+std::string compile(gl::GLuint& program, const char* vertex_source, const char* fragment_source, const char* geometry_source = nullptr) {
     auto stage = [](gl::GLenum type, const char* source, std::string& error) -> gl::GLuint {
         const gl::GLuint shader = gl::CreateShader(type);
         gl::ShaderSource(shader, 1, &source, nullptr);
@@ -229,12 +353,23 @@ std::string compile(gl::GLuint& program, const char* vertex_source, const char* 
         gl::DeleteShader(vs);
         return error;
     }
+    gl::GLuint gs = 0;
+    if (geometry_source != nullptr) {
+        gs = stage(gl::kGeometryShader, geometry_source, error);
+        if (gs == 0) {
+            gl::DeleteShader(vs);
+            gl::DeleteShader(fs);
+            return error;
+        }
+    }
     program = gl::CreateProgram();
     gl::AttachShader(program, vs);
     gl::AttachShader(program, fs);
+    if (gs != 0) gl::AttachShader(program, gs);
     gl::LinkProgram(program);
     gl::DeleteShader(vs);
     gl::DeleteShader(fs);
+    if (gs != 0) gl::DeleteShader(gs);
     gl::GLint ok = 0;
     gl::GetProgramiv(program, gl::kLinkStatus, &ok);
     if (ok == 0) {
@@ -269,15 +404,49 @@ MapRenderer::~MapRenderer() {
     gl::DeleteTextures(1, &sea_palette_);
     gl::DeleteTextures(1, &occupier_palette_);
     if (terrain_) gl::DeleteTextures(1, &terrain_);
+    if (fine_relief_) gl::DeleteTextures(1, &fine_relief_);
     if (sea_) gl::DeleteTextures(1, &sea_);
     gl::DeleteProgram(map_program_);
     gl::DeleteProgram(overlay_program_);
+    gl::DeleteProgram(line_program_);
+    gl::DeleteProgram(quad_program_);
+    std::vector<const QuadLines*> quads{&highlight_quads_};
+    for (const QuadLines& q : border_lods_) quads.push_back(&q);
+    for (const QuadLines* q : quads) {
+        gl::DeleteBuffers(1, &q->vbo);
+        gl::DeleteVertexArrays(1, &q->vao);
+    }
 }
 
 std::string MapRenderer::upload(const world::WorldMap& map, const geo::Projection& projection) {
     if (std::string error = compile(map_program_, kMapVertex, kMapFragment); !error.empty()) return error;
     if (std::string error = compile(overlay_program_, kOverlayVertex, kOverlayFragment); !error.empty()) return error;
     if (std::string error = compile(text_program_, kTextVertex, kTextFragment); !error.empty()) return error;
+    if (std::string error = compile(line_program_, kLineVertex, kLineFragment, kLineGeometry); !error.empty()) return error;
+    u_line_view_ = gl::GetUniformLocation(line_program_, "u_view");
+    u_line_offset_ = gl::GetUniformLocation(line_program_, "u_offset");
+    u_line_viewport_ = gl::GetUniformLocation(line_program_, "u_viewport");
+    u_line_half_ = gl::GetUniformLocation(line_program_, "u_half");
+    u_line_color_ = gl::GetUniformLocation(line_program_, "u_color");
+    if (std::string error = compile(quad_program_, kQuadLineVertex, kLineFragment); !error.empty()) return error;
+    u_quad_view_ = gl::GetUniformLocation(quad_program_, "u_view");
+    u_quad_offset_ = gl::GetUniformLocation(quad_program_, "u_offset");
+    u_quad_viewport_ = gl::GetUniformLocation(quad_program_, "u_viewport");
+    u_quad_half_ = gl::GetUniformLocation(quad_program_, "u_half");
+    u_quad_color_ = gl::GetUniformLocation(quad_program_, "u_color");
+    std::vector<QuadLines*> quads{&highlight_quads_};
+    for (QuadLines& q : border_lods_) quads.push_back(&q);
+    for (QuadLines* q : quads) {
+        gl::GenVertexArrays(1, &q->vao);
+        gl::BindVertexArray(q->vao);
+        gl::GenBuffers(1, &q->vbo);
+        gl::BindBuffer(gl::kArrayBuffer, q->vbo);
+        for (gl::GLuint a = 0; a < 3; ++a) {
+            gl::EnableVertexAttribArray(a);
+            gl::VertexAttribPointer(a, 2, gl::kFloat, 0, 6 * sizeof(float), byte_offset(a * 2 * sizeof(float)));
+        }
+    }
+    gl::BindVertexArray(0);
     u_text_screen_ = gl::GetUniformLocation(text_program_, "u_screen");
     u_text_atlas_ = gl::GetUniformLocation(text_program_, "u_atlas");
     u_text_rgba_ = gl::GetUniformLocation(text_program_, "u_rgba");
@@ -297,6 +466,8 @@ std::string MapRenderer::upload(const world::WorldMap& map, const geo::Projectio
     u_terrain_ = gl::GetUniformLocation(map_program_, "u_terrain");
     u_sea_ = gl::GetUniformLocation(map_program_, "u_sea");
     u_has_terrain_ = gl::GetUniformLocation(map_program_, "u_has_terrain");
+    u_fine_relief_ = gl::GetUniformLocation(map_program_, "u_fine_relief");
+    u_has_fine_relief_ = gl::GetUniformLocation(map_program_, "u_has_fine_relief");
     u_lon_scale_ = gl::GetUniformLocation(map_program_, "u_lon_scale");
     u_landcover_ = gl::GetUniformLocation(map_program_, "u_landcover");
     u_relief_ = gl::GetUniformLocation(map_program_, "u_relief");
@@ -459,6 +630,27 @@ bool MapRenderer::set_terrain(int width, int height, const std::uint8_t* land_rg
     return true;
 }
 
+bool MapRenderer::set_fine_relief(int width, int height, const std::uint8_t* relief) {
+    gl::GLint max_size = 0;
+    gl::GetIntegerv(gl::kMaxTextureSize, &max_size);
+    if (width <= 0 || height <= 0 || width > max_size || height > max_size || !relief) return false;
+    if (fine_relief_ == 0) gl::GenTextures(1, &fine_relief_);
+    gl::BindTexture(gl::kTexture2D, fine_relief_);
+    gl::PixelStorei(gl::kUnpackAlignment, 1);
+    gl::TexImage2D(gl::kTexture2D, 0, static_cast<gl::GLint>(gl::kR8), width, height, 0, gl::kRed, gl::kUnsignedByte, relief);
+    gl::GenerateMipmap(gl::kTexture2D);
+    gl::TexParameteri(gl::kTexture2D, gl::kTextureMinFilter, static_cast<gl::GLint>(gl::kLinearMipmapLinear));
+    gl::TexParameteri(gl::kTexture2D, gl::kTextureMagFilter, static_cast<gl::GLint>(gl::kLinear));
+    gl::TexParameteri(gl::kTexture2D, gl::kTextureWrapS, static_cast<gl::GLint>(gl::kRepeat));
+    gl::TexParameteri(gl::kTexture2D, gl::kTextureWrapT, static_cast<gl::GLint>(gl::kClampToEdge));
+    if (gl::GetError() != gl::kNoError) {
+        gl::DeleteTextures(1, &fine_relief_);
+        fine_relief_ = 0;
+        return false;
+    }
+    return true;
+}
+
 void MapRenderer::set_province_occupiers(const std::vector<Rgba>& colors) {
     occupied_count_ = static_cast<std::size_t>(std::count_if(colors.begin(), colors.end(), [](const Rgba& c) { return c.a > 0; }));
     occupier_width_ = upload_palette_texture(occupier_palette_, colors);
@@ -480,22 +672,62 @@ void MapRenderer::set_group_borders(const std::vector<geo::LonLat>& segments, co
     gl::BindBuffer(gl::kArrayBuffer, borders_vbo_);
     gl::BufferData(gl::kArrayBuffer, static_cast<gl::GLsizeiptr>(vertices.size() * sizeof(Vertex)), vertices.data(), gl::kStaticDraw);
     borders_count_ = static_cast<gl::GLsizei>(vertices.size());
+    std::vector<geo::Vec2> points;
+    points.reserve(vertices.size());
+    for (const Vertex& v : vertices) points.push_back({v.x, v.y});
+    // One set of quads per level of detail (map/line_lod.hpp): the whole world never draws 224,000 wide segments.
+    for (std::size_t k = 0; k < border_lods_.size(); ++k) upload_quads(border_lods_[k], map::simplify_segments(points, map::kLineLodTolerance[k]));
 }
 
-void MapRenderer::draw_group_borders(float px_x, float px_y) const {
-    if (borders_count_ == 0) return;
-    gl::Uniform1i(u_use_palette_, 0);
-    gl::Uniform1i(u_style_, kStylePlain);
-    gl::Uniform4f(u_color_, unit(kGroupBorder.r), unit(kGroupBorder.g), unit(kGroupBorder.b), unit(kGroupBorder.a));
-    gl::BindVertexArray(borders_vao_);
-    // Core OpenGL lines are one pixel wide: four shifted passes give a solid
-    // ~2 px line, clearly heavier than the 1 px province and coast lines.
-    const float shifts[4][2] = {{0.0f, 0.0f}, {0.9f, 0.0f}, {0.0f, 0.9f}, {0.9f, 0.9f}};
-    for (const auto& s : shifts) {
-        gl::Uniform2f(u_shift_, s[0] * px_x, s[1] * px_y);
-        gl::DrawArrays(gl::kLines, 0, borders_count_);
+void MapRenderer::upload_quads(QuadLines& q, const std::vector<geo::Vec2>& pairs) {
+    // Six vertices per segment: two triangles over A+n, A-n, B-n, B+n (see kQuadLineVertex).
+    std::vector<float> data;
+    data.reserve(pairs.size() / 2 * 6 * 6);
+    const auto put = [&](const geo::Vec2& at, const geo::Vec2& other, float side, float across) {
+        for (const double v : {at.x, at.y, other.x, other.y}) data.push_back(static_cast<float>(v));
+        data.push_back(side);
+        data.push_back(across);
+    };
+    for (std::size_t i = 0; i + 1 < pairs.size(); i += 2) {
+        const geo::Vec2& a = pairs[i];
+        const geo::Vec2& b = pairs[i + 1];
+        put(a, b, 1, 1), put(a, b, -1, -1), put(b, a, 1, -1);
+        put(a, b, 1, 1), put(b, a, 1, -1), put(b, a, -1, 1);
     }
-    gl::Uniform2f(u_shift_, 0.0f, 0.0f);
+    gl::BindBuffer(gl::kArrayBuffer, q.vbo);
+    gl::BufferData(gl::kArrayBuffer, static_cast<gl::GLsizeiptr>(data.size() * sizeof(float)), data.data(), gl::kDynamicDraw);
+    q.count = static_cast<gl::GLsizei>(data.size() / 6);
+}
+
+void MapRenderer::draw_quads(const QuadLines& q, Rgba color, float half) const {
+    if (q.count == 0) return;
+    gl::Uniform4f(u_quad_color_, unit(color.r), unit(color.g), unit(color.b), unit(color.a));
+    gl::Uniform1f(u_quad_half_, half);
+    gl::BindVertexArray(q.vao);
+    gl::DrawArrays(gl::kTriangles, 0, q.count);
+}
+
+void MapRenderer::wide_color(Rgba color, float half) const {
+    gl::Uniform4f(u_line_color_, unit(color.r), unit(color.g), unit(color.b), unit(color.a));
+    gl::Uniform1f(u_line_half_, half);
+}
+
+void MapRenderer::draw_wide_layer(const GpuLayer& layer, Rgba color, float half) const {
+    wide_color(color, half);
+    gl::BindVertexArray(layer.vao);
+    gl::BindBuffer(gl::kElementArrayBuffer, layer.lines);
+    gl::DrawElements(gl::kLines, layer.line_count, gl::kUnsignedInt, nullptr);
+    gl::BindBuffer(gl::kElementArrayBuffer, layer.fill);  // restore the VAO's element buffer
+}
+
+void MapRenderer::draw_wide_feature(const GpuLayer& layer, std::uint32_t feature, Rgba color, float half) const {
+    const geo::MapFeature& f = layer.source->features[feature];
+    if (f.outline_count == 0) return;
+    wide_color(color, half);
+    gl::BindVertexArray(layer.vao);
+    gl::BindBuffer(gl::kElementArrayBuffer, layer.lines);
+    gl::DrawElements(gl::kLines, static_cast<gl::GLsizei>(f.outline_count), gl::kUnsignedInt, byte_offset(f.outline_first * sizeof(std::uint32_t)));
+    gl::BindBuffer(gl::kElementArrayBuffer, layer.fill);
 }
 
 void MapRenderer::set_province_color(std::uint32_t feature, Rgba color) {
@@ -520,26 +752,18 @@ void MapRenderer::set_territory_highlight(const std::vector<std::uint32_t>& feat
     gl::BindBuffer(gl::kArrayBuffer, highlight_vbo_);
     gl::BufferData(gl::kArrayBuffer, static_cast<gl::GLsizeiptr>(vertices.size() * sizeof(Vertex)), vertices.data(), gl::kDynamicDraw);
     highlight_count_ = static_cast<gl::GLsizei>(vertices.size());
+    std::vector<geo::Vec2> points;
+    points.reserve(vertices.size());
+    for (const Vertex& v : vertices) points.push_back({v.x, v.y});
+    upload_quads(highlight_quads_, points);
 }
 
-void MapRenderer::draw_territory_highlight(float px_x, float px_y) const {
+void MapRenderer::draw_territory_outlines() const {
     const GpuLayer* provinces = find(world::layer_id::kProvinces);
-    if (provinces != nullptr) {
-        for (const std::uint32_t f : highlight_features_) {
-            if (f < provinces->source->features.size()) draw_feature_outline(*provinces, f, kTerritoryLine);
-        }
+    if (provinces == nullptr) return;
+    for (const std::uint32_t f : highlight_features_) {
+        if (f < provinces->source->features.size()) draw_feature_outline(*provinces, f, kTerritoryLine);
     }
-    if (highlight_count_ == 0) return;
-    gl::Uniform1i(u_use_palette_, 0);
-    gl::Uniform1i(u_style_, kStylePlain);
-    gl::Uniform4f(u_color_, unit(kTerritoryBorder.r), unit(kTerritoryBorder.g), unit(kTerritoryBorder.b), unit(kTerritoryBorder.a));
-    gl::BindVertexArray(highlight_vao_);
-    const float shifts[5][2] = {{0.0f, 0.0f}, {1.2f, 0.0f}, {0.0f, 1.2f}, {-1.2f, 0.0f}, {0.0f, -1.2f}};
-    for (const auto& s : shifts) {
-        gl::Uniform2f(u_shift_, s[0] * px_x, s[1] * px_y);
-        gl::DrawArrays(gl::kLines, 0, highlight_count_);
-    }
-    gl::Uniform2f(u_shift_, 0.0f, 0.0f);
 }
 
 void MapRenderer::draw_fill(const GpuLayer& layer, Rgba color, bool palette) const {
@@ -609,8 +833,6 @@ void MapRenderer::render(const map::Camera& camera, const FrameOptions& options)
     const GpuLayer* relief = find(world::layer_id::kRelief);
     const GpuLayer* graticule = find(world::layer_id::kGraticule);
     const GpuLayer* seas = find(world::layer_id::kSeaZones);
-    const float px_x = static_cast<float>(2.0 / camera.viewport_width());
-    const float px_y = static_cast<float>(2.0 / camera.viewport_height());
     gl::Uniform2f(u_shift_, 0.0f, 0.0f);
     auto style = [&](int s) { gl::Uniform1i(u_style_, s); };
     // Terrain of the mode (render/terrain_style.hpp) on units 2 and 3; nothing changes without it.
@@ -621,7 +843,11 @@ void MapRenderer::render(const map::Camera& camera, const FrameOptions& options)
         gl::BindTexture(gl::kTexture2D, terrain_);
         gl::ActiveTexture(gl::kTexture0 + 3);
         gl::BindTexture(gl::kTexture2D, sea_);
+        gl::ActiveTexture(gl::kTexture0 + 4);
+        gl::BindTexture(gl::kTexture2D, fine_relief_);
         gl::ActiveTexture(gl::kTexture0);
+        gl::Uniform1i(u_fine_relief_, 4);
+        gl::Uniform1i(u_has_fine_relief_, fine_relief_ != 0 ? 1 : 0);
         gl::Uniform1i(u_terrain_, 2);
         gl::Uniform1i(u_sea_, 3);
         gl::Uniform1f(u_lon_scale_, lon_scale_);
@@ -682,34 +908,64 @@ void MapRenderer::render(const map::Camera& camera, const FrameOptions& options)
         style(kStylePlain);
         if (graticule != nullptr && options.show_graticule) draw_lines(*graticule, kGraticuleColor);
         if (rivers != nullptr && options.show_rivers && !coarse) draw_lines(*rivers, kRiver);
-        if (provinces != nullptr && options.mode != MapMode::Physical) draw_lines(*provinces, kProvinceBorder);
-        if (options.mode != MapMode::Physical) draw_group_borders(px_x, px_y);
-        style(kStylePlain);
-        if (land != nullptr) {
-            // A pale line on each side of the coast under the dark one: the shore
-            // stands out from both water and land without a thicker outline.
-            const float shifts[2][2] = {{0.9f, 0.9f}, {-0.9f, -0.9f}};  // two passes: both sides of any direction but one
-            for (const auto& s : shifts) {
-                gl::Uniform2f(u_shift_, s[0] * px_x, s[1] * px_y);
-                draw_lines(*land, kCoastHalo);
-            }
-            gl::Uniform2f(u_shift_, 0.0f, 0.0f);
-            draw_lines(*land, kCoast);
-        }
-        if (borders != nullptr && options.show_modern_borders) draw_lines(*borders, kModernBorder);
-        if (options.mode == MapMode::Political) draw_territory_highlight(px_x, px_y);
+        // Province borders: hairlines (multisampled), the finest level of the hierarchy.
+        if (provinces != nullptr && options.show_province_borders && (options.mode != MapMode::Physical || !coarse))
+            draw_lines(*provinces, options.mode == MapMode::Physical ? kPhysicalProvinceBorder : kProvinceBorder);
+        if (options.mode == MapMode::Political) draw_territory_outlines();
+        // Hover and selection fills: a faint wash under the cursor, a clearer one on the selection.
+        const GpuLayer* hover_layer = options.hover.layer.empty() ? nullptr : find(options.hover.layer);
+        const GpuLayer* selection_layer = options.selection.layer.empty() ? nullptr : find(options.selection.layer);
+        const bool hover_is_selection = hover_layer != nullptr && selection_layer == hover_layer && options.hover.feature == options.selection.feature;
+        if (hover_layer != nullptr && !hover_is_selection) draw_feature_fill(*hover_layer, options.hover.feature, kHoverFill);
+        if (selection_layer != nullptr) draw_feature_fill(*selection_layer, options.selection.feature, options.selection_own ? kOwnSelectionFill : kSelectionFill);
 
-        if (!options.hover.layer.empty()) {
-            if (const GpuLayer* layer = find(options.hover.layer)) {
-                draw_feature_fill(*layer, options.hover.feature, kHoverFill);
+        // Wide lines (phase 2.4), from the lightest to the most important, all at a constant width on screen:
+        // pale shore band and coast, modern reference borders, borders between states, the gold boundary of the
+        // selected state, then the outline under the cursor and the outline of the selection.
+        if (!options.wide_lines) {  // measurement only: the same lines one pixel thin, without the geometry shader
+            gl::Uniform1i(u_use_palette_, 0);
+            if (land != nullptr) draw_lines(*land, kCoast);
+            if (borders != nullptr && options.show_modern_borders) draw_lines(*borders, kModernBorder);
+            for (const auto& [vao, count, color] : {std::tuple{borders_vao_, options.mode != MapMode::Physical ? borders_count_ : 0, kGroupBorder},
+                                                   std::tuple{highlight_vao_, options.mode == MapMode::Political ? highlight_count_ : 0, kTerritoryBorder}}) {
+                if (count == 0) continue;
+                gl::Uniform4f(u_color_, unit(color.r), unit(color.g), unit(color.b), unit(color.a));
+                gl::BindVertexArray(vao);
+                gl::DrawArrays(gl::kLines, 0, count);
             }
+            if (selection_layer != nullptr) draw_feature_outline(*selection_layer, options.selection.feature, options.selection_own ? kOwnSelectionLine : kSelectionLine);
+            continue;
         }
-        if (!options.selection.layer.empty()) {
-            if (const GpuLayer* layer = find(options.selection.layer)) {
-                draw_feature_fill(*layer, options.selection.feature, kSelectionFill);
-                draw_feature_outline(*layer, options.selection.feature, kSelectionLine);
-            }
-        }
+        // The coast: a dark hairline (multisampled), like the provinces' but darker. Measured (phase 2.4): the coasts are
+        // the most numerous segments of the map, and widening every one in the geometry shader cost about 35 ms a
+        // frame on the whole world on an integrated GPU; the hairline costs almost nothing. The pale band along the
+        // shore comes from the ocean shader (the coastal band of the terrain images); without those images a wide
+        // pale band stands in for it.
+        if (land != nullptr) draw_lines(*land, kCoast);
+        const float ls = std::max(0.5f, options.line_scale);
+        const auto view = [&](gl::GLint u_view, gl::GLint u_off, gl::GLint u_vp) {
+            gl::Uniform4f(u_view, static_cast<float>(camera.center().x), static_cast<float>(camera.center().y),
+                          static_cast<float>(2.0 * ppu / camera.viewport_width()), static_cast<float>(2.0 * ppu / camera.viewport_height()));
+            gl::Uniform1f(u_off, static_cast<float>(copy * width));
+            gl::Uniform2f(u_vp, static_cast<float>(camera.viewport_width()), static_cast<float>(camera.viewport_height()));
+        };
+        gl::UseProgram(line_program_);
+        view(u_line_view_, u_line_offset_, u_line_viewport_);
+        if (land != nullptr && terrain_ == 0) draw_wide_layer(*land, kCoastHalo, 1.7f * ls);
+        if (borders != nullptr && options.show_modern_borders) draw_wide_layer(*borders, kModernBorder, 0.75f * ls);
+        // The long static lists: widened in the vertex shader.
+        gl::UseProgram(quad_program_);
+        view(u_quad_view_, u_quad_offset_, u_quad_viewport_);
+        if (options.mode != MapMode::Physical) draw_quads(border_lods_[map::line_lod_level(ppu, 1.0)], kGroupBorder, 1.1f * ls);  // 1 px of error on a ~2 px line: unseen
+        if (options.mode == MapMode::Political) draw_quads(highlight_quads_, kTerritoryBorder, 1.6f * ls);
+        // The outlines of one feature: few segments, the geometry shader on the layer's own buffers.
+        gl::UseProgram(line_program_);
+        if (hover_layer != nullptr && !hover_is_selection) draw_wide_feature(*hover_layer, options.hover.feature, kHoverLine, 0.8f * ls);
+        if (selection_layer != nullptr && options.neighbours != nullptr && options.selection.layer == world::layer_id::kProvinces)
+            for (const std::uint32_t n : *options.neighbours)
+                if (n != options.selection.feature) draw_wide_feature(*selection_layer, n, kNeighbourLine, 0.55f * ls);
+        if (selection_layer != nullptr) draw_wide_feature(*selection_layer, options.selection.feature, options.selection_own ? kOwnSelectionLine : kSelectionLine, 1.35f * ls);
+        gl::UseProgram(map_program_);
     }
     gl::BindVertexArray(0);
 }
@@ -719,6 +975,83 @@ void MapRenderer::begin_overlay(int width, int height) {
     text_batches_.clear();
     overlay_width_ = std::max(1, width);
     overlay_height_ = std::max(1, height);
+    if (!clips_.empty()) {  // a frame left a clip pushed (a missing pop): nothing of it carries over
+        clips_.clear();
+        apply_clip();
+    }
+    scissor_was_enabled_ = gl::IsEnabled != nullptr && gl::IsEnabled(gl::kScissorTest) != 0;
+}
+
+void MapRenderer::push_overlay_clip(const ClipRect& rect) {
+    flush_overlay();
+    clips_.push_back(intersect(overlay_clip(), rect));
+    apply_clip();
+}
+
+void MapRenderer::pop_overlay_clip() {
+    if (clips_.empty()) return;
+    flush_overlay();
+    clips_.pop_back();
+    apply_clip();
+}
+
+ClipRect MapRenderer::overlay_clip() const {
+    if (!clips_.empty()) return clips_.back();
+    return ClipRect{0, 0, static_cast<float>(overlay_width_), static_cast<float>(overlay_height_)};
+}
+
+void MapRenderer::apply_clip() {
+    if (gl::Scissor == nullptr) return;
+    if (clips_.empty()) {
+        if (scissor_was_enabled_) gl::Enable(gl::kScissorTest);
+        else gl::Disable(gl::kScissorTest);
+        return;
+    }
+    const auto box = scissor_box(clips_.back(), overlay_width_, overlay_height_);
+    gl::Enable(gl::kScissorTest);
+    gl::Scissor(box[0], box[1], box[2], box[3]);
+}
+
+void MapRenderer::overlay_rounded_rect(float x, float y, float w, float h, float radius, Rgba color) {
+    if (w <= 0 || h <= 0) return;
+    const float r = std::min({radius, w * 0.5f, h * 0.5f});
+    if (r < 0.5f) {
+        overlay_rect(x, y, w, h, color);
+        return;
+    }
+    const float c[4] = {unit(color.r), unit(color.g), unit(color.b), unit(color.a)};
+    const auto points = rounded_outline(x, y, w, h, r, corner_steps(r));
+    const float cx = x + w * 0.5f, cy = y + h * 0.5f;  // a fan from the centre: one batch, no overlap
+    for (std::size_t i = 0; i < points.size(); ++i) {
+        const auto& a = points[i];
+        const auto& b = points[(i + 1) % points.size()];
+        overlay_vertices_.insert(overlay_vertices_.end(), {cx, cy, c[0], c[1], c[2], c[3], a[0], a[1], c[0], c[1], c[2], c[3], b[0], b[1],
+                                                           c[0], c[1], c[2], c[3]});
+    }
+}
+
+void MapRenderer::overlay_rounded_frame(float x, float y, float w, float h, float radius, float width, Rgba color) {
+    if (w <= 0 || h <= 0 || width <= 0) return;
+    const float t = std::min({width, w * 0.5f, h * 0.5f});
+    const float r = std::min({radius, w * 0.5f, h * 0.5f});
+    if (r < 0.5f) {
+        overlay_rect(x, y, w, t, color);
+        overlay_rect(x, y + h - t, w, t, color);
+        overlay_rect(x, y + t, t, h - 2 * t, color);
+        overlay_rect(x + w - t, y + t, t, h - 2 * t, color);
+        return;
+    }
+    const float c[4] = {unit(color.r), unit(color.g), unit(color.b), unit(color.a)};
+    // The inner outline has the same number of points, so the band between them is a strip of quads.
+    const int steps = corner_steps(r);
+    const auto outer = rounded_outline(x, y, w, h, r, steps);
+    const auto inner = rounded_outline(x + t, y + t, w - 2 * t, h - 2 * t, std::max(0.0f, r - t), steps);
+    for (std::size_t i = 0; i < outer.size(); ++i) {
+        const std::size_t j = (i + 1) % outer.size();
+        for (const auto* p : {&outer[i], &outer[j], &inner[j], &outer[i], &inner[j], &inner[i]}) {
+            overlay_vertices_.insert(overlay_vertices_.end(), {(*p)[0], (*p)[1], c[0], c[1], c[2], c[3]});
+        }
+    }
 }
 
 void MapRenderer::overlay_rect(float x, float y, float w, float h, Rgba color) {
@@ -746,10 +1079,10 @@ void MapRenderer::overlay_triangle(float x0, float y0, float x1, float y1, float
 }
 
 void MapRenderer::overlay_font_text(const FontAtlas& font, const std::string& text, float x, float baseline, float size,
-                                    float tracking, Rgba color, Rgba halo) {
+                                    float tracking, Rgba color, Rgba halo, bool tabular) {
     if (!font.loaded() || text.empty()) return;
     std::vector<GlyphQuad> quads;
-    font.layout(text, x, baseline, size, tracking, quads);
+    font.layout(text, x, baseline, size, tracking, quads, tabular);
     if (text_batches_.empty() || text_batches_.back().texture != font.texture()) text_batches_.push_back({font.texture(), false, {}});
     std::vector<float>& v = text_batches_.back().vertices;
     auto emit = [&](float dx, float dy, Rgba c) {
@@ -885,6 +1218,12 @@ std::array<float, 2> MapRenderer::overlay_text(float x, float y, const std::vect
     return measure_text(lines, scale);
 }
 
-void MapRenderer::end_overlay() { flush_overlay(); }
+void MapRenderer::end_overlay() {
+    flush_overlay();
+    if (!clips_.empty()) {
+        clips_.clear();
+        apply_clip();
+    }
+}
 
 }  // namespace aeternum::render

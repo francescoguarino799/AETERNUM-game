@@ -18,9 +18,11 @@ scripts\fetch_istat.ps1            # una volta: riferimenti ISTAT (scaricati, ve
 build\release\bin\aeternum.exe --author github:<utente> --edit aosta --reference regioni
 ```
 
-Oppure, nel gioco: clic su una provincia, poi **E**. Senza `--author` si può
-modificare ma non salvare. Opzioni: `--edit ID`, `--author WHO`,
-`--reference regioni|province|comuni`, `--editor-script FILE` (§8).
+Oppure, nel gioco avviato in modalità sviluppatore (`--debug`, o l'alias `--developer`): clic su una provincia, poi
+**E**. Dalla fase 2.3 il tasto E, come F3, F8, F7 e i modi di mappa 3–6, non fa nulla nel gioco normale
+([interface.md](interface.md), «Modalità sviluppatore»); `--edit ID` apre l'editor in ogni caso. Senza `--author` si
+può modificare ma non salvare. Opzioni: `--edit ID`, `--author WHO`, `--reference regioni|province|comuni`,
+`--editor-script FILE` (§8).
 
 ## 2. Comandi
 
@@ -199,8 +201,87 @@ incrementale della provincia e delle vicine, solo segnalazioni; vedi
 `army ...` ([military.md](military.md)), `armies 3d|2d`, `gallery on|off` ([miniatures.md](miniatures.md)), `click X Y`, `wheel X Y [N]` (pressione e rotella vere attraverso `handle()`: barre, minimappa, pannello; [interface.md](interface.md)); per la schermata di selezione `start ...`
 ([start-screen.md](start-screen.md)); per il prototipo RmlUi
 `rml on|off|reload|status`, `rml move|click|wheel X Y` e `rml move-at|click-at|wheel-at SELETTORE`, che mandano veri
-eventi SDL a `handle()` ([rmlui-evaluation.md](rmlui-evaluation.md)). Con `--screenshot` si
-ottiene l'immagine del risultato. Esempio (la correzione di Aosta):
+eventi SDL a `handle()` ([rmlui-evaluation.md](rmlui-evaluation.md)). Per i componenti dell'interfaccia della fase 2.2b
+(`src/ui`): `ui components` (rifiutato dalla fase 2.7: il pannello della nazione è solo sui componenti), `ui scale P` (scala
+dell'interfaccia in percentuale, 85–150, come `--ui-scale`), `ui hover ID` (il mouse fermo sull'elemento finché compare il
+suggerimento, che viene stampato), `ui drag ID DX DY` (trascinamento vero, per esempio il bordo del pannello), `ui click ID`
+(clic vero al centro dell'elemento con quell'identificativo), `ui key tab|shift-tab|enter|space|escape|up|down|left|right|f1|f3|f5|f7|f8|f10|e|3|4|5|6`
+(tasto vero attraverso `handle()`; stampa il focus, la scena, il modo di mappa, F3, galleria ed editor), `ui status`,
+`ui audit` (per ogni scheda del pannello, i pulsanti disegnati contro le azioni del view model; fallisce se ne manca
+uno o se un'azione spenta non dice perché); `expect-state any` (uno Stato qualsiasi selezionato); `wait MS` (MS di
+tempo reale con i fotogrammi disegnati: finiscono le animazioni, come lo scorrere del pannello). `bench N [NOME]` misura N fotogrammi:
+tempo del fotogramma fra due `glFinish` (media e 95° percentile), tempo di CPU del pannello e memoria privata (fase 2.2C).
+Per il guscio dell'applicazione (fase 2.3, [main-menu.md](main-menu.md)): `scene menu|map`, `menu ...`,
+`pause-menu open|resume|save|options|abandon|confirm|back` (il menu di pausa; `pause on|off` resta l'orologio della
+campagna), `shell` (stampa la scena, ciò che è aperto, se il calendario corre, la data), `expect-shell TESTO` (fallisce se
+la scena non è quella, per esempio `partita > pausa > opzioni`), `tick MS` (MS di tempo reale con i passi del ciclo
+principale: fotogrammi **e** calendario, che corre solo se la scena lo permette), `mark-date` ed `expect-date same|advanced`
+(la data della campagna rispetto a quella segnata). Per la mappa (fase 2.4): `ui probe-native` (un clic vero e una
+tacca di rotella al centro di ogni superficie dell'interfaccia; fallisce se uno dei due arriva alla mappa), `minimap N`
+(clic vero sul controllo N sotto la minimappa: 0 stemmi, 1 legenda, 2 mondo, 3 comandi), `widelines on|off` (solo per le
+misure: le linee larghe disegnate sottili); `bench` stampa anche i tempi delle etichette, del passaggio della mappa e del
+tooltip, e i segmenti dei confini disegnati; `wait` consegna gli eventi di dimensione della finestra.
+Per la HUD (fase 2.5): `hud status` (indicatori in barra e in «Altro», voci della colonna con il motivo se spente,
+messaggi letti e non letti, toast, registro, pannello, centro della vista), `hud messages` (gli ultimi 15 con la chiave e lo
+stato), `hud toast info|success|warning|error TESTO` e `hud toast clear` (toast del banco di prova, solo per le immagini e
+i tempi del componente: non sono dati della partita), `ui probe-hud` (rotella su ogni elemento `hud.*` e clic sulle
+superfici vuote di barra, colonna e minimappa; fallisce se qualcosa arriva alla mappa), `ui try-click ID` (come `ui click`,
+ma un elemento che a quella misura non è disegnato viene detto e saltato), `ui key m|j|pageup|pagedown`; `bench` stampa
+anche i tempi della cornice, dei messaggi, dei toast e dell'ultima ricostruzione della vista dello Stato governato.
+Per le province (fase 2.6): `province status` (provincia selezionata, titolare, occupazione, numero delle righe per sezione,
+confinanti, mari; pannello aperto e disegnato; pannello della nazione; registro; livelli), `province select ID` (la selezione
+come dal pannello: vista sulla provincia), `mouse off` (il puntatore esce dalla finestra), `ui key p|o`, `minimap 4` (il
+menu «Livelli»); `ui probe-hud` comprende il pannello della provincia; `bench` stampa anche il pannello della provincia e
+l'ultima costruzione del suo modello.
+Fase 2.7: `card inventory [TAG]` (schede, righe, azioni abilitate o spente con il motivo del pannello della nazione di uno
+Stato), `card status` (pannello aperto, scheda, scorrimento, conferma in attesa, pannello della provincia, registro),
+`window status` (dimensioni logiche e in pixel della finestra, schermo e modalità del desktop, schermo intero, densità,
+scala dell'interfaccia), `exit` (chiude il gioco alla fine dello script: senza `--screenshot`, che crea la finestra
+**nascosta**, è il modo di provare una finestra davvero visibile e lo schermo intero).
+Fase 2.8:
+- `ui panels`: le superfici migrate (registro, esercito, guerra, legenda, aiuto, F3) con posizione e misura in unità
+  logiche e ciò che contengono; fallisce se una esce dalla finestra.
+- `ui focus [ID]`: l'elemento col focus, se prende i clic (uno spento no) e il suggerimento mostrato; con ID fallisce se
+  il focus è altrove.
+- `ui tab-to ID`: Tab veri fino a ID.
+- `ui wheel-on ID N`: N scatti di rotella sul centro di ID.
+- `ui click ID`: per una scheda finita in «Altri» passa dal menu, come farebbe il giocatore.
+- `war list|battle [ID]|siege [PROVINCIA]|first|none`: ciò che sceglie un clic su un segno di battaglia o d'assedio, e
+  le guerre dello Stato governato.
+- `army select own`: il primo esercito dello Stato governato.
+- `gpu on|off|status`: le query del timer GPU.
+- `bench skip territory,emblem,relations,charts,hud,page|none`: parti lasciate non disegnate per le misure seguenti.
+  L'impaginazione non cambia; in gioco non si usa mai.
+- `bench` stampa anche la riga `left` (colonna sinistra) e la riga `gpu`: frame misurati e scartati, tempo GPU del
+  frame e delle parti in media e p95, sincronizzazione verticale.
+- `ui probe-hud` comprende le superfici migrate e salta le aree vuote, cioè gli elementi fuori vista di una pagina che
+  scorre.
+
+Fase 2.9:
+- `lens [N]`: modalità della mappa, legenda mostrata e pulsanti del selettore; con N fallisce se la modalità è un'altra.
+  Numeri: 0 fisica, 1 politica, 6 economia, 7 religione, 8 evoluzione.
+- `ui key 1|2|7|8|9`: i tasti delle modalità.
+- `heraldry inventory FILE`: per ogni nazione i simboli del registro, quello mostrato, se il file esiste e se è caricato
+  come texture, il ripiego, guerre, battaglie e assedi. Fallisce se un simbolo non si carica.
+- `card cache on|off|status`: riuso del modello del pannello della nazione.
+- `card check`: il modello mostrato contro uno costruito ora; fallisce se è vecchio.
+- `bench` stampa anche `panel parts` (modello per scheda, intestazione, misura, disegno) e `panel model cache`.
+- `ui probe-hud` comprende il selettore.
+
+Fase 2.10:
+
+- `bench` stampa anche `panel percentiles` (p50 e p95 del pannello e del disegno della pagina) e, con la scheda Guerra
+  aperta, `war tab model parts`: il costo di ogni sezione del modello (guerre e occupazioni, obiettivi e bozze, trono,
+  negoziato, offerte, corona, prigionieri ed esercito, provincia). È una misura diagnostica: non cambia il modello.
+- Script della fase in `artifacts/phase-2.10/scripts/`: `s210_war_profile.txt` (Impero ottomano dopo 300 giorni,
+  panoramica, schede Guerra e Diplomazia, colonna di guerra), `s210_war_model.txt` (cache del modello spenta e accesa),
+  `s210_gpu*.txt` (le scene GPU), `bench210.sh` (variabili `EXE`, `OUT`, `SAVES`, `BEFORE`: lo stesso giro su un'altra
+  macchina) e `shots210.sh` (le immagini della fase).
+
+Con `--screenshot` si ottiene l'immagine del risultato; senza, dopo lo
+script il gioco resta nel ciclo principale finché non si esce (anche con `menu quit` e la domanda aperta). Le esecuzioni
+con `--editor-script`, `--screenshot`, `--hidden` o `--frames` non leggono né scrivono le preferenze del giocatore,
+salvo `--preferences FILE`. Esempio (la correzione di Aosta):
 
 ```
 edit aosta

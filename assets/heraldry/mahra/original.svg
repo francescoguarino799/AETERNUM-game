@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per mahra: vessillo, banda diagonale. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M4,4L296,4L296,196L4,196Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#273390" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M2.46,228.13L322.46,8.13L297.54,-28.13L-22.46,191.87Z"/>
+</svg>

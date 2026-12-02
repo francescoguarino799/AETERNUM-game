@@ -22,7 +22,7 @@ struct TerrainStyle {
 [[nodiscard]] constexpr TerrainStyle terrain_style(MapMode m, bool relief_on) {
     TerrainStyle s;
     switch (m) {
-        case MapMode::Physical: s = {0.62f, 1.0f, 1.0f, 0.55f}; break;
+        case MapMode::Physical: s = {0.92f, 1.0f, 1.0f, 0.0f}; break;  // the colours and the relief show the ranges: no engraving on top
         case MapMode::Political: s = {0.0f, 0.55f, 0.85f, 0.45f}; break;
         default: s = {0.0f, thematic(m) ? 0.32f : 0.4f, 0.7f, thematic(m) ? 0.0f : 0.45f}; break;
     }

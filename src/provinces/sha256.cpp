@@ -1,7 +1,9 @@
 #include "provinces/sha256.hpp"
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
+#include <fstream>
 #include <vector>
 
 namespace aeternum::provinces {
@@ -20,40 +22,40 @@ constexpr std::array<std::uint32_t, 64> kK{
 
 constexpr std::uint32_t rotr(std::uint32_t x, int n) { return (x >> n) | (x << (32 - n)); }
 
-}  // namespace
-
-std::string sha256_hex(std::string_view data) {
-    std::array<std::uint32_t, 8> h{0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
-                                   0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
-    std::vector<std::uint8_t> message(data.begin(), data.end());
-    const std::uint64_t bit_length = static_cast<std::uint64_t>(message.size()) * 8u;
-    message.push_back(0x80);
-    while (message.size() % 64 != 56) message.push_back(0);
-    for (int i = 7; i >= 0; --i) message.push_back(static_cast<std::uint8_t>(bit_length >> (i * 8)));
-
-    for (std::size_t chunk = 0; chunk < message.size(); chunk += 64) {
-        std::array<std::uint32_t, 64> w{};
-        for (std::size_t i = 0; i < 16; ++i) {
-            w[i] = (std::uint32_t{message[chunk + i * 4]} << 24) | (std::uint32_t{message[chunk + i * 4 + 1]} << 16) |
-                   (std::uint32_t{message[chunk + i * 4 + 2]} << 8) | std::uint32_t{message[chunk + i * 4 + 3]};
-        }
-        for (std::size_t i = 16; i < 64; ++i) {
-            const std::uint32_t s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >> 3);
-            const std::uint32_t s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >> 10);
-            w[i] = w[i - 16] + s0 + w[i - 7] + s1;
-        }
-        std::array<std::uint32_t, 8> v = h;
-        for (std::size_t i = 0; i < 64; ++i) {
-            const std::uint32_t s1 = rotr(v[4], 6) ^ rotr(v[4], 11) ^ rotr(v[4], 25);
-            const std::uint32_t ch = (v[4] & v[5]) ^ (~v[4] & v[6]);
-            const std::uint32_t t1 = v[7] + s1 + ch + kK[i] + w[i];
-            const std::uint32_t s0 = rotr(v[0], 2) ^ rotr(v[0], 13) ^ rotr(v[0], 22);
-            const std::uint32_t maj = (v[0] & v[1]) ^ (v[0] & v[2]) ^ (v[1] & v[2]);
-            const std::uint32_t t2 = s0 + maj;
-            v = {t1 + t2, v[0], v[1], v[2], v[3] + t1, v[4], v[5], v[6]};
-        }
-        for (std::size_t i = 0; i < 8; ++i) h[i] += v[i];
+// One 64-byte block of the compression function.
+void compress(std::array<std::uint32_t, 8>& h, const std::uint8_t* block) {
+    std::array<std::uint32_t, 64> w{};
+    for (std::size_t i = 0; i < 16; ++i) {
+        w[i] = (std::uint32_t{block[i * 4]} << 24) | (std::uint32_t{block[i * 4 + 1]} << 16) | (std::uint32_t{block[i * 4 + 2]} << 8) |
+               std::uint32_t{block[i * 4 + 3]};
     }
+    for (std::size_t i = 16; i < 64; ++i) {
+        const std::uint32_t s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >> 3);
+        const std::uint32_t s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >> 10);
+        w[i] = w[i - 16] + s0 + w[i - 7] + s1;
+    }
+    std::array<std::uint32_t, 8> v = h;
+    for (std::size_t i = 0; i < 64; ++i) {
+        const std::uint32_t s1 = rotr(v[4], 6) ^ rotr(v[4], 11) ^ rotr(v[4], 25);
+        const std::uint32_t ch = (v[4] & v[5]) ^ (~v[4] & v[6]);
+        const std::uint32_t t1 = v[7] + s1 + ch + kK[i] + w[i];
+        const std::uint32_t s0 = rotr(v[0], 2) ^ rotr(v[0], 13) ^ rotr(v[0], 22);
+        const std::uint32_t maj = (v[0] & v[1]) ^ (v[0] & v[2]) ^ (v[1] & v[2]);
+        const std::uint32_t t2 = s0 + maj;
+        v = {t1 + t2, v[0], v[1], v[2], v[3] + t1, v[4], v[5], v[6]};
+    }
+    for (std::size_t i = 0; i < 8; ++i) h[i] += v[i];
+}
+
+constexpr std::array<std::uint32_t, 8> kInitial{0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
+
+// Padding of the last bytes (fewer than 64) and the message length, then the digest in hex.
+std::string finish(std::array<std::uint32_t, 8>& h, std::vector<std::uint8_t> tail, std::uint64_t total_bytes) {
+    const std::uint64_t bit_length = total_bytes * 8u;
+    tail.push_back(0x80);
+    while (tail.size() % 64 != 56) tail.push_back(0);
+    for (int i = 7; i >= 0; --i) tail.push_back(static_cast<std::uint8_t>(bit_length >> (i * 8)));
+    for (std::size_t chunk = 0; chunk < tail.size(); chunk += 64) compress(h, tail.data() + chunk);
     static constexpr char kHex[] = "0123456789abcdef";
     std::string out;
     out.reserve(64);
@@ -61,6 +63,37 @@ std::string sha256_hex(std::string_view data) {
         for (int shift = 28; shift >= 0; shift -= 4) out.push_back(kHex[(word >> shift) & 0xF]);
     }
     return out;
+}
+
+}  // namespace
+
+std::string sha256_hex(std::string_view data) {
+    std::array<std::uint32_t, 8> h = kInitial;
+    const std::size_t whole = data.size() / 64 * 64;
+    const auto* bytes = reinterpret_cast<const std::uint8_t*>(data.data());
+    for (std::size_t chunk = 0; chunk < whole; chunk += 64) compress(h, bytes + chunk);
+    return finish(h, std::vector<std::uint8_t>(bytes + whole, bytes + data.size()), data.size());
+}
+
+std::optional<std::string> sha256_file_hex(const std::filesystem::path& file) {
+    std::ifstream in(file, std::ios::binary);
+    if (!in) return std::nullopt;
+    std::array<std::uint32_t, 8> h = kInitial;
+    std::vector<std::uint8_t> buffer(1 << 20);
+    std::uint64_t total = 0;
+    std::size_t kept = 0;  // bytes at the start of buffer not yet compressed (fewer than 64)
+    while (in) {
+        in.read(reinterpret_cast<char*>(buffer.data() + kept), static_cast<std::streamsize>(buffer.size() - kept));
+        const std::size_t got = static_cast<std::size_t>(in.gcount());
+        if (got == 0) break;
+        total += got;
+        const std::size_t have = kept + got, whole = have / 64 * 64;
+        for (std::size_t chunk = 0; chunk < whole; chunk += 64) compress(h, buffer.data() + chunk);
+        kept = have - whole;
+        std::copy(buffer.begin() + static_cast<std::ptrdiff_t>(whole), buffer.begin() + static_cast<std::ptrdiff_t>(have), buffer.begin());
+    }
+    if (in.bad()) return std::nullopt;
+    return finish(h, std::vector<std::uint8_t>(buffer.begin(), buffer.begin() + static_cast<std::ptrdiff_t>(kept)), total);
 }
 
 }  // namespace aeternum::provinces

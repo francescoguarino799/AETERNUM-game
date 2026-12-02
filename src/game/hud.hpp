@@ -51,12 +51,6 @@ struct RelationMark {
 
 // --- province panel ---------------------------------------------------------------------
 
-// The "Provincia" tab for the province `province` (record index): holder and
-// controller kept apart, attribution, culture and religion when recorded,
-// economy, occupation in progress, armies present, siege (not simulated).
-// `state` and `military` may be null (no campaign running).
-void add_province_tab(StateCard& card, const world::Campaign& campaign, const world::WorldMap& map, std::uint32_t province,
-                      const sim::GameState* state, const sim::MilitaryRules* military);
 
 // The panel's reading order: Provincia, Governo, Società, Economia, Guerra,
 // Diplomazia, Storia, Simbolo; any other tab after them, in its order. The
@@ -100,15 +94,11 @@ struct HudLayout {
     ScreenBox panel{0, 0, 0, 0};             // national panel when fully open
     float left_column = 0;                    // x where the left panels (journal, army) start
 };
-// `w`, `h`: drawable pixels; `ps`: drawable pixels per window coordinate.
-[[nodiscard]] HudLayout layout_hud(float w, float h, float ps, int rail_buttons, int minimap_controls, double world_aspect);
+// `w`, `h`: drawable pixels; `ps`: drawable pixels per window coordinate. `chrome_scale` > 0 (phase 2.5): drawable pixels
+// per logical unit of the interface; the bar, the column and the minimap then come from game::layout_chrome.
+[[nodiscard]] HudLayout layout_hud(float w, float h, float ps, int rail_buttons, int minimap_controls, double world_aspect, float chrome_scale = 0);
 
 [[nodiscard]] bool overlaps(const ScreenBox& a, const ScreenBox& b);
 
-// The map-mode selector (docs/cartography.md): a narrow column of `buttons` square
-// buttons standing against `right` (the window's edge, or the national panel's
-// left edge when it is open), centred between the top bar and the compass, which
-// keeps the bottom-right corner. Far from the minimap and the left rail.
-[[nodiscard]] std::vector<ScreenBox> map_lens_boxes(const HudLayout& layout, float right, float window_height, int buttons);
 
 }  // namespace aeternum::game

@@ -1,0 +1,1609 @@
+{
+ "summary": {
+  "generated_by": "scripts/heraldry/license_recheck.js (phase 2.12.1)",
+  "checked_on": "2026-11-30",
+  "images": 159,
+  "with_differences": 1,
+  "license_changed": [],
+  "new_version_on_commons": [],
+  "proportions_differ": [
+   "assets/heraldry/lega_anseatica/flag.png"
+  ],
+  "gone": [],
+  "restricted_terms": []
+ },
+ "images": [
+  {
+   "entity": "savoia",
+   "file": "assets/heraldry/savoia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Duchy_of_Savoy_(XV-XVI_century).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "732x1028",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "saluzzo",
+   "file": "assets/heraldry/saluzzo/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Marquistate_of_Saluzzo_(14th_century-c._1507).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "900x600",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "saluzzo",
+   "file": "assets/heraldry/saluzzo/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_house_of_Del_Vasto.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "303x354",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "monferrato",
+   "file": "assets/heraldry/monferrato/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Montferrat.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "450x300",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "milano",
+   "file": "assets/heraldry/milano/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Duchy_of_Milan_(Sforza_period).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "1187x1075",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "milano",
+   "file": "assets/heraldry/milano/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Duchy_of_Milan_(1450).svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "1000x1000",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "mantova",
+   "file": "assets/heraldry/mantova/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Margraviate_of_Mantua_(1328%E2%80%931575).svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "900x600",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "mantova",
+   "file": "assets/heraldry/mantova/coat_of_arms-ruler.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_Gianfrancesco_I_Gonzaga,_Marquess_of_Mantua.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "430x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "venezia",
+   "file": "assets/heraldry/venezia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Variant_war_flag_of_the_Serene_Republic_of_Venice.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "512x256",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ferrara",
+   "file": "assets/heraldry/ferrara/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_House_of_Este_(1431).svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "165x205",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "genova",
+   "file": "assets/heraldry/genova/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Genoa.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "1000x500",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "lucca",
+   "file": "assets/heraldry/lucca/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_Republic_of_Lucca.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "429x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "lucca",
+   "file": "assets/heraldry/lucca/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Lucca.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "512x343",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "firenze",
+   "file": "assets/heraldry/firenze/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Stemma_di_Firenze_dal_1251.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "737x1029",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "firenze",
+   "file": "assets/heraldry/firenze/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Florence.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "900x600",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "siena",
+   "file": "assets/heraldry/siena/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Siena.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "900x600",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "siena",
+   "file": "assets/heraldry/siena/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Stemma_Repubblica_di_Siena.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "541x711",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "stato_chiesa",
+   "file": "assets/heraldry/stato_chiesa/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Papal_States_(Renaissance_shape).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "1036x1070",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "urbino",
+   "file": "assets/heraldry/urbino/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Federico_and_Guidobaldo_da_Montefeltro.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "165x205",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "sforza_marca",
+   "file": "assets/heraldry/sforza_marca/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:CoA_Sforza.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "504x604",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "rimini",
+   "file": "assets/heraldry/rimini/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Stemma_della_famiglia_Malatesta_di_Rimini.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "744x1052",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "bologna",
+   "file": "assets/heraldry/bologna/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_house_of_Bentivoglio.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "303x354",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "napoli",
+   "file": "assets/heraldry/napoli/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_N%C3%A1poles_-_Trast%C3%A1mara.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "900x600",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "trento",
+   "file": "assets/heraldry/trento/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Wappen_Bistum_Trient.png",
+   "license_registry": "Attribution",
+   "license_today": "Attribution",
+   "original_size": "343x448",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "piombino",
+   "file": "assets/heraldry/piombino/flag-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Bandiera_Appiani.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "1207x816",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "piombino",
+   "file": "assets/heraldry/piombino/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_house_of_Appiano.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "430x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "castiglia",
+   "file": "assets/heraldry/castiglia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Royal_Coat_of_Arms_of_the_Crown_of_Castile_(15th_Century).svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "874x1228",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "castiglia",
+   "file": "assets/heraldry/castiglia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Royal_Banner_of_the_Crown_of_Castille_(15th_Century_Style).svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "624x504",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "corona_aragona",
+   "file": "assets/heraldry/corona_aragona/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Royal_Banner_of_Arag%C3%B3n.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "1130x906",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "corona_aragona",
+   "file": "assets/heraldry/corona_aragona/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Royal_arms_of_Aragon_(Crowned).svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "679x950",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "navarra",
+   "file": "assets/heraldry/navarra/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_Kingdom_of_Navarre.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "707x908",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "navarra",
+   "file": "assets/heraldry/navarra/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_Reino_de_Navarra.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "750x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "portogallo",
+   "file": "assets/heraldry/portogallo/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Armoires_portugal_1385.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "600x660",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "portogallo",
+   "file": "assets/heraldry/portogallo/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Portugal_(1385%E2%80%931485).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "750x750",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "granada",
+   "file": "assets/heraldry/granada/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Royal_Standard_of_Nasrid_Dynasty_Kingdom_of_Grenade.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "512x222",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "granada",
+   "file": "assets/heraldry/granada/emblem-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Nasrid_Granada_(modern_emblazonment).svg",
+   "license_registry": "CC BY 4.0",
+   "license_today": "CC BY 4.0",
+   "original_size": "598x688",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "francia",
+   "file": "assets/heraldry/francia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_Kingdom_of_France_(Moderne).svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "331x507",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "inghilterra",
+   "file": "assets/heraldry/inghilterra/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Royal_standard_of_England_(1406%E2%80%931603).svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "1000x650",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "borgogna",
+   "file": "assets/heraldry/borgogna/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Bandera_de_Borgo%C3%B1a.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "1000x600",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "borgogna",
+   "file": "assets/heraldry/borgogna/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Burgundian_State.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "1530x1296",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "bretagna",
+   "file": "assets/heraldry/bretagna/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_Jean_III_de_Bretagne.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "410x478",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "bretagna",
+   "file": "assets/heraldry/bretagna/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banniel_Breizh_1.0.svg",
+   "license_registry": "CC BY 3.0",
+   "license_today": "CC BY 3.0",
+   "original_size": "600x400",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "lorena",
+   "file": "assets/heraldry/lorena/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Lorraine.svg",
+   "license_registry": "CC0",
+   "license_today": "CC0",
+   "original_size": "360x216",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "armagnac",
+   "file": "assets/heraldry/armagnac/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Blason_comte_fr_Armagnac.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "600x660",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "foix_bearn",
+   "file": "assets/heraldry/foix_bearn/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Blason_du_comt%C3%A9_de_Foix.svg",
+   "license_registry": "CC BY 3.0",
+   "license_today": "CC BY 3.0",
+   "original_size": "600x660",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "avignone",
+   "file": "assets/heraldry/avignone/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:BlasonComtatVenaissin.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "811x965",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "scozia",
+   "file": "assets/heraldry/scozia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Royal_Banner_of_Scotland.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "375x250",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "signoria_isole",
+   "file": "assets/heraldry/signoria_isole/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_Lord_of_the_Isles.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "410x478",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "signoria_irlanda",
+   "file": "assets/heraldry/signoria_irlanda/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Lordship_of_Ireland.svg",
+   "license_registry": "CC BY 3.0",
+   "license_today": "CC BY 3.0",
+   "original_size": "430x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "signoria_irlanda",
+   "file": "assets/heraldry/signoria_irlanda/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_the_Lordship_of_Ireland.svg",
+   "license_registry": "CC BY 3.0",
+   "license_today": "CC BY 3.0",
+   "original_size": "800x533",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "desmond",
+   "file": "assets/heraldry/desmond/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Blason_famille_ie_Fitzgerald_de_Desmond.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "600x660",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "tir_eoghain",
+   "file": "assets/heraldry/tir_eoghain/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:O%27Neill_Tyrone.png",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "500x601",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "tir_chonaill",
+   "file": "assets/heraldry/tir_chonaill/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_house_of_O%27Donnell_(ancient).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "416x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "clanricarde",
+   "file": "assets/heraldry/clanricarde/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Blason_famille_ie_Burke_de_Clanricard.svg",
+   "license_registry": "CC BY 4.0",
+   "license_today": "CC BY 4.0",
+   "original_size": "600x660",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "mann",
+   "file": "assets/heraldry/mann/coat_of_arms.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:King_of_Mann_(coat_of_arms,_Armorial_Wijnbergen).jpg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "122x149",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "liegi",
+   "file": "assets/heraldry/liegi/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Wappen_Bistum_L%C3%BCttich.png",
+   "license_registry": "Attribution",
+   "license_today": "Attribution",
+   "original_size": "343x448",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "utrecht",
+   "file": "assets/heraldry/utrecht/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Wappen_Bistum_Utrecht.png",
+   "license_registry": "Attribution",
+   "license_today": "Attribution",
+   "original_size": "343x448",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "utrecht",
+   "file": "assets/heraldry/utrecht/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_prince-bishopric_of_Utrecht.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "600x600",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "gheldria",
+   "file": "assets/heraldry/gheldria/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Armoiries_Gueldre.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "600x660",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "sacro_romano_impero",
+   "file": "assets/heraldry/sacro_romano_impero/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_Holy_Roman_Emperor_(c.1433-c.1450).svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "524x1038",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "sacro_romano_impero",
+   "file": "assets/heraldry/sacro_romano_impero/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_the_Holy_Roman_Emperor_with_haloes_(1430-1806).svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "900x600",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "austria",
+   "file": "assets/heraldry/austria/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Austria_(1230%E2%80%931934,_1945%E2%80%932000).svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "900x600",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "tirolo",
+   "file": "assets/heraldry/tirolo/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_County_of_Tyrol.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "825x963",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "austria_anteriore",
+   "file": "assets/heraldry/austria_anteriore/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Austria_(1230%E2%80%931934,_1945%E2%80%932000).svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "900x600",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "salisburgo",
+   "file": "assets/heraldry/salisburgo/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Wappen_Erzbistum_Salzburg.png",
+   "license_registry": "Attribution",
+   "license_today": "Attribution",
+   "original_size": "341x462",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "cilli",
+   "file": "assets/heraldry/cilli/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Counts_of_Celje_coat_of_arms_(1-4).svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "180x190",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "gorizia",
+   "file": "assets/heraldry/gorizia/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_house_of_Gorizia.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "303x354",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "baviera_monaco",
+   "file": "assets/heraldry/baviera_monaco/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_Bavaria-M%C3%BCnchen.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "1000x1000",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "baviera_landshut",
+   "file": "assets/heraldry/baviera_landshut/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_Bavaria-Landshut.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "1000x1000",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "sassonia",
+   "file": "assets/heraldry/sassonia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_Elector_of_Saxony.svg",
+   "license_registry": "CC0",
+   "license_today": "CC0",
+   "original_size": "430x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "sassonia",
+   "file": "assets/heraldry/sassonia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Electoral_Saxony.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "600x400",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "brandeburgo",
+   "file": "assets/heraldry/brandeburgo/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_Brandenburg.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "327x378",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "palatinato",
+   "file": "assets/heraldry/palatinato/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_Electoral_Palatinate_(Variant_1).svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "480x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "palatinato",
+   "file": "assets/heraldry/palatinato/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_the_Palatinate.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "900x600",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "treviri",
+   "file": "assets/heraldry/treviri/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Wappen_Erzbistum_Trier.png",
+   "license_registry": "Attribution",
+   "license_today": "Attribution",
+   "original_size": "341x462",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "treviri",
+   "file": "assets/heraldry/treviri/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Red_St_George%27s_Cross.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "800x480",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "colonia",
+   "file": "assets/heraldry/colonia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Wappen_Erzbistum_K%C3%B6ln.png",
+   "license_registry": "Attribution",
+   "license_today": "Attribution",
+   "original_size": "341x462",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "magonza",
+   "file": "assets/heraldry/magonza/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Wappen_Erzbistum_Mainz.png",
+   "license_registry": "Attribution",
+   "license_today": "Attribution",
+   "original_size": "341x462",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "magonza",
+   "file": "assets/heraldry/magonza/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_the_Electorate_of_Mainz.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "900x600",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "assia",
+   "file": "assets/heraldry/assia/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_house_of_Hesse_(1200-1450).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "430x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "wurttemberg",
+   "file": "assets/heraldry/wurttemberg/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Armoiries_Wurtemberg.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "600x660",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "brunswick",
+   "file": "assets/heraldry/brunswick/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Brunswick-L%C3%BCneburg.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "410x478",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "meclemburgo",
+   "file": "assets/heraldry/meclemburgo/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Mecklenburg_Arms.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "719x803",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "pomerania",
+   "file": "assets/heraldry/pomerania/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Grunwald_S%C5%82upsk_i_Szczecin.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "512x325",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "magdeburgo",
+   "file": "assets/heraldry/magdeburgo/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_Archbishopric_of_Magdeburg.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "480x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "saarbruecken",
+   "file": "assets/heraldry/saarbruecken/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_house_of_Nassau-Saarbr%C3%BCcken.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "304x354",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "strasburgo",
+   "file": "assets/heraldry/strasburgo/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:FRA_Strasbourg_(lesser_arms)_COA.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "500x607",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "lega_anseatica",
+   "file": "assets/heraldry/lega_anseatica/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Hanseatenwimpel.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "1210x80",
+   "restrictions": "",
+   "differences": [
+    "proporzioni dell'originale 15.125 contro 14.706 della miniatura"
+   ]
+  },
+  {
+   "entity": "san_gallo",
+   "file": "assets/heraldry/san_gallo/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coa_Abbey_Saint_Gall.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "516x635",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "danimarca",
+   "file": "assets/heraldry/danimarca/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Denmark.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "512x387",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "svezia",
+   "file": "assets/heraldry/svezia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Armoiries_de_Su%C3%A8de_(Gelre_1370-1395).svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "977x1893",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "polonia",
+   "file": "assets/heraldry/polonia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Herb_Polska_(Alex_K).svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "653x810",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "masovia",
+   "file": "assets/heraldry/masovia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Chor%C4%85giew_ksi%C4%99cia_mazowieckiego_Siemowita.svg",
+   "license_registry": "CC BY-SA 2.5",
+   "license_today": "CC BY-SA 2.5",
+   "original_size": "388x239",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "boemia",
+   "file": "assets/heraldry/boemia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Royal_banner_of_the_Kingdom_of_Bohemia_(colorful).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "480x380",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "moravia",
+   "file": "assets/heraldry/moravia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Margraviate_of_Moravia.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "512x676",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ordine_teutonico",
+   "file": "assets/heraldry/ordine_teutonico/emblem.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Insignia_Germany_Order_Teutonic.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "260x300",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "varmia",
+   "file": "assets/heraldry/varmia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Grunwald_Warmia.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "737x522",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "varmia",
+   "file": "assets/heraldry/varmia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Wappen_Bistum_Ermland.png",
+   "license_registry": "Attribution",
+   "license_today": "Attribution",
+   "original_size": "343x448",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "lituania",
+   "file": "assets/heraldry/lituania/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Grand_Duchy_of_Lithuania_(1403%E2%80%931410).svg",
+   "license_registry": "CC BY 3.0",
+   "license_today": "CC BY 3.0",
+   "original_size": "388x239",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "riga_arcivescovato",
+   "file": "assets/heraldry/riga_arcivescovato/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Rigasiebmacher_new.png",
+   "license_registry": "CC0",
+   "license_today": "CC0",
+   "original_size": "614x772",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "dorpat",
+   "file": "assets/heraldry/dorpat/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Biskupstwo_Dorpatu_COA.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "400x440",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "osel_wiek",
+   "file": "assets/heraldry/osel_wiek/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Herb_diecezji_Ozylii.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "1016x1092",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "bizantino",
+   "file": "assets/heraldry/bizantino/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Byzantine_imperial_flag,_14th_century.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "900x648",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "bizantino",
+   "file": "assets/heraldry/bizantino/emblem-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Byzantine_Palaiologos_Eagle.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "630x770",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "morea",
+   "file": "assets/heraldry/morea/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Byzantine_imperial_flag,_14th_century.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "900x648",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ottomano",
+   "file": "assets/heraldry/ottomano/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:1375OttomanflagCatalanatlas.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "1536x864",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "serbia",
+   "file": "assets/heraldry/serbia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Serbia,_Wernigeroder_Schaffhausensches_Wappenbuch.gif",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "241x300",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "bosnia",
+   "file": "assets/heraldry/bosnia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_King_Tvrtko_I_of_Bosnia.svg",
+   "license_registry": "CC0",
+   "license_today": "CC0",
+   "original_size": "600x400",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "bosnia",
+   "file": "assets/heraldry/bosnia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Kingdom_of_Bosnia.svg",
+   "license_registry": "CC BY 3.0",
+   "license_today": "CC BY 3.0",
+   "original_size": "458x559",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ragusa",
+   "file": "assets/heraldry/ragusa/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:St._Blaise_-_State_Flag_of_the_Ragusan_Republic.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "5400x3600",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ragusa",
+   "file": "assets/heraldry/ragusa/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Ragusan_Republic_Coat_of_Arms.svg",
+   "license_registry": "CC0",
+   "license_today": "CC0",
+   "original_size": "553x908",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "kastrioti",
+   "file": "assets/heraldry/kastrioti/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Albania_Flag.png",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "1280x853",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "kastrioti",
+   "file": "assets/heraldry/kastrioti/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_House_of_Kastrioti.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "251x298",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "dukagjini",
+   "file": "assets/heraldry/dukagjini/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Stema_e_Dukagjin%C3%ABve.png",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "1736x2050",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "valacchia",
+   "file": "assets/heraldry/valacchia/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Wallachia_-_1483.png",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "279x338",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "moldavia",
+   "file": "assets/heraldry/moldavia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Moldavia.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "600x400",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "atene",
+   "file": "assets/heraldry/atene/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Armoiries_Famille_Acciaiuoli.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "600x660",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "epiro",
+   "file": "assets/heraldry/epiro/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Carlo_I_Tocco_in_Arta.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "408x478",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "nasso",
+   "file": "assets/heraldry/nasso/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Francesco_I_Crispo_Coat_of_Arms.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "600x660",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "cavalieri_rodi",
+   "file": "assets/heraldry/cavalieri_rodi/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Order_of_St._John_(various).svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "900x600",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "maona_chio",
+   "file": "assets/heraldry/maona_chio/coat_of_arms-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Arms_of_the_house_of_Giustiniani_(2).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "354x414",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "cipro",
+   "file": "assets/heraldry/cipro/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Stemma_reale_di_Giano_di_Cipro.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "571x571",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "moscovia",
+   "file": "assets/heraldry/moscovia/seal.png",
+   "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%87%D0%B0%D1%82%D1%8C_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D1%8F_II_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%B5%D0%B2%D0%B8%D1%87%D0%B0_%D0%A2%D0%B5%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "563x599",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "novgorod",
+   "file": "assets/heraldry/novgorod/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_the_Novgorod_Republic_(c._1385).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "792x649",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "pskov",
+   "file": "assets/heraldry/pskov/seal.png",
+   "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%87%D0%B0%D1%82%D1%8C_%D0%9F%D0%BB%D0%B5%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F.svg",
+   "license_registry": "CC0",
+   "license_today": "CC0",
+   "original_size": "290x255",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "tver",
+   "file": "assets/heraldry/tver/seal.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Symbol_of_Principality_of_Tver.svg",
+   "license_registry": "CC0",
+   "license_today": "CC0",
+   "original_size": "500x500",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ryazan",
+   "file": "assets/heraldry/ryazan/emblem.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Symbol_Duchy_of_Ryazan.svg",
+   "license_registry": "CC0",
+   "license_today": "CC0",
+   "original_size": "883x887",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "grande_perm",
+   "file": "assets/heraldry/grande_perm/emblem.png",
+   "source": "https://commons.wikimedia.org/wiki/File:GreatPermEmblem.png",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "3950x4182",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "kazan",
+   "file": "assets/heraldry/kazan/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_Kazan.svg",
+   "license_registry": "CC BY 4.0",
+   "license_today": "CC BY 4.0",
+   "original_size": "1397x1092",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "crimea_khanato",
+   "file": "assets/heraldry/crimea_khanato/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Crimean_Khanate_(15th_century).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "512x341",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "teodoro",
+   "file": "assets/heraldry/teodoro/coat_of_arms.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Gothia.svg",
+   "license_registry": "CC0",
+   "license_today": "CC0",
+   "original_size": "600x600",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "marinidi",
+   "file": "assets/heraldry/marinidi/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_the_Merinids.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "308x195",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "zayyanidi",
+   "file": "assets/heraldry/zayyanidi/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Tlemcen_1338-1488.png",
+   "license_registry": "CC0",
+   "license_today": "CC0",
+   "original_size": "799x499",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "zayyanidi",
+   "file": "assets/heraldry/zayyanidi/flag-2.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Tlemcen_(Book_of_All_Kingdoms).svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "1000x750",
+   "restrictions": "insignia",
+   "differences": []
+  },
+  {
+   "entity": "hafsidi",
+   "file": "assets/heraldry/hafsidi/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunis_during_14th_century_(variant).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "3412x1733",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "mamelucchi",
+   "file": "assets/heraldry/mamelucchi/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Mameluke_Flag.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "300x200",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "alodia",
+   "file": "assets/heraldry/alodia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Possible_Flag_of_the_Kingdom_of_Alodia_(c._1350).svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "876x648",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "karaman",
+   "file": "assets/heraldry/karaman/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Konya_Under_Karamanid_Rule.png",
+   "license_registry": "CC BY 4.0",
+   "license_today": "CC BY 4.0",
+   "original_size": "3000x2000",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ramadanidi",
+   "file": "assets/heraldry/ramadanidi/emblem.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Yuregir.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "216x158",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "trebisonda",
+   "file": "assets/heraldry/trebisonda/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Banner_of_the_Empire_of_Trebizond.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "900x640",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "aq_qoyunlu",
+   "file": "assets/heraldry/aq_qoyunlu/emblem.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Tamga_of_Bayandur_(Aq_Qoyunlu_version).svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "512x316",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "qara_qoyunlu",
+   "file": "assets/heraldry/qara_qoyunlu/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:KarakoyunluFlag.png",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "700x400",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "rasulidi",
+   "file": "assets/heraldry/rasulidi/emblem.png",
+   "source": "https://commons.wikimedia.org/wiki/File:%D8%B1%D9%86%D9%83_%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9_%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%84%D9%8A%D8%A9.svg",
+   "license_registry": "CC BY 4.0",
+   "license_today": "CC BY 4.0",
+   "original_size": "512x512",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "georgia",
+   "file": "assets/heraldry/georgia/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Georgia.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "1500x750",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "timuridi",
+   "file": "assets/heraldry/timuridi/emblem.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Timurid.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "1399x747",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "kashmir",
+   "file": "assets/heraldry/kashmir/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Blood_Flag.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "2000x1334",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "delhi",
+   "file": "assets/heraldry/delhi/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Delhi_Sultanate_Flag.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "2687x1266",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "bengala",
+   "file": "assets/heraldry/bengala/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Bengal_Sultanate_flag.svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "1280x960",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "vijayanagara",
+   "file": "assets/heraldry/vijayanagara/emblem.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Varaha_emblem_of_Vijayanagar.jpg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "888x888",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ashikaga",
+   "file": "assets/heraldry/ashikaga/emblem-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Ashikaga_mon.svg",
+   "license_registry": "CC BY 2.5",
+   "license_today": "CC BY 2.5",
+   "original_size": "200x200",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ryukyu",
+   "file": "assets/heraldry/ryukyu/emblem-dynastic.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Hidari_mitsudomoe.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "388x389",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ayutthaya",
+   "file": "assets/heraldry/ayutthaya/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Thailand_(Ayutthaya_period).svg",
+   "license_registry": "Public domain",
+   "license_today": "Public domain",
+   "original_size": "900x600",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "hanthawaddy",
+   "file": "assets/heraldry/hanthawaddy/flag.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Golden_Hintar_flag_of_Burma.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "1200x600",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "majapahit",
+   "file": "assets/heraldry/majapahit/emblem.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Surya_Majapahit_Gold.svg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "512x507",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "makassar_stati",
+   "file": "assets/heraldry/makassar_stati/flag.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Macangnge_Flag_of_Luwu.jpg",
+   "license_registry": "CC BY 4.0",
+   "license_today": "CC BY 4.0",
+   "original_size": "2333x1469",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "triplice_alleanza",
+   "file": "assets/heraldry/triplice_alleanza/emblem.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Glyphs_for_the_member_States_of_the_Aztec_Triple_Alliance.svg",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "1516x610",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "tlaxcala",
+   "file": "assets/heraldry/tlaxcala/emblem.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Vexilloids_de_Tlaxcala.png",
+   "license_registry": "CC BY-SA 4.0",
+   "license_today": "CC BY-SA 4.0",
+   "original_size": "513x1240",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "tlaxcala",
+   "file": "assets/heraldry/tlaxcala/emblem-2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:TlaxcalaGlyph.jpg",
+   "license_registry": "CC BY-SA 3.0",
+   "license_today": "CC BY-SA 3.0",
+   "original_size": "403x464",
+   "restrictions": "",
+   "differences": []
+  },
+  {
+   "entity": "ungheria",
+   "file": "assets/heraldry/ungheria/coat_of_arms.png",
+   "source": "https://www.e-codices.unifr.ch/metadata/iiif/snm-AG002760/manifest.json",
+   "license_registry": "Public domain (CC0 1.0)",
+   "license_today": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "original_size": "",
+   "restrictions": "",
+   "differences": []
+  }
+ ]
+}

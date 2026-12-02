@@ -7,6 +7,9 @@
 
 #include "app/application.hpp"
 #include "app/style.hpp"
+#include "game/hud_chrome.hpp"
+#include "ui/components.hpp"
+#include "game/market_map.hpp"
 #include "sim/date.hpp"
 
 namespace aeternum::app {
@@ -15,12 +18,11 @@ using namespace style;
 
 namespace {
 
-bool inside(const game::ScreenBox& b, float x, float y) { return x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1; }
 
 render::Rgba to_rgba(const game::Rgba& c) { return render::Rgba{c[0], c[1], c[2], c[3]}; }
 
-constexpr render::Rgba kLegendPanel{20, 17, 13, 228};
-constexpr std::size_t kReligionRows = 12;  // more religions are summed in one line: the legend stays short
+constexpr std::size_t kReligionRows = 12;
+constexpr float kLensBar = 3;  // the gold bar of the active map mode, on the side facing the map  // more religions are summed in one line: the legend stays short
 
 std::optional<game::Theme> theme_of(render::MapMode m) {
     switch (m) {
@@ -30,6 +32,19 @@ std::optional<game::Theme> theme_of(render::MapMode m) {
         default: return std::nullopt;
     }
 }
+
+// The trade network on the economic map (phase 2.4): one look for the map and its legend.
+constexpr render::Rgba kLinkUsed{66, 44, 24, 215};
+constexpr render::Rgba kLinkIdle{66, 44, 24, 95};
+constexpr render::Rgba kLinkClosed{160, 48, 36, 210};
+constexpr render::Rgba kMarketRim{236, 222, 182, 235};
+constexpr render::Rgba kMarketCore{70, 50, 28, 255};
+float link_width(const game::MarketLink& l, sim::Quantity max_used, float ps) {
+    if (!l.open) return 1.4f * ps;
+    const float w = game::link_weight(l.used, max_used);
+    return w > 0 ? (1.2f + 3.2f * w) * ps : 0.9f * ps;
+}
+render::Rgba link_color(const game::MarketLink& l) { return !l.open ? kLinkClosed : (l.used > 0 ? kLinkUsed : kLinkIdle); }
 
 }  // namespace
 
@@ -53,57 +68,98 @@ void Application::refresh_thematic() {
     minimap_dirty_ = true;
 }
 
-// The selector: five square buttons in a column against the right edge (beside
-// the national panel when it is open), so the minimap corner and the left rail
-// keep their own controls.
+// The selector of the map modes (phase 2.9: on the components of src/ui). A column against the right edge (beside the
+// national panel, or the province panel there, when open), so the minimap corner and the left column keep their own
+// controls. Each button runs the same command as its key (run_command: map.mode.*), so mouse, keyboard and keys give
+// the same mode, legend and renderer state. Up and Down move between the modes when one has the focus.
 void Application::draw_map_lens() {
-    const float s = hud_.scale;
+    lens_box_ = {0, 0, 0, 0};
+    if (!ui_) return;
     struct Lens {
         render::MapMode mode;
-        HudIcon icon;
-        const char* title;
+        const char* command;  // the command of its key (app/commands.cpp)
+        const char* icon;     // a semantic icon (ui/icons.cpp)
+        const char* label;
         const char* tip;
     };
     static const Lens lenses[] = {
-        {render::MapMode::Political, HudIcon::Flag, "Mappa politica", "Tasto 2. Stati, confini, capitali e occupazioni."},
-        {render::MapMode::Economy, HudIcon::Coin, "Mappa economica", "Tasto 7. Sviluppo delle province; entrate del mese nel passaggio del mouse."},
-        {render::MapMode::Religion, HudIcon::Temple, "Mappa religiosa", "Tasto 8. Religione della corte dello Stato titolare (lo scenario non ha la religione delle province)."},
-        {render::MapMode::Evolution, HudIcon::Chart, "Evoluzione delle regioni", "Tasto 9. Occupazioni, liberazioni e sviluppo guadagnato durante la partita."},
-        {render::MapMode::Physical, HudIcon::Mountain, "Mappa fisica", "Tasto 1. Rilievo, colori del suolo e mari dai raster di Natural Earth."},
+        {render::MapMode::Political, "map.mode.political", "map.political", "Politica", "Stati, confini, capitali e occupazioni."},
+        {render::MapMode::Economy, "map.mode.economy", "map.economy", "Economia",
+         "Sviluppo delle province, mercati regionali e collegamenti commerciali; entrate del mese nel passaggio del mouse."},
+        {render::MapMode::Religion, "map.mode.religion", "map.religion", "Religione",
+         "Religione della corte dello Stato titolare (lo scenario non ha la religione delle province)."},
+        {render::MapMode::Evolution, "map.mode.evolution", "map.evolution", "Evoluzione", "Occupazioni, liberazioni e sviluppo guadagnato durante la partita."},
+        {render::MapMode::Physical, "map.mode.physical", "map.physical", "Fisica", "Rilievo, colori del suolo e mari dai raster di Natural Earth."},
     };
-    const auto w = static_cast<float>(camera_->viewport_width()), h = static_cast<float>(camera_->viewport_height());
-    const float right = card_drawn_ ? card_box_.x0 : w;
-    const std::vector<game::ScreenBox> boxes = game::map_lens_boxes(hud_, right, h, static_cast<int>(std::size(lenses)));
-    if (boxes.empty()) return;
-    const game::ScreenBox column{boxes.front().x0 - 5 * s, boxes.front().y0 - 5 * s, boxes.back().x1 + 5 * s, boxes.back().y1 + 5 * s};
-    lens_box_ = column;
-    hud_blockers_.push_back(column);
-    renderer_->overlay_rect(column.x0 - 1.2f * s, column.y0 - 1.2f * s, column.x1 - column.x0 + 2.4f * s, column.y1 - column.y0 + 2.4f * s, kGoldDim);
-    renderer_->overlay_rect(column.x0, column.y0, column.x1 - column.x0, column.y1 - column.y0, kGround);
-    for (std::size_t i = 0; i < boxes.size(); ++i) {
-        const game::ScreenBox& b = boxes[i];
+    constexpr int n = static_cast<int>(std::size(lenses));
+    ui::Context& c = *ui_;
+    const ui::Theme& t = ui_theme_;
+    const float s = c.scale();
+    float right = c.viewport().w;
+    if (card_drawn_) right = std::min(right, card_box_.x0 / s);
+    if (province_on_right_ && province_box_.x1 > province_box_.x0) right = std::min(right, province_box_.x0 / s);  // phase 2.6
+    const game::LensLayout lay = game::map_lens_layout(chrome_, right, n);
+    if (lay.buttons.empty()) return;
+    const ui::Rect frame{lay.frame.x0, lay.frame.y0, lay.frame.x1 - lay.frame.x0, lay.frame.y1 - lay.frame.y0};
+    lens_box_ = {lay.frame.x0 * s, lay.frame.y0 * s, lay.frame.x1 * s, lay.frame.y1 * s};
+    const ui::Layer was = c.layer();
+    c.set_layer(ui::Layer::Hud);
+    c.block("lens", frame);  // no click through the column to the map
+    c.fill(frame, t.color("surface.primary", 0.94f), t.size("radius.panel"));
+    c.frame(frame, t.size("border.hairline"), t.color("line.subtle"), t.size("radius.panel"));
+    std::string run;
+    int move_to = -1;
+    for (int i = 0; i < n; ++i) {
         const Lens& l = lenses[i];
+        const game::ScreenBox& b = lay.buttons[static_cast<std::size_t>(i)];
+        const ui::Rect r{b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0};
+        const std::string id = std::string("lens.") + l.command;
         const bool active = mode_ == l.mode;
-        const bool hover = inside(b, mouse_x_, mouse_y_);
-        renderer_->overlay_rect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0, active ? kWine : (hover ? kBronze : kGroundSoft));
-        // The active mode: a gold bar on the side facing the map.
-        if (active) renderer_->overlay_rect(b.x0 - 4 * s, b.y0 + 4 * s, 2.4f * s, b.y1 - b.y0 - 8 * s, kGoldBright);
-        draw_hud_icon(l.icon, (b.x0 + b.x1) * 0.5f, (b.y0 + b.y1) * 0.5f, 20 * s, active ? kGoldBright : (hover ? kGoldBright : kGold));
-        const render::MapMode target = l.mode;
-        hud_hit(b, [this, target] {
-            apply_mode(target);
-            update_state_highlight();
-        }, l.title, l.tip);
+        const ui::Interaction in = c.interact(id, r);
+        const float radius = t.size("radius.control");
+        // The active mode: a filled button and a gold bar on the side facing the map; the name in gold and bold.
+        if (active) c.fill(r, t.color("surface.raised"), radius);
+        else if (in.pressed) c.fill(r, t.color("surface.sunken"), radius);
+        else if (in.hovered) c.fill(r, t.color("surface.raised", 0.6f), radius);
+        if (active) c.fill(ui::Rect{r.x - kLensBar, r.y + 6, kLensBar, r.h - 12}, t.color("text.gold"), 1);
+        const float icon = t.size("icon.md");
+        const ui::Rgba tone = t.color(active ? "text.gold" : (in.hovered ? "text.primary" : "accent.gold"));
+        if (lay.labels) {
+            const float xs = t.size("font.xs"), lh = c.line_height(ui::Face::UiBold, xs);
+            const float top = r.y + (r.h - icon - lh - 3) * 0.5f;
+            c.icon(l.icon, ui::Rect{r.x + (r.w - icon) * 0.5f, top, icon, icon}, tone);
+            const ui::Face face = active ? ui::Face::UiBold : ui::Face::Ui;
+            const std::string name = c.ellipsize(face, xs, l.label, r.w - 4);
+            c.text(face, xs, name, r.x + (r.w - c.text_width(face, xs, name)) * 0.5f, c.centred_baseline(face, xs, top + icon + 3, lh),
+                   t.color(active ? "text.gold" : "text.secondary"));
+        } else {
+            c.icon(l.icon, ui::Rect{r.x + (r.w - icon) * 0.5f, r.y + (r.h - icon) * 0.5f, icon, icon}, tone);
+        }
+        ui::focus_ring(c, id, r);
+        ui::TooltipContent tip;
+        tip.title = std::string("Mappa: ") + l.label + (active ? " (attiva)" : "");
+        tip.text = l.tip;
+        tip.shortcut = l.command;
+        c.tooltip(id, std::move(tip));
+        if (in.triggered() && !active) run = l.command;
+        // Up and Down: the next mode up or down, chosen at once (as the keys 1, 2, 7, 8, 9 do).
+        if (in.focused && c.focus().visible()) {
+            if (c.key(ui::Key::Up) && i > 0) move_to = i - 1;
+            if (c.key(ui::Key::Down) && i + 1 < n) move_to = i + 1;
+        }
     }
+    if (move_to >= 0) {
+        run = lenses[move_to].command;
+        c.focus().set(std::string("lens.") + run, true);
+    }
+    c.set_layer(was);
+    if (!run.empty()) run_command(run);  // the same path as the keys (apply_mode: colours, legend, highlight)
 }
 
 void Application::draw_thematic_legend() {
     legend_box_ = {0, 0, 0, 0};
     if (!thematic_) return;
-    const float ps = pixel_scale_;
-    const float size = 13.0f * ps, row_h = 17.0f * ps, pad = 8.0f * ps, box_w = 18.0f * ps;
-    const float max_w = 360.0f * ps;
-    // Rows: title, the entries (religions beyond the first rows summed in one), the notes wrapped.
+    // Rows: the entries (religions beyond the first rows summed in one), the trade network's symbols, the notes.
     std::vector<game::LegendEntry> entries = thematic_->legend;
     if (thematic_->theme == game::Theme::Religion) {
         std::vector<game::LegendEntry> named, rest;
@@ -118,51 +174,76 @@ void Application::draw_thematic_legend() {
         named.insert(named.end(), rest.begin(), rest.end());
         entries = std::move(named);
     }
-    std::vector<std::string> notes;
-    for (const std::string& note : thematic_->notes) {
-        std::string line;
-        for (std::size_t pos = 0; pos <= note.size();) {
-            std::size_t next = note.find(' ', pos);
-            if (next == std::string::npos) next = note.size();
-            const std::string word = note.substr(pos, next - pos);
-            const std::string candidate = line.empty() ? word : line + " " + word;
-            if (!line.empty() && ui_width(candidate, size * 0.92f) > max_w) {
-                notes.push_back(line);
-                line = word;
-            } else {
-                line = candidate;
-            }
-            pos = next + 1;
-        }
-        if (!line.empty()) notes.push_back(line);
-    }
-    float width = ui_width(thematic_->title, size);
-    std::vector<std::string> labels;
+    std::vector<LegendItem> items;
     for (const game::LegendEntry& e : entries) {
-        labels.push_back(e.label + "  ·  " + std::to_string(e.provinces));
-        width = std::max(width, ui_width(labels.back(), size) + box_w + pad);
+        LegendItem item{e.label + "  ·  " + std::to_string(e.provinces), {}};
+        if (e.color[3] > 0) {
+            const render::Rgba colour = to_rgba(e.color);
+            item.swatch = [colour](ui::Context& c, const ui::Rect& r) { c.fill(r, colour); };
+        }
+        items.push_back(std::move(item));
     }
-    for (const std::string& n : notes) width = std::max(width, ui_width(n, size * 0.92f));
-    const float rows = 1.0f + static_cast<float>(entries.size()) + 0.4f + static_cast<float>(notes.size());
-    float x = hud_.minimap_frame.x0 + pad;
-    float y = hud_.minimap_frame.y0 - 14.0f * ps - pad - row_h * rows;
-    y = std::max(y, hud_.top_bar.y1 + 10.0f * ps);
-    // A tall legend on a short window would cover the left rail: it moves beside it.
-    if (!hud_.rail.empty() && game::overlaps({x - pad, y - pad, x + width + pad, y + row_h * rows + pad}, hud_.rail_box)) x = hud_.rail_box.x1 + 2 * pad;
-    renderer_->overlay_rect(x - pad, y - pad, width + 2 * pad, row_h * rows + 2 * pad, kLegendPanel);
-    renderer_->overlay_rect(x - pad, y - pad, width + 2 * pad, 1.2f * ps, kGoldDim);
-    ui_text(thematic_->title, x, y + size * 0.9f, size, kText);
-    for (std::size_t i = 0; i < entries.size(); ++i) {
-        const float row = y + row_h * static_cast<float>(i + 1);
-        if (entries[i].color[3] > 0) renderer_->overlay_rect(x, row + 3.0f * ps, box_w, row_h - 7.0f * ps, to_rgba(entries[i].color));
-        ui_text(labels[i], x + box_w + pad, row + size * 0.9f, size, kTextDim);
+    // The trade network of the economic map (phase 2.4): its symbols, with the counts of this month, as the map draws them.
+    if (thematic_->theme == game::Theme::Economy && sim_) {
+        const game::MarketMap mm = game::market_map(sim_->state());
+        if (!mm.empty()) {
+            items.push_back({"mercato regionale  ·  " + std::to_string(mm.markets.size()), [](ui::Context& c, const ui::Rect& r) {
+                                 const float rr = 3.4f, rim = 1.4f, cx = r.x + r.w * 0.5f, cy = r.y + r.h * 0.5f;
+                                 c.fill(r, c.theme().color("surface.document"));  // on the land, as on the map
+                                 c.fill(ui::Rect{cx - rr - rim, cy - rr - rim, 2 * (rr + rim), 2 * (rr + rim)}, kMarketRim, rr + rim);
+                                 c.fill(ui::Rect{cx - rr, cy - rr, 2 * rr, 2 * rr}, kMarketCore, rr);
+                             }});
+            const auto link = [](bool open, bool used) {
+                game::MarketLink sample;  // the busiest link's look for "used" (also before anything was carried)
+                sample.open = open;
+                sample.used = used ? 1 : 0;
+                return [sample](ui::Context& c, const ui::Rect& r) {
+                    c.fill(r, c.theme().color("surface.document"));  // on the land, as on the map
+                    c.line(r.x, r.y + r.h * 0.5f, r.x + r.w, r.y + r.h * 0.5f, link_width(sample, 1, 1.0f), link_color(sample));
+                };
+            };
+            items.push_back({"collegamento usato l'ultimo mese (spessore: quantità)  ·  " + std::to_string(mm.used), link(true, true)});
+            items.push_back({"collegamento aperto, non usato  ·  " + std::to_string(mm.open - std::min(mm.open, mm.used)), link(true, false)});
+            if (mm.closed > 0) items.push_back({"collegamento chiuso (guerra o blocco)  ·  " + std::to_string(mm.closed), link(false, false)});
+        }
     }
-    for (std::size_t i = 0; i < notes.size(); ++i) {
-        const float row = y + row_h * (1.4f + static_cast<float>(entries.size() + i));
-        ui_text(notes[i], x, row + size * 0.85f, size * 0.92f, render::Rgba{150, 138, 110, 255});
+    draw_legend_surface("legend.thematic", thematic_->title, {}, items, thematic_->notes, [this] { show_mode_legend_ = false; });
+}
+
+void Application::draw_markets() {
+    if (!sim_ || mode_ != render::MapMode::Economy || editing()) return;
+    const game::MarketMap mm = game::market_map(sim_->state());
+    if (mm.empty()) return;
+    const float ps = pixel_scale_;
+    const float w = static_cast<float>(camera_->viewport_width()), h = static_cast<float>(camera_->viewport_height());
+    const float world_px = static_cast<float>(camera_->world_width() * camera_->pixels_per_unit());
+    // The copy of a point nearest to `ref_x` (east-west wrap): a link across the date line is drawn the short way.
+    const auto near = [&](geo::LonLat at, float ref_x) {
+        geo::Vec2 p = to_screen(at);
+        if (world_px > 0) {
+            while (static_cast<float>(p.x) - ref_x > world_px * 0.5f) p.x -= world_px;
+            while (ref_x - static_cast<float>(p.x) > world_px * 0.5f) p.x += world_px;
+        }
+        return p;
+    };
+    const float margin = 40.0f * ps;
+    const auto visible = [&](float x0, float y0, float x1, float y1) {
+        return std::max(x0, x1) > -margin && std::min(x0, x1) < w + margin && std::max(y0, y1) > -margin && std::min(y0, y1) < h + margin;
+    };
+    for (const game::MarketLink& l : mm.links) {
+        const geo::Vec2 a = near(l.a, w * 0.5f), b = near(l.b, static_cast<float>(a.x));
+        if (!visible(static_cast<float>(a.x), static_cast<float>(a.y), static_cast<float>(b.x), static_cast<float>(b.y))) continue;
+        renderer_->overlay_line(static_cast<float>(a.x), static_cast<float>(a.y), static_cast<float>(b.x), static_cast<float>(b.y), link_width(l, mm.max_used, ps),
+                                link_color(l));
     }
-    legend_box_ = {x - pad, y - pad, x + width + pad, y + row_h * rows + pad};
-    hud_blockers_.push_back(legend_box_);
+    const float r = 3.4f * ps, rim = 1.4f * ps;
+    for (const game::MarketMarker& m : mm.markets) {
+        const geo::Vec2 p = near(m.at, w * 0.5f);
+        const auto x = static_cast<float>(p.x), y = static_cast<float>(p.y);
+        if (!visible(x, y, x, y)) continue;
+        renderer_->overlay_rounded_rect(x - r - rim, y - r - rim, 2 * (r + rim), 2 * (r + rim), r + rim, kMarketRim);
+        renderer_->overlay_rounded_rect(x - r, y - r, 2 * r, 2 * r, r, kMarketCore);
+    }
 }
 
 std::vector<std::string> Application::thematic_tooltip(std::uint32_t province) const {
@@ -175,49 +256,5 @@ std::vector<std::string> Application::thematic_tooltip(std::uint32_t province) c
     return lines;
 }
 
-// Steps of a value over the days of the game, with the first and last value and the dates.
-void Application::draw_card_chart(const game::CardChart& chart, float x, float y, float w, float h) {
-    if (chart.points.size() < 2) return;
-    const float ps = pixel_scale_;
-    const int d0 = chart.points.front().first, d1 = std::max(chart.points.back().first, d0 + 1);
-    int lo = chart.points.front().second, hi = lo;
-    for (const auto& [day, v] : chart.points) {
-        lo = std::min(lo, v);
-        hi = std::max(hi, v);
-    }
-    lo = std::max(0, lo - 1);
-    hi = std::max(hi + 1, lo + 2);
-    const float left = x + 30 * ps, right = x + w - 6 * ps, top = y + 6 * ps, bottom = y + h - 18 * ps;
-    renderer_->overlay_rect(x, y, w, h, render::Rgba{26, 21, 15, 235});
-    renderer_->overlay_rect(left, bottom, right - left, 1.0f * ps, kGoldDim);
-    renderer_->overlay_rect(left, top, 1.0f * ps, bottom - top, kGoldDim);
-    auto px = [&](int day) { return left + (right - left) * static_cast<float>(day - d0) / static_cast<float>(d1 - d0); };
-    auto py = [&](int v) { return bottom - (bottom - top) * static_cast<float>(v - lo) / static_cast<float>(hi - lo); };
-    const float small = 11.0f * ps;
-    ui_text(std::to_string(hi), x + 4 * ps, top + small * 0.8f, small, kTextDim);
-    ui_text(std::to_string(lo), x + 4 * ps, bottom, small, kTextDim);
-    for (std::size_t k = 1; k < chart.points.size(); ++k) {
-        const auto& [a_day, a_v] = chart.points[k - 1];
-        const auto& [b_day, b_v] = chart.points[k];
-        renderer_->overlay_line(px(a_day), py(a_v), px(b_day), py(b_v), 2.0f * ps, kGoldBright);
-    }
-    // The biggest rise is marked: where the province changed most.
-    std::size_t best = 0;
-    int jump = 0;
-    for (std::size_t k = 1; k < chart.points.size(); ++k)
-        if (chart.points[k].first == chart.points[k - 1].first && chart.points[k].second - chart.points[k - 1].second > jump) {
-            jump = chart.points[k].second - chart.points[k - 1].second;
-            best = k;
-        }
-    if (best > 0) {
-        const float cx = px(chart.points[best].first), cy = py(chart.points[best].second);
-        renderer_->overlay_rect(cx - 2.5f * ps, cy - 2.5f * ps, 5 * ps, 5 * ps, kGold);
-    }
-    const std::string first = sim::format_it(sim::from_serial(d0)), last = sim::format_it(sim::from_serial(chart.points.back().first));
-    ui_text(first, left, y + h - 4 * ps, small, kTextDim);
-    ui_text(last, right - ui_width(last, small), y + h - 4 * ps, small, kTextDim);
-    const std::string unit = chart.unit;
-    ui_text(unit, left + 6 * ps, top + small * 0.9f, small, kTextDim);
-}
 
 }  // namespace aeternum::app

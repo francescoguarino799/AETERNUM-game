@@ -1,0 +1,85 @@
+{
+	"$comment": "Sources of the static geographic environment (docs/environment.md, docs/audit/MILITARY_ENVIRONMENT_DATA_SOURCES.md). scripts/fetch_environment downloads the files into data/geo/raw/environment/ (not in the repository) and checks each SHA-256; the tiled sources are fetched from the plan written by `aeternum_import environment` (data/geo/build/environment_tiles.txt) and pinned in environment_tiles.lock. Only derived per-province and per-link values reach the game (data/geo/build/environment.aeenv); no raster is distributed.",
+	"datasets": [
+		{
+			"id": "etopo_2022_30s",
+			"provider": "NOAA National Centers for Environmental Information",
+			"version": "ETOPO 2022 v1, 30 arc-second, surface (EGM2008 heights)",
+			"licence": "CC0-1.0",
+			"citation": "NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model. https://doi.org/10.25921/fd45-gt74",
+			"url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/30s/30s_surface_elev_gtif/ETOPO_2022_v1_30s_N90W180_surface.tif",
+			"file": "etopo/ETOPO_2022_v1_30s_N90W180_surface.tif",
+			"bytes": 1585813987,
+			"sha256": "8630abc401cc6bdd30b507a68d3eb9eda5b65f5636f7199e4b1eefd476b5a9e2",
+			"use": "elevation, relief and terrain classes of every province; height of every shared border"
+		},
+		{
+			"id": "koppen_geiger_2018",
+			"provider": "Beck, Zimmermann, McVicar, Vergopolan, Berg, Wood (Scientific Data 5:180214)",
+			"version": "Beck_KG_V1 (figshare 6396959 v2), present 1980-2016, 0.0083 degree",
+			"licence": "CC-BY-4.0",
+			"citation": "Beck, H.E. et al. (2018) Present and future Koppen-Geiger climate classification maps at 1-km resolution. Scientific Data 5:180214. https://doi.org/10.1038/sdata.2018.214",
+			"url": "https://api.figshare.com/v2/file/download/12407516",
+			"file": "koppen/Beck_KG_V1.zip",
+			"bytes": 70961149,
+			"sha256": "a33f861200e32e80d5615bba1350ceeb8b0f5e6a6ffdc18b2d1715a3293d7b4b",
+			"extract": ["Beck_KG_V1_present_0p0083.tif", "Beck_KG_V1_present_conf_0p0083.tif", "legend.txt"],
+			"use": "modern reference climate classes of every province (not a historical climate)"
+		},
+		{
+			"id": "grwl",
+			"provider": "Allen and Pavelsky (Science 361:585, 2018)",
+			"version": "GRWL V01.01, summary statistics",
+			"licence": "CC-BY-4.0",
+			"citation": "Allen, G.H., Pavelsky, T.M. (2018) Global extent of rivers and streams. Science 361(6402):585-588. Data: https://doi.org/10.5281/zenodo.1297434",
+			"url": "https://zenodo.org/records/1297434/files/GRWL_summaryStats_V01.01.zip",
+			"file": "grwl/GRWL_summaryStats_V01.01.zip",
+			"bytes": 43194162,
+			"sha256": "16830e5444d47d6ba74790613533b6a81b4036a15f3ad7a7066241da28f95306",
+			"extract": ["GRWL_summaryStats.shp", "GRWL_summaryStats.shx", "GRWL_summaryStats.dbf", "GRWL_summaryStats.prj"],
+			"use": "measured width of the rivers on and across the links"
+		},
+		{
+			"id": "copernicus_glo90",
+			"provider": "European Space Agency, Copernicus programme (AWS Open Data registry)",
+			"version": "Copernicus DEM GLO-90 (COG, 2021 release), licence instance GLO-90-F",
+			"licence": "Copernicus DEM licence GLO-90-F (free; attribution 6(b) and liability clause 6(c) required)",
+			"citation": "produced using Copernicus WorldDEM-90 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-90.",
+			"url_template": "https://copernicus-dem-90m.s3.amazonaws.com/{stem}/{name}",
+			"directory": "glo90",
+			"tiles": "plan",
+			"use": "height of the lowest passage on borders with mountain or hill cells only"
+		},
+		{
+			"id": "esa_worldcover_2021",
+			"provider": "ESA WorldCover consortium",
+			"version": "ESA WorldCover 10 m 2021 v200, internal overview 4 (about 150 m)",
+			"licence": "CC-BY-4.0",
+			"citation": "(c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Zanaga, D. et al. (2022) ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221",
+			"url_template": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/{name}",
+			"directory": "worldcover",
+			"tiles": "plan",
+			"overview_level": 4,
+			"use": "shares of snow and ice, bare ground, permanent water and wetland (modern, 2021); forests and crops are not used"
+		},
+		{
+			"id": "chelsa_monthly",
+			"provider": "WSL, Swiss Federal Institute for Forest, Snow and Landscape Research (EnviDat)",
+			"version": "CHELSA V2.1, CHELSA-monthly, 1991-2020, tas tasmin tasmax pr, 2' overview of the COGs",
+			"licence": "CC0-1.0",
+			"citation": "Karger, D. N., Brun, P., Zilker, F. (2025). CHELSA-monthly climate data at high resolution. EnviDat. https://www.doi.org/10.16904/envidat.686. Model: Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., Kessler, M. Climatologies at high resolution for the earth's land surface areas. Sci. Data 2017, 4, 170122. https://doi.org/10.1038/sdata.2017.122",
+			"url_template": "https://os.unil.cloud.switch.ch/chelsa02/chelsa/global/monthly/{variable}/{year}/CHELSA_{variable}_{month}_{year}_V.2.1.tif",
+			"directory": "chelsa_monthly",
+			"overview_level": 2,
+			"use": "monthly climatology by province and terrain class (modern reference, not a historical climate); public files, no account (scripts/fetch_chelsa); checksums in data/geo/chelsa_monthly.lock"
+		},
+		{
+			"id": "natural_earth_rivers",
+			"provider": "Natural Earth",
+			"version": "Natural Earth 5.1.2, ne_10m_rivers_lake_centerlines",
+			"licence": "public domain",
+			"citation": "Made with Natural Earth (optional)",
+			"use": "river lines crossed by or following a link (already downloaded by scripts/fetch_natural_earth)"
+		}
+	]
+}

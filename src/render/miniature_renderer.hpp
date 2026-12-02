@@ -40,6 +40,9 @@ struct MiniInstance {
     float scale = 1;     // pixels per metre
     float yaw = 0;       // radians, 0 = facing the viewer
     Rgba tint{255, 255, 255, 255};  // the nation's colour; alpha fades a retreating army
+    // Pose of a rigid figure (docs/military.md, battles on the map): leaning forward (radians,
+    // the top towards its front), lying on its side (radians about its front axis), lifted (metres).
+    float lean = 0, roll = 0, lift = 0;
 };
 
 class MiniatureRenderer {

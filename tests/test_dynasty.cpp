@@ -413,6 +413,17 @@ events = { { id = "s", condition = function(ctx) return io == nil and os == nil 
     ASSERT_TRUE(loop.has_value()) << error;
     const auto report = loop->run(w.s(), &w.dr, w.dyn.get());
     EXPECT_FALSE(report.errors.empty());
+    // The limit is per call: conditions well under it never trip it, however many calls
+    // came before (each about 60,000 instructions, the limit is 200,000).
+    auto busy = sim::CourtEvents::from_source(R"(events = { { id = "busy", condition = function(ctx) local x = 0 for i = 1, 30000 do x = x + i end return false end,
+                                                         effect = function(ctx) end } })",
+                                              "busy.lua", error);
+    ASSERT_TRUE(busy.has_value()) << error;
+    for (int pass = 0; pass < 6; ++pass) {
+        const auto r = busy->run(w.s(), &w.dr, w.dyn.get());
+        EXPECT_GT(r.checked, 0);
+        EXPECT_TRUE(r.errors.empty()) << "pass " << pass << ": " << (r.errors.empty() ? "" : r.errors.front());
+    }
     // A context kept after the call cannot be used again.
     auto keep = sim::CourtEvents::from_source(R"(
 saved = nil

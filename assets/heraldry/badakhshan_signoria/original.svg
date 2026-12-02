@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per badakhshan_signoria: vessillo, bordo, con quattro losanghe in rombo. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M4,4L296,4L296,196L4,196Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#6a8236" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200ZM18,182L282,182L282,18L18,18Z"/>
+  <path fill="#d4a93a" fill-rule="evenodd" clip-path="url(#field)" d="M150,51.9L163,71.4L150,90.9L137,71.4ZM178.6,80.5L191.6,100L178.6,119.5L165.6,100ZM150,109.1L163,128.6L150,148.1L137,128.6ZM121.4,80.5L134.4,100L121.4,119.5L108.4,100Z"/>
+</svg>

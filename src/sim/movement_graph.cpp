@@ -4,7 +4,9 @@
 #include <cmath>
 #include <limits>
 #include <optional>
+#include <queue>
 #include <set>
+#include <tuple>
 #include <unordered_map>
 
 #include <boost/graph/adjacency_list.hpp>
@@ -40,13 +42,89 @@ int days_for(double km, double km_per_day) { return std::max(1, static_cast<int>
 
 }  // namespace
 
+std::int64_t leg_step_for(double days) {
+    double d = std::max(1.0, days);
+    // The same tolerance as days_for.
+    if (const double whole = std::round(d); std::fabs(d - whole) <= 1e-9) d = whole;
+    return static_cast<std::int64_t>(std::ceil(static_cast<double>(kLegWhole) / d));
+}
+
+int LegTimeModel::difficulty_permille(int, int, int) const { return 1000; }
+int LegTimeModel::harshness_permille(int, int) const { return 1000; }
+ThermalDay LegTimeModel::thermal_day(int, int, int) const { return {}; }
+ThermalDay LegTimeModel::forecast_day(int province, int day) const { return thermal_day(province, -1, day); }
+
+int LegTimeModel::march_days(int from, int to, double base_days, int first_day, std::int64_t progress) const {
+    int days = 0;
+    for (int day = first_day; progress < kLegWhole; ++day, ++days) progress += leg_step_for(leg_days(from, to, base_days, day));
+    return days;
+}
+
 struct MovementGraph::Impl {
     Graph graph;
     std::vector<std::string> ids;
     std::vector<geo::LonLat> points;
     std::unordered_map<std::string, int> index;
     std::vector<int> component;  // land masses: provinces linked by land, with any owner
+    std::shared_ptr<const LegTimeModel> model;
+
+    // Whole days of a leg for a search reaching it after `elapsed` days.
+    [[nodiscard]] double cost(const Edge& e, double km_per_day, int first_day, double elapsed) const;
+    // The search when a leg's price depends on the day. Boost's astar_search relaxes an undirected
+    // edge both ways with one weight, which is wrong when the weight is that of a day: it can lower
+    // a province reached earlier. A march is first in, first out (leaving later never arrives
+    // earlier: each day adds a positive share), so this label-setting search is exact.
+    [[nodiscard]] PathResult dated_path(int s, int t, double km_per_day, const Passable& passable, int first_day, bool heuristic) const;
 };
+
+PathResult MovementGraph::Impl::dated_path(int s, int t, double km_per_day, const Passable& passable, int first_day, bool heuristic) const {
+    PathResult out;
+    const std::size_t n = ids.size();
+    std::vector<double> dist(n, std::numeric_limits<double>::max());
+    std::vector<int> pred(n, -1);
+    std::vector<char> done(n, 0);
+    const auto estimate = [&](int v) { return heuristic ? geo::great_circle_km(points[static_cast<std::size_t>(v)], points[static_cast<std::size_t>(t)]) / km_per_day : 0.0; };
+    using Item = std::tuple<double, double, int>;  // estimate to the goal, days so far, province: ties are deterministic
+    std::priority_queue<Item, std::vector<Item>, std::greater<Item>> queue;
+    dist[static_cast<std::size_t>(s)] = 0;
+    queue.emplace(estimate(s), 0.0, s);
+    while (!queue.empty()) {
+        const int v = std::get<2>(queue.top());
+        queue.pop();
+        const auto u = static_cast<std::size_t>(v);
+        if (done[u]) continue;
+        done[u] = 1;
+        ++out.examined;
+        if (v == t) break;
+        for (auto [it, end] = boost::out_edges(static_cast<Vertex>(v), graph); it != end; ++it) {
+            const int w = static_cast<int>(boost::target(*it, graph));
+            const auto x = static_cast<std::size_t>(w);
+            if (done[x] || (passable && !passable(w))) continue;
+            const double d = dist[u] + cost(*it, km_per_day, first_day, dist[u]);
+            if (d < dist[x]) {
+                dist[x] = d;
+                pred[x] = v;
+                queue.emplace(d + estimate(w), d, w);
+            }
+        }
+    }
+    if (!done[static_cast<std::size_t>(t)]) {
+        out.reason = "ogni percorso via terra attraversa territori non accessibili";
+        return out;
+    }
+    std::vector<std::string> back;
+    for (int v = t; v != -1; v = pred[static_cast<std::size_t>(v)]) back.push_back(ids[static_cast<std::size_t>(v)]);
+    out.provinces.assign(back.rbegin(), back.rend());
+    out.days = static_cast<int>(std::lround(dist[static_cast<std::size_t>(t)]));
+    out.found = true;
+    return out;
+}
+
+double MovementGraph::Impl::cost(const Edge& e, double km_per_day, int first_day, double elapsed) const {
+    const double km = boost::get(boost::edge_weight, graph, e);
+    if (!model || first_day == kNoDay) return days_for(km, km_per_day);
+    return model->march_days(static_cast<int>(boost::source(e, graph)), static_cast<int>(boost::target(e, graph)), km / km_per_day, first_day + static_cast<int>(elapsed), 0);
+}
 
 MovementGraph::MovementGraph() : impl_(std::make_unique<Impl>()) {}
 MovementGraph::~MovementGraph() = default;
@@ -117,8 +195,26 @@ int MovementGraph::leg_days(int a, int b, double km_per_day) const {
     return km < 0 ? -1 : days_for(km, km_per_day);
 }
 
+void MovementGraph::set_time_model(std::shared_ptr<const LegTimeModel> model) { impl_->model = std::move(model); }
+const LegTimeModel* MovementGraph::time_model() const { return impl_->model.get(); }
+
+std::int64_t MovementGraph::leg_step(int a, int b, double km_per_day, int day) const {
+    const double km = link_km(a, b);
+    if (km < 0) return kLegWhole;
+    return leg_step_for(impl_->model && day != kNoDay ? impl_->model->leg_days(a, b, km / km_per_day, day) : km / km_per_day);
+}
+
+int MovementGraph::leg_days_from(int a, int b, double km_per_day, int first_day, std::int64_t progress) const {
+    const double km = link_km(a, b);
+    if (km < 0) return -1;
+    if (impl_->model && first_day != kNoDay) return impl_->model->march_days(a, b, km / km_per_day, first_day, progress);
+    int days = 0;
+    for (; progress < kLegWhole; ++days) progress += leg_step_for(km / km_per_day);
+    return days;
+}
+
 PathResult MovementGraph::find_path(std::string_view from, std::string_view to, double km_per_day, const Passable& passable,
-                                    PathAlgorithm algorithm) const {
+                                    PathAlgorithm algorithm, int first_day) const {
     PathResult out;
     const int s = index(from), t = index(to);
     if (s < 0) {
@@ -146,6 +242,8 @@ PathResult MovementGraph::find_path(std::string_view from, std::string_view to, 
         return out;
     }
 
+    if (d.model && first_day != kNoDay) return d.dated_path(s, t, km_per_day, passable, first_day, algorithm == PathAlgorithm::AStar);
+
     const Filtered fg(d.graph, boost::keep_all{}, EnterFilter{&passable, static_cast<Vertex>(s)});
     const std::size_t n = boost::num_vertices(d.graph);
     std::vector<Vertex> pred(n);
@@ -153,10 +251,9 @@ PathResult MovementGraph::find_path(std::string_view from, std::string_view to, 
     const auto index_map = boost::get(boost::vertex_index, fg);
     auto pred_map = boost::make_iterator_property_map(pred.begin(), index_map);
     auto dist_map = boost::make_iterator_property_map(dist.begin(), index_map);
-    const auto km_map = boost::get(boost::edge_weight, d.graph);
-    // Weights are whole days at this army's speed.
-    auto weight = boost::make_function_property_map<Edge, double>(
-        [&](const Edge& e) { return static_cast<double>(days_for(boost::get(km_map, e), km_per_day)); });
+    // Weights are whole days at this army's speed, from the day the march reaches the leg (the
+    // search leaves a province by its out-edges, so the source of an edge is the side reached first).
+    auto weight = boost::make_function_property_map<Edge, double>([&](const Edge& e) { return d.cost(e, km_per_day, first_day, dist[boost::source(e, d.graph)]); });
     const Vertex goal = static_cast<Vertex>(t);
     std::size_t examined = 0;
 
@@ -222,7 +319,7 @@ PathResult MovementGraph::find_path(std::string_view from, std::string_view to, 
 }
 
 PathResult MovementGraph::nearest(std::string_view from, double km_per_day, const Passable& passable, const std::function<bool(int vertex)>& goal,
-                                  int max_days) const {
+                                  int max_days, int first_day) const {
     PathResult out;
     const int s = index(from);
     if (s < 0) {
@@ -237,9 +334,7 @@ PathResult MovementGraph::nearest(std::string_view from, double km_per_day, cons
     const auto index_map = boost::get(boost::vertex_index, fg);
     auto pred_map = boost::make_iterator_property_map(pred.begin(), index_map);
     auto dist_map = boost::make_iterator_property_map(dist.begin(), index_map);
-    const auto km_map = boost::get(boost::edge_weight, d.graph);
-    auto weight = boost::make_function_property_map<Edge, double>(
-        [&](const Edge& e) { return static_cast<double>(days_for(boost::get(km_map, e), km_per_day)); });
+    auto weight = boost::make_function_property_map<Edge, double>([&](const Edge& e) { return d.cost(e, km_per_day, first_day, dist[boost::source(e, d.graph)]); });
     struct Found {
         Vertex v;
     };

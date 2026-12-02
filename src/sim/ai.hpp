@@ -15,6 +15,14 @@ struct AiEconomyPolicy {
     std::int64_t lower_taxes_below = -2000;  // stability (thousandths) under which high taxes are lowered
     int investments_per_month = 1;
     int max_payback_months = 240;  // a point that pays back later than this is not bought
+    // Phase 1.8, an experiment, off in the game (docs/reports/simulation_lab/PHASE_1_8_REPORT.md): fiscal relief. A state
+    // at peace, with no debt and no deficit, whose treasury is above relief_reserve_months of income lowers its taxes one
+    // level: the money stays with its people and the low level raises stability (economy.json). Under relief_floor_months,
+    // or at war, or in deficit, a stable state brings them back to normal. 60: the largest loss of treasury in ten years
+    // measured in the runs of phase 1.7 was 58 months of income; 36: half way between it and the investment reserve.
+    bool fiscal_relief = false;
+    std::int64_t relief_reserve_months = 60;
+    std::int64_t relief_floor_months = 36;
 };
 
 // Monthly, for every state with land except the player's: repay debt when the
@@ -40,5 +48,9 @@ struct AiMilitaryPolicy {
 // peace. The same actions and checks as the player.
 void install_military_ai(Simulation& simulation, const EconomyRules& economy, const MilitaryRules& rules, std::shared_ptr<const MovementGraph> graph,
                          AiMilitaryPolicy policy = {});
+
+// E4.5.1: what a place is worth to whoever would besiege it, thousandths of the enemy's realm, and the share of its men it would give for it.
+[[nodiscard]] int siege_worth(const GameState& state, const MilitaryRules& rules, const std::string& tag, const std::string& province);
+[[nodiscard]] int siege_loss_accepted(const MilitaryRules& rules, int worth);
 
 }  // namespace aeternum::sim

@@ -1,0 +1,3 @@
+# External analysis only: the game never needs these. Licences checked: docs/audit/MILITARY_LOGISTICS_E452.md.
+networkx==3.6.1
+ortools==9.15.6755

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per ming: sigillo quadrato, tre quadrati concentrici entro una doppia cornice. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <path fill="#2c5d38" fill-rule="evenodd" d="M0,0L240,0L240,240L0,240ZM16,224L224,224L224,16L16,16Z"/>
+  <path fill="#2c5d38" fill-rule="evenodd" d="M26,26L214,26L214,214L26,214ZM31,209L209,209L209,31L31,31Z"/>
+  <path fill="#2c5d38" fill-rule="evenodd" d="M52,52L188,52L188,188L52,188ZM66,174L174,174L174,66L66,66ZM84,84L156,84L156,156L84,156ZM98,142L142,142L142,98L98,98ZM110,110L130,110L130,130L110,130Z"/>
+</svg>

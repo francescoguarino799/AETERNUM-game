@@ -1,0 +1,7740 @@
+{
+ "summary": {
+  "generated_by": "scripts/heraldry/image_quality.js (phase 2.12.1)",
+  "images": 329,
+  "flags": 136,
+  "size_mismatch": 0,
+  "flags_taller_than_wide": [],
+  "flags_with_transparency": [
+   "assets/heraldry/castiglia/flag.png",
+   "assets/heraldry/corona_aragona/flag.png",
+   "assets/heraldry/granada/flag.png",
+   "assets/heraldry/pomerania/flag.png",
+   "assets/heraldry/lega_anseatica/flag.png",
+   "assets/heraldry/masovia/flag.png",
+   "assets/heraldry/boemia/flag.png",
+   "assets/heraldry/varmia/flag.png",
+   "assets/heraldry/lituania/flag.png",
+   "assets/heraldry/bizantino/flag.png",
+   "assets/heraldry/morea/flag.png",
+   "assets/heraldry/bosnia/flag.png",
+   "assets/heraldry/novgorod/flag.png",
+   "assets/heraldry/kazan/flag.png",
+   "assets/heraldry/crimea_khanato/flag.png",
+   "assets/heraldry/zayyanidi/flag.png",
+   "assets/heraldry/zayyanidi/flag-2.png",
+   "assets/heraldry/hafsidi/flag.png",
+   "assets/heraldry/mamelucchi/flag.png",
+   "assets/heraldry/alodia/flag.png",
+   "assets/heraldry/karaman/flag.png",
+   "assets/heraldry/trebisonda/flag.png",
+   "assets/heraldry/bengala/flag.png",
+   "assets/heraldry/gajapati/original.png",
+   "assets/heraldry/reddi_rajahmundry/original.png",
+   "assets/heraldry/mewar/original.png",
+   "assets/heraldry/gondwana/original.png",
+   "assets/heraldry/kamata/original.png",
+   "assets/heraldry/manipur/original.png",
+   "assets/heraldry/tripura/original.png",
+   "assets/heraldry/malla_nepal/original.png",
+   "assets/heraldry/kotte/original.png",
+   "assets/heraldry/jaffna/original.png",
+   "assets/heraldry/zamorin/original.png",
+   "assets/heraldry/champa/original.png",
+   "assets/heraldry/khmer/original.png",
+   "assets/heraldry/lan_na/original.png",
+   "assets/heraldry/lan_xang/original.png",
+   "assets/heraldry/ava/original.png",
+   "assets/heraldry/mrauk_u/original.png",
+   "assets/heraldry/stati_shan/original.png",
+   "assets/heraldry/pattani/original.png",
+   "assets/heraldry/sunda/original.png",
+   "assets/heraldry/pagaruyung/original.png",
+   "assets/heraldry/bali_gelgel/original.png"
+  ],
+  "wide_transparent_margins": [
+   "assets/heraldry/rimini/coat_of_arms-dynastic.png",
+   "assets/heraldry/riga_arcivescovato/coat_of_arms.png",
+   "assets/heraldry/tver/seal.png",
+   "assets/heraldry/orda_grande/original.png",
+   "assets/heraldry/teodoro/coat_of_arms.png",
+   "assets/heraldry/nogai/original.png",
+   "assets/heraldry/ramadanidi/emblem.png",
+   "assets/heraldry/khanato_uzbeko/original.png",
+   "assets/heraldry/moghulistan/original.png",
+   "assets/heraldry/oirati/original.png",
+   "assets/heraldry/yuan_settentrionali/original.png",
+   "assets/heraldry/jurchen_tribu/original.png",
+   "assets/heraldry/turfan/original.png",
+   "assets/heraldry/hami/original.png",
+   "assets/heraldry/tjumen/original.png"
+  ],
+  "light_edge": [
+   "assets/heraldry/mantova/flag.png",
+   "assets/heraldry/genova/flag.png",
+   "assets/heraldry/firenze/flag.png",
+   "assets/heraldry/piombino/flag-dynastic.png",
+   "assets/heraldry/bretagna/flag.png",
+   "assets/heraldry/signoria_irlanda/flag.png",
+   "assets/heraldry/ormond/coat_of_arms-dynastic.png",
+   "assets/heraldry/treviri/flag.png",
+   "assets/heraldry/pomerania/flag.png",
+   "assets/heraldry/bosnia/flag.png",
+   "assets/heraldry/kosaca/coat_of_arms-dynastic.png",
+   "assets/heraldry/valacchia/coat_of_arms.png",
+   "assets/heraldry/cipro/flag.png",
+   "assets/heraldry/marinidi/flag.png",
+   "assets/heraldry/karaman/flag.png",
+   "assets/heraldry/georgia/flag.png",
+   "assets/heraldry/vijayanagara/emblem.jpg",
+   "assets/heraldry/ashikaga/emblem-dynastic.png",
+   "assets/heraldry/makassar_stati/flag.jpg",
+   "assets/heraldry/tlaxcala/emblem-2.jpg"
+  ],
+  "dark_edge": [
+   "assets/heraldry/ferrara/coat_of_arms-dynastic.png",
+   "assets/heraldry/urbino/coat_of_arms-dynastic.png",
+   "assets/heraldry/sforza_marca/coat_of_arms-dynastic.png",
+   "assets/heraldry/san_marino/coat_of_arms.png",
+   "assets/heraldry/monaco/coat_of_arms.png",
+   "assets/heraldry/portogallo/coat_of_arms.png",
+   "assets/heraldry/granada/emblem-dynastic.png",
+   "assets/heraldry/andorra/original.png",
+   "assets/heraldry/canari_gran_canaria/original.png",
+   "assets/heraldry/menceyatos_tenerife/original.png",
+   "assets/heraldry/francia/coat_of_arms.png",
+   "assets/heraldry/inghilterra/flag.png",
+   "assets/heraldry/provenza/original.png",
+   "assets/heraldry/borbone/coat_of_arms.png",
+   "assets/heraldry/orleans/coat_of_arms.png",
+   "assets/heraldry/armagnac/coat_of_arms.png",
+   "assets/heraldry/foix_bearn/coat_of_arms.png",
+   "assets/heraldry/angio/original.png",
+   "assets/heraldry/nevers/original.png",
+   "assets/heraldry/desmond/coat_of_arms-dynastic.png",
+   "assets/heraldry/thomond/original.png",
+   "assets/heraldry/clanricarde/coat_of_arms-dynastic.png",
+   "assets/heraldry/signorie_gaeliche_midlands/original.png",
+   "assets/heraldry/gheldria/coat_of_arms.png",
+   "assets/heraldry/frisia/original.png",
+   "assets/heraldry/groninga/original.png",
+   "assets/heraldry/cilli/coat_of_arms-dynastic.png",
+   "assets/heraldry/palatinato/flag.png",
+   "assets/heraldry/wurttemberg/coat_of_arms.png",
+   "assets/heraldry/meclemburgo/coat_of_arms-dynastic.png",
+   "assets/heraldry/magdeburgo/coat_of_arms.png",
+   "assets/heraldry/strasburgo/coat_of_arms.png",
+   "assets/heraldry/confederazione_svizzera/original.png",
+   "assets/heraldry/zurigo/coat_of_arms.png",
+   "assets/heraldry/vallese/coat_of_arms.png",
+   "assets/heraldry/tre_leghe/original.png",
+   "assets/heraldry/san_gallo/coat_of_arms.png",
+   "assets/heraldry/friburgo/original.png",
+   "assets/heraldry/unione_kalmar/original.png",
+   "assets/heraldry/masovia/flag.png",
+   "assets/heraldry/jiskra/original.png",
+   "assets/heraldry/moravia/coat_of_arms.png",
+   "assets/heraldry/ordine_teutonico/emblem.png",
+   "assets/heraldry/varmia/flag.png",
+   "assets/heraldry/confederazione_livonia/original.png",
+   "assets/heraldry/ordine_livoniano/original.png",
+   "assets/heraldry/riga_arcivescovato/coat_of_arms.png",
+   "assets/heraldry/dorpat/coat_of_arms.png",
+   "assets/heraldry/osel_wiek/coat_of_arms.png",
+   "assets/heraldry/ottomano/flag.png",
+   "assets/heraldry/ragusa/coat_of_arms.png",
+   "assets/heraldry/zeta/original.png",
+   "assets/heraldry/kastrioti/coat_of_arms-dynastic.png",
+   "assets/heraldry/moldavia/flag.png",
+   "assets/heraldry/atene/coat_of_arms-dynastic.png",
+   "assets/heraldry/nasso/coat_of_arms.png",
+   "assets/heraldry/gattilusi/original.png",
+   "assets/heraldry/novgorod/flag.png",
+   "assets/heraldry/pskov/seal.png",
+   "assets/heraldry/tver/seal.png",
+   "assets/heraldry/teodoro/coat_of_arms.png",
+   "assets/heraldry/gazaria/original.png",
+   "assets/heraldry/circassi/original.png",
+   "assets/heraldry/shamkhalato/original.png",
+   "assets/heraldry/hafsidi/flag.png",
+   "assets/heraldry/dotawo/original.png",
+   "assets/heraldry/tunjur/original.png",
+   "assets/heraldry/etiopia/original.png",
+   "assets/heraldry/adal/original.png",
+   "assets/heraldry/medri_bahri/original.png",
+   "assets/heraldry/hadiya/original.png",
+   "assets/heraldry/ajuran/original.png",
+   "assets/heraldry/mogadiscio/original.png",
+   "assets/heraldry/mali/original.png",
+   "assets/heraldry/songhai/original.png",
+   "assets/heraldry/timbuctu_tuareg/original.png",
+   "assets/heraldry/air/original.png",
+   "assets/heraldry/bornu/original.png",
+   "assets/heraldry/bulala/original.png",
+   "assets/heraldry/kano/original.png",
+   "assets/heraldry/katsina/original.png",
+   "assets/heraldry/zazzau/original.png",
+   "assets/heraldry/gobir/original.png",
+   "assets/heraldry/nupe/original.png",
+   "assets/heraldry/kwararafa/original.png",
+   "assets/heraldry/mossi/original.png",
+   "assets/heraldry/jolof/original.png",
+   "assets/heraldry/kaabu/original.png",
+   "assets/heraldry/bono/original.png",
+   "assets/heraldry/dagbon/original.png",
+   "assets/heraldry/benin/original.png",
+   "assets/heraldry/oyo/original.png",
+   "assets/heraldry/ife/original.png",
+   "assets/heraldry/igala/original.png",
+   "assets/heraldry/nri/original.png",
+   "assets/heraldry/kongo/original.png",
+   "assets/heraldry/loango/original.png",
+   "assets/heraldry/tio/original.png",
+   "assets/heraldry/kitara/original.png",
+   "assets/heraldry/buganda/original.png",
+   "assets/heraldry/ruanda/original.png",
+   "assets/heraldry/kilwa/original.png",
+   "assets/heraldry/mombasa/original.png",
+   "assets/heraldry/zanzibar_citta/original.png",
+   "assets/heraldry/mutapa/original.png",
+   "assets/heraldry/candar/original.png",
+   "assets/heraldry/dulkadir/original.png",
+   "assets/heraldry/ramadanidi/emblem.png",
+   "assets/heraldry/aq_qoyunlu/emblem.png",
+   "assets/heraldry/emirati_curdi/original.png",
+   "assets/heraldry/sharifato_mecca/original.png",
+   "assets/heraldry/jabridi/original.png",
+   "assets/heraldry/imamato_zaydita/original.png",
+   "assets/heraldry/kathiri/original.png",
+   "assets/heraldry/mahra/original.png",
+   "assets/heraldry/imamato_oman/original.png",
+   "assets/heraldry/hormuz/original.png",
+   "assets/heraldry/samtskhe/original.png",
+   "assets/heraldry/shirvan/original.png",
+   "assets/heraldry/abkhazia_principato/original.png",
+   "assets/heraldry/mushasha/original.png",
+   "assets/heraldry/mazandaran_signorie/original.png",
+   "assets/heraldry/badakhshan_signoria/original.png",
+   "assets/heraldry/kashmir/flag.png",
+   "assets/heraldry/delhi/flag.png",
+   "assets/heraldry/lodi_punjab/original.png",
+   "assets/heraldry/jaunpur/original.png",
+   "assets/heraldry/bengala/flag.png",
+   "assets/heraldry/gujarat/original.png",
+   "assets/heraldry/malwa/original.png",
+   "assets/heraldry/bahmanidi/original.png",
+   "assets/heraldry/khandesh/original.png",
+   "assets/heraldry/gajapati/original.png",
+   "assets/heraldry/reddi_rajahmundry/original.png",
+   "assets/heraldry/mewar/original.png",
+   "assets/heraldry/gondwana/original.png",
+   "assets/heraldry/kamata/original.png",
+   "assets/heraldry/ahom/original.png",
+   "assets/heraldry/manipur/original.png",
+   "assets/heraldry/tripura/original.png",
+   "assets/heraldry/malla_nepal/original.png",
+   "assets/heraldry/kotte/original.png",
+   "assets/heraldry/jaffna/original.png",
+   "assets/heraldry/zamorin/original.png",
+   "assets/heraldry/samma/original.png",
+   "assets/heraldry/maldive/original.png",
+   "assets/heraldry/ryukyu/emblem-dynastic.png",
+   "assets/heraldry/ezo_ainu/original.png",
+   "assets/heraldry/champa/original.png",
+   "assets/heraldry/khmer/original.png",
+   "assets/heraldry/lan_na/original.png",
+   "assets/heraldry/lan_xang/original.png",
+   "assets/heraldry/ava/original.png",
+   "assets/heraldry/mrauk_u/original.png",
+   "assets/heraldry/stati_shan/original.png",
+   "assets/heraldry/pattani/original.png",
+   "assets/heraldry/malacca/original.png",
+   "assets/heraldry/sunda/original.png",
+   "assets/heraldry/pasai/original.png",
+   "assets/heraldry/brunei/original.png",
+   "assets/heraldry/sulu/original.png",
+   "assets/heraldry/ternate/original.png",
+   "assets/heraldry/tidore/original.png",
+   "assets/heraldry/pagaruyung/original.png",
+   "assets/heraldry/bali_gelgel/original.png",
+   "assets/heraldry/tondo/original.png",
+   "assets/heraldry/cebu_rajahnate/original.png",
+   "assets/heraldry/kedah/original.png",
+   "assets/heraldry/haudenosaunee/original.png",
+   "assets/heraldry/triplice_alleanza/emblem.png",
+   "assets/heraldry/huexotzinco/original.png",
+   "assets/heraldry/tarasco/original.png",
+   "assets/heraldry/tututepec/original.png",
+   "assets/heraldry/zaachila/original.png",
+   "assets/heraldry/kiche/original.png",
+   "assets/heraldry/itza/original.png",
+   "assets/heraldry/cuzcatlan/original.png",
+   "assets/heraldry/inca/original.png",
+   "assets/heraldry/chimor/original.png",
+   "assets/heraldry/chincha/original.png",
+   "assets/heraldry/ychsma/original.png",
+   "assets/heraldry/chachapoya/original.png",
+   "assets/heraldry/regni_aymara/original.png",
+   "assets/heraldry/canari/original.png",
+   "assets/heraldry/quitu_cara/original.png",
+   "assets/heraldry/muisca/original.png",
+   "assets/heraldry/tairona/original.png",
+   "assets/heraldry/zenu/original.png",
+   "assets/heraldry/tui_tonga/original.png",
+   "assets/heraldry/saudeleur/original.png",
+   "assets/heraldry/leluh/original.png"
+  ],
+  "flag_aspects": [
+   1,
+   1.218,
+   1.236,
+   1.245,
+   1.26,
+   1.274,
+   1.319,
+   1.333,
+   1.351,
+   1.389,
+   1.404,
+   1.412,
+   1.475,
+   1.493,
+   1.497,
+   1.5,
+   1.502,
+   1.538,
+   1.572,
+   1.577,
+   1.587,
+   1.603,
+   1.623,
+   1.667,
+   1.748,
+   1.773,
+   1.969,
+   2,
+   2.119,
+   2.294,
+   14.706
+  ]
+ },
+ "images": [
+  {
+   "entity": "savoia",
+   "file": "assets/heraldry/savoia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 352,
+   "aspect": 0.71,
+   "transparent_share": 0.47,
+   "translucent_share": 0.077,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.578,
+   "edge_light_share": 0.003,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "saluzzo",
+   "file": "assets/heraldry/saluzzo/flag.png",
+   "kind": "flag",
+   "insignia": "state_flag",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.685,
+   "edge_light_share": 0.576,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "saluzzo",
+   "file": "assets/heraldry/saluzzo/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 292,
+   "aspect": 0.856,
+   "transparent_share": 0.136,
+   "translucent_share": 0.013,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.268,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "monferrato",
+   "file": "assets/heraldry/monferrato/flag.png",
+   "kind": "flag",
+   "insignia": "state_flag",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.657,
+   "edge_light_share": 0.576,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "milano",
+   "file": "assets/heraldry/milano/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 330,
+   "height": 299,
+   "aspect": 1.104,
+   "transparent_share": 0.559,
+   "translucent_share": 0.053,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.391,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "milano",
+   "file": "assets/heraldry/milano/flag.png",
+   "kind": "flag",
+   "insignia": "state_flag",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.907,
+   "edge_light_share": 0.5,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "mantova",
+   "file": "assets/heraldry/mantova/flag.png",
+   "kind": "flag",
+   "insignia": "state_flag",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.822,
+   "edge_light_share": 0.763,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "mantova",
+   "file": "assets/heraldry/mantova/coat_of_arms-ruler.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 291,
+   "aspect": 0.859,
+   "transparent_share": 0.137,
+   "translucent_share": 0.015,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.284,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "venezia",
+   "file": "assets/heraldry/venezia/flag.png",
+   "kind": "flag",
+   "insignia": "war_flag",
+   "width": 500,
+   "height": 250,
+   "aspect": 2,
+   "transparent_share": 0.038,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.245,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "ferrara",
+   "file": "assets/heraldry/ferrara/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 311,
+   "aspect": 0.804,
+   "transparent_share": 0.117,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 3,
+    "bottom": 4,
+    "left": 3,
+    "right": 3
+   },
+   "edge_luminance": 0.002,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "genova",
+   "file": "assets/heraldry/genova/flag.png",
+   "kind": "flag",
+   "insignia": "state_flag",
+   "width": 500,
+   "height": 250,
+   "aspect": 2,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.862,
+   "edge_light_share": 0.821,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "lucca",
+   "file": "assets/heraldry/lucca/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 292,
+   "aspect": 0.856,
+   "transparent_share": 0.137,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.266,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "lucca",
+   "file": "assets/heraldry/lucca/flag.png",
+   "kind": "flag",
+   "insignia": "communal_flag",
+   "width": 500,
+   "height": 335,
+   "aspect": 1.493,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.59,
+   "edge_light_share": 0.504,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "firenze",
+   "file": "assets/heraldry/firenze/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 349,
+   "aspect": 0.716,
+   "transparent_share": 0.267,
+   "translucent_share": 0.018,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.31,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "firenze",
+   "file": "assets/heraldry/firenze/flag.png",
+   "kind": "flag",
+   "insignia": "communal_flag",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 1,
+   "edge_light_share": 1,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "siena",
+   "file": "assets/heraldry/siena/flag.png",
+   "kind": "flag",
+   "insignia": "communal_flag",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.504,
+   "edge_light_share": 0.504,
+   "edge_dark_share": 0.496,
+   "issues": []
+  },
+  {
+   "entity": "siena",
+   "file": "assets/heraldry/siena/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 329,
+   "aspect": 0.76,
+   "transparent_share": 0.219,
+   "translucent_share": 0.015,
+   "margins": {
+    "top": 2,
+    "bottom": 3,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.392,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "stato_chiesa",
+   "file": "assets/heraldry/stato_chiesa/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 259,
+   "aspect": 0.965,
+   "transparent_share": 0.266,
+   "translucent_share": 0.02,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.212,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "urbino",
+   "file": "assets/heraldry/urbino/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 311,
+   "aspect": 0.804,
+   "transparent_share": 0.117,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 3,
+    "bottom": 3,
+    "left": 3,
+    "right": 3
+   },
+   "edge_luminance": 0.004,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "sforza_marca",
+   "file": "assets/heraldry/sforza_marca/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 300,
+   "aspect": 0.833,
+   "transparent_share": 0.135,
+   "translucent_share": 0.018,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.001,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "rimini",
+   "file": "assets/heraldry/rimini/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 354,
+   "aspect": 0.706,
+   "transparent_share": 0.097,
+   "translucent_share": 0.013,
+   "margins": {
+    "top": 4,
+    "bottom": 29,
+    "left": 1,
+    "right": 0
+   },
+   "edge_luminance": 0.643,
+   "edge_light_share": 0.517,
+   "edge_dark_share": 0.003,
+   "issues": [
+    "margine trasparente fino a 29 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "bologna",
+   "file": "assets/heraldry/bologna/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 292,
+   "aspect": 0.856,
+   "transparent_share": 0.137,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.253,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "napoli",
+   "file": "assets/heraldry/napoli/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.68,
+   "edge_light_share": 0.281,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "san_marino",
+   "file": "assets/heraldry/san_marino/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "monaco",
+   "file": "assets/heraldry/monaco/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.104,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.007,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "trento",
+   "file": "assets/heraldry/trento/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 327,
+   "aspect": 0.765,
+   "transparent_share": 0.448,
+   "translucent_share": 0.067,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.45,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "piombino",
+   "file": "assets/heraldry/piombino/flag-dynastic.png",
+   "kind": "flag",
+   "insignia": "dynastic_banner",
+   "width": 500,
+   "height": 339,
+   "aspect": 1.475,
+   "transparent_share": 0,
+   "translucent_share": 0.005,
+   "margins": {
+    "top": 0,
+    "bottom": 1,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.943,
+   "edge_light_share": 0.925,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "piombino",
+   "file": "assets/heraldry/piombino/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 291,
+   "aspect": 0.859,
+   "transparent_share": 0.137,
+   "translucent_share": 0.013,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.269,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "castiglia",
+   "file": "assets/heraldry/castiglia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 352,
+   "aspect": 0.71,
+   "transparent_share": 0.34,
+   "translucent_share": 0.034,
+   "margins": {
+    "top": 3,
+    "bottom": 4,
+    "left": 3,
+    "right": 4
+   },
+   "edge_luminance": 0.415,
+   "edge_light_share": 0.003,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "castiglia",
+   "file": "assets/heraldry/castiglia/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 330,
+   "height": 267,
+   "aspect": 1.236,
+   "transparent_share": 0.156,
+   "translucent_share": 0.016,
+   "margins": {
+    "top": 4,
+    "bottom": 4,
+    "left": 2,
+    "right": 3
+   },
+   "edge_luminance": 0.55,
+   "edge_light_share": 0.038,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "corona_aragona",
+   "file": "assets/heraldry/corona_aragona/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 330,
+   "height": 265,
+   "aspect": 1.245,
+   "transparent_share": 0.112,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.526,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "corona_aragona",
+   "file": "assets/heraldry/corona_aragona/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 350,
+   "aspect": 0.714,
+   "transparent_share": 0.363,
+   "translucent_share": 0.045,
+   "margins": {
+    "top": 1,
+    "bottom": 3,
+    "left": 1,
+    "right": 1
+   },
+   "edge_luminance": 0.434,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "navarra",
+   "file": "assets/heraldry/navarra/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 321,
+   "aspect": 0.779,
+   "transparent_share": 0.433,
+   "translucent_share": 0.035,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 1,
+    "right": 1
+   },
+   "edge_luminance": 0.27,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.49,
+   "issues": []
+  },
+  {
+   "entity": "navarra",
+   "file": "assets/heraldry/navarra/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.24,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "portogallo",
+   "file": "assets/heraldry/portogallo/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.168,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.011,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "portogallo",
+   "file": "assets/heraldry/portogallo/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.224,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "granada",
+   "file": "assets/heraldry/granada/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 218,
+   "aspect": 2.294,
+   "transparent_share": 0.212,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 9,
+    "bottom": 10,
+    "left": 5,
+    "right": 4
+   },
+   "edge_luminance": 0.712,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "granada",
+   "file": "assets/heraldry/granada/emblem-dynastic.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 250,
+   "height": 288,
+   "aspect": 0.868,
+   "transparent_share": 0.171,
+   "translucent_share": 0.016,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.11,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.776,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "andorra",
+   "file": "assets/heraldry/andorra/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "canari_gran_canaria",
+   "file": "assets/heraldry/canari_gran_canaria/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "menceyatos_tenerife",
+   "file": "assets/heraldry/menceyatos_tenerife/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "francia",
+   "file": "assets/heraldry/francia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 383,
+   "aspect": 0.653,
+   "transparent_share": 0.258,
+   "translucent_share": 0.031,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.195,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.602,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "inghilterra",
+   "file": "assets/heraldry/inghilterra/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 325,
+   "aspect": 1.538,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.134,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "borgogna",
+   "file": "assets/heraldry/borgogna/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 300,
+   "aspect": 1.667,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.417,
+   "edge_light_share": 0.306,
+   "edge_dark_share": 0.19,
+   "issues": []
+  },
+  {
+   "entity": "borgogna",
+   "file": "assets/heraldry/borgogna/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 330,
+   "height": 280,
+   "aspect": 1.179,
+   "transparent_share": 0.473,
+   "translucent_share": 0.096,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.5,
+   "edge_light_share": 0.004,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "bretagna",
+   "file": "assets/heraldry/bretagna/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 292,
+   "aspect": 0.856,
+   "transparent_share": 0.136,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.274,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "bretagna",
+   "file": "assets/heraldry/bretagna/flag.png",
+   "kind": "flag",
+   "insignia": "state_flag",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.849,
+   "edge_light_share": 0.835,
+   "edge_dark_share": 0.129,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "provenza",
+   "file": "assets/heraldry/provenza/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "lorena",
+   "file": "assets/heraldry/lorena/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 300,
+   "aspect": 1.667,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.69,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "borbone",
+   "file": "assets/heraldry/borbone/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.169,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.005,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "orleans",
+   "file": "assets/heraldry/orleans/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.169,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.005,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "armagnac",
+   "file": "assets/heraldry/armagnac/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.169,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.011,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "foix_bearn",
+   "file": "assets/heraldry/foix_bearn/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.169,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.009,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "angio",
+   "file": "assets/heraldry/angio/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "nevers",
+   "file": "assets/heraldry/nevers/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "avignone",
+   "file": "assets/heraldry/avignone/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 298,
+   "aspect": 0.839,
+   "transparent_share": 0.207,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 3,
+    "bottom": 3,
+    "left": 4,
+    "right": 2
+   },
+   "edge_luminance": 0.241,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "scozia",
+   "file": "assets/heraldry/scozia/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.813,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "signoria_isole",
+   "file": "assets/heraldry/signoria_isole/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 292,
+   "aspect": 0.856,
+   "transparent_share": 0.136,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.278,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "signoria_irlanda",
+   "file": "assets/heraldry/signoria_irlanda/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 291,
+   "aspect": 0.859,
+   "transparent_share": 0.137,
+   "translucent_share": 0.015,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.276,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "signoria_irlanda",
+   "file": "assets/heraldry/signoria_irlanda/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 1,
+   "edge_light_share": 1,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "desmond",
+   "file": "assets/heraldry/desmond/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.167,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.006,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "ormond",
+   "file": "assets/heraldry/ormond/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 341,
+   "aspect": 0.733,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.999,
+   "edge_light_share": 1,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice"
+   ]
+  },
+  {
+   "entity": "tir_eoghain",
+   "file": "assets/heraldry/tir_eoghain/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 300,
+   "aspect": 0.833,
+   "transparent_share": 0.13,
+   "translucent_share": 0.018,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.305,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "tir_chonaill",
+   "file": "assets/heraldry/tir_chonaill/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 301,
+   "aspect": 0.831,
+   "transparent_share": 0.135,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.271,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "thomond",
+   "file": "assets/heraldry/thomond/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "clanricarde",
+   "file": "assets/heraldry/clanricarde/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.104,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.01,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "signorie_gaeliche_midlands",
+   "file": "assets/heraldry/signorie_gaeliche_midlands/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "mann",
+   "file": "assets/heraldry/mann/coat_of_arms.jpg",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 122,
+   "height": 149,
+   "aspect": 0.819,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.681,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "liegi",
+   "file": "assets/heraldry/liegi/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 327,
+   "aspect": 0.765,
+   "transparent_share": 0.448,
+   "translucent_share": 0.067,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.453,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "utrecht",
+   "file": "assets/heraldry/utrecht/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 327,
+   "aspect": 0.765,
+   "transparent_share": 0.448,
+   "translucent_share": 0.067,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.453,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "utrecht",
+   "file": "assets/heraldry/utrecht/flag.png",
+   "kind": "flag",
+   "insignia": "ecclesiastical_banner",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.424,
+   "edge_light_share": 0.258,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "gheldria",
+   "file": "assets/heraldry/gheldria/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.168,
+   "translucent_share": 0.019,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.034,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.99,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "frisia",
+   "file": "assets/heraldry/frisia/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "groninga",
+   "file": "assets/heraldry/groninga/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "sacro_romano_impero",
+   "file": "assets/heraldry/sacro_romano_impero/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 496,
+   "aspect": 0.504,
+   "transparent_share": 0.364,
+   "translucent_share": 0.034,
+   "margins": {
+    "top": 1,
+    "bottom": 3,
+    "left": 4,
+    "right": 4
+   },
+   "edge_luminance": 0.391,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "sacro_romano_impero",
+   "file": "assets/heraldry/sacro_romano_impero/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.793,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "austria",
+   "file": "assets/heraldry/austria/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.382,
+   "edge_light_share": 0.158,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "austria_interna",
+   "file": "assets/heraldry/austria_interna/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 327,
+   "height": 457,
+   "aspect": 0.716,
+   "transparent_share": 0.161,
+   "translucent_share": 0.007,
+   "margins": {
+    "top": 1,
+    "bottom": 1,
+    "left": 1,
+    "right": 1
+   },
+   "edge_luminance": 0.172,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "tirolo",
+   "file": "assets/heraldry/tirolo/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 292,
+   "aspect": 0.856,
+   "transparent_share": 0.159,
+   "translucent_share": 0.015,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 1,
+    "right": 1
+   },
+   "edge_luminance": 0.263,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "austria_anteriore",
+   "file": "assets/heraldry/austria_anteriore/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.382,
+   "edge_light_share": 0.158,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "salisburgo",
+   "file": "assets/heraldry/salisburgo/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 339,
+   "aspect": 0.737,
+   "transparent_share": 0.434,
+   "translucent_share": 0.073,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.443,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "cilli",
+   "file": "assets/heraldry/cilli/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 264,
+   "aspect": 0.947,
+   "transparent_share": 0.177,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 6,
+    "bottom": 5,
+    "left": 6,
+    "right": 5
+   },
+   "edge_luminance": 0.011,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.979,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "gorizia",
+   "file": "assets/heraldry/gorizia/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 292,
+   "aspect": 0.856,
+   "transparent_share": 0.136,
+   "translucent_share": 0.013,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.264,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "baviera_monaco",
+   "file": "assets/heraldry/baviera_monaco/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.344,
+   "edge_light_share": 0.186,
+   "edge_dark_share": 0.5,
+   "issues": []
+  },
+  {
+   "entity": "baviera_landshut",
+   "file": "assets/heraldry/baviera_landshut/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.344,
+   "edge_light_share": 0.186,
+   "edge_dark_share": 0.5,
+   "issues": []
+  },
+  {
+   "entity": "sassonia",
+   "file": "assets/heraldry/sassonia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 291,
+   "aspect": 0.859,
+   "transparent_share": 0.137,
+   "translucent_share": 0.015,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.277,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "sassonia",
+   "file": "assets/heraldry/sassonia/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.41,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.504,
+   "issues": []
+  },
+  {
+   "entity": "brandeburgo",
+   "file": "assets/heraldry/brandeburgo/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 290,
+   "aspect": 0.862,
+   "transparent_share": 0.095,
+   "translucent_share": 0.017,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.372,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "palatinato",
+   "file": "assets/heraldry/palatinato/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 261,
+   "aspect": 0.958,
+   "transparent_share": 0.123,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.405,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "palatinato",
+   "file": "assets/heraldry/palatinato/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "treviri",
+   "file": "assets/heraldry/treviri/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 339,
+   "aspect": 0.737,
+   "transparent_share": 0.434,
+   "translucent_share": 0.073,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.447,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "treviri",
+   "file": "assets/heraldry/treviri/flag.png",
+   "kind": "flag",
+   "insignia": "ecclesiastical_banner",
+   "width": 500,
+   "height": 300,
+   "aspect": 1.667,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.871,
+   "edge_light_share": 0.844,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "colonia",
+   "file": "assets/heraldry/colonia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 339,
+   "aspect": 0.737,
+   "transparent_share": 0.432,
+   "translucent_share": 0.073,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.446,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "magonza",
+   "file": "assets/heraldry/magonza/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 339,
+   "aspect": 0.737,
+   "transparent_share": 0.432,
+   "translucent_share": 0.073,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.446,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "magonza",
+   "file": "assets/heraldry/magonza/flag.png",
+   "kind": "flag",
+   "insignia": "ecclesiastical_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.224,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "assia",
+   "file": "assets/heraldry/assia/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 291,
+   "aspect": 0.859,
+   "transparent_share": 0.137,
+   "translucent_share": 0.015,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.262,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "wurttemberg",
+   "file": "assets/heraldry/wurttemberg/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.168,
+   "translucent_share": 0.015,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.017,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "brunswick",
+   "file": "assets/heraldry/brunswick/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 292,
+   "aspect": 0.856,
+   "transparent_share": 0.136,
+   "translucent_share": 0.021,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.268,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "holstein",
+   "file": "assets/heraldry/holstein/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 264,
+   "aspect": 0.947,
+   "transparent_share": 0.249,
+   "translucent_share": 0.018,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.354,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "meclemburgo",
+   "file": "assets/heraldry/meclemburgo/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 280,
+   "aspect": 0.893,
+   "transparent_share": 0.14,
+   "translucent_share": 0.017,
+   "margins": {
+    "top": 0,
+    "bottom": 1,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.001,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "pomerania",
+   "file": "assets/heraldry/pomerania/flag.png",
+   "kind": "flag",
+   "insignia": "battle_banner",
+   "width": 500,
+   "height": 318,
+   "aspect": 1.572,
+   "transparent_share": 0.328,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 1,
+   "edge_light_share": 1,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "magdeburgo",
+   "file": "assets/heraldry/magdeburgo/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 261,
+   "aspect": 0.958,
+   "transparent_share": 0.15,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.094,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "saarbruecken",
+   "file": "assets/heraldry/saarbruecken/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 292,
+   "aspect": 0.856,
+   "transparent_share": 0.137,
+   "translucent_share": 0.015,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.266,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "strasburgo",
+   "file": "assets/heraldry/strasburgo/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 304,
+   "aspect": 0.822,
+   "transparent_share": 0.162,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 2,
+    "bottom": 3,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "lega_anseatica",
+   "file": "assets/heraldry/lega_anseatica/flag.png",
+   "kind": "flag",
+   "insignia": "pennant",
+   "width": 500,
+   "height": 34,
+   "aspect": 14.706,
+   "transparent_share": 0.482,
+   "translucent_share": 0.098,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.272,
+   "edge_light_share": 0.038,
+   "edge_dark_share": 0.481,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "confederazione_svizzera",
+   "file": "assets/heraldry/confederazione_svizzera/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "zurigo",
+   "file": "assets/heraldry/zurigo/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 304,
+   "aspect": 0.822,
+   "transparent_share": 0.085,
+   "translucent_share": 0.009,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.005,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "vallese",
+   "file": "assets/heraldry/vallese/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "tre_leghe",
+   "file": "assets/heraldry/tre_leghe/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "san_gallo",
+   "file": "assets/heraldry/san_gallo/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 308,
+   "aspect": 0.812,
+   "transparent_share": 0.091,
+   "translucent_share": 0.019,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.132,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.804,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "friburgo",
+   "file": "assets/heraldry/friburgo/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "unione_kalmar",
+   "file": "assets/heraldry/unione_kalmar/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "danimarca",
+   "file": "assets/heraldry/danimarca/flag.png",
+   "kind": "flag",
+   "insignia": "state_flag",
+   "width": 500,
+   "height": 379,
+   "aspect": 1.319,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.312,
+   "edge_light_share": 0.098,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "svezia",
+   "file": "assets/heraldry/svezia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 485,
+   "aspect": 0.515,
+   "transparent_share": 0.465,
+   "translucent_share": 0.041,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.231,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.457,
+   "issues": []
+  },
+  {
+   "entity": "norvegia",
+   "file": "assets/heraldry/norvegia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 357,
+   "height": 473,
+   "aspect": 0.755,
+   "transparent_share": 0.149,
+   "translucent_share": 0.008,
+   "margins": {
+    "top": 1,
+    "bottom": 1,
+    "left": 1,
+    "right": 1
+   },
+   "edge_luminance": 0.186,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "polonia",
+   "file": "assets/heraldry/polonia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 310,
+   "aspect": 0.806,
+   "transparent_share": 0.233,
+   "translucent_share": 0.056,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.355,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "masovia",
+   "file": "assets/heraldry/masovia/flag.png",
+   "kind": "flag",
+   "insignia": "battle_banner",
+   "width": 500,
+   "height": 308,
+   "aspect": 1.623,
+   "transparent_share": 0.348,
+   "translucent_share": 0.004,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.068,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.859,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "ungheria",
+   "file": "assets/heraldry/ungheria/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 523,
+   "height": 411,
+   "aspect": 1.273,
+   "transparent_share": 0.335,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.218,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.063,
+   "issues": []
+  },
+  {
+   "entity": "jiskra",
+   "file": "assets/heraldry/jiskra/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "boemia",
+   "file": "assets/heraldry/boemia/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 330,
+   "height": 262,
+   "aspect": 1.26,
+   "transparent_share": 0.34,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.247,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "moravia",
+   "file": "assets/heraldry/moravia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 330,
+   "aspect": 0.758,
+   "transparent_share": 0.374,
+   "translucent_share": 0.081,
+   "margins": {
+    "top": 2,
+    "bottom": 1,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.187,
+   "edge_light_share": 0.003,
+   "edge_dark_share": 0.622,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "slesia",
+   "file": "assets/heraldry/slesia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 337,
+   "height": 465,
+   "aspect": 0.725,
+   "transparent_share": 0.167,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 1,
+    "bottom": 1,
+    "left": 1,
+    "right": 1
+   },
+   "edge_luminance": 0.202,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "ordine_teutonico",
+   "file": "assets/heraldry/ordine_teutonico/emblem.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 250,
+   "height": 289,
+   "aspect": 0.865,
+   "transparent_share": 0.264,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 4,
+    "bottom": 5,
+    "left": 5,
+    "right": 4
+   },
+   "edge_luminance": 0,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "varmia",
+   "file": "assets/heraldry/varmia/flag.png",
+   "kind": "flag",
+   "insignia": "battle_banner",
+   "width": 500,
+   "height": 354,
+   "aspect": 1.412,
+   "transparent_share": 0.442,
+   "translucent_share": 0.013,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.131,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.675,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "varmia",
+   "file": "assets/heraldry/varmia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 327,
+   "aspect": 0.765,
+   "transparent_share": 0.45,
+   "translucent_share": 0.067,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.45,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "lituania",
+   "file": "assets/heraldry/lituania/flag.png",
+   "kind": "flag",
+   "insignia": "battle_banner",
+   "width": 500,
+   "height": 308,
+   "aspect": 1.623,
+   "transparent_share": 0.361,
+   "translucent_share": 0.015,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.249,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "confederazione_livonia",
+   "file": "assets/heraldry/confederazione_livonia/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "ordine_livoniano",
+   "file": "assets/heraldry/ordine_livoniano/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "riga_arcivescovato",
+   "file": "assets/heraldry/riga_arcivescovato/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 314,
+   "aspect": 0.796,
+   "transparent_share": 0.527,
+   "translucent_share": 0.242,
+   "margins": {
+    "top": 29,
+    "bottom": 4,
+    "left": 1,
+    "right": 9
+   },
+   "edge_luminance": 0,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "margine trasparente fino a 29 px: l'immagine occupa meno del suo riquadro",
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "dorpat",
+   "file": "assets/heraldry/dorpat/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.093,
+   "translucent_share": 0.009,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.125,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "osel_wiek",
+   "file": "assets/heraldry/osel_wiek/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 269,
+   "aspect": 0.929,
+   "transparent_share": 0.48,
+   "translucent_share": 0.048,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.002,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "bizantino",
+   "file": "assets/heraldry/bizantino/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 360,
+   "aspect": 1.389,
+   "transparent_share": 0.164,
+   "translucent_share": 0.004,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.295,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "bizantino",
+   "file": "assets/heraldry/bizantino/emblem-dynastic.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 250,
+   "height": 306,
+   "aspect": 0.817,
+   "transparent_share": 0.002,
+   "translucent_share": 0.004,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.196,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "morea",
+   "file": "assets/heraldry/morea/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 360,
+   "aspect": 1.389,
+   "transparent_share": 0.164,
+   "translucent_share": 0.004,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.295,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "ottomano",
+   "file": "assets/heraldry/ottomano/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 282,
+   "aspect": 1.773,
+   "transparent_share": 0,
+   "translucent_share": 0.004,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.166,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.965,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "serbia",
+   "file": "assets/heraldry/serbia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 241,
+   "height": 300,
+   "aspect": 0.803,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.784,
+   "edge_light_share": 0.311,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "bosnia",
+   "file": "assets/heraldry/bosnia/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0.092,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 1,
+   "edge_light_share": 1,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "bosnia",
+   "file": "assets/heraldry/bosnia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 306,
+   "aspect": 0.817,
+   "transparent_share": 0.639,
+   "translucent_share": 0.033,
+   "margins": {
+    "top": 0,
+    "bottom": 1,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.273,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.509,
+   "issues": []
+  },
+  {
+   "entity": "kosaca",
+   "file": "assets/heraldry/kosaca/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 510,
+   "aspect": 0.49,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.981,
+   "edge_light_share": 1,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice"
+   ]
+  },
+  {
+   "entity": "ragusa",
+   "file": "assets/heraldry/ragusa/flag.png",
+   "kind": "flag",
+   "insignia": "state_flag",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.02,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.777,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "ragusa",
+   "file": "assets/heraldry/ragusa/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 411,
+   "aspect": 0.608,
+   "transparent_share": 0.406,
+   "translucent_share": 0.032,
+   "margins": {
+    "top": 0,
+    "bottom": 1,
+    "left": 1,
+    "right": 0
+   },
+   "edge_luminance": 0.084,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.94,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "zeta",
+   "file": "assets/heraldry/zeta/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "kastrioti",
+   "file": "assets/heraldry/kastrioti/flag.png",
+   "kind": "flag",
+   "insignia": "battle_banner",
+   "width": 500,
+   "height": 333,
+   "aspect": 1.502,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.169,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "kastrioti",
+   "file": "assets/heraldry/kastrioti/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 298,
+   "aspect": 0.839,
+   "transparent_share": 0.173,
+   "translucent_share": 0.017,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.03,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "dukagjini",
+   "file": "assets/heraldry/dukagjini/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 295,
+   "aspect": 0.847,
+   "transparent_share": 0.569,
+   "translucent_share": 0.068,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.375,
+   "edge_light_share": 0.016,
+   "edge_dark_share": 0.234,
+   "issues": []
+  },
+  {
+   "entity": "valacchia",
+   "file": "assets/heraldry/valacchia/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 303,
+   "aspect": 0.825,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 1,
+   "edge_light_share": 1,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice"
+   ]
+  },
+  {
+   "entity": "moldavia",
+   "file": "assets/heraldry/moldavia/flag.png",
+   "kind": "flag",
+   "insignia": "reconstructed_flag",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.147,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "atene",
+   "file": "assets/heraldry/atene/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.169,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.012,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "epiro",
+   "file": "assets/heraldry/epiro/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 294,
+   "aspect": 0.85,
+   "transparent_share": 0.137,
+   "translucent_share": 0.015,
+   "margins": {
+    "top": 0,
+    "bottom": 1,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.268,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "nasso",
+   "file": "assets/heraldry/nasso/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 275,
+   "aspect": 0.909,
+   "transparent_share": 0.169,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.013,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "cavalieri_rodi",
+   "file": "assets/heraldry/cavalieri_rodi/flag.png",
+   "kind": "flag",
+   "insignia": "ecclesiastical_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.335,
+   "edge_light_share": 0.108,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "gattilusi",
+   "file": "assets/heraldry/gattilusi/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "maona_chio",
+   "file": "assets/heraldry/maona_chio/coat_of_arms-dynastic.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 250,
+   "height": 292,
+   "aspect": 0.856,
+   "transparent_share": 0.135,
+   "translucent_share": 0.008,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.263,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "cipro",
+   "file": "assets/heraldry/cipro/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.933,
+   "edge_light_share": 0.939,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "moscovia",
+   "file": "assets/heraldry/moscovia/seal.png",
+   "kind": "seal",
+   "insignia": "seal",
+   "width": 250,
+   "height": 266,
+   "aspect": 0.94,
+   "transparent_share": 0.225,
+   "translucent_share": 0.017,
+   "margins": {
+    "top": 1,
+    "bottom": 0,
+    "left": 2,
+    "right": 0
+   },
+   "edge_luminance": 0.457,
+   "edge_light_share": 0.235,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "novgorod",
+   "file": "assets/heraldry/novgorod/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 330,
+   "height": 271,
+   "aspect": 1.218,
+   "transparent_share": 0.19,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.119,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "pskov",
+   "file": "assets/heraldry/pskov/seal.png",
+   "kind": "seal",
+   "insignia": "seal",
+   "width": 330,
+   "height": 291,
+   "aspect": 1.134,
+   "transparent_share": 0.597,
+   "translucent_share": 0.024,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "tver",
+   "file": "assets/heraldry/tver/seal.png",
+   "kind": "seal",
+   "insignia": "seal",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0.325,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 8,
+    "bottom": 6,
+    "left": 17,
+    "right": 17
+   },
+   "edge_luminance": 0.024,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "margine trasparente fino a 17 px: l'immagine occupa meno del suo riquadro",
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "ryazan",
+   "file": "assets/heraldry/ryazan/emblem.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 330,
+   "height": 332,
+   "aspect": 0.994,
+   "transparent_share": 0.426,
+   "translucent_share": 0.056,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.444,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.474,
+   "issues": []
+  },
+  {
+   "entity": "vjatka",
+   "file": "assets/heraldry/vjatka/original.png",
+   "kind": "seal",
+   "insignia": "seal",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.689,
+   "translucent_share": 0.046,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.312,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "grande_perm",
+   "file": "assets/heraldry/grande_perm/emblem.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 250,
+   "height": 265,
+   "aspect": 0.943,
+   "transparent_share": 0.235,
+   "translucent_share": 0.035,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 1,
+    "right": 0
+   },
+   "edge_luminance": 0.674,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "orda_grande",
+   "file": "assets/heraldry/orda_grande/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.826,
+   "translucent_share": 0.007,
+   "margins": {
+    "top": 28,
+    "bottom": 28,
+    "left": 58,
+    "right": 42
+   },
+   "edge_luminance": 0.356,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "margine trasparente fino a 58 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "kazan",
+   "file": "assets/heraldry/kazan/flag.png",
+   "kind": "flag",
+   "insignia": "battle_banner",
+   "width": 330,
+   "height": 259,
+   "aspect": 1.274,
+   "transparent_share": 0.526,
+   "translucent_share": 0.013,
+   "margins": {
+    "top": 4,
+    "bottom": 0,
+    "left": 7,
+    "right": 8
+   },
+   "edge_luminance": 0.326,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.128,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "crimea_khanato",
+   "file": "assets/heraldry/crimea_khanato/flag.png",
+   "kind": "flag",
+   "insignia": "dynastic_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0.194,
+   "translucent_share": 0.007,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.484,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "teodoro",
+   "file": "assets/heraldry/teodoro/coat_of_arms.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0.502,
+   "translucent_share": 0.053,
+   "margins": {
+    "top": 28,
+    "bottom": 14,
+    "left": 7,
+    "right": 7
+   },
+   "edge_luminance": 0.004,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "margine trasparente fino a 28 px: l'immagine occupa meno del suo riquadro",
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "gazaria",
+   "file": "assets/heraldry/gazaria/original.png",
+   "kind": "coat_of_arms",
+   "insignia": "arms",
+   "width": 240,
+   "height": 280,
+   "aspect": 0.857,
+   "transparent_share": 0.124,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "nogai",
+   "file": "assets/heraldry/nogai/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.825,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 14,
+    "bottom": 28,
+    "left": 88,
+    "right": 42
+   },
+   "edge_luminance": 0.245,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "margine trasparente fino a 88 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "circassi",
+   "file": "assets/heraldry/circassi/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "shamkhalato",
+   "file": "assets/heraldry/shamkhalato/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "marinidi",
+   "file": "assets/heraldry/marinidi/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 317,
+   "aspect": 1.577,
+   "transparent_share": 0.008,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 2,
+    "left": 1,
+    "right": 0
+   },
+   "edge_luminance": 1,
+   "edge_light_share": 1,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "zayyanidi",
+   "file": "assets/heraldry/zayyanidi/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 312,
+   "aspect": 1.603,
+   "transparent_share": 0.112,
+   "translucent_share": 0.004,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.425,
+   "edge_light_share": 0,
+   "edge_dark_share": 0.013,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "zayyanidi",
+   "file": "assets/heraldry/zayyanidi/flag-2.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 375,
+   "aspect": 1.333,
+   "transparent_share": 0.205,
+   "translucent_share": 0.009,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.41,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "hafsidi",
+   "file": "assets/heraldry/hafsidi/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 254,
+   "aspect": 1.969,
+   "transparent_share": 0.175,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "mamelucchi",
+   "file": "assets/heraldry/mamelucchi/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0.101,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.781,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "dotawo",
+   "file": "assets/heraldry/dotawo/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "alodia",
+   "file": "assets/heraldry/alodia/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 370,
+   "aspect": 1.351,
+   "transparent_share": 0.152,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.799,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "tunjur",
+   "file": "assets/heraldry/tunjur/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "etiopia",
+   "file": "assets/heraldry/etiopia/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "adal",
+   "file": "assets/heraldry/adal/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "medri_bahri",
+   "file": "assets/heraldry/medri_bahri/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "hadiya",
+   "file": "assets/heraldry/hadiya/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "ajuran",
+   "file": "assets/heraldry/ajuran/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "mogadiscio",
+   "file": "assets/heraldry/mogadiscio/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "mali",
+   "file": "assets/heraldry/mali/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "songhai",
+   "file": "assets/heraldry/songhai/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "timbuctu_tuareg",
+   "file": "assets/heraldry/timbuctu_tuareg/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "air",
+   "file": "assets/heraldry/air/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "bornu",
+   "file": "assets/heraldry/bornu/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "bulala",
+   "file": "assets/heraldry/bulala/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "kano",
+   "file": "assets/heraldry/kano/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "katsina",
+   "file": "assets/heraldry/katsina/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "zazzau",
+   "file": "assets/heraldry/zazzau/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "gobir",
+   "file": "assets/heraldry/gobir/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "nupe",
+   "file": "assets/heraldry/nupe/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "kwararafa",
+   "file": "assets/heraldry/kwararafa/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "mossi",
+   "file": "assets/heraldry/mossi/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "jolof",
+   "file": "assets/heraldry/jolof/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "kaabu",
+   "file": "assets/heraldry/kaabu/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "bono",
+   "file": "assets/heraldry/bono/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "dagbon",
+   "file": "assets/heraldry/dagbon/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "benin",
+   "file": "assets/heraldry/benin/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "oyo",
+   "file": "assets/heraldry/oyo/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "ife",
+   "file": "assets/heraldry/ife/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "igala",
+   "file": "assets/heraldry/igala/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "nri",
+   "file": "assets/heraldry/nri/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "kongo",
+   "file": "assets/heraldry/kongo/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "loango",
+   "file": "assets/heraldry/loango/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "tio",
+   "file": "assets/heraldry/tio/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "kitara",
+   "file": "assets/heraldry/kitara/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "buganda",
+   "file": "assets/heraldry/buganda/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "ruanda",
+   "file": "assets/heraldry/ruanda/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "kilwa",
+   "file": "assets/heraldry/kilwa/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "mombasa",
+   "file": "assets/heraldry/mombasa/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "zanzibar_citta",
+   "file": "assets/heraldry/zanzibar_citta/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "mutapa",
+   "file": "assets/heraldry/mutapa/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "karaman",
+   "file": "assets/heraldry/karaman/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 333,
+   "aspect": 1.502,
+   "transparent_share": 0.189,
+   "translucent_share": 0.009,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 1
+   },
+   "edge_luminance": 0.728,
+   "edge_light_share": 0.673,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "candar",
+   "file": "assets/heraldry/candar/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "dulkadir",
+   "file": "assets/heraldry/dulkadir/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "ramadanidi",
+   "file": "assets/heraldry/ramadanidi/emblem.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 500,
+   "height": 366,
+   "aspect": 1.366,
+   "transparent_share": 0.955,
+   "translucent_share": 0.009,
+   "margins": {
+    "top": 135,
+    "bottom": 135,
+    "left": 70,
+    "right": 70
+   },
+   "edge_luminance": 0,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "margine trasparente fino a 135 px: l'immagine occupa meno del suo riquadro",
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "trebisonda",
+   "file": "assets/heraldry/trebisonda/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 356,
+   "aspect": 1.404,
+   "transparent_share": 0.165,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.231,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)"
+   ]
+  },
+  {
+   "entity": "aq_qoyunlu",
+   "file": "assets/heraldry/aq_qoyunlu/emblem.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 500,
+   "height": 309,
+   "aspect": 1.618,
+   "transparent_share": 0.77,
+   "translucent_share": 0.022,
+   "margins": {
+    "top": 1,
+    "bottom": 2,
+    "left": 1,
+    "right": 1
+   },
+   "edge_luminance": 0,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "qara_qoyunlu",
+   "file": "assets/heraldry/qara_qoyunlu/flag.png",
+   "kind": "flag",
+   "insignia": "reconstructed_flag",
+   "width": 500,
+   "height": 286,
+   "aspect": 1.748,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.655,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "emirati_curdi",
+   "file": "assets/heraldry/emirati_curdi/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "sharifato_mecca",
+   "file": "assets/heraldry/sharifato_mecca/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "jabridi",
+   "file": "assets/heraldry/jabridi/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "rasulidi",
+   "file": "assets/heraldry/rasulidi/emblem.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0.414,
+   "translucent_share": 0.022,
+   "margins": {
+    "top": 7,
+    "bottom": 11,
+    "left": 4,
+    "right": 8
+   },
+   "edge_luminance": 0.168,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "imamato_zaydita",
+   "file": "assets/heraldry/imamato_zaydita/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "kathiri",
+   "file": "assets/heraldry/kathiri/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "mahra",
+   "file": "assets/heraldry/mahra/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "imamato_oman",
+   "file": "assets/heraldry/imamato_oman/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "hormuz",
+   "file": "assets/heraldry/hormuz/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "georgia",
+   "file": "assets/heraldry/georgia/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 250,
+   "aspect": 2,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.85,
+   "edge_light_share": 0.833,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "samtskhe",
+   "file": "assets/heraldry/samtskhe/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "shirvan",
+   "file": "assets/heraldry/shirvan/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "abkhazia_principato",
+   "file": "assets/heraldry/abkhazia_principato/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "timuridi",
+   "file": "assets/heraldry/timuridi/emblem.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 500,
+   "height": 267,
+   "aspect": 1.873,
+   "transparent_share": 0,
+   "translucent_share": 0.004,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.494,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "mushasha",
+   "file": "assets/heraldry/mushasha/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "mazandaran_signorie",
+   "file": "assets/heraldry/mazandaran_signorie/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "khanato_uzbeko",
+   "file": "assets/heraldry/khanato_uzbeko/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.844,
+   "translucent_share": 0.007,
+   "margins": {
+    "top": 28,
+    "bottom": 28,
+    "left": 64,
+    "right": 52
+   },
+   "edge_luminance": 0.237,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "margine trasparente fino a 64 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "moghulistan",
+   "file": "assets/heraldry/moghulistan/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.83,
+   "translucent_share": 0.005,
+   "margins": {
+    "top": 18,
+    "bottom": 28,
+    "left": 50,
+    "right": 52
+   },
+   "edge_luminance": 0.204,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "margine trasparente fino a 52 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "badakhshan_signoria",
+   "file": "assets/heraldry/badakhshan_signoria/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "kashmir",
+   "file": "assets/heraldry/kashmir/flag.png",
+   "kind": "flag",
+   "insignia": "battle_banner",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.006,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.14,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "delhi",
+   "file": "assets/heraldry/delhi/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 236,
+   "aspect": 2.119,
+   "transparent_share": 0.044,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.034,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "lodi_punjab",
+   "file": "assets/heraldry/lodi_punjab/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "jaunpur",
+   "file": "assets/heraldry/jaunpur/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "bengala",
+   "file": "assets/heraldry/bengala/flag.png",
+   "kind": "flag",
+   "insignia": "chart_flag",
+   "width": 500,
+   "height": 375,
+   "aspect": 1.333,
+   "transparent_share": 0.153,
+   "translucent_share": 0.021,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "gujarat",
+   "file": "assets/heraldry/gujarat/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "malwa",
+   "file": "assets/heraldry/malwa/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "bahmanidi",
+   "file": "assets/heraldry/bahmanidi/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "khandesh",
+   "file": "assets/heraldry/khandesh/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "vijayanagara",
+   "file": "assets/heraldry/vijayanagara/emblem.jpg",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.998,
+   "edge_light_share": 1,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice"
+   ]
+  },
+  {
+   "entity": "gajapati",
+   "file": "assets/heraldry/gajapati/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "reddi_rajahmundry",
+   "file": "assets/heraldry/reddi_rajahmundry/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "mewar",
+   "file": "assets/heraldry/mewar/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.291,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "gondwana",
+   "file": "assets/heraldry/gondwana/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "kamata",
+   "file": "assets/heraldry/kamata/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "ahom",
+   "file": "assets/heraldry/ahom/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "manipur",
+   "file": "assets/heraldry/manipur/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "tripura",
+   "file": "assets/heraldry/tripura/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "malla_nepal",
+   "file": "assets/heraldry/malla_nepal/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "kotte",
+   "file": "assets/heraldry/kotte/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.291,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "jaffna",
+   "file": "assets/heraldry/jaffna/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "zamorin",
+   "file": "assets/heraldry/zamorin/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "samma",
+   "file": "assets/heraldry/samma/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "maldive",
+   "file": "assets/heraldry/maldive/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "ming",
+   "file": "assets/heraldry/ming/original.png",
+   "kind": "seal",
+   "insignia": "seal",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.506,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.313,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "oirati",
+   "file": "assets/heraldry/oirati/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.809,
+   "translucent_share": 0.005,
+   "margins": {
+    "top": 28,
+    "bottom": 28,
+    "left": 50,
+    "right": 50
+   },
+   "edge_luminance": 0.21,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "margine trasparente fino a 50 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "yuan_settentrionali",
+   "file": "assets/heraldry/yuan_settentrionali/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.868,
+   "translucent_share": 0.005,
+   "margins": {
+    "top": 18,
+    "bottom": 28,
+    "left": 58,
+    "right": 52
+   },
+   "edge_luminance": 0.222,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "margine trasparente fino a 58 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "phagmodrupa",
+   "file": "assets/heraldry/phagmodrupa/original.png",
+   "kind": "seal",
+   "insignia": "seal",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.58,
+   "translucent_share": 0.014,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.336,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "guge",
+   "file": "assets/heraldry/guge/original.png",
+   "kind": "seal",
+   "insignia": "seal",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.621,
+   "translucent_share": 0.008,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.342,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "jurchen_tribu",
+   "file": "assets/heraldry/jurchen_tribu/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.799,
+   "translucent_share": 0.009,
+   "margins": {
+    "top": 18,
+    "bottom": 28,
+    "left": 50,
+    "right": 50
+   },
+   "edge_luminance": 0.237,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "margine trasparente fino a 50 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "turfan",
+   "file": "assets/heraldry/turfan/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.793,
+   "translucent_share": 0.009,
+   "margins": {
+    "top": 28,
+    "bottom": 28,
+    "left": 50,
+    "right": 50
+   },
+   "edge_luminance": 0.213,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "margine trasparente fino a 50 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "hami",
+   "file": "assets/heraldry/hami/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.851,
+   "translucent_share": 0.007,
+   "margins": {
+    "top": 18,
+    "bottom": 28,
+    "left": 62,
+    "right": 52
+   },
+   "edge_luminance": 0.203,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "margine trasparente fino a 62 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "joseon",
+   "file": "assets/heraldry/joseon/original.png",
+   "kind": "seal",
+   "insignia": "seal",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.575,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.333,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "ashikaga",
+   "file": "assets/heraldry/ashikaga/emblem-dynastic.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 330,
+   "height": 330,
+   "aspect": 1,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.947,
+   "edge_light_share": 0.909,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice"
+   ]
+  },
+  {
+   "entity": "kamakura_kubo",
+   "file": "assets/heraldry/kamakura_kubo/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.743,
+   "translucent_share": 0.03,
+   "margins": {
+    "top": 4,
+    "bottom": 4,
+    "left": 4,
+    "right": 4
+   },
+   "edge_luminance": 0.332,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "ryukyu",
+   "file": "assets/heraldry/ryukyu/emblem-dynastic.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 330,
+   "height": 332,
+   "aspect": 0.994,
+   "transparent_share": 0.315,
+   "translucent_share": 0.027,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "ezo_ainu",
+   "file": "assets/heraldry/ezo_ainu/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "dai_viet",
+   "file": "assets/heraldry/dai_viet/original.png",
+   "kind": "seal",
+   "insignia": "seal",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.528,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.287,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "champa",
+   "file": "assets/heraldry/champa/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.291,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "khmer",
+   "file": "assets/heraldry/khmer/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "ayutthaya",
+   "file": "assets/heraldry/ayutthaya/flag.png",
+   "kind": "flag",
+   "insignia": "trade_flag",
+   "width": 500,
+   "height": 334,
+   "aspect": 1.497,
+   "transparent_share": 0,
+   "translucent_share": 0.003,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.222,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "lan_na",
+   "file": "assets/heraldry/lan_na/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "lan_xang",
+   "file": "assets/heraldry/lan_xang/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "ava",
+   "file": "assets/heraldry/ava/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.291,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "hanthawaddy",
+   "file": "assets/heraldry/hanthawaddy/flag.png",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 250,
+   "aspect": 2,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.444,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "mrauk_u",
+   "file": "assets/heraldry/mrauk_u/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.495,
+   "translucent_share": 0.01,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "stati_shan",
+   "file": "assets/heraldry/stati_shan/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.291,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "pattani",
+   "file": "assets/heraldry/pattani/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.291,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "malacca",
+   "file": "assets/heraldry/malacca/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "majapahit",
+   "file": "assets/heraldry/majapahit/emblem.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 330,
+   "height": 328,
+   "aspect": 1.006,
+   "transparent_share": 0.277,
+   "translucent_share": 0.023,
+   "margins": {
+    "top": 1,
+    "bottom": 4,
+    "left": 2,
+    "right": 6
+   },
+   "edge_luminance": 0.463,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": []
+  },
+  {
+   "entity": "sunda",
+   "file": "assets/heraldry/sunda/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.291,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "pasai",
+   "file": "assets/heraldry/pasai/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "brunei",
+   "file": "assets/heraldry/brunei/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "sulu",
+   "file": "assets/heraldry/sulu/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "ternate",
+   "file": "assets/heraldry/ternate/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "tidore",
+   "file": "assets/heraldry/tidore/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "pagaruyung",
+   "file": "assets/heraldry/pagaruyung/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.291,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "bali_gelgel",
+   "file": "assets/heraldry/bali_gelgel/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0.291,
+   "translucent_share": 0.012,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bandiera con aree trasparenti (forma non rettangolare o margini)",
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "tondo",
+   "file": "assets/heraldry/tondo/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "cebu_rajahnate",
+   "file": "assets/heraldry/cebu_rajahnate/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "makassar_stati",
+   "file": "assets/heraldry/makassar_stati/flag.jpg",
+   "kind": "flag",
+   "insignia": "royal_banner",
+   "width": 500,
+   "height": 315,
+   "aspect": 1.587,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.79,
+   "edge_light_share": 0.712,
+   "edge_dark_share": 0.132,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "kedah",
+   "file": "assets/heraldry/kedah/original.png",
+   "kind": "flag",
+   "insignia": "original_banner",
+   "width": 300,
+   "height": 200,
+   "aspect": 1.5,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice (il gioco la disegna per le bandiere)"
+   ]
+  },
+  {
+   "entity": "tjumen",
+   "file": "assets/heraldry/tjumen/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.865,
+   "translucent_share": 0.005,
+   "margins": {
+    "top": 14,
+    "bottom": 28,
+    "left": 88,
+    "right": 52
+   },
+   "edge_luminance": 0.345,
+   "edge_light_share": 0,
+   "edge_dark_share": 0,
+   "issues": [
+    "margine trasparente fino a 88 px: l'immagine occupa meno del suo riquadro"
+   ]
+  },
+  {
+   "entity": "haudenosaunee",
+   "file": "assets/heraldry/haudenosaunee/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "triplice_alleanza",
+   "file": "assets/heraldry/triplice_alleanza/emblem.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 500,
+   "height": 202,
+   "aspect": 2.475,
+   "transparent_share": 0.461,
+   "translucent_share": 0.064,
+   "margins": {
+    "top": 1,
+    "bottom": 2,
+    "left": 1,
+    "right": 1
+   },
+   "edge_luminance": 0.002,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "tlaxcala",
+   "file": "assets/heraldry/tlaxcala/emblem.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 120,
+   "height": 290,
+   "aspect": 0.414,
+   "transparent_share": 0.706,
+   "translucent_share": 0.057,
+   "margins": {
+    "top": 4,
+    "bottom": 8,
+    "left": 5,
+    "right": 9
+   },
+   "edge_luminance": 0.412,
+   "edge_light_share": 0.199,
+   "edge_dark_share": 0.003,
+   "issues": []
+  },
+  {
+   "entity": "tlaxcala",
+   "file": "assets/heraldry/tlaxcala/emblem-2.jpg",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 250,
+   "height": 288,
+   "aspect": 0.868,
+   "transparent_share": 0,
+   "translucent_share": 0,
+   "margins": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "edge_luminance": 0.986,
+   "edge_light_share": 1,
+   "edge_dark_share": 0,
+   "issues": [
+    "bordo quasi bianco: su fondo chiaro serve la cornice"
+   ]
+  },
+  {
+   "entity": "huexotzinco",
+   "file": "assets/heraldry/huexotzinco/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 200,
+   "height": 280,
+   "aspect": 0.714,
+   "transparent_share": 0.426,
+   "translucent_share": 0,
+   "margins": {
+    "top": 6,
+    "bottom": 0,
+    "left": 12,
+    "right": 12
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "tarasco",
+   "file": "assets/heraldry/tarasco/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 200,
+   "height": 280,
+   "aspect": 0.714,
+   "transparent_share": 0.426,
+   "translucent_share": 0,
+   "margins": {
+    "top": 6,
+    "bottom": 0,
+    "left": 12,
+    "right": 12
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "tututepec",
+   "file": "assets/heraldry/tututepec/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 200,
+   "height": 280,
+   "aspect": 0.714,
+   "transparent_share": 0.426,
+   "translucent_share": 0,
+   "margins": {
+    "top": 6,
+    "bottom": 0,
+    "left": 12,
+    "right": 12
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "zaachila",
+   "file": "assets/heraldry/zaachila/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 200,
+   "height": 280,
+   "aspect": 0.714,
+   "transparent_share": 0.426,
+   "translucent_share": 0,
+   "margins": {
+    "top": 6,
+    "bottom": 0,
+    "left": 12,
+    "right": 12
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "kiche",
+   "file": "assets/heraldry/kiche/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 200,
+   "height": 280,
+   "aspect": 0.714,
+   "transparent_share": 0.426,
+   "translucent_share": 0,
+   "margins": {
+    "top": 6,
+    "bottom": 0,
+    "left": 12,
+    "right": 12
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "itza",
+   "file": "assets/heraldry/itza/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 200,
+   "height": 280,
+   "aspect": 0.714,
+   "transparent_share": 0.426,
+   "translucent_share": 0,
+   "margins": {
+    "top": 6,
+    "bottom": 0,
+    "left": 12,
+    "right": 12
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "cuzcatlan",
+   "file": "assets/heraldry/cuzcatlan/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 200,
+   "height": 280,
+   "aspect": 0.714,
+   "transparent_share": 0.426,
+   "translucent_share": 0,
+   "margins": {
+    "top": 6,
+    "bottom": 0,
+    "left": 12,
+    "right": 12
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "inca",
+   "file": "assets/heraldry/inca/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "chimor",
+   "file": "assets/heraldry/chimor/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "chincha",
+   "file": "assets/heraldry/chincha/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "ychsma",
+   "file": "assets/heraldry/ychsma/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "chachapoya",
+   "file": "assets/heraldry/chachapoya/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "regni_aymara",
+   "file": "assets/heraldry/regni_aymara/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "canari",
+   "file": "assets/heraldry/canari/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "quitu_cara",
+   "file": "assets/heraldry/quitu_cara/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "muisca",
+   "file": "assets/heraldry/muisca/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "tairona",
+   "file": "assets/heraldry/tairona/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "zenu",
+   "file": "assets/heraldry/zenu/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "tui_tonga",
+   "file": "assets/heraldry/tui_tonga/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "saudeleur",
+   "file": "assets/heraldry/saudeleur/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  },
+  {
+   "entity": "leluh",
+   "file": "assets/heraldry/leluh/original.png",
+   "kind": "emblem",
+   "insignia": "emblem",
+   "width": 240,
+   "height": 240,
+   "aspect": 1,
+   "transparent_share": 0.237,
+   "translucent_share": 0.011,
+   "margins": {
+    "top": 2,
+    "bottom": 2,
+    "left": 2,
+    "right": 2
+   },
+   "edge_luminance": 0.144,
+   "edge_light_share": 0,
+   "edge_dark_share": 1,
+   "issues": [
+    "bordo quasi nero: su fondo scuro serve la cornice"
+   ]
+  }
+ ]
+}

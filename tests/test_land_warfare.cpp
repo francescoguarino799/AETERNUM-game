@@ -273,16 +273,19 @@ TEST(LandWarfare, NoBattleWithoutAWar) {
     auto s = line_sim();
     install(s, w);
     auto& st = s.state();
-    sim::place_army_for_tests(st, w.mr, "AAA", "c", {"infantry", "infantry"});
+    const std::uint64_t stray = sim::place_army_for_tests(st, w.mr, "AAA", "c", {"infantry", "infantry"});
     sim::place_army_for_tests(st, w.mr, "BBB", "c", {"infantry", "infantry"});
     EXPECT_FALSE(sim::can_enter(st, w.mr, "AAA", "d")) << "no access to a state at peace";
     s.advance(10);
     EXPECT_TRUE(s.state().battles.empty()) << "armies of states at peace do not fight";
     EXPECT_FALSE(logged(s.state(), "battle_started"));
+    // P1.2.3: at peace in BBB's lands, AAA's army went home (forced return), fighting no one.
+    EXPECT_EQ(s.state().armies.at(stray).province, "b");
     ASSERT_TRUE(sim::declare_war(s.state(), w.mr, "AAA", "BBB").ok);
     EXPECT_TRUE(sim::at_war(s.state(), "BBB", "AAA"));
     EXPECT_TRUE(sim::can_enter(s.state(), w.mr, "AAA", "d")) << "at war, the enemy's lands are open";
     EXPECT_FALSE(sim::declare_war(s.state(), w.mr, "AAA", "BBB").ok) << "already at war";
+    sim::place_army_for_tests(st, w.mr, "AAA", "c", {"infantry", "infantry"});
     s.advance(1);
     EXPECT_EQ(s.state().battles.size(), 1u);
     EXPECT_TRUE(logged(s.state(), "battle_started", "AAA"));
@@ -413,7 +416,7 @@ TEST(LandWarfare, ReinforcementsAndMoraleRecoveryCostAndTakeTime) {
     EXPECT_EQ(a.regiments[0].men, 500 + share) << "a tenth of full strength a month";
     EXPECT_EQ(s.state().countries.at("AAA").treasury, before + l.balance()) << "the men are paid with the accounts";
     EXPECT_GT(a.regiments[0].morale, 0);
-    EXPECT_LE(a.regiments[0].morale, a.regiments[0].max_morale * w.mr.morale_recovery / 1000);
+    EXPECT_LE(a.regiments[0].morale, a.regiments[0].max_morale * w.mr.morale_recovery / 1000 * w.mr.war.city_morale / 1000) << "at most a month's recovery, in a whole city (E4.5)";
     // No reinforcement abroad, nor when the treasury cannot pay.
     s.state().armies.at(army).province = "c";
     EXPECT_EQ(sim::forecast(s.state(), w.er, "AAA").reinforcement, 0);
@@ -439,9 +442,12 @@ TEST(LandWarfare, OccupationIsNotOwnershipAndPeaceGivesItBack) {
     s.advance(1);
     EXPECT_EQ(s.state().campaign.provinces.at("d").controller, "AAA");
     EXPECT_EQ(s.state().campaign.provinces.at("d").owner, "BBB") << "occupied, still owned by BBB";
-    EXPECT_TRUE(s.state().campaign.provinces.at("e").controller.empty()) << "a capital needs a siege, not simulated yet";
-    EXPECT_FALSE(sim::occupiable(s.state(), w.mr, "e"));
+    // P1.1: a capital is taken by a siege, not by the days of an occupation (tests/test_sieges.cpp).
+    EXPECT_TRUE(s.state().campaign.provinces.at("e").controller.empty()) << "a capital is not taken in the days of an occupation";
+    EXPECT_TRUE(sim::occupiable(s.state(), w.mr, "e"));
+    EXPECT_TRUE(sim::fortified(s.state(), w.mr, "e"));
     EXPECT_TRUE(sim::occupiable(s.state(), w.mr, "d"));
+    EXPECT_FALSE(sim::fortified(s.state(), w.mr, "d"));
     EXPECT_TRUE(logged(s.state(), "province_occupied", "BBB"));
     EXPECT_FALSE(sim::can_recruit(s.state(), w.er, w.mr, "BBB", "d", "infantry").ok) << "the owner cannot recruit in an occupied province";
     ASSERT_TRUE(sim::make_peace(s.state(), "AAA", "BBB").ok);

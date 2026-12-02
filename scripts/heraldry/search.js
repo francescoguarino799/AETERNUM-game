@@ -19,7 +19,12 @@ async function api(params) {
   for (let attempt = 1; ; attempt++) {
     let r;
     try { r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) }); } catch (e) { r = { ok: false, status: String(e.name) }; }
-    if (r.ok) return r.json();
+    let j = null;
+    if (r.ok) {
+      try { j = await r.json(); } catch (e) { j = null; }
+      if (j && !j.error) return j;  // an answer with "error" (maxlag, rate limits) is retried like a failed request
+      r = { ok: false, status: j && j.error ? `${j.error.code}: ${j.error.info}` : 'invalid JSON' };
+    }
     if (attempt >= 6) throw new Error(`${r.status} ${url}`);
     await sleep(10000 * attempt);
   }

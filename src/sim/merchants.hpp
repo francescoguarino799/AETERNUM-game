@@ -79,6 +79,9 @@ TradeTotals merchant_trade(GameState& state, const GoodsRules& goods, const Merc
 // The monthly finance: instalments, defaults, the credit market; in January the dividends.
 void finance_month(GameState& state, const MerchantRules& rules);
 
+// P1.3.3: what a capital in `currency` can pay, in d.c.: the most whose value in that currency is not
+// more than the capital (docs/merchants.md, "Cassa e arrotondamenti").
+[[nodiscard]] Money spendable(const GameState& state, const std::string& currency, Money capital);
 // Cash of a party in d.c. (a state's treasury, a merchant's capital).
 [[nodiscard]] Money cash_of(const GameState& state, const std::string& party);
 [[nodiscard]] std::string party_state(const std::string& tag);

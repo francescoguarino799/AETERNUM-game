@@ -1,4 +1,5 @@
 #include "sim/economy.hpp"
+#include "sim/war_city.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -7,6 +8,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "sim/numbers.hpp"
 #include "sim/currency.hpp"
 
 namespace aeternum::sim {
@@ -15,12 +17,17 @@ namespace {
 
 using nlohmann::json;
 
-std::int64_t milli(double v) { return static_cast<std::int64_t>(std::llround(v * 1000.0)); }
+std::int64_t milli(double v) { return scaled_rule_value(v, 1000.0); }
 
-// a * b / 1000 with rounding to the nearest thousandth.
+// a * b / 1000 with rounding to the nearest thousandth. The product is taken in 128 bits and
+// the result saturates at the limits of int64, like muldiv (P0.3.5: before, a product beyond
+// int64 was undefined behaviour); within the limits the result is the same as before.
 std::int64_t mul(std::int64_t a, std::int64_t permille) {
-    const std::int64_t p = a * permille;
-    return (p >= 0 ? p + 500 : p - 500) / 1000;
+    __extension__ typedef __int128 Wide;
+    const Wide p = static_cast<Wide>(a) * permille;
+    const Wide q = (p >= 0 ? p + 500 : p - 500) / 1000;
+    constexpr Wide hi = std::numeric_limits<std::int64_t>::max(), lo = std::numeric_limits<std::int64_t>::min();
+    return static_cast<std::int64_t>(q > hi ? hi : q < lo ? lo : q);
 }
 
 bool alive(const GameState& s, const std::string& tag) { return provinces_held(s, tag) > 0; }
@@ -38,7 +45,52 @@ void close_month(GameState& s, const EconomyRules& r) {
         if (l.reinforcement > 0 && c.treasury + to_national(s, tag, l.balance()) < 0) l.reinforcement = 0;
         if (l.reinforcement > 0) apply_reinforcements(s, r, tag);
         c.last_month = l;
-        c.treasury += to_national(s, tag, l.balance());
+        // E4.4: what the armies bought is paid now, once; what is on the bill stays to be read.
+        if (const auto due = s.campaign_due.find(tag); due != s.campaign_due.end()) {
+            s.campaign_paid[tag] = due->second;
+            s.campaign_due.erase(due);
+        } else {
+            s.campaign_paid.erase(tag);
+        }
+        s.war_due.erase(tag);  // E4.5: on these accounts now
+        if (!s.private_economy) {
+            // Without a private economy every expense leaves the model.
+            c.treasury += to_national(s, tag, l.balance());
+            trace_treasury(s, c, "accounts", to_national(s, tag, l.balance()));
+        } else {
+            // P0.3.2: what the state pays its people (court, officials, collectors, upkeep works,
+            // soldiers' pay and replacements) becomes the income of its private economy; the
+            // interest goes to the bankers, outside the model. Each amount converted once and the
+            // same on both sides, so the transfer is exact.
+            // P0.3.3: the taxes are paid by the people out of their money, after they have been paid
+            // this month and after the markets of the same day (collect_taxes): they buy what they
+            // need first, so a shortage never comes only from the order of the systems. Until then
+            // the taxes due are pending. The production income (the state's own revenue from what
+            // its provinces make; no one in the model pays it) still enters the treasury from
+            // outside, as before.
+            const Money production = to_national(s, tag, l.production);
+            const Money interest = to_national(s, tag, l.interest);
+            const Money people = to_national(s, tag, l.court + l.administration + l.collection + l.upkeep + l.military + l.reinforcement + l.campaign + l.war);
+            c.treasury += production - interest;
+            trace_treasury(s, c, "production", production);
+            trace_treasury(s, c, "interest", -interest);
+            spend_on_people(s, c, "state_spending", people);
+            c.tax_pending = to_national(s, tag, l.tax);
+        }
+        if (s.trace_money) {
+            Ledger& a = c.trace.accounts;
+            a.tax += l.tax;
+            a.production += l.production;
+            a.court += l.court;
+            a.administration += l.administration;
+            a.interest += l.interest;
+            a.military += l.military;
+            a.campaign += l.campaign;
+            a.war += l.war;
+            a.reinforcement += l.reinforcement;
+            a.collection += l.collection;
+            a.upkeep += l.upkeep;
+        }
         // Stability: drift towards zero, plus the effect of the taxes.
         const std::int64_t drift = c.stability > 0 ? -std::min(r.stability_drift, c.stability) : std::min(r.stability_drift, -c.stability);
         const TaxLevel& tl = tax_level_of(r, c);
@@ -51,16 +103,19 @@ void close_month(GameState& s, const EconomyRules& r) {
         // A negative treasury is covered by a loan; when no more can be raised, bankruptcy:
         // the debts and that month's arrears are written off once, and no banker lends
         // for credit_ban_months. Meanwhile a deficit stays in the treasury as arrears
-        // (nothing writes it off again) and stability stays at the minimum.
-        if (c.treasury < 0) {
+        // (nothing writes it off again) and stability stays at the minimum. The taxes still to be
+        // paid today (P0.3.3) count as income: a shortfall shows the next month.
+        if (c.treasury + c.tax_pending < 0) {
             const bool credit = c.credit_open(s.today);
             if (credit && static_cast<int>(c.loans.size()) < r.max_loans) {
                 const Money amount = loan_size(s, r, tag);
                 c.loans.push_back(amount);
                 c.treasury += amount;
+                trace_treasury(s, c, "forced_loan", amount);
                 s.log.push_back({s.today, "forced_loan", tag, "prestito forzato di " + format_national(s, tag, amount) + " per coprire il disavanzo"});
             } else if (credit) {
                 c.loans.clear();
+                trace_treasury(s, c, "bankruptcy_write_off", -c.treasury);
                 c.treasury = 0;
                 c.stability = r.bankruptcy_stability;
                 ++c.bankruptcies;
@@ -111,6 +166,8 @@ std::optional<EconomyRules> load_economy_rules(const std::filesystem::path& path
         r.court_per_development_monthly = milli(e.at("court_per_development_monthly").get<double>());
         r.administration_per_province_monthly = milli(e.at("administration_per_province_monthly").get<double>());
         r.administration_growth_permille = milli(e.at("administration_growth_per_province").get<double>());
+        r.tax_collection_permille = milli(e.value("tax_collection_share", 0.0));
+        r.upkeep_per_development_above_base_monthly = milli(e.value("upkeep_per_development_above_base_monthly", 0.0));
         const json& st = j.at("stability");
         r.stability_min = milli(st.at("min").get<double>());
         r.stability_max = milli(st.at("max").get<double>());
@@ -191,7 +248,9 @@ void add_province(Ledger& l, const EconomyRules& r, const CountryEconomy& c, con
     l.production += mul(prod, stability_permille);
 }
 
-void add_costs(Ledger& l, const EconomyRules& r, Money debt, int held, int development, Money military, Money reinforcement) {
+// `l.tax` is already what the state raises. `above` = development points above the base,
+// summed over its provinces.
+void add_costs(Ledger& l, const EconomyRules& r, Money debt, int held, int development, int above, Money military, Money reinforcement) {
     if (held == 0) return;
     l.court = r.court_per_development_monthly * development;  // a court grows with what it governs
     // Every province costs more to govern the more provinces a state holds.
@@ -199,6 +258,16 @@ void add_costs(Ledger& l, const EconomyRules& r, Money debt, int held, int devel
     l.interest = monthly_interest(r, debt);  // debt in ducati di conto
     l.military = military;
     l.reinforcement = reinforcement;
+    l.collection = mul(l.tax, r.tax_collection_permille);  // the collectors' share of what they raise
+    l.upkeep = r.upkeep_per_development_above_base_monthly * above;
+}
+
+// What one more development point costs every month once it is there: its court, the
+// collection of its taxes and, above the base, its upkeep (the same items as the accounts).
+Money point_costs(const EconomyRules& r, const Ledger& now, const Ledger& more, int raised_development) {
+    Money c = r.court_per_development_monthly + mul(more.tax - now.tax, r.tax_collection_permille);
+    if (raised_development > r.development_base) c += r.upkeep_per_development_above_base_monthly;
+    return c;
 }
 
 // May this army be reinforced this month? In a province its state owns and
@@ -206,7 +275,8 @@ void add_costs(Ledger& l, const EconomyRules& r, Money debt, int held, int devel
 bool reinforceable(const GameState& s, const Army& a) {
     if (a.battle != 0 || a.retreating) return false;
     const world::ProvinceState* p = s.campaign.state(a.province);
-    return p && p->owner == a.owner && (p->controller.empty() || p->controller == a.owner);
+    if (p && p->owner == a.owner && (p->controller.empty() || p->controller == a.owner)) return true;
+    return city_can_refit(s, a);  // E4.5: a city it took, if enough of it stands
 }
 
 // Men a regiment gets back this month and what they cost.
@@ -248,7 +318,7 @@ void apply_reinforcements(GameState& s, const EconomyRules& r, const std::string
 
 std::map<std::string, std::pair<Ledger, int>> forecast_all(const GameState& s, const EconomyRules& r) {
     std::map<std::string, std::pair<Ledger, int>> out;
-    std::map<std::string, int> development;
+    std::map<std::string, int> development, above;
     const auto military = military_costs(s, r);
     for (const auto& [id, p] : s.campaign.provinces) {
         if (p.owner.empty()) continue;
@@ -260,13 +330,16 @@ std::map<std::string, std::pair<Ledger, int>> forecast_all(const GameState& s, c
         if (pe != s.provinces.end()) {
             add_province(ledger, r, c->second, pe->second);
             development[p.owner] += pe->second.development;
+            above[p.owner] += std::max(0, pe->second.development - r.development_base);
         }
     }
     for (auto& [tag, lh] : out) {
         lh.first.tax = political_tax(s, tag, lh.first.tax);
         const auto m = military.find(tag);
         const MilitaryCosts costs = m == military.end() ? MilitaryCosts{} : m->second;
-        add_costs(lh.first, r, to_account(s, tag, s.countries.at(tag).debt()), lh.second, development[tag], costs.upkeep, costs.reinforcement);
+        add_costs(lh.first, r, to_account(s, tag, s.countries.at(tag).debt()), lh.second, development[tag], above[tag], costs.upkeep, costs.reinforcement);
+        if (const auto due = s.campaign_due.find(tag); due != s.campaign_due.end()) lh.first.campaign = due->second.total();  // E4.4
+        if (const auto due = s.war_due.find(tag); due != s.war_due.end()) lh.first.war = due->second;  // E4.5
     }
     return out;
 }
@@ -275,7 +348,7 @@ Ledger forecast(const GameState& s, const EconomyRules& r, const std::string& ta
     Ledger l;
     const auto cit = s.countries.find(tag);
     if (cit == s.countries.end()) return l;
-    int held = 0, development = 0;
+    int held = 0, development = 0, above = 0;
     for (const auto& [id, p] : s.campaign.provinces) {
         if (p.owner != tag) continue;
         ++held;
@@ -283,12 +356,15 @@ Ledger forecast(const GameState& s, const EconomyRules& r, const std::string& ta
         if (it == s.provinces.end()) continue;
         add_province(l, r, cit->second, it->second);
         development += it->second.development;
+        above += std::max(0, it->second.development - r.development_base);
     }
     l.tax = political_tax(s, tag, l.tax);
     const auto military = military_costs(s, r);
     const auto m = military.find(tag);
     const MilitaryCosts costs = m == military.end() ? MilitaryCosts{} : m->second;
-    add_costs(l, r, to_account(s, tag, cit->second.debt()), held, development, costs.upkeep, costs.reinforcement);
+    add_costs(l, r, to_account(s, tag, cit->second.debt()), held, development, above, costs.upkeep, costs.reinforcement);
+    if (const auto due = s.campaign_due.find(tag); due != s.campaign_due.end()) l.campaign = due->second.total();  // E4.4
+    if (const auto due = s.war_due.find(tag); due != s.war_due.end()) l.war = due->second;  // E4.5
     return l;
 }
 
@@ -304,7 +380,7 @@ Money investment_cost(const GameState& s, const EconomyRules& r, const std::stri
     ProvinceEconomy raised = pe;
     ++raised.development;
     add_province(more, r, nominal, raised);
-    const Money gain = std::max<Money>(more.income() - now.income() - r.court_per_development_monthly, 1);
+    const Money gain = std::max<Money>(more.income() - now.income() - point_costs(r, now, more, raised.development), 1);
     const std::int64_t above = std::max(0, pe.development - r.development_base);
     const std::int64_t months = r.investment_payback_months * (1000 + r.investment_payback_growth_permille * above) / 1000;  // thousandths
     return std::max<Money>(kDucat, gain * months / 1000);
@@ -333,12 +409,31 @@ Money development_gain(const GameState& s, const EconomyRules& r, const std::str
     ProvinceEconomy raised = pe->second;
     ++raised.development;
     add_province(more, r, owner, raised);
-    return more.income() - now.income() - r.court_per_development_monthly;
+    return more.income() - now.income() - point_costs(r, now, more, raised.development);
 }
 
 Money loan_size(const GameState& s, const EconomyRules& r, const std::string& tag) {
     const Money income = forecast(s, r, tag).income();
     return to_national(s, tag, std::max(r.loan_minimum, mul(income, r.loan_months)));
+}
+
+void collect_taxes(GameState& s) {
+    for (auto& [tag, c] : s.countries) {
+        if (c.tax_pending <= 0) continue;
+        const Money due = c.tax_pending;
+        const Money paid = std::clamp<Money>(c.private_money, 0, due);  // never below zero, nothing borrowed
+        c.tax_pending = 0;
+        c.private_money -= paid;
+        c.treasury += paid;
+        trace_private(s, c, "taxes", -paid);
+        trace_treasury(s, c, "taxes", paid);
+        // What they could not pay is lost this month, not owed later: the accounts show it.
+        c.last_month.uncollected = paid < due ? to_account(s, tag, due - paid) : 0;
+        if (s.trace_money) {
+            c.trace.accounts.uncollected += c.last_month.uncollected;
+            c.trace.uncollected_national += due - paid;
+        }
+    }
 }
 
 void install_economy(Simulation& simulation, const EconomyRules& rules, const world::WorldMap* map) {
@@ -418,7 +513,7 @@ ActionResult set_tax_level(GameState& s, const EconomyRules& r, const std::strin
 ActionResult invest_in_province(GameState& s, const EconomyRules& r, const std::string& tag, const std::string& province, bool record) {
     if (auto check = can_invest(s, r, tag, province); !check.ok) return check;
     const Money cost = to_national(s, tag, investment_cost(s, r, province));
-    s.countries[tag].treasury -= cost;
+    spend_on_people(s, s.countries[tag], "investment", cost);  // paid to the builders
     ProvinceEconomy& pe = s.provinces[province];
     ++pe.development;
     record_province_change(s, province, {s.today, "development", pe.development - 1, pe.development, {}, {}});
@@ -432,6 +527,7 @@ ActionResult take_loan(GameState& s, const EconomyRules& r, const std::string& t
     CountryEconomy& c = s.countries[tag];
     c.loans.push_back(amount);
     c.treasury += amount;
+    trace_treasury(s, c, "loan", amount);
     if (record) s.log.push_back({s.today, "loan", tag, "prestito di " + format_national(s, tag, amount)});
     return {true, {}};
 }
@@ -441,6 +537,7 @@ ActionResult repay_loan(GameState& s, const std::string& tag, bool record) {
     CountryEconomy& c = s.countries[tag];
     const Money amount = c.loans.front();
     c.treasury -= amount;
+    trace_treasury(s, c, "loan_repaid", -amount);
     c.loans.erase(c.loans.begin());
     if (record) s.log.push_back({s.today, "repay", tag, "rimborsato un prestito di " + format_national(s, tag, amount)});
     return {true, {}};

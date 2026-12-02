@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per guge: sigillo quadrato, un reticolo di losanghe entro una doppia cornice. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <path fill="#5c5a2e" fill-rule="evenodd" d="M0,0L240,0L240,240L0,240ZM16,224L224,224L224,16L16,16Z"/>
+  <path fill="#5c5a2e" fill-rule="evenodd" d="M26,26L214,26L214,214L26,214ZM31,209L209,209L209,31L31,31Z"/>
+  <path fill="#5c5a2e" fill-rule="evenodd" d="M60,45L75,60L60,75L45,60ZM140,45L155,60L140,75L125,60ZM100,85L115,100L100,115L85,100ZM180,85L195,100L180,115L165,100ZM60,125L75,140L60,155L45,140ZM140,125L155,140L140,155L125,140ZM100,165L115,180L100,195L85,180ZM180,165L195,180L180,195L165,180Z"/>
+</svg>

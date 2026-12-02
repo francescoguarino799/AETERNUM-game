@@ -114,6 +114,24 @@ partita ha le stesse corti e le stesse successioni. In 5 anni senza giocatore
   inventato, nessuna successione, nessun erede.
 - Niente volti: il governante è un nome. Tutto in [rulers.md](rulers.md).
 
+## Corone unite e troni contesi (E4.5.1)
+
+Le regole sono in `data/rules/dynasty.json`, sezione `succession`, e il codice in `src/sim/succession.*`. Sono valori di bilanciamento, non dati storici.
+
+| Legame | Sovrano | Politica estera | Province |
+|---|---|---|---|
+| Unione personale | uno solo | segue il maggiore | restano del minore |
+| Sovrano comune | uno solo | propria | restano del minore |
+| Incorporazione | uno solo, poi uno Stato | comune | passano al maggiore, per legge, dopo anni di unione |
+| Annessione | lo Stato finisce | nessuna | passano al vincitore, con tutto il territorio occupato |
+| Successione contestata | in disputa | propria | invariate |
+
+In un'unione c'è un solo trono da riempire: l'erede del maggiore prende entrambe le corone. L'unione si rompe se la casa si estingue o se la legge del minore rifiuta l'erede. Un'unione documentata nello scenario resta una relazione finché il minore non cambia sovrano.
+
+Una contesa si apre solo se ci sono insieme pressione sul trono (`throne_pressure`: eredi, minore età, legittimità, stabilità, occupazione, guerra, fazioni, esercito) e un pretendente (`find_claimant`: un ex sovrano vivo, un parente adulto di un re bambino, il capo di una fazione ostile, una casa straniera per matrimonio). Niente viene estratto a caso. Se il seguito cresce diventa guerra civile, e un sostenitore straniero può entrare in guerra.
+
+L'abdicazione forzata nasce da una guerra perduta e da un regno in rovina, da una lunga prigionia o da una clausola di pace. A differenza della morte costa legittimità e stabilità, e l'ex sovrano resta vivo come possibile pretendente. Un minore regna sotto reggenza fino ai 16 anni.
+
 ## Interfaccia
 
 - **Panoramica**:

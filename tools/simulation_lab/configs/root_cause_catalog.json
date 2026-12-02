@@ -1,0 +1,444 @@
+{
+  "_doc": "Catalogo delle cause della fase 1.6 (telemetry.js). Ogni causa unisce un'evidenza nel codice (file e funzione, letti) e un test sui dati della telemetria. Lo stato si calcola: Verified se il codice la dimostra e il test passa in ogni seed; Strong Evidence se il test passa in ogni seed senza una prova nel codice, o se il codice la dimostra e il test passa nella maggioranza; Probable se passa in una parte dei seed; Hypothesis se nessun seed la sostiene o i dati la smentiscono; Unresolved se mancano i dati. Nessuna percentuale causale: i numeri dicono quanto spesso accade, non quanto conta.",
+  "schema": "aeternum-root-causes/1",
+  "statuses": [
+    "Verified",
+    "Strong Evidence",
+    "Probable",
+    "Hypothesis",
+    "Unresolved"
+  ],
+  "causes": [
+    {
+      "id": "A1",
+      "criticality": "A",
+      "subsystem": "investment",
+      "description": "Il prezzo di un punto di sviluppo cresce del 50% per ogni punto sopra la base 3, mentre il guadagno resta lo stesso: dal livello 5 il rientro supera l'orizzonte di 240 mesi e l'IA non compra più.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/ai.cpp decide: cost > gain x max_payback_months",
+          "src/sim/economy.cpp investment_cost: investment_payback_months x (1 + growth x above)",
+          "data/rules/economy.json"
+        ]
+      },
+      "data": [
+        "investment_census province_payback per livello di sviluppo",
+        "investment invest rejected payback_exceeds_horizon"
+      ],
+      "criterion": "Nel censimento, le province a sviluppo 3-4 rientrano entro 240 mesi e quelle a 5 o più no; tra i rifiuti dopo il primo arresto prevale payback_exceeds_horizon.",
+      "test": "A1",
+      "alternatives": [
+        "Mancanza di denaro (A3)",
+        "Province occupate (A5)",
+        "Frequenza delle decisioni (A4)"
+      ],
+      "excluded_when": "Il censimento trova province a sviluppo 5 entro l'orizzonte, o i rifiuti sono soprattutto per tesoro insufficiente."
+    },
+    {
+      "id": "A2",
+      "criticality": "A",
+      "subsystem": "investment",
+      "description": "L'IA guarda solo la provincia meno sviluppata e si ferma al primo rifiuto (break), presumendo che sia il rientro migliore: quando non lo è, un investimento valido resta ignorato.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/ai.cpp decide: commento 'the least developed is the best return' e break"
+        ]
+      },
+      "data": [
+        "investment_census state_summary other_province_within_horizon"
+      ],
+      "criterion": "Esistono censimenti in cui la prima provincia esaminata supera l'orizzonte mentre un'altra dello stesso Stato lo rispetta.",
+      "test": "A2",
+      "alternatives": [
+        "Nessuna: la regola è nel codice; i dati dicono quanto spesso conta"
+      ],
+      "excluded_when": "Nessun caso other_province_within_horizon."
+    },
+    {
+      "id": "A3",
+      "criticality": "A",
+      "subsystem": "investment",
+      "description": "La riserva di 24 mesi di entrate blocca l'investimento quando il tesoro non basta.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/ai.cpp decide: treasury - cost < reserve (reserve_months 24000)"
+        ]
+      },
+      "data": [
+        "investment invest rejected insufficient_treasury, per decennio"
+      ],
+      "criterion": "La riserva è il motivo principale dell'arresto solo se dopo il primo arresto insufficient_treasury supera payback_exceeds_horizon.",
+      "test": "A3",
+      "alternatives": [
+        "A1"
+      ],
+      "excluded_when": "Dopo il primo arresto i rifiuti per tesoro sono meno di quelli per rientro: la riserva conta all'inizio, non dopo."
+    },
+    {
+      "id": "A4",
+      "criticality": "A",
+      "subsystem": "investment",
+      "description": "Un solo investimento al mese per Stato: la frequenza limita la crescita.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/ai.cpp AiEconomyPolicy::investments_per_month = 1"
+        ]
+      },
+      "data": [
+        "investment invest not_considered monthly_limit_reached"
+      ],
+      "criterion": "Il limite mensile è raggiunto spesso dopo il primo arresto.",
+      "test": "A4",
+      "alternatives": [
+        "A1"
+      ],
+      "excluded_when": "Dopo il primo arresto il limite mensile non viene quasi mai raggiunto: non si investe per altre ragioni."
+    },
+    {
+      "id": "A5",
+      "criticality": "A",
+      "subsystem": "investment",
+      "description": "Le province occupate non si possono sviluppare: il controllo di fatto dello scenario (ScenarioControl) le esclude per tutta la partita.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/economy.cpp can_invest: 'la provincia è occupata'",
+          "src/sim/military.cpp make_peace: 'controls of the scenario's data ... stay'"
+        ]
+      },
+      "data": [
+        "investment invest failed occupied",
+        "investment_census occupied"
+      ],
+      "criterion": "Investimenti falliti per occupazione negli Stati con controllo di scenario.",
+      "test": "A5",
+      "alternatives": [
+        "Occupazioni di guerra"
+      ],
+      "excluded_when": "Nessun investimento fallito per occupazione."
+    },
+    {
+      "id": "B1",
+      "criticality": "B",
+      "subsystem": "economy",
+      "description": "Il denaro si accumula perché, finiti gli investimenti, l'IA economica non ha un altro impiego: rimborsa i debiti, abbassa le tasse e investe; nient'altro.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/ai.cpp decide: i soli tre impieghi (repay_loan, set_tax_level, invest_in_province)"
+        ]
+      },
+      "data": [
+        "ledger: quota delle entrate spesa",
+        "events investment executed"
+      ],
+      "criterion": "Dopo il primo arresto degli investimenti il saldo annuo resta positivo per la maggioranza degli Stati e i tesori crescono.",
+      "test": "B1",
+      "alternatives": [
+        "Entrate eccessive rispetto ai costi del modello (bilanciamento, non verificabile qui)",
+        "Assenza di guerre (B2)"
+      ],
+      "excluded_when": "Il saldo diventa negativo per la maggioranza degli Stati."
+    },
+    {
+      "id": "B2",
+      "criticality": "B",
+      "subsystem": "economy",
+      "description": "Le spese militari restano basse perché le guerre sono rare: il tesoro non si consuma in guerra.",
+      "code": {
+        "proved": false,
+        "where": []
+      },
+      "data": [
+        "ledger items military, campaign, war",
+        "war declare"
+      ],
+      "criterion": "Gli Stati con tesori più alti spendono in voci militari una quota delle entrate non superiore a quella degli altri.",
+      "test": "B2",
+      "alternatives": [
+        "B1"
+      ],
+      "excluded_when": "Gli Stati ricchi spendono in guerra più degli altri."
+    },
+    {
+      "id": "C1",
+      "criticality": "C",
+      "subsystem": "peace",
+      "description": "L'annessione non viene mai proposta: nessuna regola di build_demands la costruisce. La clausola esiste e si può validare, ma l'IA non la chiede.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/war_peace.cpp build_demands: nessuna clausola 'annex'",
+          "src/sim/war_peace.cpp validate_terms e terms_cost: 'annex' esiste",
+          "src/sim/war_goals.cpp clause_options: propone annex, chiamata solo da src/game/war_card.cpp (il giocatore)"
+        ]
+      },
+      "data": [
+        "peace annex not_considered no_rule_proposes_annex",
+        "wars.jsonl clauses"
+      ],
+      "criterion": "Ogni costruzione di richieste registra annex come non considerata e nessuna pace contiene annex.",
+      "test": "C1",
+      "alternatives": [
+        "Nessuna"
+      ],
+      "excluded_when": "Una pace contiene annex."
+    },
+    {
+      "id": "C2",
+      "criticality": "C",
+      "subsystem": "war",
+      "description": "L'obiettivo vassalize nasce da una regola: chi attacca un regno con meno di un quarto del suo sviluppo, senza rivendicazioni, chiede il vassallaggio; e l'IA attacca il vicino più debole.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/war_peace.cpp open_war_record: realm_development(a) >= 4 x realm_development(b) -> vassalize",
+          "src/sim/diplomacy.cpp think: target = il vicino più debole idoneo"
+        ]
+      },
+      "data": [
+        "war goal selected, con development e target_development"
+      ],
+      "criterion": "Ogni obiettivo vassalize ha sviluppo dell'attaccante almeno 4 volte quello del bersaglio, e vassalize è l'obiettivo più frequente tra le guerre dell'IA.",
+      "test": "C2",
+      "alternatives": [
+        "Rivendicazioni assenti nello scenario"
+      ],
+      "excluded_when": "Un obiettivo vassalize con un rapporto sotto 4, o vassalize raro."
+    },
+    {
+      "id": "C3",
+      "criticality": "C",
+      "subsystem": "peace",
+      "description": "Le cessioni si chiedono solo per un obiettivo di conquista o rivendicazione, solo da chi ha attaccato, e solo per province già tenute: le guerre di vassallaggio non cedono terra.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/war_peace.cpp build_demands: cede_province solo per territory, claim, reconquest, unstated e province con controller == winner"
+        ]
+      },
+      "data": [
+        "peace cede_province not_considered goal_*, winner_was_the_defender; unavailable no_province_held; rejected over_budget"
+      ],
+      "criterion": "La maggioranza delle costruzioni di richieste non considera cessioni per l'obiettivo, o non ha province tenute, o le esclude per il bilancio.",
+      "test": "C3",
+      "alternatives": [
+        "C1"
+      ],
+      "excluded_when": "Le cessioni sono selezionate nella maggioranza delle paci."
+    },
+    {
+      "id": "C4",
+      "criticality": "C",
+      "subsystem": "war",
+      "description": "La maggior parte delle valutazioni di guerra finisce senza un bersaglio idoneo, soprattutto per l'opinione troppo alta e per il rischio.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/diplomacy.cpp think: filtri opinion_too_high, too_strong, can_declare_war"
+        ]
+      },
+      "data": [
+        "war target blocked/rejected per motivo",
+        "war declare rejected no_eligible_target"
+      ],
+      "criterion": "Tra i bersagli scartati prevalgono opinione e rischio; i legami sono una parte crescente.",
+      "test": "C4",
+      "alternatives": [
+        "D2"
+      ],
+      "excluded_when": "Prevalgono i vincoli diplomatici."
+    },
+    {
+      "id": "C5",
+      "criticality": "C",
+      "subsystem": "war",
+      "description": "Il seed 7 cede più province per una decisione identificabile: più guerre con obiettivo di conquista o rivendicazione.",
+      "code": {
+        "proved": false,
+        "where": []
+      },
+      "data": [
+        "war goal selected per seed",
+        "peace cede_province selected per seed"
+      ],
+      "criterion": "Il seed 7 ha più obiettivi territory/claim e più cessioni selezionate degli altri seed.",
+      "test": "C5",
+      "alternatives": [
+        "Un caso del sorteggio che porta a più guerre"
+      ],
+      "excluded_when": "Il seed 7 non è tra le corse con telemetria, o non differisce."
+    },
+    {
+      "id": "D1",
+      "criticality": "D",
+      "subsystem": "alliance",
+      "description": "Nessuna procedura dell'IA valuta mai di sciogliere un'alleanza: break_alliance è chiamata solo dal pannello del giocatore.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/diplomacy.cpp break_alliance: nessun chiamante nell'IA",
+          "src/game/economy_card.cpp: il solo chiamante"
+        ]
+      },
+      "data": [
+        "alliance dissolution not_considered no_ai_procedure, mesi"
+      ],
+      "criterion": "Ogni alleanza in vigore ha i suoi mesi registrati come mai valutati, e nessuna alleanza finisce.",
+      "test": "D1",
+      "alternatives": [
+        "Nessuna: è l'assenza di una procedura, non una procedura che non si attiva"
+      ],
+      "excluded_when": "Un'alleanza finisce per una decisione dell'IA."
+    },
+    {
+      "id": "D2",
+      "criticality": "D",
+      "subsystem": "war",
+      "description": "Le alleanze impediscono le dichiarazioni di guerra: can_declare_war rifiuta tra Stati legati.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/military.cpp can_declare_war: access_relation",
+          "src/sim/diplomacy.cpp think: allied"
+        ]
+      },
+      "data": [
+        "war target blocked bond:*"
+      ],
+      "criterion": "I bersagli bloccati da un legame che comprende l'alleanza crescono tra il primo e l'ultimo decennio.",
+      "test": "D2",
+      "alternatives": [
+        "Più alleanze significano più blocchi per costruzione"
+      ],
+      "excluded_when": "I blocchi per alleanza non crescono."
+    },
+    {
+      "id": "D3",
+      "criticality": "D",
+      "subsystem": "alliance",
+      "description": "Le alleanze nuove continuano a nascere mentre nessuna finisce: il loro numero può solo crescere fino al massimo per Stato.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/diplomacy.cpp think: propose_alliance fino a alliance_max"
+        ]
+      },
+      "data": [
+        "alliance seek executed, blocked alliance_limit"
+      ],
+      "criterion": "Alleanze create in ogni decennio e Stati che raggiungono il massimo.",
+      "test": "D3",
+      "alternatives": [
+        "Nessuna"
+      ],
+      "excluded_when": "Nessuna alleanza creata."
+    },
+    {
+      "id": "M1",
+      "criticality": "anomalia 1.5",
+      "subsystem": "politics",
+      "description": "La guerra civile di Moscovia è una relazione statica dello scenario: nessuna regola la crea o la chiude, e nessuna decisione la legge.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/military.cpp at_war: solo 'war'",
+          "src/sim/diplomacy.cpp opinion_with: esclude from == to",
+          "nessun riferimento a civil_war come regola in src/sim"
+        ]
+      },
+      "data": [
+        "telemetria di MOS"
+      ],
+      "criterion": "Moscovia prende le sue decisioni (guerre, alleanze, investimenti) come gli altri Stati.",
+      "test": "M1",
+      "alternatives": [
+        "Effetti indiretti non registrati"
+      ],
+      "excluded_when": "Le decisioni di Moscovia sono assenti o bloccate per una guerra civile."
+    },
+    {
+      "id": "S1",
+      "criticality": "anomalia 1.5",
+      "subsystem": "military",
+      "description": "Il controllo di fatto dello scenario si risolve solo con una pace o una cessione tra controllore e proprietario, che non sono in guerra: resta per sempre e impedisce gli investimenti in quelle province.",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/military.cpp make_peace: i controlli dello scenario restano",
+          "src/sim/economy.cpp can_invest: provincia occupata"
+        ]
+      },
+      "data": [
+        "investment failed occupied e census occupied per DEL, YUA, UNG"
+      ],
+      "criterion": "DEL, YUA e UNG registrano investimenti impossibili per occupazione.",
+      "test": "S1",
+      "alternatives": [
+        "Occupazioni di guerra"
+      ],
+      "excluded_when": "Nessun investimento fallito per occupazione in questi Stati."
+    },
+    {
+      "id": "E1",
+      "criticality": "GEO-POWER (1.5)",
+      "subsystem": "war",
+      "description": "Le grandi potenze inattive non hanno bersagli: ogni vicino viene scartato. Il motivo dominante dipende dallo Stato: l'opinione troppo alta per la maggior parte, un'alleanza (Hafsidi, a volte Timuridi), un vassallaggio o un patto (Khmer), nessun vicino terrestre (Ashikaga). Dal 1460 circa non investono più (criticità A).",
+      "code": {
+        "proved": true,
+        "where": [
+          "src/sim/diplomacy.cpp think: can_declare_war e allied scartano i vicini legati",
+          "src/sim/ai.cpp decide: orizzonte di 240 mesi",
+          "src/sim/diplomacy.cpp think: near = all_borders (solo vicini sul grafo dei movimenti)"
+        ]
+      },
+      "data": [
+        "great_powers: classe, motivo dominante dei bersagli scartati, investimenti"
+      ],
+      "criterion": "Nella maggioranza dei decenni delle otto potenze la classe è no_opportunity; il motivo dominante è riportato Stato per Stato.",
+      "test": "E1",
+      "alternatives": [
+        "Inattività per mancanza di denaro",
+        "Ciclo decisionale non eseguito"
+      ],
+      "excluded_when": "Le potenze sono soprattutto opportunity_without_resources o no_decision_cycle."
+    }
+  ],
+  "great_power_classes": {
+    "_doc": "Classificazione di una grande potenza in un decennio, nella prima classe che si applica, in quest'ordine.",
+    "order": [
+      "subordinate",
+      "no_decision_cycle",
+      "active_without_territory",
+      "evaluates_and_rejects",
+      "opportunity_without_resources",
+      "investing",
+      "no_opportunity",
+      "resources_without_decisions"
+    ],
+    "names": {
+      "subordinate": "Stato subordinato senza autonomia",
+      "no_decision_cycle": "Stato che non esegue il ciclo decisionale",
+      "active_without_territory": "Stato attivo ma senza cambiamenti territoriali",
+      "evaluates_and_rejects": "Stato che valuta e rifiuta le opportunità",
+      "opportunity_without_resources": "Stato con opportunità ma senza risorse",
+      "no_opportunity": "Stato privo di opportunità",
+      "resources_without_decisions": "Stato con risorse ma senza decisioni",
+      "investing": "Stato attivo che investe, senza guerre"
+    },
+    "rules": {
+      "subordinate": "Soggetto di un legame di dipendenza alla data",
+      "no_decision_cycle": "Nessuna valutazione di guerra nel decennio, o solo not_considered (in guerra, unione personale)",
+      "active_without_territory": "Almeno una guerra dichiarata nel decennio, nessuna provincia guadagnata",
+      "evaluates_and_rejects": "Almeno un bersaglio idoneo trovato, nessuna guerra dichiarata (il sorteggio o il rifiuto)",
+      "opportunity_without_resources": "Valutazioni respinte per tesoro insufficiente o instabilità nella maggioranza",
+      "no_opportunity": "Nessun bersaglio idoneo (tutti scartati per opinione, rischio, patti o legami) e nessun investimento: il motivo dominante dice quale vincolo",
+      "resources_without_decisions": "Nessuno dei casi sopra",
+      "investing": "Almeno un investimento nel decennio e nessuna guerra dichiarata: non è inattivo"
+    }
+  }
+}

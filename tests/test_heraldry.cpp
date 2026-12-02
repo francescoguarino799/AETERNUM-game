@@ -300,7 +300,31 @@ TEST(Heraldry, H10_ProvenanceAndLicences) {
     for (const auto& [id, rec] : reg->records) {
         for (const heraldry::Symbol& s : rec.symbols) {
             ++images;
+            // Phase 2.12.2: a drawing of the project has no third-party licence; it names its SVG, its choices, the tool,
+            // the image model (none) and what is known of its rights, and rests on a source with a page.
+            if (s.source.from_project()) {
+                EXPECT_TRUE(fs::exists(test::source_dir() / s.source.design_file)) << s.file << ": its SVG source";
+                EXPECT_FALSE(s.source.design_rationale.empty() || s.source.generation_tool.empty() || s.source.generation_model.empty() || s.source.license_status.empty()) << s.file;
+                EXPECT_NE(s.design, heraldry::DesignType::Historical) << s.file;
+                // Priority 2: an original emblem rests on no source at all, and says so; a reconstruction rests on one.
+                if (s.source.from_original()) {
+                    EXPECT_EQ(s.design, heraldry::DesignType::AiOriginal) << s.file;
+                    EXPECT_EQ(s.historical, heraldry::HistoricalStatus::Unverified) << s.file;
+                    EXPECT_TRUE(s.historical_sources.empty()) << s.file << ": an original names no historical source";
+                    continue;
+                }
+                bool sourced = false;
+                for (const heraldry::HistoricalSource& h : s.historical_sources) sourced = sourced || h.url.rfind("https://", 0) == 0;
+                EXPECT_TRUE(sourced) << s.file;
+                continue;
+            }
             EXPECT_TRUE(heraldry::licence_ok(s.source.license)) << s.file << " " << s.source.license;
+            if (s.source.from_archive()) {  // phase 2.12: the archive, the document, the place in it, the rights checked
+                EXPECT_FALSE(s.source.institution.empty() || s.source.shelfmark.empty() || s.source.locator.empty() || s.source.rights_note.empty()) << s.file;
+                EXPECT_EQ(s.source.description_url.rfind("https://", 0), 0u) << s.file;
+                EXPECT_FALSE(s.source.conversion.empty()) << s.file << ": what the project did to the image";
+                continue;
+            }
             EXPECT_FALSE(s.source.commons_title.empty()) << s.file;
             EXPECT_EQ(s.source.description_url.rfind("https://commons.wikimedia.org/", 0), 0u) << s.file;
             // How it was found: the infobox of the cited article, a Commons search, or a
@@ -383,4 +407,49 @@ TEST(Heraldry, H12_RegistryMatchesTheScenario) {
         for (const heraldry::Symbol& s : rec.symbols) kinds.insert(std::string(heraldry::to_string(s.kind)));
     EXPECT_TRUE(kinds.contains("flag"));
     EXPECT_TRUE(kinds.contains("emblem")) << "non-European traditions keep their own kind of symbol";
+}
+
+// --- phase 2.10: the review of the symbols already in the game ----------------------------------------------------
+
+TEST(HeraldryReview, EverySymbolShownHasItsFileItsLicenceAndANameToCredit) {
+    const auto reg = real_registry();
+    ASSERT_TRUE(reg.has_value());
+    int shown = 0, symbols = 0, originals = 0;
+    std::map<std::string, std::set<std::string>> by_sha;  // image -> entities
+    for (const std::string& entity : campaign_entities()) {
+        const heraldry::Record* r = reg->find(entity);
+        if (r == nullptr) continue;
+        const heraldry::Symbol* p = heraldry::primary_symbol(*r);
+        if (p != nullptr && p->design != heraldry::DesignType::AiOriginal) ++shown;  // historical symbols; originals below
+        for (const heraldry::Symbol& s : r->symbols) {
+            if (s.source.from_original()) {
+                ++originals;
+                continue;
+            }
+            ++symbols;
+            SCOPED_TRACE(entity + " " + s.file);
+            EXPECT_TRUE(fs::exists(test::source_dir() / s.file));
+            EXPECT_FALSE(s.source.license.empty()) << "a licence for every image";
+            EXPECT_FALSE(s.source.commons_title.empty() && !(s.source.from_archive() && !s.source.shelfmark.empty()) && !(s.source.from_project() && !s.source.design_file.empty())) << "its origin";
+            // Phase 2.10: a name to credit (the author, or the first uploader of an own work).
+            EXPECT_FALSE(s.source.author.empty());
+            EXPECT_NE(s.historical, heraldry::HistoricalStatus::VerifiedHistorically) << "only a person verifies; none has yet";
+            by_sha[s.sha256].insert(entity);
+        }
+    }
+    // 112 and 140 before the Commons search of phase 2.10, which added 15 states with one symbol each; phase 2.11 added
+    // Serbia (the Wernigeroder armorial, converted from GIF) and Vijayanagara (the varaha); phase 2.12 Hungary (the
+    // Zurich armorial, cut out of e-codices' own digitisation); phase 2.12.2 nine European states whose arms a page
+    // documents (seven Commons drawings, two drawings of the project).
+    // Figma studio (phase 2.12.2): Norway, Silesia, Inner Austria drawn with Figma AI from their documented blazons.
+    EXPECT_EQ(shown, 142);
+    EXPECT_EQ(symbols, 170);
+    // Priority 2: every other nation of the campaign has an original emblem of the project, one each.
+    EXPECT_EQ(originals, 158);
+    EXPECT_EQ(shown + originals, static_cast<int>(campaign_entities().size()));
+    // The same image for two states only where the registry says why: the house of Habsburg's lands, the Palaiologoi's
+    // appanage. Any other pair is a mapping to look at.
+    const std::set<std::set<std::string>> allowed = {{"austria", "austria_anteriore"}, {"bizantino", "morea"}};
+    for (const auto& [sha, entities] : by_sha)
+        if (entities.size() > 1) EXPECT_TRUE(allowed.contains(entities)) << sha;
 }

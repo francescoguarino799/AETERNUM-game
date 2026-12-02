@@ -1685,8 +1685,11 @@ void month_uprising(Ctx& x, Rng& rng) {
     if (!v.active) return;
     ++v.months;
     desert(x.s, x.r, x.p);
-    if (auto c = x.s.countries.find(x.p.tag); c != x.s.countries.end() && v.civil_war)
-        c->second.treasury -= c->second.treasury > 0 ? c->second.treasury * x.r.civil_war_treasury_monthly / 1000 : 0;
+    if (auto c = x.s.countries.find(x.p.tag); c != x.s.countries.end() && v.civil_war) {
+        const Money lost = c->second.treasury > 0 ? c->second.treasury * x.r.civil_war_treasury_monthly / 1000 : 0;
+        c->second.treasury -= lost;
+        trace_treasury(x.s, c->second, "civil_war", -lost);
+    }
     // Fighting: both sides lose men, the weaker more.
     const int fight = std::min(v.rebels, v.loyal) / 30;
     v.rebels = std::max(0, v.rebels - fight * (v.rebels < v.loyal ? 2 : 1) - rng.range(0, fight + 1));

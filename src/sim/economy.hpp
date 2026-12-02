@@ -29,6 +29,11 @@ struct EconomyRules {
     std::vector<TaxLevel> tax_levels;
     Money court_per_development_monthly = 20, administration_per_province_monthly = 50;
     std::int64_t administration_growth_permille = 10;  // per province owned
+    // P0.3 (docs/audit/ECONOMY_REBALANCING_REPORT.md): the share of the taxes raised that
+    // pays their collection, and the monthly upkeep of each development point above the base.
+    // 0 when the rules do not give them (older rule files).
+    std::int64_t tax_collection_permille = 0;
+    Money upkeep_per_development_above_base_monthly = 0;
     std::int64_t stability_min = -3000, stability_max = 3000, income_per_stability_point_permille = 100, stability_drift = 20;
     // Investment: cost = nominal gain of the point x payback time, which grows
     // by `investment_payback_growth_permille` of the base for every point above
@@ -66,6 +71,10 @@ struct EconomyRules {
 // "economy" system. A loaded save keeps its economy. `map` gives the coasts;
 // without it no province is coastal.
 void install_economy(Simulation& simulation, const EconomyRules& rules, const world::WorldMap* map);
+// P0.3.3: the taxes of the month closed today (CountryEconomy::tax_pending), paid by each state's
+// private economy to its treasury, as far as its money goes; the rest is the month's uncollected
+// taxes. Called by the markets system after the day's exchanges.
+void collect_taxes(GameState& state);
 
 // What a state would earn and spend this month with its current provinces,
 // taxes, stability and debt (the forecast shown to the player).

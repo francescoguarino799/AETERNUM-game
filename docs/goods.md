@@ -203,9 +203,21 @@ max(domanda, produzione)`) e si calcola l'approvvigionamento dei beni essenziali
 | Passo | Valuta |
 |---|---|
 | prezzo | nella valuta del mercato, quella dello Stato con più sviluppo nel mercato |
-| il compratore paga | `convert(importo nella valuta del mercato → sua valuta)`, sul suo tesoro |
-| il venditore incassa | `convert(importo nella valuta del mercato → sua valuta)`, sul suo tesoro |
+| il compratore paga | `convert(importo nella valuta del mercato → sua valuta)`, sull'**economia privata** del suo Stato (P0.3.2; prima sul tesoro) |
+| il venditore incassa | `convert(importo nella valuta del mercato → sua valuta)`, sull'economia privata del suo Stato |
+| diritto di mercato | il 10 % di ciò che le province vendono, dall'economia privata del venditore al tesoro del suo Stato |
 | commissioni di cambio | nessuna: non servono in questa fase e non sono introdotte |
+
+**Economia privata (P0.3.2).** Ogni Stato ha un conto per i produttori e i consumatori delle sue province (`CountryEconomy::private_money`, nella sua valuta).
+
+Il conto:
+- incassa ciò che le province vendono, nel mercato e ai mercanti, trasporto compreso: i vettori sono la sua gente;
+- paga ciò che compra;
+- riceve ciò che lo Stato spende per la sua gente (`economy.md`);
+- in un mese spende al più la metà del suo denaro, quindi non scende mai sotto zero;
+- è avviato una volta con 3 mesi di acquisti attesi (`expected_purchases`), pagati dal tesoro, al più metà del tesoro.
+
+I contratti di fornitura restano pagati dal tesoro dello Stato che li firma. Parametri: `markets.private_economy` in `goods.json`. Formule e misure: `docs/audit/ECONOMY_REBALANCING_REPORT.md`.
 
 Il costo della conversione non esiste: entrambe le parti convertono allo stesso
 cambio, passando per la moneta di conto. In d.c. le due parti si bilanciano

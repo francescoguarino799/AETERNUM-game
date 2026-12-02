@@ -32,10 +32,17 @@ std::string usage() {
            "  --view LON,LAT,PPD    centre and zoom (pixels per degree)\n"
            "  --select LON,LAT      select what is at this point\n"
            "  --modern-borders      show the modern reference borders\n"
-           "  --debug               open the F3 data panel (sources and verification state)\n"
+           "  --debug               developer mode (province editor E, data panel F3, gallery F8, map modes 3-6,\n"
+           "                        RmlUi prototype F7), with the F3 panel open at start\n"
            "  --no-state-labels     hide the names of the states (for benchmarks)\n"
            "  --no-emblems          hide the heraldic emblems on the map (key C)\n"
-           "  --rmlui               RmlUi interface prototype: top bar and national panel (key F7)\n"
+           "  --no-gpu-timer        no GPU timer queries: the benchmark and F3 measure the CPU only\n"
+           "  --developer          developer mode, as --debug (kept for the scripts of phase 2.2b): the F3 panel stays closed\n"
+           "  --rmlui               RmlUi interface prototype: top bar and national panel (key F7; with --debug)\n"
+           "  --ui-scale P          interface scale in percent, 85-150 (default 100; the display density multiplies it)\n"
+           "  --preferences FILE    the player's preferences file (default: preferences.json in the user data folder)\n"
+           "  --no-preferences      neither read nor write the preferences (the defaults and the command line only)\n"
+           "  --no-audio            no sound: the audio device is not opened (the game is the same)\n"
            "  --seed N              seed of the campaign simulation (default 1444)\n"
            "  --saves DIR           directory of the saved games (default: the user data folder)\n"
            "  --skip-menu           open the map directly instead of the main menu\n"
@@ -76,6 +83,7 @@ std::string parse_options(const std::vector<std::string>& args, Options& options
             }
             options.width = static_cast<int>(w);
             options.height = static_cast<int>(h);
+            options.size_given = true;
         } else if (arg == "--mode") {
             if (!next(value)) return "--mode needs a value";
             if (value == "physical") options.mode = StartMode::Physical;
@@ -105,13 +113,23 @@ std::string parse_options(const std::vector<std::string>& args, Options& options
         } else if (arg == "--modern-borders") {
             options.modern_borders = true;
         } else if (arg == "--debug") {
+            options.developer = true;
             options.debug_panel = true;
         } else if (arg == "--no-state-labels") {
             options.state_labels = false;
+            options.state_labels_given = true;
         } else if (arg == "--rmlui") {
             options.rmlui = true;
+        } else if (arg == "--developer") {
+            options.developer = true;
+        } else if (arg == "--ui-scale") {
+            double p = 0;
+            if (!next(value) || !parse_double(value, p) || p < 85 || p > 150) return "--ui-scale needs a percentage from 85 to 150";
+            options.ui_scale_percent = static_cast<int>(p);
+            options.ui_scale_given = true;
         } else if (arg == "--no-emblems") {
             options.emblems = false;
+            options.emblems_given = true;
         } else if (arg == "--saves") {
             if (!next(value)) return "--saves needs a directory";
             options.saves = value;
@@ -119,6 +137,13 @@ std::string parse_options(const std::vector<std::string>& args, Options& options
             double n = 0;
             if (!next(value) || !parse_double(value, n) || n < 0) return "--seed needs a non-negative number";
             options.seed = static_cast<std::uint64_t>(n);
+        } else if (arg == "--preferences") {
+            if (!next(value)) return "--preferences needs a file";
+            options.preferences = value;
+        } else if (arg == "--no-preferences") {
+            options.no_preferences = true;
+        } else if (arg == "--no-audio") {
+            options.no_audio = true;
         } else if (arg == "--skip-menu") {
             options.skip_menu = true;
         } else if (arg == "--edit") {
@@ -135,8 +160,11 @@ std::string parse_options(const std::vector<std::string>& args, Options& options
         } else if (arg == "--screenshot") {
             if (!next(value)) return "--screenshot needs a file";
             options.screenshot = value;
+        } else if (arg == "--no-gpu-timer") {
+            options.no_gpu_timer = true;
         } else if (arg == "--no-vsync") {
             options.vsync = false;
+            options.vsync_given = true;
         } else if (arg == "--hidden") {
             options.hidden = true;
         } else if (arg == "--frames") {

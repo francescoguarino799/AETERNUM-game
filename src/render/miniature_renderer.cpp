@@ -17,6 +17,7 @@ layout(location = 1) in vec3 a_nrm;
 layout(location = 2) in vec2 a_uv;
 layout(location = 3) in vec4 i_place;   // anchor x, y (px), px per metre, yaw
 layout(location = 4) in vec4 i_tint;    // nation colour, alpha
+layout(location = 5) in vec4 i_pose;    // lean, roll (radians), lift (metres), unused
 uniform vec2 u_screen;
 uniform vec2 u_elev;                    // cos, sin of the camera's elevation
 out vec3 v_n;
@@ -25,9 +26,16 @@ out vec4 v_tint;
 out float v_h;
 void main() {
     v_h = a_pos.y;
+    // The pose of a rigid figure: lying on its side (about z), leaning forward (about x), lifted.
+    float cr = cos(i_pose.y), sr = sin(i_pose.y), cl = cos(i_pose.x), sl = sin(i_pose.x);
+    vec3 q = vec3(cr * a_pos.x - sr * a_pos.y, sr * a_pos.x + cr * a_pos.y, a_pos.z);
+    vec3 qn = vec3(cr * a_nrm.x - sr * a_nrm.y, sr * a_nrm.x + cr * a_nrm.y, a_nrm.z);
+    q = vec3(q.x, cl * q.y - sl * q.z, sl * q.y + cl * q.z);
+    qn = vec3(qn.x, cl * qn.y - sl * qn.z, sl * qn.y + cl * qn.z);
+    q.y += i_pose.z;
     float c = cos(i_place.w), s = sin(i_place.w);
-    vec3 p = vec3(c * a_pos.x + s * a_pos.z, a_pos.y, -s * a_pos.x + c * a_pos.z);
-    v_n = vec3(c * a_nrm.x + s * a_nrm.z, a_nrm.y, -s * a_nrm.x + c * a_nrm.z);
+    vec3 p = vec3(c * q.x + s * q.z, q.y, -s * q.x + c * q.z);
+    v_n = vec3(c * qn.x + s * qn.z, qn.y, -s * qn.x + c * qn.z);
     float up = p.y * u_elev.x - p.z * u_elev.y;
     float near_m = p.z * u_elev.x + p.y * u_elev.y;
     vec2 px = i_place.xy + vec2(p.x, -up) * i_place.z;
@@ -102,6 +110,21 @@ gl::GLuint compile(gl::GLenum type, const char* source, std::string& error) {
 }
 
 constexpr int kBannerCols = 10, kBannerRows = 6;
+constexpr int kInstanceFloats = 12;  // place (4), tint (4), pose (4)
+
+// The per-instance attributes of the bound vertex array, from the bound instance buffer.
+void instance_attributes() {
+    for (int k = 0; k < 3; ++k) {
+        const auto location = static_cast<gl::GLuint>(3 + k);
+        gl::EnableVertexAttribArray(location);
+        gl::VertexAttribPointer(location, 4, gl::kFloat, 0, kInstanceFloats * sizeof(float), reinterpret_cast<const void*>(static_cast<std::size_t>(4 * k) * sizeof(float)));
+        gl::VertexAttribDivisor(location, 1);
+    }
+}
+
+void push_instance(std::vector<float>& data, const MiniInstance& i) {
+    data.insert(data.end(), {i.x, i.y, i.scale, i.yaw, i.tint.r / 255.0f, i.tint.g / 255.0f, i.tint.b / 255.0f, i.tint.a / 255.0f, i.lean, i.roll, i.lift, 0.0f});
+}
 
 }  // namespace
 
@@ -176,12 +199,7 @@ std::string MiniatureRenderer::init() {
     gl::BindBuffer(gl::kElementArrayBuffer, banner_ebo_);
     gl::BufferData(gl::kElementArrayBuffer, static_cast<gl::GLsizeiptr>(idx.size() * sizeof(std::uint32_t)), idx.data(), gl::kStaticDraw);
     gl::BindBuffer(gl::kArrayBuffer, instance_vbo_);
-    gl::EnableVertexAttribArray(3);
-    gl::VertexAttribPointer(3, 4, gl::kFloat, 0, 8 * sizeof(float), nullptr);
-    gl::VertexAttribDivisor(3, 1);
-    gl::EnableVertexAttribArray(4);
-    gl::VertexAttribPointer(4, 4, gl::kFloat, 0, 8 * sizeof(float), reinterpret_cast<const void*>(4 * sizeof(float)));
-    gl::VertexAttribDivisor(4, 1);
+    instance_attributes();
     gl::BindVertexArray(0);
     return {};
 }
@@ -213,12 +231,7 @@ int MiniatureRenderer::add_mesh(const MiniMeshInput& mesh) {
         gl::BindBuffer(gl::kElementArrayBuffer, part.ebo);
         gl::BufferData(gl::kElementArrayBuffer, static_cast<gl::GLsizeiptr>(p.index_count * sizeof(std::uint32_t)), p.indices, gl::kStaticDraw);
         gl::BindBuffer(gl::kArrayBuffer, instance_vbo_);
-        gl::EnableVertexAttribArray(3);
-        gl::VertexAttribPointer(3, 4, gl::kFloat, 0, 8 * sizeof(float), nullptr);
-        gl::VertexAttribDivisor(3, 1);
-        gl::EnableVertexAttribArray(4);
-        gl::VertexAttribPointer(4, 4, gl::kFloat, 0, 8 * sizeof(float), reinterpret_cast<const void*>(4 * sizeof(float)));
-        gl::VertexAttribDivisor(4, 1);
+        instance_attributes();
         gl::BindVertexArray(0);
         if (p.texture && p.texture_width > 0 && p.texture_height > 0)
             part.texture = MapRenderer::create_image_texture(p.texture_width, p.texture_height, p.texture);
@@ -257,9 +270,8 @@ void MiniatureRenderer::begin(int width, int height, float elevation_degrees) {
 void MiniatureRenderer::draw(int mesh, const std::vector<MiniInstance>& instances) {
     if (!program_ || mesh < 0 || mesh >= static_cast<int>(meshes_.size()) || instances.empty()) return;
     std::vector<float> data;
-    data.reserve(instances.size() * 8);
-    for (const MiniInstance& i : instances)
-        data.insert(data.end(), {i.x, i.y, i.scale, i.yaw, i.tint.r / 255.0f, i.tint.g / 255.0f, i.tint.b / 255.0f, i.tint.a / 255.0f});
+    data.reserve(instances.size() * kInstanceFloats);
+    for (const MiniInstance& i : instances) push_instance(data, i);
     gl::BindBuffer(gl::kArrayBuffer, instance_vbo_);
     gl::BufferData(gl::kArrayBuffer, static_cast<gl::GLsizeiptr>(data.size() * sizeof(float)), data.data(), gl::kDynamicDraw);
     gl::ActiveTexture(gl::kTexture0);
@@ -290,9 +302,10 @@ void MiniatureRenderer::draw_banner(const MiniInstance& at, std::array<float, 3>
         }
     gl::BindBuffer(gl::kArrayBuffer, banner_vbo_);
     gl::BufferData(gl::kArrayBuffer, static_cast<gl::GLsizeiptr>(v.size() * sizeof(float)), v.data(), gl::kDynamicDraw);
-    const float inst[8] = {at.x, at.y, at.scale, at.yaw, at.tint.r / 255.0f, at.tint.g / 255.0f, at.tint.b / 255.0f, at.tint.a / 255.0f};
+    std::vector<float> inst;
+    push_instance(inst, at);
     gl::BindBuffer(gl::kArrayBuffer, instance_vbo_);
-    gl::BufferData(gl::kArrayBuffer, sizeof inst, inst, gl::kDynamicDraw);
+    gl::BufferData(gl::kArrayBuffer, static_cast<gl::GLsizeiptr>(inst.size() * sizeof(float)), inst.data(), gl::kDynamicDraw);
     gl::Uniform4f(u_color_, 1, 1, 1, 1);
     gl::Uniform1f(u_metal_, 0);
     gl::Uniform1f(u_rough_, 0.9f);

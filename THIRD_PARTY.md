@@ -20,7 +20,7 @@ pubblico dominio / MIT) e i file di intestazione di cgltf e sol2 (MIT, tabella
 | [GoogleTest](https://github.com/google/googletest) | 1.17.0 | BSD-3-Clause | test | SHA-256 |
 | [stb_easy_font](https://github.com/nothings/stb) | commit `003501f` | pubblico dominio o MIT | testo dell'interfaccia di debug | `third_party/stb/` |
 | [stb_truetype](https://github.com/nothings/stb) | v1.26, commit `6e9f34d` | pubblico dominio o MIT | font TrueType della mappa e dell'interfaccia | `third_party/stb/`, SHA-256 `ecd30b05e0dd4fea3a13c26810dd9e1992dc379049482c393d5a19e6b5090aab` |
-| [stb_image](https://github.com/nothings/stb) | v2.30, commit `013ac3b` | pubblico dominio o MIT | decodifica PNG e JPEG degli stemmi (Fase 2.8) | `third_party/stb/`, SHA-256 `594c2fe35d49488b4382dbfaec8f98366defca819d916ac95becf3e75f4200b3` |
+| [stb_image](https://github.com/nothings/stb) | v2.30, commit `013ac3b` | pubblico dominio o MIT | decodifica PNG e JPEG degli stemmi (Fase 2.8); il suo decodificatore zlib decomprime i GeoTIFF DEFLATE dell'importazione dell'ambiente (`src/geodata/inflate.cpp`, copia privata con `STB_IMAGE_STATIC`; solo nell'importatore, non nel gioco) | `third_party/stb/`, SHA-256 `594c2fe35d49488b4382dbfaec8f98366defca819d916ac95becf3e75f4200b3` |
 
 Citazione richiesta dalla FreeType License per i build con il prototipo RmlUi:
 *Portions of this software are copyright © 2024 The FreeType Project
@@ -47,6 +47,13 @@ riga andrebbe anche nei Crediti del gioco.
 |---|---|---|---|---|
 | IM FELL English (`IMFeENrm28P.ttf`) | Igino Marini | SIL Open Font License 1.1 (`OFL-IM-FELL.txt`) | pannelli, barra superiore, nomi delle province | da google/fonts `ofl/imfellenglish`, SHA-256 `fe9705bbde51af802719246d4608d08d37bde956ab99d9a590da996a5221a24c` |
 | IM FELL English SC (`IMFeENsc28P.ttf`) | Igino Marini | SIL Open Font License 1.1 | etichette della mappa, titoli | da google/fonts `ofl/imfellenglishsc`, SHA-256 `102324fb5434bb5da7963533426b0ad44c85bbc9e7755067535c9d11464a176b` |
+| Source Sans 3 (`SourceSans3-Regular.ttf`, `SourceSans3-Semibold.ttf`) | Adobe, nome riservato «Source» | SIL Open Font License 1.1 (`OFL-SourceSans3.md`) | testo, dati e azioni dell'interfaccia (fase 2.2; nel gioco dalla 2.2b); dalla fase 2.11 anche le lettere che IM FELL non ha (vietnamite), solo per quelle, con lo stesso file Regular: nessun file nuovo, nessuna modifica dei font | release 3.052R di github.com/adobe-fonts/source-sans, archivio `TTF-source-sans-3.052R.zip` SHA-256 `1b0dd1ec44b39f1dd98bbd153a1a3815f083639874ddee02c842bd601bad3d21`; Regular `4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f`, Semibold `a3f4f8dcf343a8f24dc61951de93f3ba1558b15cd250ba24af8a40e957081b7d`; licenza dal tag 3.052R, SHA-256 `89ad2c4f66dd29127527493e729c31e731f111cf10faf5774c3db9275ed0c22c` |
+
+## Icone (nel repository, `assets/ui/icons/`)
+
+| Icone | Autore | Licenza | Uso | Verifica |
+|---|---|---|---|---|
+| Lucide: play, pause, fast-forward, chevron-left, chevron-right, chevron-down, chevron-up, x, check, triangle-alert, info, plus, minus, circle-x, grip-vertical e altre (`lucide.json`; 4 aggiunte nella 2.2C, 9 nella 2.3, 23 nella 2.5 per la HUD: coins, scale, hand-coins, castle, swords, mail, rewind, crown, users, handshake, ellipsis, circle-check, circle-alert, octagon-alert, eye, map, layers, circle-help, shield, shield-half, globe, landmark, chevrons-right; 2 nella 2.9 per il selettore delle mappe: mountain, history; tutte dalla stessa release) | Lucide Contributors; parti da Feather di Cole Bemis | ISC (`LICENSE-lucide.txt`, con l'avviso MIT di Feather che contiene) | icone dei componenti dell'interfaccia (fase 2.2b, `src/ui/icons.*`; registro semantico nella 2.2C) | pacchetto npm `lucide-static` 0.460.0 (`registry.npmjs.org/lucide-static/-/lucide-static-0.460.0.tgz`), SHA-256 `24ec818481591e6795c48cd5d8466d1632c02050aa317801c207f91de9747ae4`, integrità `sha512-X6pIdg7jVxv7YQ/uR241hwhNiztcAfmj181TbcX7HCxxk/3mGaRtAc6b2ftUvQBufbJE6ehgyzO2uVsa604tWg==`, uguale a quella del registro; geometria di `icon-nodes.json` convertita in polilinee senza cambiarne la forma (`tools/ui_design/lucide_to_json.js`); `lucide.json` SHA-256 `911b2c549caf10fb292b6a1389b24983688a926a15758959deb965007af9c720` (fase 2.9, 49 icone; il pacchetto riscaricato il 10 novembre 2026 ha le stesse impronte SHA-256 e SHA-512, e le 47 icone precedenti sono rigenerate identiche); `LICENSE-lucide.txt` SHA-256 `1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc` |
 
 ## Immagini dell'interfaccia (nel repository, `assets/ui/`)
 

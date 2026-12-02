@@ -38,6 +38,7 @@ inline constexpr GLenum kStaticDraw = 0x88E4;
 inline constexpr GLenum kDynamicDraw = 0x88E8;
 inline constexpr GLenum kFragmentShader = 0x8B30;
 inline constexpr GLenum kVertexShader = 0x8B31;
+inline constexpr GLenum kGeometryShader = 0x8DD9;  // core since 3.2: wide lines (map_renderer.cpp)
 inline constexpr GLenum kCompileStatus = 0x8B81;
 inline constexpr GLenum kLinkStatus = 0x8B82;
 inline constexpr GLenum kInfoLogLength = 0x8B84;
@@ -77,6 +78,9 @@ inline constexpr GLenum kLequal = 0x0203;
 inline constexpr GLenum kDepthComponent24 = 0x81A6;
 inline constexpr GLenum kDepthAttachment = 0x8D00;
 inline constexpr GLenum kTriangleStrip = 0x0005;
+// Clipping of the interface overlay (MapRenderer::push_overlay_clip).
+inline constexpr GLenum kScissorTest = 0x0C11;
+inline constexpr GLenum kScissorBox = 0x0C10;
 
 #define AETERNUM_GL_FUNCTIONS(X)                                                                   \
     X(void, ClearColor, GLfloat, GLfloat, GLfloat, GLfloat)                                       \
@@ -144,7 +148,29 @@ inline constexpr GLenum kTriangleStrip = 0x0005;
     X(void, ClearDepth, double)                                                                    \
     X(void, Uniform3f, GLint, GLfloat, GLfloat, GLfloat)                                           \
     X(void, VertexAttribDivisor, GLuint, GLuint)                                                   \
-    X(void, DrawElementsInstanced, GLenum, GLsizei, GLenum, const void*, GLsizei)
+    X(void, DrawElementsInstanced, GLenum, GLsizei, GLenum, const void*, GLsizei)                 \
+    X(void, Scissor, GLint, GLint, GLsizei, GLsizei)                                               \
+    X(GLboolean, IsEnabled, GLenum)                                                                \
+    X(void, Finish)
+
+// Timer queries (core since 3.3, ARB_timer_query; phase 2.8): optional. A driver without them leaves these null and
+// the game measures the CPU only (render/gpu_timer.hpp); gl::load does not fail for them.
+using GLuint64 = std::uint64_t;
+inline constexpr GLenum kTimeElapsed = 0x88BF;
+inline constexpr GLenum kTimestamp = 0x8E28;
+inline constexpr GLenum kQueryResult = 0x8866;
+inline constexpr GLenum kQueryResultAvailable = 0x8867;
+inline constexpr GLenum kQueryCounterBits = 0x8864;
+
+#define AETERNUM_GL_OPTIONAL_FUNCTIONS(X)                \
+    X(void, GenQueries, GLsizei, GLuint*)                \
+    X(void, DeleteQueries, GLsizei, const GLuint*)       \
+    X(void, BeginQuery, GLenum, GLuint)                  \
+    X(void, EndQuery, GLenum)                            \
+    X(void, QueryCounter, GLuint, GLenum)                \
+    X(void, GetQueryiv, GLenum, GLenum, GLint*)          \
+    X(void, GetQueryObjectiv, GLuint, GLenum, GLint*)    \
+    X(void, GetQueryObjectui64v, GLuint, GLenum, GLuint64*)
 
 // OpenGL entry points use __stdcall on 32-bit Windows (APIENTRY).
 #if defined(_WIN32) && !defined(_WIN64)
@@ -157,11 +183,15 @@ inline constexpr GLenum kTriangleStrip = 0x0005;
     using PFN_##name = ret(AETERNUM_GL_APIENTRY*)(__VA_ARGS__); \
     extern PFN_##name name;
 AETERNUM_GL_FUNCTIONS(AETERNUM_GL_DECLARE)
+AETERNUM_GL_OPTIONAL_FUNCTIONS(AETERNUM_GL_DECLARE)
 #undef AETERNUM_GL_DECLARE
 
 using ProcLoader = void* (*)(const char* name);
 
-// Loads every entry point; returns the name of the first missing one, or "".
+// Loads every entry point; returns the name of the first missing one, or "". The optional ones are loaded too, and
+// left null when missing.
 [[nodiscard]] std::string load(ProcLoader loader);
+// All the timer-query entry points are there.
+[[nodiscard]] bool has_timer_queries();
 
 }  // namespace aeternum::gl

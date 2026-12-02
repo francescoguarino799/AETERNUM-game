@@ -12,9 +12,12 @@
 #include <vector>
 
 #include "app/options.hpp"
+#include "app/preferences.hpp"
+#include "app/shell.hpp"
 #include "editor/reference.hpp"
 #include "editor/session.hpp"
 #include "sim/clock.hpp"
+#include "sim/engine.hpp"
 #include "sim/currency.hpp"
 #include "sim/goods.hpp"
 #include "sim/merchants.hpp"
@@ -26,6 +29,11 @@
 #include "game/trade_policy_card.hpp"
 #include "game/emblems.hpp"
 #include "game/main_menu.hpp"
+#include "app/audio_device.hpp"
+#include "game/save_catalog.hpp"
+
+#include <chrono>
+#include <future>
 #include "game/cartography.hpp"
 #include "render/font.hpp"
 #include "game/map_query.hpp"
@@ -36,7 +44,12 @@
 #include "game/army_sprites.hpp"
 #include "game/start_screen.hpp"
 #include "game/hud.hpp"
+#include "game/hud_chrome.hpp"
+#include "game/messages.hpp"
+#include "game/place_names.hpp"
+#include "game/province_view.hpp"
 #include "game/miniatures.hpp"
+#include "game/war_scene.hpp"
 #include "game/ruler_identity.hpp"
 #include "game/thematic.hpp"
 #include "geo/projection.hpp"
@@ -50,10 +63,15 @@
 #include "sim/simulation.hpp"
 #include "map/camera.hpp"
 #include "render/map_renderer.hpp"
+#include "render/gpu_timer.hpp"
 #include "render/miniature_renderer.hpp"
 #include "sources/model.hpp"
 #include "world/campaign.hpp"
+#include "world/environment.hpp"
 #include "world/world_map.hpp"
+#include "ui/context.hpp"
+#include "ui/scale.hpp"
+#include "ui/toast.hpp"
 
 namespace aeternum::app {
 
@@ -81,6 +99,12 @@ private:
     void frame();
     void draw_hud();
     void select_at(geo::LonLat point);
+    // Phase 2.6: a province chosen (on the map, or from the panel's neighbours): the province panel shows it; with
+    // `centre` the view moves to it when it is not on screen.
+    void select_province(std::uint32_t index, bool centre);
+    // `keep_selection`: the panel gives way (to the journal, to the national panel below 1600 units) but the province stays
+    // selected on the map, and a click on it opens the panel again.
+    void close_province_panel(bool keep_selection = false);
     void apply_mode(render::MapMode mode);
     [[nodiscard]] geo::LonLat to_lonlat(float window_x, float window_y) const;
     [[nodiscard]] bool save_screenshot(const std::filesystem::path& path);
@@ -108,30 +132,48 @@ private:
     void ask(const std::string& label, std::function<void(const std::string&)> done);
     [[nodiscard]] bool run_editor_script(const std::filesystem::path& path);
 
-    // --- main menu (menu_ui.cpp, docs/main-menu.md) ---------------------------
-    // The game has three scenes in the same loop: the menu, the start screen
-    // (start_ui.cpp: scenario and nation, opened by "Nuova Partita") and the map.
-    enum class Scene { Menu, Start, Map };
-    void open_menu();
+    // --- application shell (shell.hpp, menu_ui.cpp; docs/main-menu.md, phase 2.3) ---------------
+    // Three scenes in the same loop: the main menu, the start screen (start_ui.cpp: scenario and nation, opened by
+    // "Nuova partita") and the game; the pages over the menu and the pause over the game are the shell's. Menu, pages
+    // and pause are drawn with the interface components (src/ui).
+    Shell shell_;
+    void open_menu();   // the main menu scene, with nothing open
+    void open_pause();  // over the game: the calendar stops, the map stays visible
+    void resume_game();
+    void abandon_game();  // the abandon question answered yes: the main menu; saves are not touched
+    bool quick_save(std::string& message);  // F5 (phase 2.13: the one quick save, quicksave.json; "Salva" opens the Save page)
+    void step_simulation(double seconds);   // the calendar of one frame of the main loop (and of the script "tick")
     void load_menu_assets();
     void draw_menu();
-    bool menu_handle(const SDL_Event& event);  // true when the menu used the event
-    void menu_activate_page_row(int delta);   // Left/Right or Enter on the open page
-    void draw_menu_icon(game::MenuIcon icon, float cx, float cy, float size, render::Rgba color);
-    void draw_menu_logo(const game::MainMenuLayout& layout, float alpha);
-    void draw_menu_page(const game::MainMenuLayout& layout, float alpha);
-    void draw_page_options(const game::ScreenBox& box, float alpha);
-    void draw_page_encyclopedia(const game::ScreenBox& box, float alpha);
-    void draw_page_credits(const game::ScreenBox& box, float alpha);
-    void draw_page_text(const game::ScreenBox& box, const std::vector<std::string>& paragraphs, float alpha);
-    void draw_quit_dialog(float alpha);
-    void draw_page_load(const game::ScreenBox& box, float alpha);
+    void draw_menu_background();  // the physical map of the game, slowly drifting (no external picture)
+    void draw_menu_ui();
+    void draw_pause();  // in draw_hud, over the map and the HUD
+    bool menu_handle(const SDL_Event& event);   // what the components left, in the menu: Esc, the first arrow
+    bool pause_handle(const SDL_Event& event);  // what the components left, in the pause
+    void menu_action(game::MenuAction action);
+    void open_menu_page(Page page);  // a page over the menu, in place of the one open
+    // The pages, inside `area` (logical units); the options page is the same over the menu and over the pause.
+    void draw_page(Page page, const ui::Rect& area, bool modal);
+    void draw_options_page(const ui::Rect& area);
+    void draw_load_page(const ui::Rect& area);
+    void draw_encyclopedia_page(const ui::Rect& area);
+    void draw_credits_page(const ui::Rect& area);
     void select_scenario(int index);
     bool start_campaign();  // Nuova partita: loads the scenario if needed and opens the map
     bool load_campaign_data(const std::string& id, std::string& error);
-    void apply_option(int row, int delta);
-    [[nodiscard]] std::vector<std::string> option_values(int row) const;
-    [[nodiscard]] bool run_menu_command(const std::string& line, std::string& error);  // editor script: "menu ..."
+    // An option changed (the options page, the script "menu option"): applied now, then saved.
+    void set_option(const std::string& id, int value);
+    [[nodiscard]] int option_value(const std::string& id) const;
+    [[nodiscard]] bool run_menu_command(const std::string& line, std::string& error);  // editor script: menu, pause, shell
+    // Preferences (preferences.hpp): read before the window opens, written after every change from the options page.
+    Preferences prefs_;
+    std::filesystem::path prefs_path_;  // "" when this run neither reads nor writes them
+    bool prefs_writable_ = false;       // false for a file of a newer version, or without a folder
+    std::string prefs_status_;          // where they are saved, or why not (the options page says it)
+    void load_preferences();            // before the window: size, fullscreen, vsync, scale, map layers, autosave
+    void save_preferences_now();
+    std::unique_ptr<map::Camera> menu_camera_;  // the map behind the menu, apart from the game's view
+    std::string marked_date_;                   // script "mark-date", then "expect-date same|advanced"
 
     // --- atlas interface (atlas_ui.cpp) ------------------------------------
     void load_fonts();
@@ -140,7 +182,9 @@ private:
     void refresh_state_labels();  // after a change of holders: anchors of the state names
     void draw_frame();
     void draw_compass(float cx, float cy, float radius);
-    void draw_debug_panel(float top);
+    void draw_debug_panel();  // F3 (--debug), on the components (phase 2.8)
+    game::ScreenBox debug_box_{0, 0, 0, 0}, help_box_{0, 0, 0, 0};  // drawn this frame, pixels
+    int debug_lines_ = 0, help_items_ = 0;                          // what they hold (script "ui panels")
     void draw_legend(float top);
     // Mode 5: findings of the last validation (read only).
     void load_diagnostics();
@@ -158,21 +202,20 @@ private:
     void draw_map_lens();
     void refresh_thematic();
     void draw_thematic_legend();
+    void draw_markets();  // economic map: regional markets and trade links of the simulation (phase 2.4)
     [[nodiscard]] std::vector<std::string> thematic_tooltip(std::uint32_t province) const;
-    void draw_card_chart(const game::CardChart& chart, float x, float y, float w, float h);
     void draw_capitals();
-    void draw_state_card(float top);
     // A state symbol in a box outside the card (menu, top bar); the placeholder when there is none.
     void draw_symbol_box(const game::CardSymbol& symbol, float x, float y, float w, float h, float alpha, render::Rgba line, bool labels);
     [[nodiscard]] bool on_state_card(float x, float y) const;  // window coordinates
-    bool state_card_click(float x, float y);                    // true when the card used the click
     void close_state_card();
     void update_state_highlight();
     // Development tool: changes a holder in memory and refreshes only what it touches.
     bool change_owner(const std::string& province_id, const std::string& tag);
     [[nodiscard]] std::vector<std::string> selection_sources() const;  // F3: rule and sources of the selection
     [[nodiscard]] geo::Vec2 to_screen_near(geo::LonLat point, geo::LonLat near) const;
-    void draw_help();
+    void draw_help();         // F1, on the components, from the command table (phase 2.8)
+    void draw_editor_help();  // the editor's keys (the editor draws natively)
     // Text with the interface font (falls back to the debug font if missing).
     float ui_text(const std::string& text, float x, float baseline, float size, render::Rgba color, bool caps = false);
     [[nodiscard]] float ui_width(const std::string& text, float size, bool caps = false) const;
@@ -182,29 +225,45 @@ private:
     SDL_GLContext context_ = nullptr;
     std::unique_ptr<geo::Projection> projection_;
     std::optional<world::WorldMap> world_;
+    game::PlaceNames place_names_;  // phase 2.10: province names for the ids in the texts the player reads
+    void humanize_card(game::StateCard& card) const;
     // The campaign in play (docs/simulation.md): the simulation owns the state of
     // the world; campaign_ points at its political layer (null without a campaign).
     std::optional<sim::Simulation> sim_;
     world::Campaign* campaign_ = nullptr;
     void reset_campaign();
-    // A game has been started by the player (Nuova partita, Carica partita, or the
-    // map opened directly): the menu offers to go back to it. The campaign loaded
-    // at start only for the map behind the menu is not a game.
-    bool game_started_ = false;
-    std::optional<sim::EconomyRules> economy_rules_;  // data/rules/economy.json
-    std::optional<sim::CurrencyRules> currency_rules_;  // data/rules/currencies.json
-    std::optional<sim::GoodsRules> goods_rules_;        // data/rules/goods.json
-    std::optional<sim::TradeRules> trade_rules_;        // data/rules/trade.json
-    std::optional<sim::MerchantRules> merchant_rules_;  // data/rules/merchants.json
-    std::optional<sim::PolicyRules> policy_rules_;      // data/rules/trade_policy.json
-    std::optional<sim::CrisisRules> crisis_rules_;      // data/rules/crises.json
+    // All the rules of the engine, read and installed as every tool does (sim/engine.hpp); the names below are its parts.
+    sim::EngineRules engine_;
+    std::optional<sim::EconomyRules>& economy_rules_ = engine_.economy;
+    std::optional<sim::CurrencyRules>& currency_rules_ = engine_.currencies;
+    std::optional<sim::GoodsRules>& goods_rules_ = engine_.goods;
+    std::optional<sim::TradeRules>& trade_rules_ = engine_.trade;
+    std::optional<sim::MerchantRules>& merchant_rules_ = engine_.merchants;
+    std::optional<sim::PolicyRules>& policy_rules_ = engine_.policy;
+    std::optional<sim::CrisisRules>& crisis_rules_ = engine_.crises;
     // Saved games (docs/simulation.md): F5, autosave, "Carica Partita".
     std::filesystem::path saves_dir_;
     std::vector<sim::SaveInfo> saves_;
-    int autosave_index_ = 3;  // off, every month, every 6 months, every year
+    int autosave_months_ = 12;  // 0 (off), 1, 6, 12 (preferences)
     std::uint64_t autosave_mark_ = 0;  // months_run at the last autosave
-    bool save_game(const std::string& file_name, const std::string& label, std::string& error);
-    bool load_game(const std::filesystem::path& file, std::string& error);
+    // Phase 2.13: the kind (manual, auto, quick, script) and the name given go in the file, with the time played; a
+    // picture of the map is written beside it (<file>.preview.bmp) once the save is in place.
+    bool save_game(const std::string& file_name, game::SaveKind kind, const std::string& name, std::string& error);
+    bool load_game(const std::filesystem::path& file, std::string& error);  // the whole load, here (editor scripts)
+    void finish_load(sim::Simulation&& loaded, const sim::SaveMeta& meta, std::vector<std::string> warnings, const std::filesystem::path& file);
+    // Phase 2.14: a load in two steps. 1, on another thread: reading, checking and rebuilding the world in a new simulation
+    // (sim::load_save touches nothing of the game in progress); it can be cancelled, its result is then thrown away. 2,
+    // here: the new game takes the place of the old one (finish_load), which cannot be interrupted.
+    struct LoadJob {
+        std::future<std::tuple<std::optional<sim::Simulation>, sim::SaveMeta, std::vector<std::string>, std::string>> result;
+        std::filesystem::path file;
+        std::string title;
+        std::chrono::steady_clock::time_point started;
+    };
+    std::optional<LoadJob> load_job_;
+    std::vector<LoadJob> cancelled_loads_;  // their threads end on their own; waited for at exit
+    void poll_load_job();
+    bool hold_load_ = false;  // editor script "hold-load on": a load is not waited for (its progress can be shown)
     void maybe_autosave();
     // Short message under the top bar of the map (saves, loads, errors).
     std::string map_notice_;
@@ -216,23 +275,79 @@ private:
     std::vector<std::string> notice_queue_;
     bool journal_open_ = false;
     void queue_notices(std::size_t log_from);  // entries the last advance added
-    float draw_journal(float top);  // returns the bottom of the journal
+    // Phase 2.8: the left column on the components (left_panels.cpp): journal, army, battle or siege with the wars.
+    struct PanelRow {
+        PanelRow(std::string t, const char* tn) : text(std::move(t)), tone(tn) {}
+        std::string text;
+        const char* tone;          // a colour token
+        bool heading = false;      // a heading with a rule under it (an emblem before it when `emblem_tag` is set)
+        std::string emblem_tag;
+        float bar = -1;            // 0..1: a bar under the text
+        ui::Rgba bar_color{};
+        std::string link_id, link_label, link_description, link_tag;  // a button under the text
+    };
+    struct ArmyButton {
+        std::string id, label, why, description, command;  // why: "" when it can be done now
+    };
+    struct ArmyPanelModel {
+        std::string title, subtitle, owner;
+        std::vector<PanelRow> rows;
+        std::vector<ArmyButton> buttons;
+    };
+    struct WarPanelModel {
+        std::string title, subtitle;
+        std::vector<PanelRow> rows;
+    };
+    struct JournalRow {
+        std::string key, link;  // link: the state the message is about, when it has a panel
+        std::vector<std::string> lines;
+        float height = 0;
+    };
+    struct JournalCache {
+        float width = 0, scale = 0;
+        game::MessageFilter filter = game::MessageFilter::All;
+        std::vector<JournalRow> rows;
+        std::vector<const game::Message*> items;  // this frame's, in the order of `rows`
+        float total = 0;
+    };
+    game::MessageFilter journal_filter_ = game::MessageFilter::All;
+    JournalCache journal_cache_;
+    game::ScreenBox journal_box_{0, 0, 0, 0}, army_box_{0, 0, 0, 0}, war_box_{0, 0, 0, 0};  // drawn this frame, pixels
+    double left_column_ms_ = 0;
+    void draw_left_column();
+    [[nodiscard]] std::optional<ArmyPanelModel> army_panel_model() const;
+    [[nodiscard]] std::optional<WarPanelModel> war_panel_model();
+    float layout_rows(const std::vector<PanelRow>& rows, const ui::Rect& area, float offset, bool draw, std::string& clicked);
+    void draw_column_emblem(const std::string& tag, const ui::Rect& r);
+    float army_buttons_height(const ArmyPanelModel& m, float width);
+    void draw_army_surface(const ArmyPanelModel& m, const ui::Rect& r);
+    void draw_war_surface(const WarPanelModel& m, const ui::Rect& r);
+    const std::vector<JournalRow>& journal_rows(float width);
+    float journal_content_height(float width);
+    void draw_journal_panel(const ui::Rect& r);
+    // The legends of the political and thematic maps on the components (phase 2.8): above the minimap (beside the left
+    // column when it is open), a scroll area when they do not fit; the same data and colour functions as the map.
+    struct LegendItem {
+        std::string label;
+        std::function<void(ui::Context&, const ui::Rect&)> swatch;  // draws the sample in its box; empty: none
+    };
+    void draw_legend_surface(const std::string& id, const std::string& title, const std::vector<std::string>& head, const std::vector<LegendItem>& items,
+                             const std::vector<std::string>& notes, const std::function<void()>& close);
+    int legend_rows_ = 0;  // rows of the legend drawn this frame (script "ui panels")
     // Armies (army_ui.cpp, docs/military.md). The land graph is built once from
     // world_ and shared with the simulation; a re-import rebuilds it in place.
-    std::optional<sim::MilitaryRules> military_rules_;
-    std::optional<sim::DiplomacyRules> diplomacy_rules_;  // data/rules/diplomacy.json
-    std::shared_ptr<const sim::DynastyRules> dynasty_rules_;  // data/rules/dynasty.json + names.json
-    std::optional<sim::PoliticsRules> politics_rules_;       // data/rules/politics.json + political_names.json
+    std::optional<sim::MilitaryRules>& military_rules_ = engine_.military;
+    std::optional<sim::DiplomacyRules>& diplomacy_rules_ = engine_.diplomacy;
+    std::shared_ptr<const sim::DynastyRules>& dynasty_rules_ = engine_.dynasty;
+    std::optional<sim::PoliticsRules>& politics_rules_ = engine_.politics;
     std::string politics_focus_;                             // person or family selected in the "Politica" tab
-    std::shared_ptr<sim::CourtEvents> court_events_;         // data/scripts/court.lua
+    std::shared_ptr<sim::CourtEvents>& court_events_ = engine_.court_events;
     void install_systems();  // economy, armies, diplomacy and their AI, after the core rules
     std::shared_ptr<sim::MovementGraph> movement_graph_;
     std::uint64_t selected_army_ = 0;  // 0 = none
     std::string route_preview_to_;     // destination of the route shown, not yet ordered
     sim::PathResult route_preview_;
     std::vector<std::pair<game::ScreenBox, std::uint64_t>> army_boxes_;  // markers drawn this frame
-    std::vector<std::pair<game::ScreenBox, std::string>> army_buttons_;  // panel buttons: action id, or "!" + why not
-    bool army_panel_click(float window_x, float window_y);
     bool run_army_action(const std::string& action);  // split | merge | commander | stop | disband (also the script)
     void draw_armies();
     void draw_map_tooltip();   // the army or the occupied province under the cursor
@@ -248,14 +363,47 @@ private:
     std::map<std::string, std::vector<int>> mini_meshes_;      // GPU handles by category, finest level first
     bool minis_tried_ = false, minis_ready_ = false;
     bool armies_3d_ = true;     // script "armies 3d|2d"
-    bool mini_gallery_ = false;  // F8, script "gallery on|off"
+    bool mini_gallery_ = false;  // F8, script "gallery on|off|scenery"
+    int mini_gallery_page_ = 0;  // 0 the figures, 1 the scenery of the sieges
     game::ArmyAtlas army_atlas_;        // every figure of assets/armies/toen, drawing and mask
     gl::GLuint army_atlas_texture_ = 0;
     bool army_sprites_tried_ = false, army_sprites_ready_ = false;
     std::uint64_t army_hover_ = 0;
     std::map<std::uint64_t, std::size_t> army_group_size_;  // strategic standards: armies summed under the one a click picks
+    // P1 (PHASE_P1_REPORT.md): armies drawn as one on the map, by the army whose box a click picks (the strongest first);
+    // the group a click picked, listed in the army panel so that each of them can be selected.
+    std::map<std::uint64_t, std::vector<std::uint64_t>> army_group_ids_;
+    std::vector<std::uint64_t> selected_group_;
+    double armies_cpu_ms_ = 0;  // P1: draw_armies in the last frame (bench)
+    bool legibility_ = true;  // script "army layout off": the layout before P1, for comparisons only
+    struct LegibilityStats {  // the last frame's layout, for "army layout" (scripts and reports)
+        int armies = 0, drawn = 0, groups = 0, grouped = 0;          // in view; formations drawn; groups of 2+; armies in them
+        int label_hits_before = 0, label_hits_after = 0;             // drawings touching a state name: in place, as drawn
+        int scaled = 0, moved = 0, compact = 0, unresolved = 0;  // compact: a formation drawn as its standard
+        int camps = 0, camps_full = 0, camps_moved = 0, camps_scaled = 0, camps_fallback = 0, camp_hits_before = 0, camp_hits_after = 0;
+        double ms = 0;               // the layout's own time
+        std::uint64_t hash = 0;      // of the positions drawn: the same screen, the same hash
+        std::vector<std::string> camp_lines;
+    } legibility_stats_;
     float mouse_x_ = 0, mouse_y_ = 0;  // cursor, drawable pixels
-    float draw_army_panel(float y);  // panel from height y (below the journal when open); returns its bottom
+    // Battles and sieges on the map (war_ui.cpp, docs/military.md "Battaglie e assedi sulla mappa"):
+    // a marker for each in view (a click opens its panel); the full scenes of the nearest ones
+    // (figures facing each other, the camp, the engines) are drawn with the armies (miniature_ui.cpp).
+    std::uint64_t selected_battle_ = 0;  // battle whose panel is open, 0 = none
+    std::string selected_siege_;         // province whose siege panel is open, "" = none
+    std::vector<std::pair<game::ScreenBox, std::string>> war_boxes_;  // markers drawn this frame: "battle:<id>", "siege:<province>"
+    std::map<std::string, geo::Vec2> war_anchor_;  // where the 3D pass put a full scene's marker this frame (by key)
+    struct Aftermath {  // a battle just ended: its field fades for a few seconds
+        std::string winner;  // from the journal of the simulation ("" when not found)
+        game::BattleView last;
+        std::uint64_t ended_ms = 0;
+    };
+    std::map<std::uint64_t, game::BattleView> battles_seen_;  // last frame's battles (to notice those ended)
+    std::map<std::uint64_t, Aftermath> aftermath_;
+    [[nodiscard]] std::optional<geo::Vec2> province_on_screen(const std::string& province, float near_x) const;
+    void track_battles();      // battles ended since the last frame become an aftermath
+    void draw_war_markers();   // every battle and siege in view (with 3D figures or 2D)
+    bool war_click(float window_x, float window_y);
     bool army_click(float window_x, float window_y);  // left click on a marker: select
     void army_order_at(geo::LonLat point);             // right click: show the route, again to confirm
     bool confirm_route();
@@ -281,6 +429,28 @@ private:
 
     game::PickResult selection_;
     bool has_selection_ = false;
+    // --- provinces (phase 2.6, province_ui.cpp) ---------------------------------------------------------------------
+    std::optional<std::uint32_t> province_selected_;  // index in WorldMap::provinces
+    bool province_panel_open_ = false;
+    bool province_was_open_ = false;  // the last frame's, for the one-panel rule
+    game::ScreenBox province_box_{0, 0, 0, 0};  // drawable pixels, this frame; empty when not drawn
+    bool province_on_right_ = false;            // below 1600 units the panel stands at the right edge, full height
+    bool show_province_borders_ = true;  // key P, menu «Livelli»
+    std::optional<world::EnvironmentDb> environment_;  // terrain, heights, climate of the provinces: read once, on demand
+    bool environment_tried_ = false;
+    struct ProvinceCache {  // a province's model, rebuilt when the province, the day, the log or the player change
+        game::ProvinceView view;
+        std::uint32_t index = 0;
+        std::size_t log = 0;
+        int day = 0;
+        std::string player;
+        bool built = false;
+    };
+    ProvinceCache panel_province_, tooltip_province_;  // the panel's and the map tooltip's
+    std::vector<std::uint32_t> neighbour_features_;  // the selected province's neighbours, for the renderer
+    double province_panel_ms_ = 0, province_view_ms_ = 0;  // script "bench"
+    const game::ProvinceView& province_model(std::uint32_t index, ProvinceCache& cache);
+    void draw_province_panel();
     geo::LonLat selection_point_;
     game::PickResult hover_;
     geo::LonLat cursor_;
@@ -320,10 +490,8 @@ private:
     std::unique_ptr<game::PoliticalMap> political_;
     game::StateSelection state_;
     // Hit boxes of the last drawn state card (drawable pixels); empty when hidden.
-    game::ScreenBox card_box_{0, 0, 0, 0}, card_close_box_{0, 0, 0, 0};
+    game::ScreenBox card_box_{0, 0, 0, 0};
     game::ScreenBox lens_box_{0, 0, 0, 0};  // the map-mode selector of the last frame (kept free of map labels)
-    std::vector<game::ScreenBox> card_tab_boxes_;
-    std::vector<std::pair<game::ScreenBox, std::string>> card_action_boxes_;  // buttons of the open tab, by action id
     bool card_drawn_ = false;
     game::ScreenBox legend_box_{0, 0, 0, 0};  // political legend, kept free of map labels
     std::vector<game::StateLabelAnchor> state_anchors_;  // cached, see refresh_state_labels
@@ -332,6 +500,8 @@ private:
     std::vector<game::ScreenBox> label_boxes_;        // reused every frame
     std::vector<double> label_priority_;
     std::vector<game::ScreenBox> placed_label_boxes_;  // labels actually drawn this frame
+    std::vector<game::ScreenBox> state_label_boxes_;   // P1: the states' names drawn this frame (armies and cities keep clear)
+    std::map<std::string, game::ScreenBox> province_label_box_;  // P1: each province's name at this zoom, drawn or not
     // Names of the rulers under the states' names (docs/rulers.md): where each was drawn this
     // frame, and the state whose ruler is under the cursor (its tooltip).
     std::vector<std::pair<game::ScreenBox, std::string>> ruler_label_boxes_;
@@ -339,17 +509,13 @@ private:
     std::map<std::string, float> label_width_cache_;    // width of a state name at size 100 (map font)
 
     // Main menu state (menu_ui.cpp).
-    Scene scene_ = Scene::Menu;
-    game::MainMenu menu_;
     game::MenuAnimation menu_anim_;
     Uint64 menu_last_ticks_ = 0;
-    std::unique_ptr<render::FontAtlas> logo_font_;  // IM FELL English SC baked large for the title
-    gl::GLuint menu_background_ = 0;
-    int menu_background_w_ = 0, menu_background_h_ = 0;
-    std::string menu_background_credit_;  // from assets/ui/main_menu/background.json
+    double menu_drift_ = 0;  // seconds of the background's drift
     std::vector<game::ProjectLink> links_;
-    int link_hover_ = -1;
-    // Clickable parts of the open page, rebuilt every frame (drawable pixels).
+    std::string pause_notice_;  // the outcome of "Salva" in the pause
+    bool pause_notice_ok_ = true;
+    // Clickable parts of the start screen, rebuilt every frame (drawable pixels).
     struct MenuHit {
         game::ScreenBox box;
         std::function<void()> action;
@@ -359,7 +525,7 @@ private:
     // --- start screen (start_ui.cpp, docs/start-screen.md) ---------------------
     // The scenario shown is read from its file (start_preview_); campaign_ points
     // at it while the screen is open and back at the game when it closes.
-    void open_start_screen();
+    void open_start_screen(int scenario = -1);  // phase 2.13: the scenario chosen on the Scenarios page
     void close_start_screen();  // "Indietro": the menu, the game in progress untouched
     void start_select_scenario(int index);
     void start_select_nation(const std::string& tag, bool centre);
@@ -371,6 +537,8 @@ private:
     };
     [[nodiscard]] StartLayout start_layout() const;
     void draw_start();
+    void draw_start_ui();  // phase 2.14: the panels on the interface components
+    std::function<void()> start_deferred_;  // an action of this frame that changes the scene or the scenario, run after it
     bool start_handle(const SDL_Event& event);
     void start_update_tooltip();
     std::optional<world::Campaign> start_preview_;
@@ -390,9 +558,85 @@ private:
     float start_mouse_x_ = 0, start_mouse_y_ = 0;
     game::ScreenBox start_list_box_{0, 0, 0, 0};
     std::vector<game::ScreenBox> label_blockers_;  // panels the map labels keep clear of (start screen)
+    // Every surface of the HUD drawn in the last frame (bars, panels, legends): map labels keep clear of them (phase 2.4).
+    std::vector<game::ScreenBox> frame_blockers_;
+    double label_build_ms_ = 0, label_place_ms_ = 0, label_draw_ms_ = 0;  // last frame (script "bench")
+    double map_cpu_ms_ = 0, map_tooltip_ms_ = 0;                         // last frame: map pass submission, map tooltip
+    std::size_t label_count_ = 0;
 
-    int page_row_ = 0;     // keyboard row on the open page
-    float page_scroll_ = 0;  // lists and credits
+    // --- saves, loading and scenarios, GUI phase 2.13 (save_ui.cpp; docs/reports/gui/PHASE_2_13_*.md) -----------
+    // An operation that takes time (loading, saving) is shown first ("in corso", the buttons off), then done at the start
+    // of the next frame: never two at once, never during the drawing of a frame.
+    enum class PendingKind { None, Load, Save };
+    struct Pending {
+        PendingKind kind = PendingKind::None;
+        std::filesystem::path file;
+        std::string name;  // the save's name (Save) or its title (Load), for the words on screen
+        bool replace = false;  // Save: replacing an existing file was confirmed
+        bool shown = false;    // the "in corso" state has been drawn once
+        bool writing = false;  // Save: the snapshot is taken, its file is being written on another thread
+    };
+    Pending pending_;
+    void perform_pending();          // at the start of frame()
+    void draw_pending(ui::Context& c);  // the "in corso" window
+    void request_load(std::filesystem::path file, std::string title);  // by value: the caller may pass the fields it clears
+    void request_save(const std::string& name, bool replace);
+    void refresh_saves();            // saves_ from the folder (cached by file time and size), the load list re-sorted
+    std::map<std::string, std::pair<std::uint64_t, sim::SaveInfo>> save_scan_;  // path -> (time ^ size, info)
+    std::vector<std::size_t> load_rows_;
+    game::SaveQuery load_query_;
+    std::filesystem::path load_confirm_;  // chosen while a game is in progress: the question first
+    std::string load_confirm_title_;
+    std::string op_error_title_, op_error_;  // a failed load or save: a window says the cause
+    void draw_op_error(ui::Context& c);
+    void draw_load_confirm(ui::Context& c);
+    void draw_save_page(const ui::Rect& area);
+    void draw_scenarios_page(const ui::Rect& area);
+    std::string save_name_;               // the field of the Save page
+    std::string save_replace_;            // a save chosen to be replaced: its name (the question first)
+    bool save_replace_confirm_ = false;
+    std::string save_result_;             // the outcome, said under the field
+    bool save_result_ok_ = false;
+    bool continue_game();                 // "Continua": the newest save that loads
+    bool quick_load();                    // F9: quicksave.json, after the question when a game is in progress
+    double play_seconds_ = 0;             // real time in the game scene, carried by the saves
+    bool text_input_on_ = false;          // SDL text input started for a text field
+    void sync_text_input();
+    bool scenarios_for_new_game_ = false;  // the Scenarios page opened by "Nuova partita" (its title, its first step)
+    bool start_from_scenarios_ = false;    // the start screen opened from it: "Indietro" goes back there
+    void open_scenarios(bool new_game);
+    void prepare_scenario_preview();       // before the menu's frame: the map of the scenario shown, rendered once
+    std::map<std::string, gl::GLuint> scenario_previews_;  // by scenario id
+    gl::GLuint save_preview(const std::filesystem::path& save_file);  // the picture beside a save, if any (cached)
+    std::map<std::string, std::pair<std::uint64_t, gl::GLuint>> save_previews_;
+    bool write_save_preview(const std::filesystem::path& save_file);
+    // The map as it is now (the player's territory), RGBA rows: taken with the snapshot, written once the save is in place.
+    bool render_save_preview(std::vector<std::uint8_t>& pixels, int& width, int& height);
+    bool write_preview_file(const std::filesystem::path& save_file, std::vector<std::uint8_t> pixels, int width, int height);
+    // A save written without stopping the game: the text (an immutable snapshot) is built here, the verified write runs on
+    // another thread that touches no simulation; poll_write_job, at the start of each frame, reports it when it ends.
+    struct WriteJob {
+        std::future<std::pair<bool, std::string>> result;
+        std::filesystem::path file;
+        game::SaveKind kind = game::SaveKind::Manual;
+        std::string name, date;
+        std::vector<std::uint8_t> preview;
+        int preview_w = 0, preview_h = 0;
+        double snapshot_ms = 0;
+        std::chrono::steady_clock::time_point started;
+    };
+    std::optional<WriteJob> write_job_;
+    // --- sound, phase 2.14 (app/audio_device.*, src/audio; docs/reports/gui/PHASE_2_14_AUDIO.md) ---------------
+    AudioDevice audio_;
+    void start_audio();         // after the window: the device (or the reason there is none) and the clips
+    void apply_audio_prefs();   // the volumes and switches of the preferences into the mixer
+    void play_cue(const std::string& id);
+    void cues_for_notices(std::size_t log_from);  // the game's sounds, from the notices of the state played
+    bool start_save_job(const std::string& file_name, game::SaveKind kind, const std::string& name, std::string& error);
+    void poll_write_job(bool wait = false);
+    [[nodiscard]] bool busy_saving() const { return write_job_.has_value() || pending_.kind != PendingKind::None; }
+    sim::SaveMeta save_meta(game::SaveKind kind, const std::string& name);
+
     std::vector<game::ScenarioInfo> scenarios_;
     int scenario_index_ = 0;
     std::optional<world::Campaign> scenario_preview_;  // nations of the chosen scenario when it is not the loaded one
@@ -403,7 +647,6 @@ private:
     std::string encyclopedia_tag_;
     bool fullscreen_ = false;
     bool vsync_ = true;
-    int window_size_index_ = 1;  // 1366x768, 1600x900, 1920x1080
 
     // Heraldry (docs/heraldry.md): registry, symbol of each state by tag (cached
     // with the anchors) and textures, decoded on first use only.
@@ -419,8 +662,18 @@ private:
     bool emblems_pending_ = false;  // some emblem waited for a later frame (screenshots settle first)
     // Texture of an image, decoded now if the frame budget allows (always when `urgent`); null if not available.
     const EmblemTexture* emblem_texture(const std::string& file, bool urgent);
+    // Phase 2.12.1: what stands for a state wherever its symbol is shown: the texture of its documented symbol, or its
+    // provisional mark (game::provisional_mark, in its map colour) when it has none or its image cannot be loaded.
+    // Null only while a documented symbol waits for its decode (the caller shows the state's colour for that frame).
+    // `provisional` says which of the two it is.
+    const EmblemTexture* state_mark(const std::string& tag, bool urgent, bool* provisional = nullptr);
+    const EmblemTexture* provisional_texture(const std::string& tag);
+    // Phase 2.12.2: the light plate an emblem or a seal of dark lines is drawn on (alpha 0 for arms, flags, the provisional mark).
+    [[nodiscard]] ui::Rgba symbol_plate(const std::string& tag) const;
+    std::map<std::string, EmblemTexture> provisional_textures_;  // by nation tag; drawn by the code, never on disk
     bool show_emblems_ = true;  // key C
     bool show_occupation_ = true;  // hatch of occupied provinces (script "occupation on|off")
+    bool wide_lines_ = true;  // the wide lines of the map (script "widelines", measurements only)
 
     // --- strategic interface (hud_ui.cpp, docs/interface.md) ---------------------
     // The map fills the window; around it the top bar (the governed state's
@@ -436,23 +689,72 @@ private:
     game::HudLayout hud_;
     std::vector<HudHit> hud_hits_;
     std::vector<game::ScreenBox> hud_blockers_;  // fixed parts drawn this frame: no map click or hover under them
+    // Panels drawn this frame (journal, army, war, help, debug, legends): their own clicks first, and the
+    // empty areas never reach the map (U14, phase 2.2b).
+    std::vector<game::ScreenBox> panel_blockers_;
     struct Tooltip {
         std::string title, text;
     };
     std::optional<Tooltip> tooltip_;  // shown last, over everything
     void layout_frame_hud();
-    void draw_strategic_bar();
-    void draw_rail();
-    void draw_minimap();
     void draw_hud_tooltip();
     void draw_ornate_frame(const game::ScreenBox& box, render::Rgba fill, float scale);
     void draw_hud_icon(HudIcon icon, float cx, float cy, float size, render::Rgba color);
     void hud_hit(const game::ScreenBox& box, std::function<void()> action, std::string title, std::string tooltip = {});
     bool hud_click(float window_x, float window_y);  // true when a part of the interface used the click
     [[nodiscard]] bool over_hud(float x, float y) const;  // drawable pixels
+    [[nodiscard]] bool over_panel(float x, float y) const;  // drawable pixels
     void refresh_offscreen_maps();  // minimap and the panel's map, before the frame's map
     void open_nation_panel(const std::string& tag, const std::string& tab);
     void open_player_panel(const std::string& tab);  // the left bar: the governed state's panel on a tab
+    [[nodiscard]] std::optional<std::uint32_t> nation_province(const std::string& tag) const;  // its capital, or a province it holds
+    bool build_card(game::StateCard& card, const game::StateSelection& sel);
+
+    // --- the HUD's chrome with the interface components (phase 2.5, hud_ui.cpp) ---------------------------------
+    // Top bar, navigation column, minimap and its controls, messages and toasts are ui::Context elements: one scale
+    // (the player's), one router, one focus order. The minimap's image is still the offscreen texture.
+    void draw_chrome();          // bar, column, minimap: the Hud layer, drawn at once under the native panels
+    void draw_top_bar();
+    void draw_bar_state(float right_limit);  // the left and the middle of the bar
+    void draw_navigation();
+    void draw_minimap_chrome();
+    void draw_messages();        // the preview under the bar's envelope (Overlay layer)
+    void draw_toast_area();      // Overlay layer
+    void toggle_messages();
+    void toast(const std::string& text, ui::ToastSeverity severity, const std::string& action = {}, const std::string& action_label = {});
+    void run_hud_action(const std::string& action);  // a toast's or a menu entry's action
+    struct PlayerView {  // what the bar and the column show of the state played; rebuilt at most every 2 s
+        std::string player;
+        std::vector<std::string> tabs;  // the tabs its panel has
+        std::string ruler;              // "Doge Francesco Foscari"; "" when unknown
+        Uint64 built_at = 0;
+        std::size_t log_size = 0;
+    };
+    PlayerView player_view_;
+    const PlayerView& player_view(bool fresh = false);
+    game::ChromeLayout chrome_{};    // logical units, this frame
+    struct StateNameDraw {  // a line of a state's name, written after the armies (atlas_ui.cpp)
+        const render::FontAtlas* font;
+        std::string text;
+        float x, baseline, size, tracking;
+        render::Rgba color, halo;
+    };
+    std::vector<StateNameDraw> state_name_draws_;
+    struct HudReport {  // what the chrome showed in the last frame (script "hud status")
+        std::string identity;
+        std::vector<std::string> inline_indicators, overflow_indicators;
+        std::vector<std::string> rail;  // "Governo: on", "Società: off (reason)"
+    };
+    HudReport hud_report_;
+    void draw_state_names();
+    game::ScreenBox identity_emblem_{0, 0, 0, 0};  // logical units: the emblem in the bar, drawn after the chrome
+    game::MessageInbox inbox_;
+    ui::ToastQueue toasts_;
+    bool messages_open_ = false;
+    bool journal_was_open_ = false;  // the last frame's, for the one-panel rule below 1600 units
+    std::uint64_t game_session_ = 0;  // another game, another inbox (new_game_session)
+    void new_game_session();
+    double chrome_cpu_ms_ = 0, messages_cpu_ms_ = 0, toasts_cpu_ms_ = 0, player_view_ms_ = 0;  // script "bench"
     gl::GLuint minimap_texture_ = 0;
     bool minimap_dirty_ = true;
     Uint64 minimap_rendered_at_ = 0;
@@ -464,10 +766,11 @@ private:
     game::StateSelection card_shown_;  // what the panel shows (kept while it slides out)
     std::string card_tab_request_;     // a tab asked for by title, applied when the panel is next built
     std::string card_tab_title_;       // the tab shown in the last frame
-    float card_scroll_ = 0;
-    std::vector<std::pair<game::ScreenBox, std::string>> card_relation_boxes_;  // emblems of related states, by tag
+    void reset_card_scroll();  // the national panel's page back to its top
+    std::string card_confirm_action_, card_confirm_label_;  // an irreversible action waiting for its confirmation (phase 2.7)
     bool animations_ = true;  // Opzioni: "Animazioni dell'interfaccia"
-    bool show_legend_ = false;
+    bool show_legend_ = false;       // the political legend (minimap button)
+    bool show_mode_legend_ = true;   // the legend of the thematic and development maps (minimap button, phase 2.4)
     bool show_help_ = false;  // F1
     Uint64 hud_last_ticks_ = 0;
 
@@ -488,6 +791,88 @@ private:
     [[nodiscard]] std::string rml_status() const;
     std::string rml_reload();
     bool rml_element_centre(const std::string& selector, float& x, float& y);  // window coordinates (scripts)
+
+    // Interface components of phase 2.2b (src/ui, ui_components.cpp). The context lives with the map scene; what
+    // it draws is replayed over the native HUD at the end of draw_hud. The national panel uses it with
+    // --ui-components (or the script command "ui components on"); otherwise it draws nothing and takes nothing.
+    ui::Theme ui_theme_;
+    ui::Fonts ui_fonts_;
+    ui::Icons ui_icons_;
+    std::unique_ptr<ui::Context> ui_;
+    // Keyboard commands (app/commands.cpp): what a key means, and the keys shown in tooltips.
+    ui::Shortcuts shortcuts_;
+    void run_command(const std::string& id);
+    [[nodiscard]] std::string keys_hint(const std::string& command) const;  // "Tasto: Spazio."
+    // display content scale × the player's interface scale (ui/scale.hpp); the components are laid out with it.
+    ui::UiScale ui_scale_;
+    ui::Ornament ornament_{};  // the frame of panels and modals (generated, ui/frame.hpp)
+    double panel_cpu_ms_ = 0, ui_end_cpu_ms_ = 0;  // last frame: building and queueing the panel; replaying the components
+    // Phase 2.9: the national panel's CPU time by part, last frame (script "bench" prints the means): the model
+    // (build_state_card and each tab, from the simulation), the header (side panel, territory, tabs), the measuring
+    // pass and the drawing pass of the page.
+    struct PanelProfile {
+        double base = 0, economy = 0, war = 0, diplomacy = 0, trade = 0, court = 0, politics = 0, symbol = 0, order = 0;
+        double header = 0, measure = 0, draw = 0;
+        [[nodiscard]] double model() const { return base + economy + war + diplomacy + trade + court + politics + symbol + order; }
+    };
+    PanelProfile panel_profile_;
+    // Phase 2.9: the panel's model reused while the game has not changed (game::CardModelCache, key and age in
+    // state_card.hpp); card_revision_ moves on every action the interface takes on the game. Script "card cache".
+    game::StateCard card_model_;
+    game::CardModelCache card_cache_;
+    std::uint64_t card_revision_ = 0;
+    bool card_cache_on_ = true;
+    [[nodiscard]] game::CardModelKey card_model_key(const game::StateSelection& sel) const;
+    // Phase 2.11: the model in parts (game::CardParts): the panel's, and the bar's view of the state played (which
+    // needs only the tabs' titles: since 2.12 its base and the other parts' titles, card_part_titles). build_card stays
+    // the whole model at once: "card check" compares the two.
+    game::CardParts card_parts_, player_parts_;
+    bool card_parts_on_ = true;
+    std::uint64_t player_view_model_builds_ = 0;  // the panel's model the bar took its titles from  // false: script "card cache whole", the whole model as in 2.9–2.10 (measuring only)
+    static constexpr std::uint64_t kPlayerViewMaxAgeNs = 2'000'000'000;
+    bool build_card_part(game::CardParts& parts, game::CardPart part, const game::StateSelection& sel);
+    // Phase 2.12: whether the rules a part (not the base) is built from are loaded; and the titles of the tabs the part
+    // would add to the base in `parts`, without building them (the builders' own conditions, game::has_*_tab).
+    [[nodiscard]] bool card_part_rules(game::CardPart part) const;
+    [[nodiscard]] std::vector<std::string> card_part_titles(const game::CardParts& parts, game::CardPart part) const;
+    // Rebuilds what is due (game::card_parts_due): the parts built, or -1 when the base cannot be built (no card).
+    int refresh_card_parts(game::CardParts& parts, const game::StateSelection& sel, int visible, std::uint64_t max_age_ns, std::uint64_t hidden_max_age_ns);
+    [[nodiscard]] game::StateCard compose_card(const game::CardParts& parts) const;
+    void humanize_tabs(std::vector<game::CardTab>& tabs) const;
+    // Phase 2.11: the trade routes the economy tab's supply-contract checks need (sim::can_sign_contract). Without them
+    // each check rebuilt every route of the world (~1.5 ms each); here they are rebuilt only when the markets or the
+    // links (ends, cost, open or closed) change: TradeRoutes::rebuild reads nothing else, so the result is the same.
+    sim::TradeRoutes card_routes_;
+    std::string card_routes_signature_;
+    std::uint64_t card_routes_rebuilds_ = 0;
+    [[nodiscard]] const sim::TradeRoutes* card_trade_routes();
+    // Phase 2.11: the parts built in the last frame and their time (bench: how often, how long).
+    int card_parts_built_frame_ = 0;
+    double card_parts_ms_frame_ = 0;
+    // Phase 2.8: the GPU's time of the frame (render/gpu_timer.hpp), and the parts of the national panel the benchmark
+    // can leave undrawn to measure each one (script "bench skip"); never set in play.
+    std::unique_ptr<render::GpuTimer> gpu_timer_;
+    static constexpr int kSkipTerritory = 1, kSkipEmblem = 2, kSkipRelations = 4, kSkipCharts = 8, kSkipHud = 16, kSkipPage = 32;
+    int bench_skip_ = 0;
+    bool bench_clock_ = false;  // phase 2.11: "bench clock on": the calendar runs during the benches
+    void load_ui();
+    bool ui_handle(const SDL_Event& event);  // true when the interface takes the event
+    // Phase 2.4: one input routing for the whole map scene. The native surfaces drawn this frame (bars, legends,
+    // journal, panels) become areas of the router, under the components; an event over them goes to their handlers
+    // and never to the map.
+    void register_native_surfaces();
+    void native_surface_event(const SDL_Event& event);
+    std::uint64_t map_selections_ = 0;  // clicks that selected something on the map (script "ui probe-native")
+    void ui_begin_frame();
+    void ui_end_frame();
+    // The national panel with the components: the same view model and actions as draw_state_card.
+    void draw_state_card_ui();
+    // Builds the card shown in the panel and its tab titles; false when there is nothing to show.
+    bool prepare_state_card(game::StateCard& card, std::vector<std::string>& titles, int& tab);
+    // A button of the national panel, by action id: the path of a click on the old panel.
+    void run_card_button(const std::string& id);
+    // Script support: the window coordinates of the centre of an element of the context, by id.
+    bool ui_element_centre(const std::string& id, float& x, float& y) const;
 };
 
 }  // namespace aeternum::app

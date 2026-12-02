@@ -1,5 +1,7 @@
 #include "game/thematic.hpp"
 
+#include "game/market_map.hpp"
+
 #include <algorithm>
 #include <fstream>
 
@@ -142,7 +144,12 @@ ThematicMap thematic_map(Theme theme, const ThemeContext& ctx, const ThemeRules&
             lo = hi + 1;
         }
         out.notes.push_back("Lo sviluppo misura tasse e produzione della provincia per il titolare (docs/economy.md); il passaggio del mouse mostra le entrate del mese.");
-        out.notes.push_back("Commercio, rotte, mercati e risorse non sono simulati: la mappa non li mostra.");
+        // Phase 2.4: the trade network of the simulation, when the game has it (sim/goods, sim/trade).
+        if (ctx.state && !ctx.state->markets.empty())
+            out.notes.push_back("Mercati regionali (cerchi) e collegamenti commerciali della simulazione: più spessi dove si è trasportato di più "
+                                "l'ultimo mese, rossi se chiusi da una guerra o da un blocco. Merci e prezzi non sono sulla mappa.");
+        else
+            out.notes.push_back("In questa partita non c'è la rete commerciale: la mappa non mostra mercati né collegamenti.");
     } else if (theme == Theme::Religion) {
         out.title = "Religione della corte del titolare";
         out.notes.push_back("Lo scenario registra la religione della corte di ogni Stato, non quella delle province o della popolazione: minoranze e religione locale non sono nei dati.");
@@ -236,7 +243,9 @@ std::vector<CardRow> theme_rows(Theme theme, const ThemeContext& ctx, std::uint3
             rows.push_back(row("Entrate del mese", sim::format_money(l.income()) + " ducati",
                                "tasse " + sim::format_money(l.tax) + ", produzione " + sim::format_money(l.production) + "; con tasse e stabilità di " + nation_name(ctx.campaign, st->owner)));
         }
-        rows.push_back(row("Commercio", "non simulato", "rotte, mercati e risorse non esistono ancora nel gioco", true));
+        // Phase 2.4: the trade the simulation has (sim/goods, sim/trade), not a placeholder.
+        if (ctx.state)
+            for (CardRow& r : market_rows(*ctx.state, id)) rows.push_back(std::move(r));
     } else if (theme == Theme::Religion) {
         const world::Nation* n = ctx.campaign->nation(st->owner);
         if (!n || n->religions.empty()) {
@@ -321,11 +330,7 @@ ProvinceSeries development_series(const sim::GameState& s, const world::Campaign
     return out;
 }
 
-void add_evolution_section(StateCard& card, const sim::GameState& s, const world::Campaign& c, const std::string& province, HistoryRange range) {
-    CardTab* tab = nullptr;
-    for (CardTab& t : card.tabs)
-        if (t.title == "Provincia") tab = &t;
-    if (!tab) return;
+CardSection evolution_section(const sim::GameState& s, const world::Campaign& c, const std::string& province, HistoryRange range, CardChart& chart) {
     const ProvinceSeries series = development_series(s, c, province, range_start_day(s, range));
     CardSection sec{"Evoluzione dello sviluppo", {}};
     const char* span = range == HistoryRange::Game ? "dall'inizio della partita" : (range == HistoryRange::TenYears ? "negli ultimi 10 anni" : "nell'ultimo anno");
@@ -333,13 +338,9 @@ void add_evolution_section(StateCard& card, const sim::GameState& s, const world
     if (!series.recorded) sec.rows.push_back(row("Registro", "nessun cambiamento", "dall'inizio del registro (partita o caricamento di un salvataggio precedente al formato 7)"));
     if (series.truncated) sec.rows.push_back(row("Registro", "parziale", "solo gli ultimi " + std::to_string(sim::kProvinceHistoryMax) + " cambiamenti"));
     for (const std::string& e : series.events) sec.rows.push_back(row("", e));
-    CardChart chart{sec.title, {}, "sviluppo"};
+    chart = CardChart{sec.title, {}, "sviluppo"};
     for (const SeriesPoint& p : series.points) chart.points.push_back({p.day, p.value});
-    card.charts.push_back(std::move(chart));
-    tab->sections.insert(tab->sections.begin() + std::min<std::ptrdiff_t>(1, static_cast<std::ptrdiff_t>(tab->sections.size())), std::move(sec));
-    tab->actions.push_back({"view:range:game", "Intera partita", range != HistoryRange::Game, range == HistoryRange::Game ? "già mostrata" : ""});
-    tab->actions.push_back({"view:range:10y", "Ultimi 10 anni", range != HistoryRange::TenYears, range == HistoryRange::TenYears ? "già mostrata" : ""});
-    tab->actions.push_back({"view:range:1y", "Ultimo anno", range != HistoryRange::OneYear, range == HistoryRange::OneYear ? "già mostrata" : ""});
+    return sec;
 }
 
 }  // namespace aeternum::game

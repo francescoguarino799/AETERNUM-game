@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- AETERNUM, EMBLEMA ORIGINALE (non storico) per mewar: pennone, pennone a coda di rondine, banda all'asta, con un tondo. Regole in scripts/heraldry/originals.js; nessun generatore di immagini, nessun simbolo storico ripreso. -->
+  <defs><clipPath id="field"><path d="M5,6L286,51L228,100L286,149L5,194Z"/></clipPath></defs>
+  <path fill="#2a241d" d="M0,0L300,48L234,100L300,152L0,200Z"/>
+  <path fill="#2b8d5f" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L300,0L300,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M0,0L60,0L60,200L0,200Z"/>
+  <path fill="#f2eee4" fill-rule="evenodd" clip-path="url(#field)" d="M143.44,100L143.19,103.84L142.44,107.62L141.2,111.27L139.5,114.72L137.36,117.92L134.82,120.82L131.92,123.36L128.72,125.5L125.27,127.2L121.62,128.44L117.84,129.19L114,129.44L110.16,129.19L106.38,128.44L102.73,127.2L99.28,125.5L96.08,123.36L93.18,120.82L90.64,117.92L88.5,114.72L86.8,111.27L85.56,107.62L84.81,103.84L84.56,100L84.81,96.16L85.56,92.38L86.8,88.73L88.5,85.28L90.64,82.08L93.18,79.18L96.08,76.64L99.28,74.5L102.73,72.8L106.38,71.56L110.16,70.81L114,70.56L117.84,70.81L121.62,71.56L125.27,72.8L128.72,74.5L131.92,76.64L134.82,79.18L137.36,82.08L139.5,85.28L141.2,88.73L142.44,92.38L143.19,96.16Z"/>
+</svg>

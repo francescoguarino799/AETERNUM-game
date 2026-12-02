@@ -84,6 +84,13 @@ nulla; `--force` rigenera comunque; `--check` restituisce 3 se il file è
 superato. Il test `RealData.CacheIsCurrentForTheCheckedInSources` fallisce
 quando il file è vecchio.
 
+### Ambiente geografico (`aeternum_import environment`)
+
+L'ambiente statico (quote ETOPO, terreno, superficie, clima di riferimento,
+confini e fiumi dei collegamenti) è un file a parte, `data/geo/build/environment.aeenv`.
+Così l'impronta di `world.aegeo`, registrata dai salvataggi, non cambia.
+Fonti, comandi e formato: [environment.md](environment.md).
+
 ## Formato `.aegeo` (versione 1, little-endian)
 
 ```

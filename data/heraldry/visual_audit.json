@@ -1,0 +1,29 @@
+{
+ "$comment": "Phase 2.12.2 (docs/reports/gui/PHASE_2_12_2_HERALDRY_AUDIT.md): what looking at the images showed, beyond what scripts/heraldry/image_quality.js measures. Written by the assistant after opening the contact sheets (artifacts/phase-2.12.1/heraldry/sheets/flags_light_dark.png, artifacts/phase-2.12.2/heraldry/sheets/before_arms_emblems_seals.png, after_all.png): quality high | medium | low, the note, and the decision keep | correct | redraw | replace | research. Every other image is of high or medium quality by the measures alone and is kept. heraldry_audit.js reads this file.",
+ "format": 1,
+ "reviewed_by": "assistant:claude",
+ "date": "2026-11-30",
+ "images": {
+  "assets/heraldry/mann/coat_of_arms.jpg": {"quality": "low", "note": "fotografia dello stemmario di Wijnbergen, 122×149 px: sgranata", "decision": "keep", "why": "è il documento d'epoca; un disegno moderno sarebbe più nitido ma meno documentato"},
+  "assets/heraldry/serbia/coat_of_arms.png": {"quality": "low", "note": "scansione sbiadita dello stemmario Wernigeroder, poco contrasto", "decision": "keep", "why": "documento d'epoca (1486–1492); nessuna immagine migliore con licenza libera"},
+  "assets/heraldry/valacchia/coat_of_arms.png": {"quality": "low", "note": "scansione di uno stemmario con le scritte; su Commons la fonte indicata è Pinterest", "decision": "research", "why": "provenienza da verificare: serve l'originale dello stemmario del 1483 e la sua segnatura"},
+  "assets/heraldry/lega_anseatica/flag.png": {"quality": "low", "note": "pennone di 500×34 px: nei riquadri piccoli diventa una linea", "decision": "keep", "why": "la forma è quella del pennone; deformarlo per riempire il riquadro sarebbe falso"},
+  "assets/heraldry/tlaxcala/emblem.png": {"quality": "low", "note": "120×290 px, piccolo", "decision": "keep", "why": "nessuna immagine migliore fra le fonti esaminate"},
+  "assets/heraldry/triplice_alleanza/emblem.png": {"quality": "low", "note": "striscia di un codice, 2,5:1, illeggibile in piccolo", "decision": "research", "why": "classe D: cercare un glifo isolabile di una delle tre città"},
+  "assets/heraldry/borgogna/coat_of_arms.png": {"quality": "medium", "note": "grande arma con sostegni, cimiero e manto: in piccolo lo scudo è minuscolo", "decision": "correct", "why": "proposta: le sole armi del duca (le stesse dello stendardo già nel registro); da cercare un file con il solo scudo"},
+  "assets/heraldry/svezia/coat_of_arms.png": {"quality": "medium", "note": "figura intera dello stemmario di Gelre (0,52:1)", "decision": "keep", "why": "fonte d'epoca; la figura è stretta ma riconoscibile"},
+  "assets/heraldry/sacro_romano_impero/coat_of_arms.png": {"quality": "medium", "note": "aquila sotto la corona, molto alta (0,50:1)", "decision": "keep", "why": "documentata; lo stendardo imperiale, più leggibile, è nel registro"},
+  "assets/heraldry/milano/coat_of_arms.png": {"quality": "medium", "note": "scudo con ornamenti esterni", "decision": "keep", "why": "documentata (1395–1535)"},
+  "assets/heraldry/ragusa/coat_of_arms.png": {"quality": "medium", "note": "scudo sotto una corona alta", "decision": "keep", "why": "documentata"},
+  "assets/heraldry/kosaca/coat_of_arms-dynastic.png": {"quality": "medium", "note": "arma completa con elmo e cimiero (0,49:1)", "decision": "keep", "why": "unico simbolo trovato; classe D, da ricercare una fonte"},
+  "assets/heraldry/moscovia/seal.png": {"quality": "medium", "note": "sigillo con figura e scritta, illeggibile sotto i 48 px", "decision": "keep", "why": "documento; mostrato sulla piastrina chiara"},
+  "assets/heraldry/tver/seal.png": {"quality": "medium", "note": "sigillo con tratti sottili", "decision": "keep", "why": "documento; mostrato sulla piastrina chiara"},
+  "assets/heraldry/ashikaga/emblem-dynastic.png": {"quality": "medium", "note": "mon nero su fondo trasparente: sul fondo scuro dell'interfaccia spariva", "decision": "correct", "why": "corretto nell'interfaccia: emblemi e sigilli su una piastrina chiara (immagine invariata)"},
+  "assets/heraldry/ryukyu/emblem-dynastic.png": {"quality": "medium", "note": "tomoe nero su fondo trasparente: sul fondo scuro spariva", "decision": "correct", "why": "corretto nell'interfaccia con la piastrina chiara"},
+  "assets/heraldry/aq_qoyunlu/emblem.png": {"quality": "medium", "note": "tamga a linee nere sottili su fondo trasparente", "decision": "correct", "why": "corretto nell'interfaccia con la piastrina chiara"},
+  "assets/heraldry/ramadanidi/emblem.png": {"quality": "medium", "note": "tamga a linee nere sottili su fondo trasparente", "decision": "correct", "why": "corretto nell'interfaccia con la piastrina chiara"},
+  "assets/heraldry/marinidi/flag.png": {"quality": "medium", "note": "stendardo chiaro, poco contrasto su fondo chiaro", "decision": "keep", "why": "la cornice delle bandiere lo separa dal fondo"},
+  "assets/heraldry/morea/flag.png": {"quality": "high", "note": "stessa immagine del Bizantino", "decision": "keep", "why": "motivata: il despotato è un appannaggio dei Paleologi"},
+  "assets/heraldry/austria_anteriore/flag.png": {"quality": "high", "note": "stessa immagine dell'Austria", "decision": "keep", "why": "motivata: domini della stessa casa d'Asburgo"}
+ }
+}

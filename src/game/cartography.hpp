@@ -51,6 +51,7 @@ struct LabelCandidate {
     float tracking = 0.0f;   // extra pixels between letters
     double priority = 0.0;   // higher first
     bool uppercase = false;
+    std::string province;    // LabelKind::Province: its id (P1: the scenes on the map keep clear of it)
 };
 
 // Labels that make sense at this zoom (pixels per degree), with size and priority.
@@ -66,6 +67,12 @@ struct ScreenBox {
 // overlaps no label kept before. Returns the indices of the kept labels.
 [[nodiscard]] std::vector<std::size_t> place_labels(const std::vector<ScreenBox>& boxes, const std::vector<double>& priority,
                                                     float margin);
+
+// Where a label may go (phase 2.4): wholly inside the view less `margin`, clear of every panel and bar (`panels`:
+// the surfaces of the interface, nothing is ever drawn under them), and clear of the map's markers (`markers`: armies)
+// unless it is the name of a state (`state_name`), which the markers may cover in part but never hide.
+[[nodiscard]] bool label_fits(const ScreenBox& box, float view_w, float view_h, float margin, const std::vector<ScreenBox>& panels,
+                              const std::vector<ScreenBox>& markers, bool state_name);
 
 // Upper case for labels, keeping accented Latin letters (UTF-8).
 [[nodiscard]] std::string to_upper(const std::string& text);

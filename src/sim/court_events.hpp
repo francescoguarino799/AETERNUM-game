@@ -20,6 +20,9 @@
 
 namespace aeternum::sim {
 
+// At most `bytes` bytes of a UTF-8 text, never ending inside a character: such a text could not be saved.
+[[nodiscard]] std::string clip_utf8(const std::string& text, std::size_t bytes);
+
 class CourtEvents {
 public:
     ~CourtEvents();

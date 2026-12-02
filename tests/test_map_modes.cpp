@@ -15,6 +15,7 @@
 #include <nlohmann/json.hpp>
 
 #include "game/hud.hpp"
+#include "game/hud_chrome.hpp"
 #include "game/miniatures.hpp"
 #include "game/thematic.hpp"
 #include "geodata/raster.hpp"
@@ -319,7 +320,11 @@ TEST(MapModes, EconomyShowsTheDevelopmentOfTheSimulation) {
     ASSERT_GE(rows.size(), 2u);
     EXPECT_EQ(rows[0].value, std::to_string(d));
     EXPECT_NE(rows[1].value.find(sim::format_money(sim::province_income(s, er, id).income())), std::string::npos);
-    EXPECT_EQ(rows.back().value, "non simulato");  // trade is said missing, never drawn
+    // Phase 2.4: trade is what the simulation has. This game has no trade network installed: the row says there is
+    // no market, never "not simulated" (the project simulates trade) and never an invented one.
+    EXPECT_EQ(rows.back().label, "Commercio");
+    EXPECT_EQ(rows.back().value, "nessun mercato in questa partita");
+    EXPECT_TRUE(rows.back().missing);
     // A province without owner has no data, and says it.
     for (std::uint32_t i = 0; i < world_map().provinces.size(); ++i) {
         const world::ProvinceState* ps = s.campaign.state(world_map().provinces[i].id);
@@ -396,15 +401,14 @@ TEST(MapModes, EvolutionFollowsWhatHappensAndTheChartIsBuiltFromIt) {
     EXPECT_EQ(color_of(game::thematic_map(game::Theme::Evolution, ctx, tr), "padova"), tr.control_changed);
     ASSERT_EQ(s.province_history.at("padova").changes.size(), 2u);
     EXPECT_EQ(s.province_history.at("padova").changes.back().to, "");  // the peace's liberation was recorded by make_peace
-    // The panel: a section with the chart and the three spans.
-    game::StateCard card;
-    card.tabs.push_back({"Provincia", {game::CardSection{"Padova", {}}}, {}});
-    game::add_evolution_section(card, s, s.campaign, "venezia", game::HistoryRange::TenYears);
-    ASSERT_EQ(card.charts.size(), 1u);
-    EXPECT_EQ(card.charts[0].section, "Evoluzione dello sviluppo");
-    EXPECT_GE(card.charts[0].points.size(), 2u);
-    EXPECT_EQ(card.tabs[0].actions.size(), 3u);
-    EXPECT_FALSE(card.tabs[0].actions[1].enabled);  // the span shown
+    // The province panel (phase 2.7): a section with the span and the chart.
+    game::CardChart chart;
+    const game::CardSection sec = game::evolution_section(s, s.campaign, "venezia", game::HistoryRange::TenYears, chart);
+    EXPECT_EQ(sec.title, "Evoluzione dello sviluppo");
+    EXPECT_EQ(chart.section, "Evoluzione dello sviluppo");
+    EXPECT_GE(chart.points.size(), 2u);
+    ASSERT_FALSE(sec.rows.empty());
+    EXPECT_NE(sec.rows.front().note.find("10 anni"), std::string::npos);
 }
 
 TEST(MapModes, ShowingAMapNeverChangesTheGameOrThePoliticalColours) {
@@ -463,24 +467,35 @@ TEST(MapModes, ProvinceHistoryIsSavedAndOlderSavesStartWithout) {
 }
 
 TEST(MapModes, SelectorStandsClearOfTheOtherControls) {
-    for (const auto& [w, h] : {std::pair{1280.0f, 720.0f}, std::pair{1600.0f, 900.0f}, std::pair{1920.0f, 1080.0f}, std::pair{2560.0f, 1440.0f}}) {
-        const game::HudLayout l = game::layout_hud(w, h, 1.0f, 6, 4, 2.0);
-        const std::vector<game::ScreenBox> lens = game::map_lens_boxes(l, w, h, 5);
-        ASSERT_EQ(lens.size(), 5u);
-        const game::ScreenBox compass{w - 86 - 44, h - 96 - 44, w - 86 + 44, h - 96 + 44};
-        for (std::size_t i = 0; i < lens.size(); ++i) {
-            const game::ScreenBox& b = lens[i];
-            EXPECT_GE(b.x0, 0.0f);
-            EXPECT_LE(b.x1, w);
-            EXPECT_GE(b.y0, l.top_bar.y1);
-            EXPECT_FALSE(game::overlaps(b, l.minimap_frame)) << w;
-            EXPECT_FALSE(game::overlaps(b, l.rail_box)) << w;
-            EXPECT_FALSE(game::overlaps(b, compass)) << w << "x" << h;
-            if (i > 0) EXPECT_FALSE(game::overlaps(b, lens[i - 1]));
+    // Phase 2.9: the selector on the components (game::map_lens_layout), at every size and scale (200% by geometry).
+    for (const auto& [w, h] : {std::pair{1280.0f, 720.0f}, std::pair{1366.0f, 768.0f}, std::pair{1600.0f, 900.0f}, std::pair{1920.0f, 1080.0f},
+                               std::pair{2560.0f, 1440.0f}, std::pair{3840.0f, 2160.0f}}) {
+        for (const float scale : {0.85f, 1.0f, 1.25f, 1.5f, 2.0f}) {
+            const float lw = w / scale, lh = h / scale;
+            SCOPED_TRACE(std::to_string(static_cast<int>(w)) + "x" + std::to_string(static_cast<int>(h)) + " at " + std::to_string(scale));
+            const game::ChromeLayout l = game::layout_chrome(lw, lh, 6, 4, 2.0);
+            const game::LensLayout lens = game::map_lens_layout(l, lw, 5);
+            ASSERT_EQ(lens.buttons.size(), 5u) << "every mode keeps its button";
+            const game::ScreenBox compass{lw - 86 - 44, lh - 96 - 44, lw - 86 + 44, lh - 96 + 44};
+            EXPECT_TRUE(lens.frame.x0 >= 0 && lens.frame.y0 >= l.top_bar.y1 && lens.frame.x1 <= lw && lens.frame.y1 <= lh) << "inside the window, under the bar";
+            EXPECT_FALSE(game::overlaps(lens.frame, l.minimap_frame));
+            EXPECT_FALSE(game::overlaps(lens.frame, l.rail));
+            // Above the compass whenever the window is at least the tokens' smallest (1280x720 at 100%, 640x360 logical).
+            if (lh >= 480) EXPECT_FALSE(game::overlaps(lens.frame, compass));
+            // The names fit from 1280x720 at 125%: below, icons alone (each still a target of 44 units).
+            if (lh >= 576) EXPECT_TRUE(lens.labels);
+            for (std::size_t i = 0; i < lens.buttons.size(); ++i) {
+                const game::ScreenBox& b = lens.buttons[i];
+                EXPECT_TRUE(b.x0 >= lens.frame.x0 && b.x1 <= lens.frame.x1 && b.y0 >= lens.frame.y0 && b.y1 <= lens.frame.y1);
+                EXPECT_GE(b.x1 - b.x0, 44.0f);
+                EXPECT_GE(b.y1 - b.y0, 44.0f);
+                if (i > 0) EXPECT_FALSE(game::overlaps(b, lens.buttons[i - 1]));
+            }
+            // With a panel open on the right the column stands beside it, not over it.
+            const float panel = lw - 440;
+            const game::LensLayout beside = game::map_lens_layout(l, panel, 5);
+            EXPECT_LE(beside.frame.x1, panel);
         }
-        // With the national panel open the column stands beside it, not over it.
-        const std::vector<game::ScreenBox> beside = game::map_lens_boxes(l, l.panel.x0, h, 5);
-        for (const game::ScreenBox& b : beside) EXPECT_FALSE(game::overlaps(b, l.panel));
     }
 }
 

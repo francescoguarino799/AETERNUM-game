@@ -65,6 +65,10 @@ struct MiniModel {
 // Categories of figure the generator makes. `artillery` is drawn but no army
 // has it: its unit is not available in data/rules/military.json.
 [[nodiscard]] const std::vector<std::string>& generated_categories();
+// The scenery of a siege (docs/military.md, "Battaglie e assedi sulla mappa"): fortress,
+// fortress_breached, tent, trebuchet, siege_tower. Larger than a man (a city is metres wide);
+// drawn at WarSceneRules::structure_scale against the figures.
+[[nodiscard]] const std::vector<std::string>& generated_structures();
 // `detail` 0 = finest; higher = fewer segments (the far detail level).
 [[nodiscard]] std::optional<MiniModel> generate_model(const std::string& category, int levels = 2);
 
@@ -102,9 +106,20 @@ struct FormationRules {
     float group_radius = 26;   // window pixels: standards of one state closer than this become one
     float banner_scale = 0.8f;  // cloth of the standard bearer, against the model's own size
 };
+// Battles and sieges on the map (game/war_scene.hpp; manifest.json "war_scenes"): drawing only.
+struct WarSceneRules {
+    std::size_t max_full_battles = 6, max_full_sieges = 6;  // full scenes on screen at once
+    float structure_scale = 0.55f;  // the city and the engines against the men (a miniature diorama, not to scale)
+    float battle_gap = 3.2f;        // metres between the two lines
+    int max_fallen = 8;             // fallen figures on a field at most
+    int tent_men = 4000;            // besiegers per tent
+    int max_tents = 5;
+    float camp_radius = 5.5f;       // metres from the city's centre to the camp
+};
 struct ModelManifest {
     std::vector<ModelEntry> models;
     FormationRules formation;
+    WarSceneRules war;
     [[nodiscard]] const ModelEntry* find(const std::string& category) const;
 };
 [[nodiscard]] std::optional<ModelManifest> load_model_manifest(const std::filesystem::path& file, std::string& error);

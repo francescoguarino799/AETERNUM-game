@@ -90,11 +90,14 @@ HudView make_hud_view(const HudSources& in) {
         v.stability = points(c.stability);
         v.development = std::to_string(sim::total_development(s, v.tag));
         v.income_lines = {{"Tasse", sim::format_money(l.tax)}, {"Produzione", sim::format_money(l.production)}};
+        if (l.uncollected > 0) v.income_lines.push_back({"Tasse non riscosse", sim::format_money(-l.uncollected)});
         v.expense_lines = {{"Corte", sim::format_money(l.court)},
                            {"Amministrazione", sim::format_money(l.administration)},
                            {"Interessi", sim::format_money(l.interest)},
                            {"Esercito", sim::format_money(l.military)},
-                           {"Rinforzi", sim::format_money(l.reinforcement)}};
+                           {"Rinforzi", sim::format_money(l.reinforcement)},
+                           {"Riscossione", sim::format_money(l.collection)},
+                           {"Manutenzione", sim::format_money(l.upkeep)}};
         const std::int64_t per_point = r.income_per_stability_point_permille / 10;
         v.tips.push_back({"treasury", "Tesoro",
                           v.treasury + " (" + sim::format_money(sim::treasury_account(s, v.tag)) + " ducati di conto). Saldo previsto alla chiusura del mese, in ducati di conto: " + v.balance + " (entrate " + v.income + ", uscite " +

@@ -163,8 +163,9 @@ std::optional<Shapefile> read_shapefile(const std::filesystem::path& input, std:
         return std::nullopt;
     }
     const std::uint32_t type = le32(&d[32]);
-    if (type != 5 && type != 15 && type != 25) {
-        error = with(".shp").generic_string() + ": shape type " + std::to_string(type) + " is not a polygon type";
+    const bool lines = type == 3 || type == 13 || type == 23;
+    if (type != 5 && type != 15 && type != 25 && !lines) {
+        error = with(".shp").generic_string() + ": shape type " + std::to_string(type) + " is not a polygon or polyline type";
         return std::nullopt;
     }
     const auto convert = [&](double x, double y) {
@@ -217,7 +218,11 @@ std::optional<Shapefile> read_shapefile(const std::filesystem::path& input, std:
                 }
                 rings.push_back(std::move(ring));
             }
-            record.polygons = assemble_rings(std::move(rings));
+            if (lines) {
+                record.lines = std::move(rings);
+            } else {
+                record.polygons = assemble_rings(std::move(rings));
+            }
         }
         out.records.push_back(std::move(record));
         at = content + length;

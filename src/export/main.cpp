@@ -44,6 +44,7 @@
 #include "sim/date.hpp"
 #include "sim/currency.hpp"
 #include "sim/economy.hpp"
+#include "sim/engine.hpp"
 #include "sim/goods.hpp"
 #include "sim/merchants.hpp"
 #include "sim/policy.hpp"
@@ -323,33 +324,16 @@ int main(int argc, char** argv) {
     sim::Simulation s(std::move(*campaign), setup);
     sim::install_core_rules(s);
     (void)sim::schedule_documented_events(s);
-    const auto er = sim::load_economy_rules(root / "data/rules/economy.json", issues);
-    const auto mr = er ? sim::load_military_rules(root / "data/rules/military.json", issues, &*er) : std::nullopt;
-    auto dr = sim::load_diplomacy_rules(root / "data/rules/diplomacy.json", issues);
-    auto dyn = sim::load_dynasty_rules(root / "data/rules/dynasty.json", root / "data/rules/names.json", issues);
-    if (!er || !mr || !dr || !dyn) {
-        for (const auto& i : issues.items()) std::cerr << i.message << "\n";
+    // The engine as the game builds it (sim/engine.hpp): this tool only writes files afterwards.
+    sim::EngineRules engine = sim::load_engine_rules(root);
+    auto& er = engine.economy;
+    auto& dr = engine.diplomacy;
+    if (!er || !engine.military || !dr || !engine.dynasty) {
+        for (const auto& i : engine.issues) std::cerr << i.component << " (" << i.file << "): " << i.message << "\n";
         return 1;
     }
-    auto graph = std::make_shared<sim::MovementGraph>(sim::MovementGraph::from_world(*map));
-    sim::install_economy(s, *er, &*map);
-    if (const auto cr = sim::load_currency_rules(root / "data/rules/currencies.json", issues)) sim::install_currencies(s, *cr);
-    const auto tr = sim::load_trade_rules(root / "data/rules/trade.json", issues);
-    const auto merchants = sim::load_merchant_rules(root / "data/rules/merchants.json", issues);
-    if (const auto gr = sim::load_goods_rules(root / "data/rules/goods.json", issues)) {
-        const auto policy = sim::load_policy_rules(root / "data/rules/trade_policy.json", issues);
-        sim::install_goods(s, *gr, &*map, tr ? &*tr : nullptr, tr && merchants ? &*merchants : nullptr, tr && merchants && policy ? &*policy : nullptr);
-        if (tr && merchants) sim::install_merchants(s, *merchants, *gr, *tr);
-        if (tr && merchants && policy) sim::install_policy(s, *policy, *gr);
-        if (const auto crises = sim::load_crisis_rules(root / "data/rules/crises.json", issues)) sim::install_crises(s, *crises, *gr);
-    }
-    sim::install_economic_ai(s, *er);
-    sim::install_military(s, *mr, graph);
-    sim::install_military_ai(s, *er, *mr, graph);
-    dr->dynasty = std::make_shared<const sim::DynastyRules>(std::move(*dyn));
-    sim::install_dynasties(s, *dr->dynasty);
-    sim::install_diplomacy(s, *dr);
-    sim::install_diplomatic_ai(s, *dr, *mr, graph);
+    const auto graph = sim::build_engine_graph(*map, root, engine);
+    (void)sim::install_engine_systems(s, engine, &*map, graph);
     s.advance(days);
     const sim::GameState& st = s.state();
 

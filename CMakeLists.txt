@@ -13,9 +13,11 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(AETERNUM_BUILD_APP "Build the SDL3/OpenGL game executable" ON)
 option(AETERNUM_BUILD_TESTS "Build the GoogleTest unit tests" ON)
 option(AETERNUM_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
-# Phase UI-1 (docs/rmlui-evaluation.md): an isolated prototype. OFF builds the
-# game without RmlUi and FreeType; the native interface does not depend on it.
-option(AETERNUM_WITH_RMLUI "Build the RmlUi interface prototype (RmlUi 6.3 + FreeType)" ON)
+# Phase UI-1 (docs/rmlui-evaluation.md): an isolated prototype, kept as a reference after phase 2.2 chose native
+# components (docs/reports/gui/PHASE_2_2_ARCHITECTURE_DECISION.md). OFF by default since phase 2.2b: the game is
+# built without RmlUi and FreeType. ON builds it for developers (--developer --rmlui, key F7). An existing build
+# folder keeps the value in its cache until it is set again.
+option(AETERNUM_WITH_RMLUI "Build the RmlUi interface prototype (RmlUi 6.3 + FreeType), developer only" OFF)
 
 if(MINGW)
     # Self-contained executables: link libc++/libunwind statically. The

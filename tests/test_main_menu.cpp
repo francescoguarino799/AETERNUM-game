@@ -1,9 +1,10 @@
-// Main menu (docs/main-menu.md): entries, layout at the reference resolutions,
-// navigation, time-based animation, links, credits and scenarios.
+// Main menu (docs/main-menu.md, phase 2.3): entries of the main and pause menus, the column at the reference
+// resolutions and interface scales, time-based animation, links, credits and scenarios.
 
 #include <gtest/gtest.h>
 
 #include <fstream>
+#include <set>
 #include <sstream>
 
 #include "app/options.hpp"
@@ -26,106 +27,115 @@ std::string read(const std::filesystem::path& p) {
 
 }  // namespace
 
+// Phase 2.13: the order of the brief (new, load, continue, scenarios, options, quit), encyclopedia and credits kept.
 TEST(MainMenu, EntriesInTheRequiredOrder) {
     const auto& e = game::main_menu_entries();
-    const char* labels[] = {"Nuova Partita", "Carica Partita", "Multigiocatore", "Opzioni", "Enciclopedia", "Mod", "Crediti", "Esci"};
+    const char* labels[] = {"Nuova partita", "Carica partita", "Continua", "Scenari", "Opzioni", "Enciclopedia", "Crediti", "Esci"};
     ASSERT_EQ(e.size(), 8u);
-    for (std::size_t i = 0; i < e.size(); ++i) EXPECT_EQ(e[i].label, labels[i]);
-    EXPECT_EQ(e.back().screen, game::MenuScreen::QuitConfirm) << "Esci asks before quitting";
-    for (const auto& entry : e) EXPECT_NE(entry.screen, game::MenuScreen::Main) << "every entry opens something";
+    std::set<std::string_view> ids;
+    for (std::size_t i = 0; i < e.size(); ++i) {
+        EXPECT_EQ(e[i].label, labels[i]);
+        EXPECT_FALSE(e[i].icon.empty()) << labels[i];
+        EXPECT_FALSE(e[i].description.empty()) << labels[i];
+        ids.insert(e[i].id);
+    }
+    EXPECT_EQ(ids.size(), e.size()) << "ids are unique";
+    EXPECT_EQ(e.back().action, game::MenuAction::Quit);
+    // No placeholder entries: nothing that announces work in progress.
+    for (const auto& entry : e) {
+        EXPECT_EQ(std::string(entry.label).find("Multi"), std::string::npos);
+        EXPECT_EQ(std::string(entry.label).find("Mod"), std::string::npos);
+        EXPECT_EQ(std::string(entry.description).find("sviluppo"), std::string::npos);
+    }
 }
 
-// The reference resolutions and some other shapes: nothing cut, nothing overlapping, text readable.
-TEST(MainMenu, LayoutFitsEveryResolution) {
-    const std::pair<float, float> sizes[] = {{1920, 1080}, {1600, 900}, {1366, 768}, {1280, 1024}, {2560, 1080}, {1152, 648}, {3840, 2160}};
-    for (const auto& [w, h] : sizes) {
-        SCOPED_TRACE(std::to_string(static_cast<int>(w)) + "x" + std::to_string(static_cast<int>(h)));
-        const auto l = game::layout_main_menu(w, h, 1107, 848, 3);
-        ASSERT_EQ(l.buttons.size(), game::kMenuEntries);
-        EXPECT_GE(l.label_size, game::kMinMenuLabel);
-        EXPECT_LE(l.label_size, l.buttons[0].y1 - l.buttons[0].y0) << "the label fits its button";
-        for (std::size_t i = 0; i < l.buttons.size(); ++i) {
-            EXPECT_TRUE(within(l.buttons[i], w, h));
-            if (i > 0) EXPECT_FALSE(overlap(l.buttons[i - 1], l.buttons[i]));
-            EXPECT_GE(l.buttons[i].y1 - l.buttons[i].y0, 36.0f) << "large enough to click";
-        }
-        EXPECT_LT(l.buttons.back().y1, l.footer_y - l.footer_size) << "footer under the last entry";
-        EXPECT_LE(l.footer_y + l.footer_size * 1.45f, h);
-        EXPECT_GE(l.page.x0, l.buttons[0].x1) << "pages never cover the menu";
-        EXPECT_GE(l.page.x0, l.logo.x1) << "nor the title";
-        EXPECT_LE(l.page.x1, w);
-        // Background: full height, its own proportions, anchored right.
-        EXPECT_FLOAT_EQ(l.background.y1 - l.background.y0, h);
-        EXPECT_NEAR((l.background.x1 - l.background.x0) / h, 1107.0f / 848.0f, 1e-3);
-        EXPECT_FLOAT_EQ(l.background.x1, w);
-        EXPECT_LE(l.blend_x0, l.blend_x1);
-        for (const auto& link : l.links) {
-            EXPECT_TRUE(within(link, w, h));
-            for (const auto& b : l.buttons) EXPECT_FALSE(overlap(link, b));
+TEST(MainMenu, PauseEntries) {
+    const auto& p = game::pause_menu_entries();
+    const char* labels[] = {"Riprendi", "Salva", "Carica", "Opzioni", "Abbandona"};
+    ASSERT_EQ(p.size(), 5u);
+    for (std::size_t i = 0; i < p.size(); ++i) {
+        EXPECT_EQ(p[i].label, labels[i]);
+        EXPECT_FALSE(p[i].icon.empty());
+    }
+    EXPECT_EQ(p.front().action, game::PauseAction::Resume) << "the safe answer first";
+}
+
+// The reference resolutions at the three reference scales, in logical units (window / scale), and some other shapes:
+// nothing cut, nothing overlapping, the entries large enough to click.
+TEST(MainMenu, ColumnFitsEveryResolutionAndScale) {
+    const std::pair<float, float> windows[] = {{1280, 720}, {1600, 900}, {1920, 1080}, {2560, 1440}, {1366, 768}, {3440, 1440}, {1280, 1024}};
+    for (const auto& [ww, wh] : windows) {
+        for (const float scale : {0.85f, 1.0f, 1.5f}) {
+            const float w = ww / scale, h = wh / scale;
+            SCOPED_TRACE(std::to_string(static_cast<int>(ww)) + "x" + std::to_string(static_cast<int>(wh)) + " at " +
+                         std::to_string(static_cast<int>(scale * 100)) + "%");
+            for (const std::size_t n : {game::kMenuEntries, game::kPauseEntries}) {
+                const auto l = game::layout_menu_column(w, h, n);
+                ASSERT_EQ(l.entries.size(), n);
+                EXPECT_TRUE(within(l.column, w, h));
+                EXPECT_GE(l.column.x1 - l.column.x0, game::kMenuColumnMin);
+                EXPECT_TRUE(within(l.title, w, h));
+                for (std::size_t i = 0; i < n; ++i) {
+                    EXPECT_TRUE(within(l.entries[i], w, h));
+                    EXPECT_LE(l.entries[i].x1, l.column.x1) << "inside the column";
+                    EXPECT_GE(l.entries[i].y1 - l.entries[i].y0, 30.0f) << "large enough to click";
+                    if (i > 0) EXPECT_FALSE(overlap(l.entries[i - 1], l.entries[i]));
+                }
+                EXPECT_GT(l.entries.front().y0, l.subtitle ? l.subtitle_box.y1 : l.title.y1) << "under the title";
+                EXPECT_LT(l.entries.back().y1, l.footer.y0) << "above the footer";
+                EXPECT_TRUE(within(l.footer, w, h));
+                EXPECT_TRUE(within(l.page, w, h));
+                if (!l.page_covers_column) {
+                    EXPECT_GE(l.page.x0, l.column.x1) << "the page beside the column";
+                    EXPECT_GE(l.page.x1 - l.page.x0, game::kMenuPageMin);
+                }
+                EXPECT_LE(l.page.x1 - l.page.x0, game::kMenuPageMax);
+            }
         }
     }
-    // 1920x1080 is the design grid: scale 1.
-    EXPECT_FLOAT_EQ(game::layout_main_menu(1920, 1080, 0, 0, 0).scale, 1.0f);
-    // Without a picture there is nothing to place.
-    EXPECT_EQ(game::layout_main_menu(1600, 900, 0, 0, 0).background.x1, 0.0f);
-}
-
-TEST(MainMenu, KeyboardAndMouseNavigation) {
-    game::MainMenu m;
-    EXPECT_EQ(m.focus, 0);
-    m.move(-1);
-    EXPECT_EQ(m.focus, 7) << "wraps to Esci";
-    m.move(1);
-    EXPECT_EQ(m.focus, 0);
-    m.hover(3);
-    m.activate();
-    EXPECT_EQ(m.screen, game::MenuScreen::Options);
-    m.back();
-    EXPECT_EQ(m.screen, game::MenuScreen::Main) << "Esc returns to the menu";
-    m.hover(-1);
-    EXPECT_EQ(m.focus, 3) << "leaving the buttons keeps the focus";
-    m.confirm_quit();
-    EXPECT_FALSE(m.quit) << "quitting needs the question";
-    m.back();
-    EXPECT_EQ(m.screen, game::MenuScreen::QuitConfirm) << "Esc on the menu asks to quit";
-    m.back();
-    EXPECT_EQ(m.screen, game::MenuScreen::Main) << "and Esc again cancels";
-    m.hover(7);
-    m.activate();
-    m.confirm_quit();
-    EXPECT_TRUE(m.quit);
+    // The column grows to hold its title (measured at display size), whatever the window: the text is never shrunk.
+    for (const float w : {853.0f, 1067.0f, 1280.0f, 1920.0f}) {
+        const auto l = game::layout_menu_column(w, 600, game::kMenuEntries, 330.0f);
+        EXPECT_GE(l.title.x1 - l.title.x0, 330.0f) << w;
+        EXPECT_LE(l.column.x1, w);
+        if (!l.page_covers_column) EXPECT_GE(l.page.x0, l.column.x1);
+    }
+    // A comfortable window: prominent entries, the page beside the column, the title at display size.
+    const auto big = game::layout_menu_column(1920, 1080, game::kMenuEntries);
+    EXPECT_FLOAT_EQ(big.entry_height, 46.0f);
+    EXPECT_FALSE(big.page_covers_column);
+    EXPECT_FLOAT_EQ(big.title_size, 48.0f);
+    // 1280x720 at 150% (853x480 units): smaller controls, the page over the column.
+    const auto small = game::layout_menu_column(1280 / 1.5f, 720 / 1.5f, game::kMenuEntries);
+    EXPECT_LT(small.entry_height, 46.0f);
+    EXPECT_TRUE(small.page_covers_column);
 }
 
 // Same elapsed time, same picture: at 30 fps, 300 fps or in one step.
 TEST(MainMenu, AnimationDependsOnTimeNotFrames) {
     game::MenuAnimation one, many, slow;
-    one.advance(1.2, 2, true);
-    for (int i = 0; i < 360; ++i) many.advance(1.2 / 360.0, 2, true);
-    for (int i = 0; i < 36; ++i) slow.advance(1.2 / 36.0, 2, true);
+    one.advance(0.5);
+    for (int i = 0; i < 150; ++i) many.advance(0.5 / 150.0);
+    for (int i = 0; i < 15; ++i) slow.advance(0.5 / 15.0);
     for (const auto* a : {&many, &slow}) {
         EXPECT_NEAR(a->intro, one.intro, 1e-5);
-        EXPECT_NEAR(a->page, one.page, 1e-4);
-        for (std::size_t i = 0; i < game::kMenuEntries; ++i) {
-            EXPECT_NEAR(a->highlight[i], one.highlight[i], 1e-4);
-            EXPECT_NEAR(a->arrival(i), one.arrival(i), 1e-5);
-        }
+        for (std::size_t i = 0; i < game::kMenuEntries; ++i) EXPECT_NEAR(a->arrival(i), one.arrival(i), 1e-5);
     }
-    EXPECT_FLOAT_EQ(one.intro, 1.0f);
     game::MenuAnimation start;
-    start.advance(0.0, 0, false);
+    start.advance(0.0);
     EXPECT_FLOAT_EQ(start.intro, 0.0f) << "the menu fades in";
     EXPECT_FLOAT_EQ(start.arrival(0), 0.0f);
-    start.advance(game::kEntryDelay * 3 + game::kEntrySeconds * 0.5, 0, false);
+    start.advance(game::kEntryDelay * 3 + game::kEntrySeconds * 0.5);
     EXPECT_GT(start.arrival(0), start.arrival(3)) << "entries arrive one after the other";
     game::MenuAnimation settled;
-    settled.finish(4, false);
+    settled.finish();
+    EXPECT_FLOAT_EQ(settled.intro, 1.0f);
     for (std::size_t i = 0; i < game::kMenuEntries; ++i) EXPECT_FLOAT_EQ(settled.arrival(i), 1.0f);
-    EXPECT_FLOAT_EQ(settled.highlight[4], 1.0f);
     // A pause of the window (huge dt) does not overshoot.
     game::MenuAnimation paused;
-    paused.advance(1000.0, 1, true);
-    EXPECT_LE(paused.highlight[1], 1.0f);
-    EXPECT_GE(paused.highlight[0], 0.0f);
+    paused.advance(1000.0);
+    EXPECT_FLOAT_EQ(paused.intro, 1.0f);
+    EXPECT_FLOAT_EQ(paused.arrival(game::kMenuEntries - 1), 1.0f);
 }
 
 TEST(MainMenu, LinksOnlyWhenConfigured) {

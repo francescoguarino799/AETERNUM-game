@@ -11,6 +11,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "sim/numbers.hpp"
 #include "sim/merchants.hpp"
 #include "sim/policy.hpp"
 #include "sim/trade.hpp"
@@ -23,8 +24,8 @@ namespace {
 
 __extension__ typedef __int128 Wide;
 
-std::int64_t milli(double v) { return static_cast<std::int64_t>(std::llround(v * 1000.0)); }
-int milli_int(double v) { return static_cast<int>(std::llround(v * 1000.0)); }
+std::int64_t milli(double v) { return scaled_rule_value(v, 1000.0); }
+int milli_int(double v) { return scaled_rule_int(v, 1000.0); }
 
 std::vector<Quantity> share(Quantity total, const std::vector<Quantity>& weights) {
     std::vector<Quantity> out(weights.size(), 0);
@@ -189,6 +190,18 @@ std::optional<GoodsRules> load_goods_rules(const std::filesystem::path& path, ge
         r.shortage_income_permille = milli_int(m.at("shortage_income_loss").get<double>());
         r.market_lon_milli = milli_int(m.at("cell_degrees").at(0).get<double>());
         r.market_lat_milli = milli_int(m.at("cell_degrees").at(1).get<double>());
+        if (m.contains("private_economy")) {
+            const json& pe = m.at("private_economy");
+            r.private_economy.enabled = true;
+            r.private_economy.market_dues_permille = milli_int(pe.at("market_dues").get<double>());
+            r.private_economy.purchase_budget_permille = milli_int(pe.at("purchase_budget_of_money").get<double>());
+            r.private_economy.start_months_permille = milli_int(pe.at("start_months_of_expected_purchases").get<double>());
+            r.private_economy.start_max_treasury_permille = milli_int(pe.at("start_max_share_of_treasury").get<double>());
+            if (r.private_economy.purchase_budget_permille <= 0 || r.private_economy.purchase_budget_permille > 1000)
+                throw std::runtime_error("private_economy.purchase_budget_of_money: tra 0 e 1");
+            if (r.private_economy.start_max_treasury_permille < 0 || r.private_economy.start_max_treasury_permille > 1000)
+                throw std::runtime_error("private_economy.start_max_share_of_treasury: tra 0 e 1");
+        }
         if (r.price_min_permille <= 0 || r.price_max_permille < r.price_min_permille) throw std::runtime_error("price_min/price_max non validi");
         if (r.market_lon_milli <= 0 || r.market_lat_milli <= 0) throw std::runtime_error("cell_degrees deve essere positivo");
         std::set<std::string> ids;
@@ -308,6 +321,16 @@ Quantity demand_of(const GameState& s, const GoodsRules& r, const GoodsRules::Go
     return consume(r, g, place_of(s, province));
 }
 
+Money expected_purchases(const GameState& s, const GoodsRules& r, const std::string& tag) {
+    Money total = 0;
+    for (const auto& [id, p] : s.campaign.provinces) {
+        if (p.owner != tag || !s.province_goods.count(id)) continue;
+        const Place place = place_of(s, id);
+        for (const GoodsRules::Good& g : r.catalog) total += value_of(std::max<Quantity>(0, consume(r, g, place) - produce(r, g, place)), g.base_price_micro);
+    }
+    return total;
+}
+
 std::int64_t to_nominal_micro(const GameState& s, const std::string& currency, std::int64_t real_micro) {
     const Currency* c = currency_by_id(s, currency);
     if (!c) return real_micro;
@@ -334,7 +357,9 @@ Money value_of(Quantity quantity, std::int64_t price_micro) { return muldiv(quan
 
 Money cost_of(Quantity quantity, std::int64_t price_micro) {
     if (quantity <= 0 || price_micro <= 0) return 0;
-    return static_cast<Money>((static_cast<Wide>(quantity) * price_micro + kRateOne - 1) / kRateOne);
+    // P0.3.5: saturates like muldiv; before, a result beyond int64 was cut to its low bits.
+    const Wide v = (static_cast<Wide>(quantity) * price_micro + kRateOne - 1) / kRateOne;
+    return v > std::numeric_limits<Money>::max() ? std::numeric_limits<Money>::max() : static_cast<Money>(v);
 }
 
 ActionResult pay(GameState& s, const std::string& payer, const std::string& payee, const Amount& amount) {
@@ -348,6 +373,8 @@ ActionResult pay(GameState& s, const std::string& payer, const std::string& paye
     if (from->second.treasury < debit->value) return {false, "il tesoro non basta"};
     from->second.treasury -= debit->value;
     to->second.treasury += credit->value;
+    trace_treasury(s, from->second, "payment_sent", -debit->value);
+    trace_treasury(s, to->second, "payment_received", credit->value);
     return {true, {}};
 }
 
@@ -470,6 +497,7 @@ void markets_month(GameState& s, const GoodsRules& r, const TradeRules* trade, T
             row.pop[k] = pop;
             const Quantity troops = g.army_per_1000_men * soldiers / 1000;
             f.demand = pop + troops;
+            f.troops = troops;  // P1.1: read by the armies' supply the same day
             // Armies requisition first, from what is there, and pay nothing.
             f.requisitioned = std::min(f.stock, troops);
             f.stock -= f.requisitioned;
@@ -511,21 +539,28 @@ void markets_month(GameState& s, const GoodsRules& r, const TradeRules* trade, T
     }
     std::map<std::string, std::int64_t> affordable;
     for (const auto& [tag, c] : cost) {
-        const Money budget = std::max<Money>(0, treasury_account(s, tag)) * r.import_budget_permille / 1000;
+        // Who pays: the private economy of the provinces when there is one (P0.3.2), with at most a
+        // share of its money in a month, so it never goes below zero; before, the treasury.
+        CountryEconomy& owner = s.countries.at(tag);
+        const Money budget = s.private_economy
+                                 ? std::max<Money>(0, to_account(s, tag, owner.private_money)) * r.private_economy.purchase_budget_permille / 1000
+                                 : std::max<Money>(0, treasury_account(s, tag)) * r.import_budget_permille / 1000;
         affordable[tag] = c <= budget ? 1000 : static_cast<std::int64_t>(static_cast<Wide>(budget) * 1000 / c);
+        if (s.trace_money && c > budget) owner.trace.refused_dc += c - budget;  // what its people could not pay this month
     }
     for (Row& row : rows)
         if (row.owner) row.affordable = affordable[*row.tag];
 
-    std::vector<std::pair<CountryEconomy*, Money>> net;  // by owner, in the market's currency
-    const auto add_net = [&](CountryEconomy* c, Money v) {
-        for (auto& [who, sum] : net)
+    std::vector<std::pair<CountryEconomy*, Money>> net, sales;  // by owner, in the market's currency: net, and gross sales
+    const auto add_to = [](std::vector<std::pair<CountryEconomy*, Money>>& list, CountryEconomy* c, Money v) {
+        for (auto& [who, sum] : list)
             if (who == c) {
                 sum += v;
                 return;
             }
-        net.push_back({c, v});
+        list.push_back({c, v});
     };
+    const auto add_net = [&](CountryEconomy* c, Money v) { add_to(net, c, v); };
     std::vector<std::size_t> sellers, buyers;
     std::vector<Quantity> offers, requests;
     std::vector<const std::string*> seller_states, buyer_states;
@@ -543,6 +578,7 @@ void markets_month(GameState& s, const GoodsRules& r, const TradeRules* trade, T
     for (auto& [mid, m] : s.markets) {
         const std::size_t mi = market_index++;
         net.clear();
+        sales.clear();
         const std::vector<std::size_t>& list = members[mid];
         for (std::size_t k = 0; k < goods; ++k) {
             const GoodsRules::Good& g = r.catalog[k];
@@ -612,16 +648,42 @@ void markets_month(GameState& s, const GoodsRules& r, const TradeRules* trade, T
                     f.sold += d.sold[q];
                     f.stock -= d.sold[q];
                     add_net(rows[sellers[q]].owner, received[q]);
+                    add_to(sales, rows[sellers[q]].owner, received[q]);
                 }
             }
         }
-        // Settlement between states: the net of each, converted into its currency.
+        if (!s.private_economy) {
+            // Settlement between states: the net of each, converted into its currency.
+            for (const auto& [c, v] : net) {
+                if (v == 0) continue;
+                const auto national = convert(s, {v, m.currency}, c->currency);
+                if (!national) continue;
+                c->treasury += national->value;
+                c->trade_balance += national->value;
+                trace_treasury(s, *c, "goods_in_market", national->value);
+            }
+            continue;
+        }
+        // P0.3.2: the sellers and buyers are the provinces' people. Each private economy settles
+        // its net in its currency; the market dues are paid by the sellers' economy to their
+        // state, on what they sold (the same converted amount on both sides).
         for (const auto& [c, v] : net) {
             if (v == 0) continue;
             const auto national = convert(s, {v, m.currency}, c->currency);
             if (!national) continue;
-            c->treasury += national->value;
+            c->private_money += national->value;
             c->trade_balance += national->value;
+            trace_private(s, *c, "goods_in_market", national->value);
+        }
+        for (const auto& [c, v] : sales) {
+            const Money dues = v * r.private_economy.market_dues_permille / 1000;
+            if (dues <= 0) continue;
+            const auto national = convert(s, {dues, m.currency}, c->currency);
+            if (!national) continue;
+            c->private_money -= national->value;
+            c->treasury += national->value;
+            trace_private(s, *c, "market_dues", -national->value);
+            trace_treasury(s, *c, "market_dues", national->value);
         }
     }
 
@@ -679,10 +741,28 @@ void install_goods(Simulation& simulation, const GoodsRules& rules, const world:
         for (auto& [pid, pg] : s.province_goods)
             for (const GoodsRules::Good& g : rules.catalog) pg.goods[g.id].stock = demand_of(s, rules, g, pid) * g.start_stock_months;
     }
+    // The private economies (P0.3.2), once: new games, and saves from before them. Their money
+    // comes from the treasury, no more than a share of it: some months of what the people of the
+    // provinces would buy, so a state that buys more starts its economy with more.
+    if (rules.private_economy.enabled && !s.private_economy) {
+        s.private_economy = true;
+        for (auto& [tag, c] : s.countries) {
+            const Money want = expected_purchases(s, rules, tag) * rules.private_economy.start_months_permille / 1000;  // d.c.
+            const Money cap = std::max<Money>(0, c.treasury) * rules.private_economy.start_max_treasury_permille / 1000;  // national
+            const Money paid = std::min(to_national(s, tag, want), cap);
+            if (paid <= 0) continue;
+            c.treasury -= paid;
+            c.private_money += paid;
+            c.private_start = paid;
+            trace_treasury(s, c, "private_start", -paid);
+            trace_private(s, c, "private_start", paid);
+        }
+    }
     if (!trade) {
         simulation.add_system("markets", Phase::Monthly, [rules](GameState& st, Rng&) {
             for (auto& [tag, c] : st.countries) c.trade_balance = 0;
             markets_month(st, rules);
+            collect_taxes(st);  // P0.3.3: the people pay their taxes after buying what they need
         });
         return;
     }
@@ -699,6 +779,7 @@ void install_goods(Simulation& simulation, const GoodsRules& rules, const world:
             c.customs_base = 0;
         }
         markets_month(st, rules, &rules_trade, routes.get(), rules_merchants ? &*rules_merchants : nullptr, rules_policy ? &*rules_policy : nullptr);
+        collect_taxes(st);  // P0.3.3: the people pay their taxes after buying what they need
     });
 }
 

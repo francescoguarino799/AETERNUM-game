@@ -138,10 +138,10 @@ void Application::draw_straits() {
 void Application::draw_sea_legend(float top) {
     const int w = camera_->viewport_width();
     // As small as the help text: the sea map must stay visible.
-    const float s = kTextScale * 0.72f * pixel_scale_;
-    const float pad = 8.0f * pixel_scale_;
+    const float s = kTextScale * 0.72f * hud_.scale;
+    const float pad = 8.0f * hud_.scale;
     const float line = 12.0f * s;
-    const float box_w = 18.0f * pixel_scale_;
+    const float box_w = 18.0f * hud_.scale;
     std::size_t links = 0, straits_links = 0, coastal = 0;
     for (const world::SeaZoneRecord& z : world_->sea_zones) {
         links += z.links.size();
@@ -171,14 +171,15 @@ void Application::draw_sea_legend(float top) {
             " (costa non significa porto)"};
     float width = render::MapRenderer::measure_text(head, s)[0];
     for (const Entry& e : entries) width = std::max(width, render::MapRenderer::measure_text({e.label}, s)[0] + box_w + pad);
-    const float x = static_cast<float>(w) - width - 2 * pad - 12.0f * pixel_scale_;
+    const float x = static_cast<float>(w) - width - 2 * pad - 12.0f * hud_.scale;
     const float y = top + 2 * pad;
     const float rows = static_cast<float>(head.size() + entries.size());
     renderer_->overlay_rect(x - pad, y - pad, width + 2 * pad, line * rows + 2 * pad, kPanel);
+    panel_blockers_.push_back({x - pad, y - pad, x + width + pad, y + line * rows + pad});
     renderer_->overlay_text(x, y, head, s, kText);
     for (std::size_t i = 0; i < entries.size(); ++i) {
         const float row = y + line * static_cast<float>(head.size() + i);
-        renderer_->overlay_rect(x, row + 2.0f * pixel_scale_, box_w, line - 6.0f * pixel_scale_, entries[i].color);
+        renderer_->overlay_rect(x, row + 2.0f * hud_.scale, box_w, line - 6.0f * hud_.scale, entries[i].color);
         renderer_->overlay_text(x + box_w + pad, row, {entries[i].label}, s, kTextDim);
     }
 }

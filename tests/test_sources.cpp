@@ -83,7 +83,7 @@ SubjectIndex subjects() {
 
 ValidationOptions today() {
     ValidationOptions o;
-    o.today = "2026-10-28";  // latest date recorded in the checked-in data (Wikipedia citations and Wikidata snapshot, rulers of 1444)
+    o.today = "2026-11-04";  // latest date recorded in the checked-in data (approval of CHELSA and ModE-RA, E3)
     return o;
 }
 
@@ -489,8 +489,9 @@ TEST(SourceRepository, ReleaseGateBlocksUntilAMaintainerApproves) {
     ValidationOptions release = today();
     release.release = true;
     const RepositoryReport report = validate_repository(test::source_dir(), release);
-    EXPECT_EQ(report.log.count("release.source_not_approved"), 6u)
-        << "Natural Earth and ISTAT are in_review, Wikipedia, Wikidata, Wikimedia Commons and the Flags Repository are drafts: none is verified";
+    EXPECT_EQ(report.log.count("release.source_not_approved"), 11u)
+        << "Natural Earth, ISTAT and the five other environment sources (ETOPO, GLO-90, WorldCover, Koppen-Geiger, GRWL) are in_review, "
+           "Wikipedia, Wikidata, Wikimedia Commons and the Flags Repository are drafts: only CHELSA and ModE-RA are verified";
 }
 
 TEST(SourceRepository, ExistingDataIsDescribedHonestly) {
@@ -498,7 +499,14 @@ TEST(SourceRepository, ExistingDataIsDescribedHonestly) {
     const auto registry = load_registry(test::source_dir() / "data/sources/registry.json", log);
     ASSERT_TRUE(registry.has_value());
     for (const Source& s : registry->sources) {
-        EXPECT_NE(s.review.status, ReviewStatus::Verified) << s.id << ": nobody has approved it yet";
+        if (s.id == "chelsa_monthly" || s.id == "modera_valler2024") {
+            EXPECT_EQ(s.review.status, ReviewStatus::Verified) << s.id << ": approved by the maintainer at the close of E3";
+            EXPECT_EQ(s.license.status, LicenseStatus::VerifiedCompatible) << s.id;
+            ASSERT_FALSE(s.review.history.empty()) << s.id;
+            EXPECT_TRUE(is_human_reviewer(s.review.history.back().by)) << s.id;
+        } else {
+            EXPECT_NE(s.review.status, ReviewStatus::Verified) << s.id << ": nobody has approved it yet";
+        }
         for (const LicenseEvidence& e : s.license.evidence) EXPECT_FALSE(e.quote.empty()) << s.id;
     }
     const Source* euratlas = registry->find("euratlas_periodis");

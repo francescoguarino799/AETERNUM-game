@@ -1,0 +1,228 @@
+{
+ "$comment": "Proposals of the assistant (phase 2.12) for the symbols of the two priority groups of the review (the 16 symbols of the great powers and the 11 of the states at war in 1444, from the contact sheets of phase 2.11, without repeats), and for the symbol added in this phase. A proposal is NOT a decision: only a person decides, in human_review.json. review_inventory.js shows proposed_decision, human_review.status and review_notes side by side; proposals are never counted as approvals. proposed_decision: approve | reject | needs_research. Phase 2.12.1: the Hungarian note updated after the comparison with Cgm 145, image 43; no other change.",
+ "format": 1,
+ "proposed_by": "assistant:claude",
+ "date": "2026-11-27",
+ "proposals": [
+  {
+   "entity": "castiglia",
+   "file": "assets/heraldry/castiglia/coat_of_arms.png",
+   "proposed_decision": "approve",
+   "review_notes": "Inquartato di Castiglia (castello) e León (leone), come lo stemmario di Grünenberg (BSB Cgm 145, circa 1480, immagine 44: «das königreich von Castilia») lo mostra per il regno, 36 anni dopo il 1444. Il disegno è moderno (Heralder), fondato su Menéndez-Pidal (1999). Il leone nell'armoriale è nero (il porpora antico), nel file porpora: differenza di resa, non di attribuzione.",
+   "evidence": [
+    "BSB Cgm 145, immagine 44 (artifacts/phase-2.12/sources/bsb_Cgm145/image_0044.jpg)",
+    "F. Menéndez-Pidal de Navascués, Símbolos de España (1999), citato dal file"
+   ]
+  },
+  {
+   "entity": "castiglia",
+   "file": "assets/heraldry/castiglia/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Pendone reale «in stile XV secolo», senza una fonte puntuale per il disegno della bandiera; le armi sono quelle giuste (vedi lo stemma). Da confrontare con una raffigurazione d'epoca di un pendone castigliano prima di approvarlo.",
+   "evidence": [
+    "descrizione del file su Commons (Heralder, 2013)"
+   ]
+  },
+  {
+   "entity": "lituania",
+   "file": "assets/heraldry/lituania/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "L'immagine è il cavaliere (Vytis, «Pogoń») con lo scudo della doppia croce su campo rosso, l'insegna lituana; ma la descrizione del file su Commons parla di «Flags of Ruthenian lands in the battle of Tannenberg, 1410» (Banderia Prutenorum), mentre il titolo dice «Grand Duchy of Lithuania (1403–1410)»: incoerenza della descrizione, non dell'immagine. Insegna di Grunwald (1410), 34 anni prima del 1444, in forma di bandiera a coda. Da confrontare con la Banderia Prutenorum (Długosz, 1448) per sapere quale insegna rappresenta.",
+   "evidence": [
+    "descrizione del file su Commons (Alex Tora, 2008)"
+   ]
+  },
+  {
+   "entity": "ottomano",
+   "file": "assets/heraldry/ottomano/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Bandiera attribuita agli Ottomani da un cartografo maiorchino nell'Atlante catalano (1375): è come un europeo raffigurava lo Stato, non un'insegna che gli Ottomani usassero sicuramente; 69 anni prima del 1444. Accettabile come segnaposto documentato, da sostituire se si trova un'insegna d'uso ottomano (per esempio la tughra di Murad II, che il Met Open Access non ha: solo quelle di Solimano, 1555–60).",
+   "evidence": [
+    "Atlante catalano (BnF, Esp. 30)",
+    "Met Open Access, ricerca «tughra» (artifacts/phase-2.12/sources/met/)"
+   ]
+  },
+  {
+   "entity": "timuridi",
+   "file": "assets/heraldry/timuridi/emblem.png",
+   "proposed_decision": "approve",
+   "review_notes": "Tre anelli, simbolo di Timur sulle monete timuridi (la descrizione cita una moneta di Shaykh Abu Ishaq, circa 1393–1405) e nelle fonti europee (Clavijo). Uso dinastico continuato dai successori; il simbolo è un'insegna, non uno stemma europeo, e così è presentato.",
+   "evidence": [
+    "descrizione del file su Commons, con la moneta citata"
+   ]
+  },
+  {
+   "entity": "moldavia",
+   "file": "assets/heraldry/moldavia/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "«Ricostruzione contemporanea» (lo dice la descrizione) dal sigillo di Alessandro il Buono (1400–1432): la testa d'uro è attestata dai sigilli; i colori della bandiera vengono da fonti successive (XV–XVI secolo). Il sigillo stesso sarebbe un simbolo più sicuro dello Stato.",
+   "evidence": [
+    "descrizione del file su Commons (sigillo nel Museo nazionale di storia della Romania)"
+   ]
+  },
+  {
+   "entity": "inghilterra",
+   "file": "assets/heraldry/inghilterra/flag.png",
+   "proposed_decision": "approve",
+   "review_notes": "Inquartato di Francia moderna e Inghilterra, le armi reali dal 1406: lo stemmario di Grünenberg (BSB Cgm 145, circa 1480, immagine 47: «Der künig von Engellandt und hibernia») le mostra uguali. Il file è l'insegna (bandiera) delle stesse armi.",
+   "evidence": [
+    "BSB Cgm 145, immagine 47 (artifacts/phase-2.12/sources/bsb_Cgm145/image_0047.jpg)"
+   ]
+  },
+  {
+   "entity": "ayutthaya",
+   "file": "assets/heraldry/ayutthaya/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Bandiera rossa unita, attestata come insegna commerciale siamese da fonti europee del XVII–XVIII secolo (il file è datato 1700). Nessuna prova per il 1444.",
+   "evidence": [
+    "descrizione del file su Commons"
+   ]
+  },
+  {
+   "entity": "francia",
+   "file": "assets/heraldry/francia/coat_of_arms.png",
+   "proposed_decision": "approve",
+   "review_notes": "France moderne (d'azzurro a tre gigli d'oro), adottata dai re di Francia intorno al 1376 e portata da Carlo VII nel 1444: attribuzione storicamente solida. Lo stesso inquartato inglese di Grünenberg (immagine 47) la riporta come Francia moderna. La pagina francese di Cgm 145 non è stata esaminata in questa fase.",
+   "evidence": [
+    "BSB Cgm 145, immagine 47 (quarti di Francia moderna)"
+   ]
+  },
+  {
+   "entity": "portogallo",
+   "file": "assets/heraldry/portogallo/coat_of_arms.png",
+   "proposed_decision": "approve",
+   "review_notes": "Armi della casa d'Aviz (1385–1481): quinas, bordura di castelli e le estremità della croce verde fiorita dell'ordine d'Aviz, come descritte nel file; periodo che comprende il 1444 (Alfonso V). Non confrontato in questa fase con la pagina portoghese di un armoriale d'epoca.",
+   "evidence": [
+    "descrizione del file su Commons (blasonatura completa)"
+   ]
+  },
+  {
+   "entity": "portogallo",
+   "file": "assets/heraldry/portogallo/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Bandiera d'armi del regno 1385–1485: plausibile (bandiera con le stesse armi), ma il file non cita una fonte d'epoca per la bandiera.",
+   "evidence": [
+    "descrizione del file su Commons"
+   ]
+  },
+  {
+   "entity": "svezia",
+   "file": "assets/heraldry/svezia/coat_of_arms.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Ridisegno dello stemmario di Gelre (folio 65v, 1370–1395). Nel 1444 la Svezia è nell'Unione di Kalmar sotto Cristoforo di Baviera, che portava armi d'unione: da verificare quale simbolo della Svezia sia giusto per il 1444 (tre corone o leone dei Folkunghi).",
+   "evidence": [
+    "stemmario di Gelre, f. 65v (citato dal file)"
+   ]
+  },
+  {
+   "entity": "ashikaga",
+   "file": "assets/heraldry/ashikaga/emblem-dynastic.png",
+   "proposed_decision": "approve",
+   "review_notes": "Mon del clan Ashikaga (due tratti orizzontali, «futatsubiki»), insegna della famiglia degli shōgun Muromachi: correttamente presentato come simbolo della casa, non dello Stato.",
+   "evidence": [
+    "descrizione del file su Commons"
+   ]
+  },
+  {
+   "entity": "hafsidi",
+   "file": "assets/heraldry/hafsidi/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Bandiera di Tunisi nelle carte nautiche del XIV secolo, ridisegnata da Flags of the World: raffigurazione europea, anteriore al 1444.",
+   "evidence": [
+    "crwflags.com/fotw/flags/tn-hist.html (citato dal file)"
+   ]
+  },
+  {
+   "entity": "mamelucchi",
+   "file": "assets/heraldry/mamelucchi/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Stendardo giallo sul Cairo nell'Atlante catalano (1375): raffigurazione europea, 69 anni prima; il giallo come colore sultaniale mamelucco è plausibile ma da documentare con una fonte mamelucca.",
+   "evidence": [
+    "Atlante catalano (BnF, Esp. 30)"
+   ]
+  },
+  {
+   "entity": "karaman",
+   "file": "assets/heraldry/karaman/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Bandiera di Konya nel Libro del conoscimiento (circa 1350–1385): opera geografica castigliana di attendibilità discussa per le bandiere; anteriore al 1444.",
+   "evidence": [
+    "Libro del conoscimiento de todos los reinos"
+   ]
+  },
+  {
+   "entity": "sforza_marca",
+   "file": "assets/heraldry/sforza_marca/coat_of_arms-dynastic.png",
+   "proposed_decision": "approve",
+   "review_notes": "Armi degli Attendolo Sforza (leone con la mela cotogna), concesse nel 1401: le porta Francesco Sforza, signore della Marca nel 1444. Presentate come armi della casa, non dello Stato, come vanno presentate.",
+   "evidence": [
+    "C. Maspoli, «Arme e imprese viscontee sforzesche», Archivum heraldicum 111 (1997), citato dal file"
+   ]
+  },
+  {
+   "entity": "vijayanagara",
+   "file": "assets/heraldry/vijayanagara/emblem.jpg",
+   "proposed_decision": "approve",
+   "review_notes": "Il varaha con sole e luna è l'insegna dei re di Vijayanagara sulle concessioni e sulle monete, anche sotto i Sangama (dinastia regnante nel 1444). Il disegno è del 1936 (Vijayanagara Sexcentenary Commemoration Volume): fedele all'insegna, non all'oggetto di un anno preciso.",
+   "evidence": [
+    "Vijayanagara Sexcentenary Commemoration Volume (1936), archive.org (citato dal file)"
+   ]
+  },
+  {
+   "entity": "kastrioti",
+   "file": "assets/heraldry/kastrioti/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Drappo rosso con aquila bicipite nera alzato da Scanderbeg secondo Marin Barlezio (biografia del 1508–1510): fonte posteriore di oltre sessant'anni; nel 1444 è l'insegna di Scanderbeg e della Lega di Alessio più che dello Stato. Da classificare come insegna del sovrano o della casa.",
+   "evidence": [
+    "M. Barlezio, Historia de vita et gestis Scanderbegi (1508–1510)",
+    "K. Frashëri, Gjergj Kastrioti Skënderbeu: jeta dhe vepra, 1405–1468, p. 214, citato dal file"
+   ]
+  },
+  {
+   "entity": "kastrioti",
+   "file": "assets/heraldry/kastrioti/coat_of_arms-dynastic.png",
+   "proposed_decision": "reject",
+   "review_notes": "Ricostruzione digitale di un'illustrazione stampata nel 1904 (G. Schirò, Gli Albanesi e la Questione Balcanica) senza una fonte d'epoca dietro: certezza troppo bassa anche per un simbolo secondario.",
+   "evidence": [
+    "descrizione del file su Commons"
+   ]
+  },
+  {
+   "entity": "stato_chiesa",
+   "file": "assets/heraldry/stato_chiesa/coat_of_arms.png",
+   "proposed_decision": "approve",
+   "review_notes": "Chiavi decussate e triregno, emblema della Sede apostolica attestato nel XV secolo (anche sulle monete pontificie). Il disegno è moderno; la forma rinascimentale è dichiarata.",
+   "evidence": [
+    "descrizione del file su Commons"
+   ]
+  },
+  {
+   "entity": "triplice_alleanza",
+   "file": "assets/heraldry/triplice_alleanza/emblem.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Glifi toponimici di Texcoco, Tenochtitlan e Tlacopan come nel Codice Mendoza (circa 1541): tradizione grafica precoloniale, ma documento posteriore e composizione moderna dei tre glifi in un'unica immagine. Non è uno stemma: va presentato come glifi delle tre città.",
+   "evidence": [
+    "Codice Mendoza (Bodleian, MS. Arch. Selden. A. 1)"
+   ]
+  },
+  {
+   "entity": "qara_qoyunlu",
+   "file": "assets/heraldry/qara_qoyunlu/flag.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Bandiera ricostruita secondo İ. H. Uzunçarşılı (1937); il nodo della felicità è attestato sulle monete Qara Qoyunlu, la bandiera no. Il simbolo delle monete sarebbe più sicuro.",
+   "evidence": [
+    "İ. H. Uzunçarşılı, Anadolu Beylikleri ve Akkoyunlu, Karakoyunlu Devletleri (1937), citato dal file"
+   ]
+  },
+  {
+   "entity": "ungheria",
+   "file": "assets/heraldry/ungheria/coat_of_arms.png",
+   "proposed_decision": "needs_research",
+   "review_notes": "Simbolo nuovo della fase 2.12: le fasce d'Árpád («VNGERN») ritagliate dall'originale dello stemmario di Zurigo (circa 1330–1345, pubblico dominio). Attribuzione certa per il regno, ma oltre un secolo prima del 1444 e senza la doppia croce che le armi del regno portano nel XV secolo. Fase 2.12.1, confronto con lo stemmario di Grünenberg (BSB Cgm 145, immagine 43, circa 1480, Public Domain Mark): sotto la rubrica «Der küng von Vngarn» le armi del regno sono due scudi affiancati, le fasce e la doppia croce d'argento sul monte verde, con un solo elmo e cimiero sopra entrambi e le insegne dell'Ordine del Drago; fra i due scudi c'è lo scudetto del regno di «Wossin» (la Bosnia, «gehört vnter den küng von vngarn»). È una fonte più vicina al 1444 e con la doppia croce, ma le armi complete non stanno in un solo scudo: un'immagine sola richiederebbe di comporre due ritagli (una costruzione, non il documento) oppure di prendere anche elmo, cimiero e scudo bosniaco. Si tiene lo scudo di Zurigo come candidato di classe C; la scelta (Zurigo, un solo scudo di Grünenberg, una terza fonte più vicina al 1444) resta a una persona.",
+   "evidence": [
+    "Zürcher Wappenrolle, SNM AG 2760, 2r (artifacts/phase-2.12/sources/e-codices_AG2760/)",
+    "BSB Cgm 145, immagine 43 (artifacts/phase-2.12.1/sources/bsb_Cgm145/image_0043.jpg): fasce, doppia croce sul monte, scudetto del regno di «Wossin» (Bosnia), insegne dell'Ordine del Drago"
+   ]
+  }
+ ]
+}

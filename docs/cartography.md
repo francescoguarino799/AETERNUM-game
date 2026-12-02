@@ -62,6 +62,15 @@ Earth scaricati e non usati (`data/geo/raw/raster/`): sono stati recuperati qui.
 Il gioco le carica all'avvio. Se mancano o la GPU non le regge, la console lo dice
 e la mappa si disegna come prima.
 
+### Immagini dai dati geografici (E3)
+
+`aeternum_import environment` genera anche `physical_land.aetimg`, `physical_sea.aetimg` e `physical_relief.aetimg`, che il gioco preferisce quando esistono:
+- **terra:** ogni pixel mescola, nelle loro quote reali, le classi del terreno (pianura, collina, altopiano, montagna, alta montagna oltre 3.000 m), il deserto (clima Köppen BW, montagne escluse), il ghiaccio permanente e le zone umide (WorldCover); alfa è l'ombreggiatura calcolata dalle quote ETOPO;
+- **mare:** R è la profondità ETOPO su scala a radice quadrata (255 bassi fondali), G la distanza dalla costa, B la maschera dell'acqua;
+- **rilievo fine:** un canale, 8192×4096, che sostituisce alfa e vale per tutte le modalità con il rilievo. L'occhio legge il dettaglio dalla luminosità: costa un terzo di una terra a 8192 RGBA. Facoltativo: se manca, il gioco usa alfa.
+
+Foreste e coltivi non sono dipinti: sarebbero l'uso moderno del suolo. Colori in `data/geo/physical_palette.json`; prima e dopo in `artifacts/environment-e3/physical_map/`; dettagli in `docs/audit/MILITARY_ENVIRONMENT_CLIMATE.md`.
+
 ### Che cosa è dato e che cosa è effetto
 
 - **Dato**: il rilievo ombreggiato e i colori del suolo sono immagini di Natural
@@ -80,11 +89,13 @@ e la mappa si disegna come prima.
 - Anche la doppia linea pallida della costa, sotto quella scura, è un effetto:
   due passate spostate di un pixel in diagonale.
 
+Nella mappa fisica i confini delle province ci sono, con un tratto più lieve di quello politico, tranne nel dettaglio più grossolano del mondo intero.
+
 ### Quanto terreno per modalità (`terrain_style`)
 
 | Modalità | Colori del suolo | Rilievo | Fondali e fascia costiera | Incisione dei monti |
 |---|---:|---:|---:|---:|
-| Fisica | 0,62 | 1,0 | 1,0 | 0,55 |
+| Fisica | 0,92 | 1,0 | 1,0 | 0 |
 | Politica | 0 | 0,55 | 0,85 | 0,45 |
 | Economia, religione, evoluzione | 0 | 0,32 | 0,7 | 0 |
 | Province, revisione, diagnostica, mari | 0 | 0,4 | 0,7 | 0,45 |

@@ -34,6 +34,27 @@ constexpr std::pair<Kind, std::string_view> kKinds[] = {
     {Kind::CoatOfArms, "coat_of_arms"}, {Kind::Flag, "flag"}, {Kind::Seal, "seal"}, {Kind::Emblem, "emblem"}};
 constexpr std::pair<Role, std::string_view> kRoles[] = {
     {Role::State, "state"}, {Role::Dynastic, "dynastic"}, {Role::Ruler, "ruler"}, {Role::Military, "military"}, {Role::City, "city"}};
+constexpr std::pair<Insignia, std::string_view> kInsignia[] = {
+    {Insignia::Arms, "arms"},
+    {Insignia::Seal, "seal"},
+    {Insignia::Emblem, "emblem"},
+    {Insignia::StateFlag, "state_flag"},
+    {Insignia::CommunalFlag, "communal_flag"},
+    {Insignia::RoyalBanner, "royal_banner"},
+    {Insignia::DynasticBanner, "dynastic_banner"},
+    {Insignia::BattleBanner, "battle_banner"},
+    {Insignia::WarFlag, "war_flag"},
+    {Insignia::ChartFlag, "chart_flag"},
+    {Insignia::EcclesiasticalBanner, "ecclesiastical_banner"},
+    {Insignia::Pennant, "pennant"},
+    {Insignia::TradeFlag, "trade_flag"},
+    {Insignia::ReconstructedFlag, "reconstructed_flag"},
+    {Insignia::OriginalBanner, "original_banner"}};
+constexpr std::pair<DesignType, std::string_view> kDesignTypes[] = {
+    {DesignType::Historical, "historical"},
+    {DesignType::HistoricalReconstruction, "historical_reconstruction"},
+    {DesignType::AiOriginal, "ai_original"},
+    {DesignType::Provisional, "provisional"}};
 constexpr std::pair<Status, std::string_view> kStatuses[] = {
     {Status::Candidate, "candidate"}, {Status::Verified, "verified"}, {Status::Rejected, "rejected"}};
 constexpr std::pair<Certainty, std::string_view> kCertainties[] = {
@@ -84,6 +105,55 @@ const Record* Registry::find(std::string_view entity) const {
 
 std::string_view to_string(Kind v) { return name_of(v, kKinds); }
 std::string_view to_string(Role v) { return name_of(v, kRoles); }
+std::string_view to_string(DesignType v) { return v == DesignType::Unstated ? std::string_view{} : name_of(v, kDesignTypes); }
+
+std::string_view label_it(DesignType v) {
+    switch (v) {
+        case DesignType::Unstated: return "";
+        case DesignType::Historical: return "riproduzione di un documento d'epoca";
+        case DesignType::HistoricalReconstruction: return "disegno moderno da fonti";
+        case DesignType::AiOriginal: return "disegno originale, non storico";
+        case DesignType::Provisional: return "immagine provvisoria, da valutare";
+    }
+    return "";
+}
+
+std::string_view to_string(Insignia v) { return v == Insignia::None ? std::string_view{} : name_of(v, kInsignia); }
+
+bool is_flag_insignia(Insignia v) { return v != Insignia::None && v != Insignia::Arms && v != Insignia::Seal && v != Insignia::Emblem; }
+
+bool insignia_fits(Kind kind, Insignia v) {
+    if (v == Insignia::None) return true;
+    switch (kind) {
+        case Kind::CoatOfArms: return v == Insignia::Arms;
+        case Kind::Seal: return v == Insignia::Seal;
+        case Kind::Emblem: return v == Insignia::Emblem;
+        case Kind::Flag: return is_flag_insignia(v);
+    }
+    return false;
+}
+
+std::string_view label_it(Insignia v) {
+    switch (v) {
+        case Insignia::None: return "";
+        case Insignia::Arms: return "stemma";
+        case Insignia::Seal: return "sigillo";
+        case Insignia::Emblem: return "insegna";
+        case Insignia::StateFlag: return "bandiera dello Stato";
+        case Insignia::CommunalFlag: return "insegna del Comune";
+        case Insignia::RoyalBanner: return "stendardo del sovrano";
+        case Insignia::DynasticBanner: return "insegna della casa regnante";
+        case Insignia::BattleBanner: return "insegna di battaglia";
+        case Insignia::WarFlag: return "bandiera di guerra";
+        case Insignia::ChartFlag: return "bandiera attribuita dalle carte nautiche";
+        case Insignia::EcclesiasticalBanner: return "insegna ecclesiastica o di un Ordine";
+        case Insignia::Pennant: return "pennone";
+        case Insignia::TradeFlag: return "bandiera commerciale";
+        case Insignia::ReconstructedFlag: return "bandiera ricostruita";
+        case Insignia::OriginalBanner: return "vessillo originale AETERNUM (non storico)";
+    }
+    return "";
+}
 std::string_view to_string(Status v) { return name_of(v, kStatuses); }
 std::string_view to_string(Certainty v) { return name_of(v, kCertainties); }
 std::string_view to_string(HistoricalStatus v) { return name_of(v, kHistorical); }
@@ -181,6 +251,23 @@ std::optional<Registry> parse_registry(std::string_view text, std::string_view c
                 sym.height = s.value("height", 0);
                 sym.sha256 = str(s, "sha256");
                 sym.period = str(s, "period");
+                if (const std::string ins = str(s, "insignia"); !ins.empty()) {  // phase 2.12.1
+                    const auto v = lookup(ins, kInsignia);
+                    if (!v || !insignia_fits(sym.kind, *v)) {
+                        log.error("heraldry.insignia", rec.entity + " " + sym.file + ": insignia \"" + ins + "\" unknown or not of a " + std::string(to_string(sym.kind)));
+                        continue;
+                    }
+                    sym.insignia = *v;
+                }
+                sym.insignia_note = str(s, "insignia_note");
+                if (const std::string dt = str(s, "design_type"); !dt.empty()) {  // phase 2.12.2
+                    const auto v = lookup(dt, kDesignTypes);
+                    if (!v) {
+                        log.error("heraldry.design_type", rec.entity + " " + sym.file + ": design_type \"" + dt + "\" unknown");
+                        continue;
+                    }
+                    sym.design = *v;
+                }
                 sym.reviewed_by = str(s, "reviewed_by");
                 sym.reviewed_on = str(s, "reviewed_on");
                 sym.used_from = str(s, "used_from");
@@ -214,6 +301,24 @@ std::optional<Registry> parse_registry(std::string_view text, std::string_view c
                 p.caption = str(src, "caption");
                 p.search_query = str(src, "search_query");
                 p.commons_title = str(src, "commons_title");
+                p.institution = str(src, "institution");  // phase 2.12: archives
+                p.shelfmark = str(src, "shelfmark");
+                p.locator = str(src, "locator");
+                p.iiif_manifest = str(src, "iiif_manifest");
+                p.rights_note = str(src, "rights_note");
+                p.conversion = str(src, "conversion");
+                p.design_file = str(src, "design_file");  // phase 2.12.2: the project's drawings
+                p.design_rationale = str(src, "design_rationale");
+                p.generation_tool = str(src, "generation_tool");
+                p.generation_model = str(src, "generation_model");
+                p.generation_prompt = str(src, "generation_prompt");
+                p.generation_date = str(src, "generation_date");
+                p.license_status = str(src, "license_status");
+                p.figma_file_url = str(src, "figma_file_url");  // phase 2.12.2, Figma studio
+                p.figma_page = str(src, "figma_page");
+                p.figma_frame = str(src, "figma_frame");
+                p.figma_node = str(src, "figma_node");
+                p.figma_alternatives = str(src, "figma_alternatives");
                 p.description_url = str(src, "description_url");
                 p.author = str(src, "author");
                 p.credit = str(src, "credit");
@@ -241,13 +346,17 @@ std::optional<Registry> load_registry(const fs::path& path, geo::IssueLog& log) 
 }
 
 const Symbol* primary_symbol(const Record& record) {
-    const Symbol* best = nullptr;
-    for (const Role role : {Role::State, Role::Dynastic}) {
-        for (const Symbol& s : record.symbols) {
-            if (s.role != role || s.status == Status::Rejected) continue;
-            if (!best || rank(s) < rank(*best)) best = &s;
+    // Priority 2: a historical symbol (of the state, else of the house) always comes before an original emblem of the
+    // project, which stands for the nation only when the record has nothing historical.
+    for (const bool original : {false, true}) {
+        const Symbol* best = nullptr;
+        for (const Role role : {Role::State, Role::Dynastic}) {
+            for (const Symbol& s : record.symbols) {
+                if (s.role != role || s.status == Status::Rejected || (s.design == DesignType::AiOriginal) != original) continue;
+                if (!best || rank(s) < rank(*best)) best = &s;
+            }
+            if (best) return best;
         }
-        if (best) return best;
     }
     return nullptr;
 }
@@ -384,11 +493,16 @@ Coverage check_registry(const Registry& registry, const CheckOptions& options, g
         }
         if (!rec.external.flags_repository.empty()) ++cov.flags_repository_matches;
         const Symbol* primary = primary_symbol(rec);
-        ++cov.by_historical[std::string(to_string(historical_status(rec)))];
-        if (!primary && rec.missing_reason.empty()) {
-            if (v2) log.error("heraldry.missing_reason", id + ": no symbol and no reason recorded");
-            else log.warn("heraldry.missing_reason", id + ": no symbol and no reason recorded");
+        // Priority 2: a nation shown by an original emblem is counted apart, never among the historical statuses: it has no
+        // historical symbol, and its record still says why (missing_reason).
+        const bool by_original = primary && primary->design == DesignType::AiOriginal;
+        ++cov.by_historical[by_original ? std::string("ORIGINALE_AETERNUM") : std::string(to_string(historical_status(rec)))];
+        if ((!primary || by_original) && rec.missing_reason.empty()) {
+            if (v2) log.error("heraldry.missing_reason", id + ": no historical symbol and no reason recorded");
+            else log.warn("heraldry.missing_reason", id + ": no historical symbol and no reason recorded");
         }
+        if (!primary) log.warn("heraldry.no_emblem", id + ": no emblem at all: the game shows the provisional mark");
+        if (by_original) ++cov.original;
         if (!primary) ++cov.missing;
         else {
             ++cov.with_symbol;
@@ -413,14 +527,61 @@ Coverage check_registry(const Registry& registry, const CheckOptions& options, g
                 log.error("heraldry.verified_by", where + ": only a person (github:/person:) can verify");
             if (s.reviewed_by.empty()) log.error("heraldry.review", where + ": no reviewer");
             if (s.period.empty()) log.error("heraldry.period", where + ": no period");
-            if (s.source.commons_title.empty() || s.source.description_url.empty())
+            // Phase 2.12.1: a flag says what kind of insignia it is (a royal banner, a battle standard, a cartographer's flag...).
+            if (s.kind == Kind::Flag && s.insignia == Insignia::None)
+                log.warn("heraldry.insignia", where + ": a flag without its kind of insignia (data/heraldry/insignia.json)");
+            // Phase 2.12: an image from an archive names the institution, the shelfmark, the place in the document and
+            // the rights checked, instead of a Commons file.
+            // Phase 2.12.2: a drawing of the project names its SVG, the choices made, the tool and the image model (or none),
+            // its rights and at least one source with a page; an original design is never a historical symbol.
+            if (s.design == DesignType::AiOriginal &&
+                (s.historical == HistoricalStatus::VerifiedHistorically || s.historical == HistoricalStatus::DocumentedReconstruction))
+                log.error("heraldry.design_type", where + ": an original design is not a historical symbol (historical status " + std::string(to_string(s.historical)) + ")");
+            // Priority 2: an original emblem of the project is declared as such in every field, and only it may be an
+            // original banner; it never names a historical source, and it does not stand beside a historical symbol (when one
+            // is found, the original goes).
+            if (s.source.from_original()) {
+                if (s.design != DesignType::AiOriginal) log.error("heraldry.original", where + ": an original emblem must be design_type ai_original");
+                if (s.historical != HistoricalStatus::Unverified) log.error("heraldry.original", where + ": an original emblem has historical status NON_VERIFICATO");
+                if (!s.historical_sources.empty()) log.error("heraldry.original", where + ": an original emblem names no historical source");
+                if (s.kind == Kind::Flag && s.insignia != Insignia::OriginalBanner) log.error("heraldry.original", where + ": an original banner has insignia original_banner");
+                if (s.role != Role::State) log.error("heraldry.original", where + ": an original emblem stands for the state");
+                for (const Symbol& other : rec.symbols)
+                    if (!other.source.from_original() && other.status != Status::Rejected)
+                        log.warn("heraldry.original", where + ": an original emblem beside the historical symbol " + other.file + " (it should go)");
+            } else if (s.insignia == Insignia::OriginalBanner) {
+                log.error("heraldry.original", where + ": insignia original_banner on a symbol that is not an original emblem");
+            }
+            if (s.source.from_project()) {
+                if (s.source.design_file.empty() || s.source.design_rationale.empty() || s.source.generation_tool.empty() || s.source.generation_model.empty())
+                    log.error("heraldry.provenance", where + ": a drawing of the project without its source file, choices, tool or image model");
+                if (s.source.license_status.empty()) log.error("heraldry.license", where + ": a drawing of the project without what is known of its rights");
+                if (s.design == DesignType::Historical) log.error("heraldry.design_type", where + ": a drawing of the project is not a document of the time");
+                bool sourced = false;
+                for (const HistoricalSource& h : s.historical_sources) sourced = sourced || !h.url.empty();
+                if (s.design == DesignType::HistoricalReconstruction && !sourced)
+                    log.error("heraldry.provenance", where + ": a reconstruction without a source that justifies it");
+                // A Figma design is traced back to its file and node, and an AI drawing is not a documented reconstruction
+                // until a person has looked at it.
+                if (s.source.from_figma()) {
+                    if (s.source.figma_file_url.empty() || s.source.figma_node.empty() || s.source.generation_prompt.empty())
+                        log.error("heraldry.provenance", where + ": a Figma design without its file, node or prompt");
+                    if ((s.historical == HistoricalStatus::DocumentedReconstruction || s.historical == HistoricalStatus::VerifiedHistorically) && s.status != Status::Verified)
+                        log.error("heraldry.design_type", where + ": an AI drawing is not a documented reconstruction before a person's review");
+                }
+            } else if (s.source.from_archive()) {
+                if (s.source.institution.empty() || s.source.shelfmark.empty() || s.source.locator.empty() || s.source.description_url.empty())
+                    log.error("heraldry.provenance", where + ": an archive image without institution, shelfmark, place in the document or page");
+                if (s.source.rights_note.empty()) log.error("heraldry.license", where + ": an archive image without the rights checked for it");
+            } else if (s.source.commons_title.empty() || s.source.description_url.empty()) {
                 log.error("heraldry.provenance", where + ": no source file or description page");
+            }
             const bool via_flags = s.source.found_via == "flags_repository" && !s.source.flags_repository_id.empty();
-            if (s.source.article.empty() && s.source.search_query.empty() && !via_flags)
+            if (s.source.article.empty() && s.source.search_query.empty() && !via_flags && !s.source.from_archive() && !s.source.from_project())
                 log.error("heraldry.provenance", where + ": neither an article, a search nor a Flags Repository entry records how it was found");
             if (v2) {
                 if (s.reviewed_on.empty()) log.error("heraldry.review", where + ": no review date");
-                if (s.source.asset_url.empty()) log.error("heraldry.provenance", where + ": no URL of the downloaded image");
+                if (s.source.asset_url.empty() && !s.source.from_project()) log.error("heraldry.provenance", where + ": no URL of the downloaded image");
                 if (s.historical == HistoricalStatus::VerifiedHistorically && (s.status != Status::Verified || !human(s.reviewed_by)))
                     log.error("heraldry.verified_by", where + ": historically verified only by a person's review");
                 const bool sa = s.source.license.find("SA") != std::string::npos;
@@ -438,7 +599,7 @@ Coverage check_registry(const Registry& registry, const CheckOptions& options, g
             }
             if (s.source.author.empty() && s.source.credit.empty())
                 log.warn("heraldry.author", where + ": Commons gives neither author nor credit");
-            if (!licence_ok(s.source.license)) log.error("heraldry.license", where + ": licence '" + s.source.license + "' is not a free licence");
+            if (!s.source.from_project() && !licence_ok(s.source.license)) log.error("heraldry.license", where + ": licence '" + s.source.license + "' is not a free licence");
             if (!files.insert(s.file).second) log.error("heraldry.duplicate_file", where + ": listed twice");
             const std::string prefix = "assets/heraldry/" + id + "/";
             if (!s.file.starts_with(prefix)) log.error("heraldry.association", where + ": file outside " + prefix);
@@ -571,6 +732,7 @@ std::vector<InventoryRow> inventory_rows(const Registry& registry, const std::ve
         }
         const Symbol* s = r ? primary_symbol(*r) : nullptr;
         row.historical = std::string(to_string(r ? historical_status(*r) : HistoricalStatus::Missing));
+        if (s && s->design == DesignType::AiOriginal) row.historical = "ORIGINALE_AETERNUM";  // Priority 2: never a historical status
         if (s) {
             row.file = s->file;
             row.kind = std::string(to_string(s->kind));
@@ -578,7 +740,8 @@ std::vector<InventoryRow> inventory_rows(const Registry& registry, const std::ve
             row.period = !s->used_from.empty() || !s->used_to.empty() ? "uso " + s->used_from + "–" + s->used_to
                          : !s->attested_from.empty() || !s->attested_to.empty() ? "attestato " + s->attested_from + "–" + s->attested_to
                                                                               : s->period;
-            row.source = s->source.commons_title;
+            row.source = s->source.from_original() ? "emblema originale AETERNUM (" + s->source.design_file + "); simbolo storico: " + r->missing_reason
+                                                   : s->source.commons_title;
             row.license = s->source.license;
             row.certainty = std::string(to_string(s->certainty));
             row.review = std::string(to_string(s->status)) + " (" + s->reviewed_by + ")";

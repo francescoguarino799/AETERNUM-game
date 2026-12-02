@@ -13,6 +13,9 @@
 
 namespace aeternum::game {
 
+// Phase 2.12: whether the builder below adds its tab (its only condition), for the titles of the tabs without the tab
+// (the bar: Application::player_view).
+[[nodiscard]] bool has_trade_policy_tab(const StateCard& card, const sim::GameState& state);
 void add_trade_policy_tab(StateCard& card, const sim::GameState& state, const sim::PolicyRules& rules, const sim::GoodsRules* goods, const std::string& player,
                           const std::string& province);
 

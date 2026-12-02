@@ -23,6 +23,10 @@ constexpr int kMaxOpinion = 20;
 
 void stop_runaway(lua_State* L, lua_Debug*) { luaL_error(L, "troppe istruzioni: lo script è stato fermato"); }
 
+// Lua counts the instructions of every call together: setting the hook again before a
+// call starts its count from zero, so the limit is the call's own.
+void restart_instruction_count(lua_State* L) { lua_sethook(L, stop_runaway, LUA_MASKCOUNT, kInstructionLimit); }
+
 struct Effect {
     enum Kind { Stability, Opinion, Log } kind;
     double points = 0;
@@ -65,6 +69,13 @@ CourtEvents::~CourtEvents() = default;
 CourtEvents::CourtEvents(CourtEvents&&) noexcept = default;
 CourtEvents& CourtEvents::operator=(CourtEvents&&) noexcept = default;
 
+std::string clip_utf8(const std::string& text, std::size_t bytes) {
+    if (text.size() <= bytes) return text;
+    std::size_t end = bytes;
+    while (end > 0 && (static_cast<unsigned char>(text[end]) & 0xC0) == 0x80) --end;  // text[end] continues a character: it goes too
+    return text.substr(0, end);
+}
+
 std::optional<CourtEvents> CourtEvents::load(const std::filesystem::path& file, std::string& error) {
     std::ifstream in(file, std::ios::binary);
     if (!in) {
@@ -105,7 +116,7 @@ std::optional<CourtEvents> CourtEvents::from_source(const std::string& source, c
     };
     api["log"] = [impl](const sol::table& self, const std::string& text) {
         impl->check(self);
-        impl->cur.effects.push_back({Effect::Log, 0, {}, text.substr(0, 240)});
+        impl->cur.effects.push_back({Effect::Log, 0, {}, clip_utf8(text, 240)});
     };
     api["chance"] = [impl](const sol::table& self, int permille) {
         impl->check(self);
@@ -215,6 +226,7 @@ CourtEvents::Report CourtEvents::run(GameState& s, const DiplomacyRules* diploma
             }
             ++report.checked;
             queued.clear();
+            restart_instruction_count(impl_->lua.lua_state());
             const auto ok = ev.condition(ctx);
             if (!ok.valid()) {
                 const sol::error e = ok;
@@ -223,6 +235,7 @@ CourtEvents::Report CourtEvents::run(GameState& s, const DiplomacyRules* diploma
             }
             if (!ok.get<bool>()) continue;
             queued.clear();  // a condition asks for nothing
+            restart_instruction_count(impl_->lua.lua_state());
             const auto done = ev.effect(ctx);
             if (!done.valid()) {
                 const sol::error e = done;

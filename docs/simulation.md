@@ -203,6 +203,181 @@ Con l'esercito (fase 4.4A) il costo sale: 5 anni (1827 giorni) richiedono circa
 1,4 s, cioè 0,8 ms per giorno: a 50 giorni/s circa 40 ms al secondo. La
 misura sull'intera campagna non è stata rifatta.
 
+Misure di ottobre 2026, con tutti i sistemi installati (diplomazia, corti, politica
+interna, fasi commerciali):
+- 1 anno: 2,4 ms per giorno;
+- 50 anni: 13,2 ms per giorno;
+- 100 anni: 14,8 ms per giorno.
+
+Lo stato cresce con gli anni: personaggi e registro aumentano
+(`docs/audit/ECONOMY_LONG_RUN_REPORT.md`).
+
+### Rapporto sui flussi di denaro
+
+```
+aeternum_sim run ... --report FILE.json [--report-every MONTHS] [--report-tags A,B]
+```
+
+Scrive `FILE.json` e `FILE.md` (`src/sim/money_report.*`).
+
+**Cosa registra.** Ogni variazione del tesoro di ogni Stato, per causa, nella valuta
+dello Stato:
+- conti mensili (`accounts`);
+- prestiti dei banchieri e rimborsi;
+- bancarotta;
+- investimenti;
+- vendite e acquisti di merci nel mercato (`goods_in_market`) e con i mercanti
+  (`goods_with_merchants`);
+- dazi;
+- contratti;
+- dividendi;
+- capitale delle compagnie;
+- canoni delle concessioni;
+- prestiti tra le parti;
+- reclutamento e rimborsi;
+- comandanti;
+- doni;
+- guerra civile;
+- pagamenti tra Stati.
+
+**Cosa scrive per periodo.** Per ogni periodo (`--report-every` mesi, predefinito 12):
+- il tesoro di ogni Stato all'inizio e alla fine;
+- le cause in d.c.;
+- i conti voce per voce;
+- debiti, mesi in deficit e bancarotte;
+- le merci esportate e importate;
+- il **residuo**, cioè la variazione del tesoro meno la somma delle cause: 0 vuol dire riconciliato.
+
+Gli Stati indicati con `--report-tags` hanno anche una riga per ogni mese.
+
+**Il report non cambia la simulazione:**
+- la traccia (`CountryEconomy::trace`) si scrive solo con `GameState::trace_money`
+  attivo, non si salva e non entra nel checksum;
+- con `--report` la simulazione avanza un giorno alla volta, con gli stessi checksum
+  (verificati su 1, 10 e 50 anni, seed 1444 e 7).
+
+### Invarianti e salvataggio a metà percorso (P0.3.5)
+
+```
+aeternum_sim run ... [--check] [--roundtrip-at DAYS FILE]
+```
+
+**`--check`** verifica a ogni chiusura del mese gli invarianti dello stato (`src/sim/invariants.*`, `check_invariants`):
+- nessun conto privato, scorta, quantità o capitale negativo;
+- cambi, prezzi e livelli dei prezzi positivi;
+- nessun valore bloccato al limite di `int64`;
+- ogni valuta e ogni mercato citati esistono;
+- velocità di marcia finite e positive;
+- eserciti (P1.1): proprietario e provincia esistenti, rifornimenti 0–1000, uomini tra 0 e l'organico, battaglia e comandante esistenti, nessun reggimento in due eserciti; battaglie con eserciti esistenti; occupazioni di province e Stati esistenti, avanzamento 0–1000;
+- occupazioni e controlli (P1.2.1): nessuna occupazione, assedio o liberazione senza una guerra che la giustifichi; ogni controllo preso in partita (`taken_from`) giustificato da una guerra del controllore con il proprietario o con chi teneva la provincia;
+- liberazione (P1.2.4): nessuna occupazione del proprietario della provincia è un assedio.
+
+Verifica anche che le merci di ogni provincia tornino da un mese all'altro (`InvariantMonitor`; dal P1.2.7 anche il grano ceduto agli eserciti di altre province del mercato, `foraged`, è un'uscita). Le violazioni vanno su stderr e alla fine si stampa il conteggio; con violazioni il codice di uscita è 5.
+
+**`--roundtrip-at DAYS FILE`**, dopo `DAYS` giorni:
+- salva la campagna in `FILE`;
+- la ricarica con `load_save`;
+- reinstalla i sistemi come fa il gioco (`install_core_rules` e gli stessi sistemi della partita);
+- continua fino alla fine.
+
+Il checksum finale deve coincidere con quello della stessa esecuzione senza pausa. Non si combina con `--report`, perché la traccia non si salva.
+
+**Validazione dei caricamenti.** Anche `load_save` applica `check_invariants` e rifiuta, con il motivo, un salvataggio che non li rispetta: non lo ripara.
+
+### Rapporto militare (P1.2)
+
+```
+aeternum_sim run ... --military-report FILE.json
+```
+
+**Parametri.** Un solo argomento: il file JSON da scrivere. Le cartelle mancanti vengono create. Non ha opzioni di periodo: raccoglie giorno per giorno e riassume per anno. Serve la mappa importata (`data/geo/build/world.aegeo`): senza mappa non ci sono eserciti e l'opzione viene ignorata.
+
+**Uso tipico.** Si combina con `--check`, con `--report` e con `--roundtrip-at`; i report del collaudo P1.2 sono in `artifacts/military-p1.2/` (strumento di sintesi: `artifacts/military-p1.2/tools/analyze.js`):
+
+```
+aeternum_sim run --seed 1444 --until 1544-01-01 --check --report y100_money.json --military-report y100_mil.json
+```
+
+**Come funziona** (`src/sim/military_report.{hpp,cpp}`). Come il rapporto sul denaro, osserva soltanto: dopo ogni giorno confronta lo stato con quello del giorno prima, reggimento per reggimento (gli id non si riusano), e attribuisce ogni variazione:
+- uomini persi **in battaglia**: l'esercito era o è in battaglia, o nella sua provincia il registro del giorno riporta una battaglia (anche cominciata e finita nello stesso giorno);
+- uomini persi per **logoramento**: alla chiusura del mese, con rifornimenti sotto 1000; la perdita di ogni reggimento è confrontata con la formula (`floor(uomini × attrition_monthly × mancanza)`);
+- **rinforzi** (alla chiusura del mese), **reclute** (reggimenti nuovi), uomini **sciolti**;
+- ciò che non rientra in nessuna causa è contato come «non spiegato».
+
+**Cosa scrive nel JSON:**
+- `start`: eserciti, reggimenti, uomini al primo giorno;
+- `total`: tutti i contatori sull'intera esecuzione:
+  - uomini per causa;
+  - reggimenti ed eserciti creati, uniti, sciolti, distrutti in battaglia o dal logoramento;
+  - battaglie (concluse dal registro, perdite dichiarate);
+  - assedi iniziati, presi, tolti, finiti con la pace, giorni sospesi in battaglia, giorni fermi (e quanti con meno assedianti della guarnigione);
+  - capitali e province prese e liberate (con le armi o con la pace);
+  - rifornimenti per fascia (mesi-esercito e uomini-mese) e per luogo (proprio, alleato, nemico, altro);
+  - controlli della formula del logoramento;
+  - guerre iniziate e finite;
+  - marce dell'IA verso capitali nemiche (e quante con meno uomini della guarnigione);
+  - casi che non dovrebbero mai accadere: occupazioni incoerenti, controlli senza guerra, assedi senza assedianti, errori di comandanti ed eserciti;
+  - capitali (P1.2.5, in `ai`): marce offensive verso capitali altrui; quante con l'esercito sotto la guarnigione, quante sotto anche contando gli eserciti amici già lì o diretti lì, quante contro difensori più forti; assedi cominciati sotto la guarnigione; decisioni dell'IA (`GameState::ai_diagnostics`: consigliati, rinviati, sconsigliati, ordini di riunione; non salvate, dopo un caricamento ripartono da zero); in `capitals_given_up`, per motivo (`garrison`, `defenders` o entrambi), Stato e capitale, i mesi in cui l'IA ha rinunciato all'attacco;
+  - rientro forzato (P1.2.3, `forced_return`): rientri iniziati e conclusi, giorni-esercito in rientro e quanti senza via, uomini persi per logoramento durante il rientro, spostamenti in province non consentite (controllati nei giorni senza chiusura del mese, perché una pace il primo del mese cambia l'accesso dopo la marcia);
+- `years`: per ogni 1° gennaio:
+  - checksum e millisecondi spesi nell'anno;
+  - eserciti, reggimenti, uomini, guerre, province e capitali occupate;
+  - mantenimento, rinforzi, entrate e spese dell'anno in d.c.;
+  - tesori, debiti, tesori negativi;
+  - eserciti in rientro forzato quel giorno (P1.2.3), con reggimenti, uomini, quanti senza via e il loro mantenimento mensile alla tariffa delle regole, accanto al mantenimento di tutti gli eserciti;
+  - i contatori dell'anno;
+- `states`: ogni Stato ogni 10 anni (e alla fine): province, sviluppo, eserciti, reggimenti, limite, uomini, spese militari e conti degli ultimi 12 mesi, tesoro, debito, perdite, volte in cui ha perso l'ultimo reggimento;
+- in `sieges` (P1.3.3): `interrupted`, ogni assedio interrotto (tolto, o finito con altri eserciti presenti) con provincia, assediante, assediato, inizio, fine, giorni, livello, avanzamento, assedianti all'inizio e alla fine, guarnigione all'inizio e alla fine, rifornimenti medi e minimi, giorni con nemici presenti, giorni con battaglie, giorni di blocco, se è del giocatore, e la **causa**; e `interrupted_by_cause`. Le cause sono decise dalla sorte, il giorno dopo, del più numeroso degli assedianti del giorno prima (gli eserciti del suo Stato nella provincia, non in ritirata): `destroyed_in_battle`, `retreated_after_battle`, `destroyed_by_attrition`, `disbanded`, `merged_away`, `ordered_away_by_ai`, `ordered_away_by_player` (partito o in partenza: un esercito con un ordine non assedia), `forced_return`, `holder_changed` (la provincia ha cambiato mano), `no_besieger_yesterday`, `fighting`, `others_there`, `other`. È diagnostica del report: si disattiva non chiedendo il report e non cambia la simulazione (stessi checksum);
+- in `sieges` (P1.3.4): `log`, ogni assedio concluso (presa, tolto, pace, altro) con guarnigione piena e finale, guarnigione ogni 30 giorni, giorno in cui scende al quarto (`surrender_threshold_day`, -1 mai), giorni di blocco e sotto la guarnigione, battaglie, assedianti all'inizio e alla fine; e (P1.3.4) `war_army_days`, giorni-esercito degli Stati in guerra per attività (`besieging`, `blockading`, `occupying`, `marching`, `fighting`, `other`) e `most_armies_in_sieges_on_a_day`; contatori dell'IA `siege_choice:*` (capitali pesate per preferenza, scelte per preferenza, non convenienti, ordini verso province aperte o eserciti);
+- nei contatori dell'IA (P1.3.3): `siege_plan_blockade`, `siege_given_up:*`, `war_army_months:blockading`; e (mercanti) `merchant_operations_unpaid`, `merchant_operations_at_a_loss`;
+- in `total.sieges` (P1.3.2): `besieger_attrition_men` e `besieger_combat_men`, uomini persi dagli assedianti mentre assediano (al logoramento, e nelle battaglie in quella provincia);
+- `battle_days`: distribuzione della durata delle battaglie concluse, in giorni (dalla riga «battaglia di P (N giorni)» del registro);
+- `sieges`, `wars`, `armies`, `third_party_control`, `forced_return_days`: distribuzioni (durata degli assedi presi e tolti, delle guerre, delle pause senza attività, delle soste più lunghe in guerra o in carenza, dei rientri conclusi e di quelli ancora aperti alla fine) e casi notevoli;
+- `logistics` (P1.2.6–P1.2.7):
+  - a ogni chiusura del mese, mesi-esercito, mesi in carenza, uomini persi per logoramento e uomini-mese, suddivisi per luogo, fonte della carenza, dimensione dell'esercito, sviluppo della provincia, guerra o pace, compagnia e uomini nella provincia;
+  - le province con più grano chiesto dagli eserciti e con il deficit più alto, e l'esercito più grande;
+  - in `regional`, il grano chiesto, trovato sul posto, dato dal mercato e non trovato; gli eserciti che hanno foraggiato e quelli riforniti dal mercato; i mesi in cui il grano dato dalle province è diverso da quello ricevuto (deve essere 0);
+  - il grano che la popolazione ha chiesto e non ha avuto, e i mesi-provincia in cui le è mancato più di un decimo;
+  - in `top_markets_giving_to_armies`, i mercati che hanno dato di più;
+  - il logoramento è attribuito con i rifornimenti effettivamente usati (`GameState::supply_diagnostics`, `army:<id>`): né un'unione di eserciti né una pace più tardi nella giornata ne falsano la classificazione;
+- `army_classes` (P1.2.8): ogni esercito, ogni giorno, in una classe, con giorni-esercito, durata più lunga e periodi conclusi:
+  - in battaglia, in ritirata;
+  - in rientro forzato con ordine o senza via;
+  - ordine fermo;
+  - in marcia, in guerra o in pace;
+  - fermo in una provincia di nessuno Stato;
+  - in guerra in terra nemica (occupa, assedia, tiene);
+  - fermo in terra neutrale (non deve accadere);
+  - fermo in casa, in guerra o in pace;
+- `no_way_home`: logoramento durante l'attesa senza via, eserciti che riprendono la marcia, che lasciano l'attesa in altro modo o che finiscono mentre attendono, e ricerche della via fatte;
+- in `ai_war_army_months`, dal P1.2.9 anche le battaglie in campo aperto:
+  - le probabilità valutate (`field_odds_*`);
+  - attacchi, attacchi per difesa, rinunce, riunioni e marce richiamate (`field_*`);
+  - battaglie vinte dall'attaccante e dal difensore, con le perdite di ciascuno (`battles_*`);
+  - P1.3.2: uomini delle guarnigioni logorati dagli assedi (`siege_garrison_losses`) e città arrese per fame (`siege_surrenders`);
+- `ai_war_army_months`: perché l'IA ha lasciato fermi i suoi eserciti in guerra, mese per esercito (morale basso, rientro forzato, occupazione o assedio in corso, attesa della riunione, nessun bersaglio a portata, ordine rifiutato), accanto a quanti ne ha mandati;
+- esempi `no_way_home_30_days` e `no_way_home_365_days`: la scheda di un esercito senza via, con le guerre, gli accessi e le tregue del suo Stato, le province che controlla, chi tiene le province intorno e perché non vi può passare, e la distanza sulla carta dalla sua provincia più vicina; `aeternum_sim` passa all'osservatore la rete di marcia per descriverle;
+- `examples` / `example_counts`: i primi 12 casi di ogni anomalia, con il conteggio.
+
+Sulla console stampa un riepilogo di quattro righe.
+
+**Limiti:**
+- le cause sono dedotte confrontando due giorni: una battaglia e un rinforzo nello stesso giorno sullo stesso reggimento si compensano;
+- il luogo dei rifornimenti è quello di fine giornata: se il primo del mese una pace cambia chi tiene la provincia dopo il calcolo dei rifornimenti, l'esercito risulta in carenza «in terra amica» (contato in `short_in_friendly_land`);
+- `incoherent_controller` conta i giorni-provincia che le regole non spiegano: controllo rimasto dopo la pace, controllore inesistente o senza provenienza. I controlli di terzi presi al nemico durante una guerra ancora in corso, che P1.2.1 consente, ora stanno in `third_party_control_days`; la sezione `control` li riporta per classe, con durate e casi insoliti ([MILITARY_ENVIRONMENT_CONSOLIDATION.md](audit/MILITARY_ENVIRONMENT_CONSOLIDATION.md)). Prima del consolidamento di E4.3 il contatore univa le due cose: va letto insieme agli invarianti;
+- le battaglie «iniziate» contano solo quelle ancora in corso a fine giornata; il numero affidabile è quello delle concluse.
+
+**Neutralità.** Il checksum è lo stesso con e senza il rapporto: verificato su 1 anno (seed 1444), su 2 anni (seed 1444 e 7, prima e dopo P1.2.1) e su 10 anni (seed 1444 e 7, dopo P1.2.1).
+
+**Costo (misurato, 30 ottobre 2026, seed 1444, 2 anni, una sola esecuzione alla volta).** La simulazione avanza un giorno alla volta:
+
+| Esecuzione | ms per giorno |
+|---|---|
+| senza opzioni | 3,0 |
+| con `--check` | 3,2 |
+| con `--military-report` | 4,2 |
+
+Il rapporto aggiunge quindi circa 1,1 ms per giorno (+38 %). Le esecuzioni lunghe del collaudo, otto in parallelo con `--check`, `--report` e `--military-report`, hanno richiesto 30–35 ms per giorno a 100 anni: circa 18–21 minuti l'una.
 ## Salvataggi (Fase 3.2)
 
 `src/sim/save.*`. Un salvataggio è un file JSON (`$format: aeternum-save`,
@@ -260,7 +435,21 @@ produce lo stesso futuro della partita originale (test
   `MapModes.ProvinceHistoryIsSavedAndOlderSavesStartWithout`).
 - Cartella: `SDL_GetPrefPath("AETERNUM", "AETERNUM")/saves` (su Windows
   `%APPDATA%\AETERNUM\AETERNUM\saves`), oppure `--saves DIR`.
-- Nel gioco: **F5** salva (`partita-AAAAMMGG-hhmmss.json`); il salvataggio
-  automatico (`autosave.json`) è regolabile nelle Opzioni (disattivato, ogni
-  mese, ogni 6 mesi, ogni anno; predefinito ogni anno); «Carica Partita»
-  elenca i salvataggi dal più recente. Comandi di script `save NOME`, `load NOME`.
+- Formato 27 (fase 2.13 della GUI, [PHASE_2_13_SAVE_SYSTEM.md](reports/gui/PHASE_2_13_SAVE_SYSTEM.md)):
+  - integrità: SHA-256 del contenuto in `meta.integrity`; un file cambiato dopo la scrittura viene rifiutato;
+  - tipo (`kind`: manuale, automatico, rapido, script), nome dato dal giocatore e tempo di gioco;
+  - scrittura verificata: il file temporaneo viene riletto e confrontato byte per byte prima della sostituzione;
+  - errori con la loro causa (disco pieno, permessi, cartella non accessibile, rinomina);
+  - problemi dei file classificati (`SaveProblem`);
+  - scrittura senza fermare il gioco: `save_text` costruisce il testo dalla copia della simulazione, poi
+    `write_save_text` lo scrive verificato.
+  Migrazione 26 → 27 in [PHASE_2_13_MIGRATIONS.md](reports/gui/PHASE_2_13_MIGRATIONS.md).
+- Nel gioco (fase 2.13):
+  - **F5** aggiorna il salvataggio rapido (`quicksave.json`, il precedente resta come `.bak`); **F9** lo riprende, dopo
+    una conferma;
+  - «Salva» nella pausa apre la pagina con il nome e chiede conferma prima di sostituire un file;
+  - il salvataggio automatico ruota su `autosave-1..3.json` ed è regolabile nelle Opzioni (disattivato, ogni mese, ogni
+    6 mesi, ogni anno; predefinito ogni anno);
+  - «Carica partita» (dal menu o dalla pausa) e «Continua» sono descritte in
+    [PHASE_2_13_LOAD_SYSTEM.md](reports/gui/PHASE_2_13_LOAD_SYSTEM.md).
+  Comandi di script: `save NOME`, `load NOME`, `saves`.

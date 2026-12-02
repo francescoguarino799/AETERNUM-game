@@ -72,7 +72,7 @@ CourtView court_view(const sim::GameState& s, const sim::DynastyRules& r, const 
 }
 
 void add_court_tab(StateCard& card, const CourtView& v) {
-    if (!card.is_state || !v.present) return;
+    if (!has_court_tab(card, v)) return;
     CardTab tab{"Corte", {}, {}};
     CardSection law{"Successione", {}};
     law.rows.push_back({"Legge", v.law, "", false});

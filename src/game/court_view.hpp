@@ -37,6 +37,9 @@ struct CourtView {
     std::string no_heir;            // why there is none, when there is none
 };
 // The "Corte" tab: law, line of succession, where each person comes from.
+// Phase 2.12: whether add_court_tab adds its tab (its only condition), for the titles of the tabs without the tab
+// (the bar: Application::player_view).
+[[nodiscard]] inline bool has_court_tab(const StateCard& card, const CourtView& view) { return card.is_state && view.present; }
 void add_court_tab(StateCard& card, const CourtView& view);
 
 [[nodiscard]] CourtView court_view(const sim::GameState& state, const sim::DynastyRules& rules, const std::string& tag);

@@ -1,0 +1,17 @@
+{
+	"$comment": "Phase 2.14 (docs/reports/gui/PHASE_2_14_AUDIO.md): the sounds the game plays and when. The files are written by scripts/audio/make_sounds.js (no recording, no third-party material). No sound replaces a message: everything it marks is also written on screen.",
+	"cues": [
+		{ "id": "ui.press", "file": "assets/audio/ui/press.wav", "bus": "ui", "gain": 0.5, "description": "un pulsante premuto" },
+		{ "id": "ui.select", "file": "assets/audio/ui/select.wav", "bus": "ui", "gain": 0.45, "description": "una scheda, uno Stato, una provincia scelti" },
+		{ "id": "ui.open", "file": "assets/audio/ui/open.wav", "bus": "ui", "gain": 0.5, "description": "una finestra che si apre" },
+		{ "id": "ui.confirm", "file": "assets/audio/ui/confirm.wav", "bus": "ui", "gain": 0.6, "description": "una domanda confermata" },
+		{ "id": "ui.error", "file": "assets/audio/ui/error.wav", "bus": "ui", "gain": 0.6, "description": "un errore o un'azione non permessa" },
+		{ "id": "ui.notify", "file": "assets/audio/ui/notify.wav", "bus": "ui", "gain": 0.5, "description": "una notifica che chiede attenzione" },
+		{ "id": "ui.saved", "file": "assets/audio/ui/saved.wav", "bus": "ui", "gain": 0.6, "description": "un salvataggio scritto e verificato" },
+		{ "id": "ui.loaded", "file": "assets/audio/ui/loaded.wav", "bus": "ui", "gain": 0.55, "description": "una partita caricata" },
+		{ "id": "game.battle", "file": "assets/audio/game/battle.wav", "bus": "game", "gain": 0.7, "description": "una battaglia dello Stato giocato" },
+		{ "id": "game.siege", "file": "assets/audio/game/siege.wav", "bus": "game", "gain": 0.65, "description": "una provincia occupata o liberata" },
+		{ "id": "game.diplomacy", "file": "assets/audio/game/diplomacy.wav", "bus": "game", "gain": 0.55, "description": "un atto diplomatico che riguarda lo Stato giocato" },
+		{ "id": "game.event", "file": "assets/audio/game/event.wav", "bus": "game", "gain": 0.55, "description": "un evento di corte o di successione" }
+	]
+}

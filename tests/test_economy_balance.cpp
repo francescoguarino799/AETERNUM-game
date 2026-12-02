@@ -7,6 +7,9 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <fstream>
+
+#include <nlohmann/json.hpp>
 
 #include "sim/ai.hpp"
 #include "sim/economy.hpp"
@@ -81,6 +84,70 @@ TEST(EconomyBalance, MonthlyAccountsByCategoryFollowTheRules) {
     EXPECT_LT(stable.tax, l.tax * 121 / 100);
 }
 
+// P0.3: the collection of the taxes and the upkeep of the development above the base, each
+// counted once in the balance; a one-province state still closes its month in surplus.
+TEST(EconomyBalance, CollectionAndUpkeepAreCountedOnce) {
+    const auto r = rules();
+    ASSERT_GT(r.tax_collection_permille, 0);
+    ASSERT_GT(r.upkeep_per_development_above_base_monthly, 0);
+    auto s = tiny();
+    sim::install_economy(s, r, nullptr);
+    auto& st = s.state();
+    const sim::Ledger l = sim::forecast(st, r, "AAA");
+    EXPECT_EQ(l.collection, l.tax * r.tax_collection_permille / 1000) << "a share of the taxes raised";
+    // AAA: 5 + 3 + 3, the base is 3: two points above it (the capital's).
+    EXPECT_EQ(l.upkeep, 2 * r.upkeep_per_development_above_base_monthly);
+    EXPECT_EQ(l.expenses(), l.court + l.administration + l.interest + l.military + l.reinforcement + l.collection + l.upkeep);
+    const sim::Ledger b = sim::forecast(st, r, "BBB");
+    EXPECT_EQ(b.upkeep, 0) << "at the base nothing to keep up";
+    EXPECT_GT(b.balance(), 0) << "a one-province state still saves";
+    // The month closes with exactly that balance (no item paid twice).
+    const sim::Money before = st.countries.at("AAA").treasury;
+    months(s, 1);
+    const sim::Ledger& closed = st.countries.at("AAA").last_month;
+    EXPECT_EQ(closed.collection, l.collection);
+    EXPECT_EQ(closed.upkeep, l.upkeep);
+    EXPECT_EQ(st.countries.at("AAA").treasury - before, closed.balance());
+    // Saved and loaded (a saved game needs a real scenario): the two items stay; a format 15
+    // save reads them as 0.
+    auto c = world_1444();
+    ASSERT_TRUE(c.has_value());
+    sim::Setup setup;
+    setup.scenario = "world_1444";
+    sim::Simulation w(std::move(*c), setup);
+    sim::install_core_rules(w);
+    sim::install_economy(w, r, nullptr);
+    months(w, 1);
+    const sim::Ledger ven = w.state().countries.at("VEN").last_month;
+    ASSERT_GT(ven.collection, 0);
+    ASSERT_GT(ven.upkeep, 0);
+    const auto dir = test::temp_dir("collection_upkeep");
+    std::string error;
+    ASSERT_TRUE(sim::write_save(w, {}, dir / "a.json", error)) << error;
+    std::vector<std::string> warnings;
+    {
+        std::ifstream in(dir / "a.json");
+        nlohmann::json root = nlohmann::json::parse(in);
+        EXPECT_EQ(root["meta"]["format"].get<int>(), sim::kSaveFormat);
+        root["meta"]["format"] = 15;
+        for (auto& [tag, country] : root["state"]["economy"]["countries"].items()) {
+            auto& lm = country["last_month"];
+            while (lm.size() > 7) lm.erase(lm.size() - 1);  // format 15 had seven items
+        }
+        std::ofstream(dir / "old.json") << root.dump();
+    }
+    auto back = sim::load_save(dir / "a.json", test::source_dir(), error, warnings);
+    ASSERT_TRUE(back.has_value()) << error;
+    EXPECT_EQ(back->state().countries.at("VEN").last_month.collection, ven.collection);
+    EXPECT_EQ(back->state().countries.at("VEN").last_month.upkeep, ven.upkeep);
+    EXPECT_EQ(back->checksum(), w.checksum());
+    auto old = sim::load_save(dir / "old.json", test::source_dir(), error, warnings);
+    ASSERT_TRUE(old.has_value()) << error;
+    EXPECT_EQ(old->state().countries.at("VEN").last_month.collection, 0);
+    EXPECT_EQ(old->state().countries.at("VEN").last_month.upkeep, 0);
+    EXPECT_EQ(old->state().countries.at("VEN").last_month.tax, ven.tax);
+}
+
 TEST(EconomyBalance, InvestmentCostIsWhatThePointBringsBack) {
     const auto r = rules();
     auto s = tiny("AAA");
@@ -88,7 +155,9 @@ TEST(EconomyBalance, InvestmentCostIsWhatThePointBringsBack) {
     auto& st = s.state();
     // a2 at the base development: cost = monthly gain x 144 months.
     const sim::Money gain = sim::development_gain(st, r, "a2");
-    EXPECT_EQ(gain, 1000 / 12 + 500 / 12 - 20) << "tax + production of one point, minus its court";
+    // P0.3: the point also pays the collection of its taxes and, being above the base, its upkeep.
+    EXPECT_EQ(gain, 1000 / 12 + 500 / 12 - 20 - (1000 / 12) * r.tax_collection_permille / 1000 - r.upkeep_per_development_above_base_monthly)
+        << "tax + production of one point, minus its court, collection and upkeep";
     const sim::Money cost = sim::investment_cost(st, r, "a2");
     EXPECT_EQ(cost, gain * 144);
     // Every point above the base adds half of the base payback: diminishing returns.

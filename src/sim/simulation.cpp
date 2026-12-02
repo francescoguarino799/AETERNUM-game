@@ -142,6 +142,7 @@ int Simulation::step() {
         state_.schedule.erase(state_.schedule.begin());  // out of the queue before it runs: never twice
         if (!e.key.empty()) state_.fired_keys.insert(e.key);
         ++events;
+        running_ = "event:" + e.kind;
         const auto h = std::find_if(handlers_.begin(), handlers_.end(), [&](const auto& p) { return p.first == e.kind; });
         if (h != handlers_.end()) h->second(state_, e);
         else state_.log.push_back({state_.today, "unhandled", e.subject, "evento senza regola: " + e.kind + " — " + e.text});
@@ -152,9 +153,11 @@ int Simulation::step() {
     if (year) ++state_.years_run;
     for (System& s : systems_) {
         if ((s.phase == Phase::Monthly && !month) || (s.phase == Phase::Yearly && !year)) continue;
+        running_ = s.name;
         Rng rng = Rng::stream(state_.seed, s.name, state_.today);
         s.update(state_, rng);
     }
+    running_.clear();
     return events;
 }
 
@@ -201,10 +204,96 @@ std::uint64_t Simulation::checksum() const {
         mix(h, c.stability);
         mix(h, c.bankruptcies);
         if (c.credit_until != 0) mix(h, c.credit_until);  // only when set: older saves keep their checksum
+        if (state_.private_economy) {  // P0.3.2: without private economies older saves keep their checksum
+            mix(h, c.private_money);
+            mix(h, c.private_start);
+        }
         for (const Money l : c.loans) mix(h, l);
         if (!c.currency.empty()) mix(h, c.currency);  // only with currencies: older saves keep their checksum
         if (c.trade_balance != 0) mix(h, c.trade_balance);
+        if (c.last_month.campaign != 0) mix(h, c.last_month.campaign);  // E4.4: only with a campaign to pay, so older saves keep their checksum
+        if (c.last_month.war != 0) mix(h, c.last_month.war);            // E4.5: likewise
     }
+    // E4.5: all of it empty without its rules, so older saves keep their checksum.
+    for (const WarRecord& w : state_.war_records) {
+        if (w.weariness_a != 0 || w.weariness_b != 0) {
+            mix(h, w.weariness_a);
+            mix(h, w.weariness_b);
+        }
+        mix(h, w.a);
+        mix(h, w.b);
+        mix(h, w.goal);
+        mix(h, std::int64_t{w.start});
+        mix(h, std::int64_t{w.battles_a});
+        mix(h, std::int64_t{w.battles_b});
+        mix(h, w.losses_a);
+        mix(h, w.losses_b);
+    }
+    for (const PeaceOffer& o : state_.peace_offers) mix(h, static_cast<std::int64_t>(o.id));
+    for (const Reparation& x : state_.reparations) {
+        mix(h, x.payer);
+        mix(h, x.monthly);
+        mix(h, std::int64_t{x.months_left});
+    }
+    for (const auto& [tag, e] : state_.establishments) {
+        mix(h, tag);
+        mix(h, std::int64_t{e.target});
+        mix(h, std::int64_t{e.peace_since});
+    }
+    for (const auto& [id, from] : state_.ceded_from) {
+        mix(h, id);
+        mix(h, from);
+    }
+    for (const auto& [province, o] : state_.occupations) {
+        if (o.pace == 1000 && !o.famine && o.wear == 1000) continue;  // as before E4.5
+        mix(h, province);
+        mix(h, std::int64_t{o.pace});
+        mix(h, std::int64_t{o.famine ? 1 : 0});
+        mix(h, std::int64_t{o.wear});
+    }
+    for (const auto& [id, c] : state_.cities) {
+        mix(h, id);
+        mix(h, std::int64_t{c.integrity});
+        mix(h, std::int64_t{c.development_lost});
+        mix(h, std::int64_t{c.level});
+        mix(h, std::int64_t{c.order_level});
+        mix(h, std::int64_t{c.order_ready});
+        mix(h, std::int64_t{c.invest ? 1 : 0});
+    }
+    for (const auto& [tag, c] : state_.crowns) {
+        mix(h, tag);
+        mix(h, c.decision);
+        mix(h, c.seat);
+        mix(h, std::int64_t{c.seat_arrival});
+        mix(h, std::int64_t{c.stay_until});
+        mix(h, static_cast<std::int64_t>(c.regent));
+        mix(h, std::int64_t{c.regency ? 1 : 0});
+    }
+    for (const CrownUnion& u : state_.crown_unions) {  // E4.5.1: all of these only when present
+        mix(h, u.junior);
+        mix(h, u.senior);
+        mix(h, u.kind);
+    }
+    for (const auto& [tag, c] : state_.contests) {
+        mix(h, tag);
+        mix(h, static_cast<std::int64_t>(c.claimant));
+        mix(h, c.support);
+        mix(h, c.civil_war ? 1 : 0);
+    }
+    for (const auto& [id, f] : state_.former_rulers) mix(h, static_cast<std::int64_t>(id));
+    for (const auto& [id, p] : state_.prisoners) {
+        mix(h, static_cast<std::int64_t>(id));
+        mix(h, p.holder);
+    }
+    for (const auto& [tag, money] : state_.war_due) {
+        mix(h, tag);
+        mix(h, money);
+    }
+    for (const auto& [tag, due] : state_.campaign_due)
+        if (due.total() != 0) {
+            mix(h, tag);
+            mix(h, due.total());
+        }
     for (const auto& [id, cur] : state_.currencies) {
         mix(h, id);
         mix(h, cur.issuer);
@@ -304,9 +393,37 @@ std::uint64_t Simulation::checksum() const {
         mix(h, a.order.destination);
         mix(h, a.order.next);
         mix(h, a.order.days_marched);
+        if (a.order.leg_progress != 0) mix(h, a.order.leg_progress);  // E4.1: only with the environment, so older saves keep their checksum
+        // E4.2: only when there is some, likewise.
+        if (a.order.pace != MarchPace::Ordinary) mix(h, static_cast<int>(a.order.pace));
+        if (a.fatigue.level != 0) mix(h, a.fatigue.level);
+        if (a.fatigue.march_days != 0) mix(h, a.fatigue.march_days);
+        if (a.fatigue.rest_days != 0) mix(h, a.fatigue.rest_days);
+        // E4.3: likewise. last_loss_day and month_men are records, read by no rule.
+        if (a.exposure.cold != 0) mix(h, a.exposure.cold);
+        if (a.exposure.heat != 0) mix(h, a.exposure.heat);
+        if (a.exposure.cold_rest != 0) mix(h, a.exposure.cold_rest);
+        if (a.exposure.heat_rest != 0) mix(h, a.exposure.heat_rest);
+        if (a.exposure.month_ppm != 0) mix(h, a.exposure.month_ppm);
+        if (!a.campaign.idle()) {  // E4.4: likewise
+            mix(h, a.campaign.quarters ? 1 : 0);
+            mix(h, a.campaign.quarters_since);
+            mix(h, a.campaign.prepared_cold);
+            mix(h, a.campaign.prepared_heat);
+            mix(h, a.campaign.prepared_on);
+            mix(h, a.campaign.provisions);
+            mix(h, a.campaign.provided);
+            mix(h, a.campaign.wood);
+            mix(h, a.campaign.cloth);
+            mix(h, a.campaign.fodder);
+            mix(h, a.campaign.ration_moved);
+            mix(h, a.campaign.water);
+            mix(h, a.campaign.lodging);
+        }
         mix(h, static_cast<std::int64_t>(a.commander));
         mix(h, static_cast<std::int64_t>(a.battle));
         mix(h, a.retreating ? 1 : 0);
+        if (a.supply_permille != 1000) mix(h, a.supply_permille);  // P1.1: only when short, so older saves keep their checksum
     }
     for (const auto& [id, r] : state_.recruitments) {
         mix(h, static_cast<std::int64_t>(id));
@@ -330,6 +447,15 @@ std::uint64_t Simulation::checksum() const {
         mix(h, p);
         mix(h, o.tag);
         mix(h, o.days);
+        if (o.fortified) mix(h, o.progress);  // P1.1: sieges only
+        // P1.3.2: only when there is some, so that older saves keep their checksum.
+        if (o.progress_rest != 0) mix(h, o.progress_rest);
+        if (o.garrison_losses != 0) mix(h, o.garrison_losses);
+        if (o.blockade_days != 0) mix(h, o.blockade_days);
+    }
+    for (const auto& [p, from] : state_.taken_from) {  // P1.2.1
+        mix(h, p);
+        mix(h, from);
     }
     for (const Truce& t : state_.truces) {
         mix(h, t.a);

@@ -21,13 +21,10 @@ constexpr render::Rgba kGold{196, 160, 88, 255};
 constexpr render::Rgba kInkDark{24, 20, 16, 235};
 constexpr render::Rgba kPanel{18, 14, 10, 232};
 constexpr render::Rgba kText{236, 224, 196, 255};
-constexpr render::Rgba kSoft{170, 158, 128, 255};
 constexpr render::Rgba kWarn{224, 132, 104, 255};
 constexpr render::Rgba kRoute{232, 196, 112, 255};
 constexpr render::Rgba kPreview{150, 190, 230, 255};
 constexpr render::Rgba kBattle{200, 40, 32, 255};
-constexpr render::Rgba kButton{120, 30, 26, 235};
-constexpr render::Rgba kButtonOff{70, 62, 50, 235};
 
 bool inside(const game::ScreenBox& b, float x, float y) { return x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1; }
 
@@ -51,7 +48,9 @@ void Application::clear_route_preview() {
 
 void Application::draw_armies() {
     army_boxes_.clear();
+    war_anchor_.clear();
     if (!sim_ || !campaign_ || !movement_graph_ || !world_) return;
+    track_battles();
     const sim::GameState& st = sim_->state();
     const float ps = pixel_scale_;
     const float w = static_cast<float>(camera_->viewport_width()), h = static_cast<float>(camera_->viewport_height());
@@ -71,8 +70,10 @@ void Application::draw_armies() {
 
     // Occupied provinces are hatched by the map renderer (occupation_colors). An
     // occupation under way is not one yet: a thin bar of the days gone, in the
-    // occupier's colour, under the province's centre.
+    // occupier's colour, under the province's centre. Sieges and battles have their
+    // own markers (war_ui.cpp).
     for (const auto& [id, o] : st.occupations) {
+        if (o.fortified) continue;
         const auto at = screen(id, w * 0.5f);
         if (!at || !on_screen(static_cast<float>(at->x), static_cast<float>(at->y))) continue;
         const float days = static_cast<float>(military_rules_ ? military_rules_->occupation_days : 30);
@@ -82,15 +83,6 @@ void Application::draw_armies() {
         renderer_->overlay_rect(x, y, bw, bh, render::Rgba{60, 50, 38, 230});
         renderer_->overlay_rect(x, y, bw * share, bh, nation_color(campaign_, o.tag));
     }
-    // Battles: two crossed strokes in red.
-    for (const auto& [id, b] : st.battles) {
-        const auto at = screen(b.province, w * 0.5f);
-        if (!at || !on_screen(static_cast<float>(at->x), static_cast<float>(at->y))) continue;
-        const float x = static_cast<float>(at->x), y = static_cast<float>(at->y) - 34.0f * ps, r = 8.0f * ps;
-        renderer_->overlay_line(x - r, y - r, x + r, y + r, 3.0f * ps, kBattle);
-        renderer_->overlay_line(x - r, y + r, x + r, y - r, 3.0f * ps, kBattle);
-    }
-
     // The route of the selected army: the order being followed, and a route shown before confirming.
     auto draw_route = [&](const std::string& from, const std::vector<std::string>& provinces, render::Rgba color, float width) {
         auto at = screen(from, w * 0.5f);
@@ -129,6 +121,7 @@ void Application::draw_armies() {
     load_miniatures();
     if (minis_ready_ && armies_3d_) {
         draw_armies_3d();
+        draw_war_markers();
         return;
     }
     // 2D: miniatures when the map is close enough (a figure per kind of
@@ -228,12 +221,13 @@ void Application::draw_armies() {
                 if (!fg) continue;
                 figure_draws.push_back({fg, fx0 + static_cast<float>(i) * fig * 0.62f, feet - fig, a.retreating ? 0.65f : 1.0f, colour});
             }
-            // Banner: a staff with the state's symbol, or its colour when none is documented.
+            // Banner: a staff with the state's symbol, or its provisional mark when none is documented.
             const float staff_x = box.x0 + 5.0f * ps;
             renderer_->overlay_rect(staff_x, top, 1.5f * ps, feet - top, render::Rgba{70, 52, 34, 255});
             const auto sym = state_symbols_.find(a.owner);
             const float bw = 15.0f * ps, bh = 12.0f * ps;
-            if (sym != state_symbols_.end() && sym->second.present) {
+            // Phase 2.12.1: the provisional mark (draw_symbol_box) when the state has no documented symbol.
+            if (sym != state_symbols_.end()) {
                 renderer_->overlay_rect(staff_x + 1.5f * ps, top, bw + 2 * ps, bh + 2 * ps, kInkDark);
                 banner_draws.push_back({&sym->second, staff_x + 2.5f * ps, top + ps, bw, bh});
             } else {
@@ -267,6 +261,7 @@ void Application::draw_armies() {
             army_hover_ = it->second;
             break;
         }
+    draw_war_markers();
 }
 
 // The army or the province under the cursor: what the simulation says of it.
@@ -298,35 +293,39 @@ void Application::draw_map_tooltip() {
         else if (a.retreating) lines.push_back("In ritirata verso " + province_name(a.order.destination));
         else if (a.moving()) lines.push_back("In marcia verso " + province_name(a.order.destination));
         lines.push_back("Posizione: " + province_name(a.province));
+        // P1.1: what it got of what it needs at the last close of the month; below 100% it loses men.
+        lines.push_back("Rifornimenti: " + std::to_string(a.supply_permille / 10) + "%" +
+                        (a.supply_permille < 1000 ? " (logoramento: perde uomini ogni mese)" : ""));
         if (const auto g = army_group_size_.find(a.id); g != army_group_size_.end() && g->second > 1)
-            lines.push_back("Con altri " + std::to_string(g->second - 1) + (g->second == 2 ? " esercito" : " eserciti") + " dello stesso Stato qui vicino: avvicina la vista per separarli");
+            lines.push_back("Con altri " + std::to_string(g->second - 1) + (g->second == 2 ? " esercito" : " eserciti") + " dello stesso Stato qui vicino: un clic e l'elenco nel pannello");
     } else if (cursor_on_map_ && hover_.province && render::thematic(mode_)) {
         lines = thematic_tooltip(*hover_.province);  // what the thematic map shows of this province
-    } else if (cursor_on_map_ && hover_.province && mode_ == render::MapMode::Political) {
-        const world::ProvinceRecord& p = world_->provinces[*hover_.province];
-        const world::ProvinceState* ps_state = campaign_->state(p.id);
-        const auto occ = st.occupations.find(p.id);
-        int armies = 0;
-        for (const auto& [id, a] : st.armies) armies += a.province == p.id ? 1 : 0;
-        const bool occupied = ps_state && !ps_state->controller.empty() && ps_state->controller != ps_state->owner;
-        if (!ps_state || (!occupied && occ == st.occupations.end() && armies == 0)) return;
-        auto name = [&](const std::string& tag) {
-            const world::Nation* n = campaign_->nation(tag);
-            return n ? n->name : tag;
-        };
-        lines.push_back(p.name);
-        lines.push_back("Proprietario: " + (ps_state->owner.empty() ? std::string("nessuno") : name(ps_state->owner)));
-        if (occupied) lines.push_back("Controllata da: " + name(ps_state->controller) + " (occupata)");
-        else lines.push_back("Controllata dal proprietario");
-        if (occ != st.occupations.end())
-            lines.push_back("Occupazione in corso: " + std::to_string(occ->second.days) + " di " +
-                            std::to_string(military_rules_ ? military_rules_->occupation_days : 30) + " giorni (" + name(occ->second.tag) + ")");
-        if (armies > 0) lines.push_back(std::to_string(armies) + (armies == 1 ? " esercito presente" : " eserciti presenti"));
-        if (military_rules_ && military_rules_->capitals_need_siege && campaign_->nation(ps_state->owner) &&
-            campaign_->nation(ps_state->owner)->capital == p.id)
-            lines.push_back("Capitale: si occupa solo con un assedio, non ancora simulato");
+    } else if (cursor_on_map_ && hover_.province && (mode_ == render::MapMode::Political || mode_ == render::MapMode::Physical)) {
+        // Phase 2.6: the province's model (game::province_view), the same as the panel's: name, whose, occupation,
+        // development, armies, siege, terrain; a few short lines.
+        lines = province_model(*hover_.province, tooltip_province_).tooltip;
+        if (const auto siege = military_rules_ ? sim::siege_view(st, *military_rules_, world_->provinces[*hover_.province].id) : std::optional<sim::SiegeView>{}) {
+            const auto name = [&](const std::string& tag) {
+                const world::Nation* n = campaign_->nation(tag);
+                return n ? n->name : tag;
+            };
+            for (std::string& l : lines)
+                if (l.starts_with("Assedio: "))
+                    l = "Assedio: " + std::to_string(siege->progress / 10) + "% (" + name(siege->besieger) + ", " + std::to_string(siege->days) + " giorni) · " +
+                        sim::siege_phase_name(siege->phase);
+        }
+        if (province_panel_open_ && province_selected_ && *province_selected_ != *hover_.province) lines.push_back("Un clic: la sua scheda");
     }
     if (lines.empty()) return;
+    // The tooltip component of src/ui (phase 2.4): the same style, scale and layer as every other tooltip; it stays in
+    // the window and gives way to the interface's own.
+    if (ui_) {
+        ui::TooltipContent tip;
+        tip.title = lines.front();
+        tip.rows.assign(lines.begin() + 1, lines.end());
+        ui_->cursor_tooltip(std::move(tip));
+        return;
+    }
     const float size = 14.0f * ps;
     float tw = 0;
     for (const std::string& l : lines) tw = std::max(tw, ui_width(l, size));
@@ -360,148 +359,8 @@ void Application::load_army_sprites() {
     army_sprites_ready_ = army_atlas_texture_ != 0;
 }
 
-float Application::draw_army_panel(float y) {
-    army_buttons_.clear();
-    if (!sim_ || !movement_graph_) return y;
-    const sim::GameState& st = sim_->state();
-    const auto it = st.armies.find(selected_army_);
-    if (it == st.armies.end()) return y;
-    const sim::Army& a = it->second;
-    const float ps = pixel_scale_, size = 15.0f * ps, line = 21.0f * ps, pad = 14.0f * ps;
-    const float x = hud_.left_column, wpanel = 500.0f * ps;
-    struct Line {
-        std::string text;
-        render::Rgba color;
-    };
-    std::vector<Line> lines;
-    const bool mine = a.owner == st.player;
-    lines.push_back({"Si trova a: " + province_name(a.province), kText});
-    // Composition by type: regiments, men over full strength, average morale.
-    struct Group {
-        int regiments = 0, men = 0, max_men = 0;
-        std::int64_t morale = 0, max_morale = 0;
-    };
-    std::map<std::string, Group> groups;
-    for (const sim::Regiment& r : a.regiments) {
-        Group& g = groups[r.type];
-        ++g.regiments;
-        g.men += r.men;
-        g.max_men += r.max_men;
-        g.morale += r.morale;
-        g.max_morale += r.max_morale;
-    }
-    for (const auto& [type, g] : groups) {
-        const sim::UnitType* u = military_rules_ ? military_rules_->unit(type) : nullptr;
-        const int morale = g.max_morale > 0 ? static_cast<int>(g.morale * 100 / g.max_morale) : 0;
-        lines.push_back({(u ? u->name : type) + " ×" + std::to_string(g.regiments) + ": " + std::to_string(g.men) + "/" + std::to_string(g.max_men) +
-                             " uomini, morale " + std::to_string(morale) + "%",
-                         morale < 40 ? kWarn : kText});
-    }
-    if (economy_rules_) {
-        sim::Money upkeep = 0;
-        for (const sim::Regiment& r : a.regiments)
-            if (const auto* u = economy_rules_->unit(r.type)) upkeep += u->upkeep_monthly;
-        lines.push_back({"Mantenimento " + sim::format_money(upkeep) + " ducati al mese", kSoft});
-    }
-    if (const auto c = st.commanders.find(a.commander); c != st.commanders.end())
-        lines.push_back({"Comandante: " + c->second.name + ", abilità " + std::to_string(c->second.skill) + ", " + std::to_string(c->second.battles) + " battaglie",
-                         kText});
-    else
-        lines.push_back({"Nessun comandante", kSoft});
-    if (a.battle != 0) {
-        if (const auto b = st.battles.find(a.battle); b != st.battles.end()) {
-            const std::string other = b->second.attacker == a.owner ? b->second.defender : b->second.attacker;
-            const world::Nation* n = campaign_ ? campaign_->nation(other) : nullptr;
-            lines.push_back({"In battaglia contro " + (n ? n->name : other) + ", giorno " + std::to_string(b->second.days) + "; perdite " +
-                                 std::to_string(b->second.attacker == a.owner ? b->second.attacker_losses : b->second.defender_losses),
-                             kWarn});
-        }
-    } else if (a.retreating) {
-        lines.push_back({"In ritirata verso " + province_name(a.order.destination), kWarn});
-    } else if (a.moving() && military_rules_) {
-        lines.push_back({"In marcia verso: " + province_name(a.order.destination), kText});
-        const int days = sim::days_to_arrival(st, *military_rules_, *movement_graph_, a);
-        if (days >= 0)
-            lines.push_back({"Arrivo previsto tra " + std::to_string(days) + (days == 1 ? " giorno" : " giorni") + ", il " +
-                                 sim::format_it(sim::from_serial(st.today + days)),
-                             kRoute});
-    } else {
-        lines.push_back({"Fermo, nessun ordine", kSoft});
-    }
-    if (!route_preview_to_.empty()) {
-        if (route_preview_.found)
-            lines.push_back({"Percorso proposto verso " + province_name(route_preview_to_) + ": " + std::to_string(route_preview_.provinces.size() - 1) +
-                                 " province, " + std::to_string(route_preview_.days) + " giorni; Invio o clic destro di nuovo per confermare",
-                             kPreview});
-        else
-            lines.push_back({"Nessun percorso verso " + province_name(route_preview_to_) + ": " + route_preview_.reason, kWarn});
-    }
-    if (mine) lines.push_back({"Clic destro su una provincia: percorso · Esc: annulla", kSoft});
-    else lines.push_back({"Esercito di un altro Stato: nessun ordine possibile", kSoft});
-
-    // Buttons (the player's armies): what is possible is computed by the same checks as the actions.
-    struct Button {
-        std::string id, label, why;
-    };
-    std::vector<Button> buttons;
-    if (mine) {
-        std::uint64_t partner = 0;
-        for (const auto& [oid, o] : st.armies)
-            if (oid != a.id && o.owner == a.owner && o.province == a.province && o.battle == 0 && !o.retreating) partner = oid;
-        std::uint64_t free = 0;
-        for (const auto& [cid, c] : st.commanders)
-            if (c.owner == a.owner && c.army == 0) free = cid;
-        const std::string busy = a.battle != 0 ? "l'esercito sta combattendo" : a.retreating ? "l'esercito è in ritirata" : "";
-        buttons.push_back({"split", "Dividi", !busy.empty() ? busy : a.regiments.size() < 2 ? "serve almeno due reggimenti" : ""});
-        buttons.push_back({"merge", "Unisci", !busy.empty() ? busy : partner == 0 ? "nessun altro esercito tuo in questa provincia" : ""});
-        if (a.commander != 0) buttons.push_back({"commander", "Togli comandante", busy});
-        else buttons.push_back({"commander", "Assegna comandante", free == 0 ? "nessun comandante libero: assumilo dalla scheda Economia" : ""});
-        buttons.push_back({"stop", "Ferma", !busy.empty() ? busy : !a.moving() ? "l'esercito non ha ordini" : ""});
-        buttons.push_back({"disband", "Sciogli", busy});
-    }
-    const float bh = 26.0f * ps;
-    const float hpanel = pad * 2 + 24.0f * ps + line * static_cast<float>(lines.size()) + (buttons.empty() ? 0.0f : bh + 12.0f * ps);
-    draw_ornate_frame({x, y, x + wpanel, y + hpanel}, render::Rgba{20, 16, 11, 246}, hud_.scale);
-    float baseline = y + pad + 15.0f * ps;
-    const world::Nation* owner = campaign_ ? campaign_->nation(a.owner) : nullptr;
-    ui_text("Esercito " + std::to_string(a.id) + (owner ? " · " + owner->name : std::string{}) + " · " + std::to_string(a.men()) + " uomini", x + pad, baseline,
-            17.0f * ps, kRoute);
-    baseline += 6.0f * ps;
-    for (const Line& l : lines) {
-        baseline += line;
-        std::string text = l.text;
-        while (text.size() > 4 && ui_width(text, size) > wpanel - 2 * pad) {
-            text.pop_back();
-            while (!text.empty() && (static_cast<unsigned char>(text.back()) & 0xC0) == 0x80) text.pop_back();
-        }
-        ui_text(text, x + pad, baseline, size, l.color);
-    }
-    float bx = x + pad;
-    const float by = baseline + 12.0f * ps;
-    for (const Button& b : buttons) {
-        const float bw = ui_width(b.label, 14.0f * ps) + 20.0f * ps;
-        const bool ok = b.why.empty();
-        renderer_->overlay_rect(bx, by, bw, bh, ok ? kButton : kButtonOff);
-        renderer_->overlay_rect(bx, by + bh - 2.0f * ps, bw, 2.0f * ps, kGold);
-        ui_text(b.label, bx + 10.0f * ps, by + bh - 8.0f * ps, 14.0f * ps, ok ? kText : kSoft);
-        army_buttons_.push_back({{bx, by, bx + bw, by + bh}, ok ? b.id : "!" + b.why});
-        bx += bw + 8.0f * ps;
-    }
-    return y + hpanel;
-}
-
-bool Application::army_panel_click(float window_x, float window_y) {
-    const float x = window_x * pixel_scale_, y = window_y * pixel_scale_;
-    for (const auto& [box, id] : army_buttons_) {
-        if (!inside(box, x, y)) continue;
-        if (!id.empty() && id[0] == '!') notify("Non possibile: " + id.substr(1));
-        else run_army_action(id);
-        return true;
-    }
-    return false;
-}
-
 bool Application::run_army_action(const std::string& action) {
+    ++card_revision_;  // phase 2.9: what the national panel shows may change
     if (!sim_ || !military_rules_) return false;
     sim::GameState& st = sim_->state();
     const auto it = st.armies.find(selected_army_);
@@ -533,6 +392,17 @@ bool Application::run_army_action(const std::string& action) {
         }
     } else if (action == "stop") {
         r = sim::cancel_order(st, a.id);
+    } else if (action == "quarters") {
+        r = a.campaign.quarters ? sim::leave_quarters(st, a.id) : sim::enter_quarters(st, *military_rules_, *movement_graph_, a.id);
+    } else if (action == "prepare_cold") {
+        r = sim::prepare_campaign(st, *military_rules_, *movement_graph_, a.id, sim::CampaignPreparation::Cold);
+    } else if (action == "prepare_heat") {
+        r = sim::prepare_campaign(st, *military_rules_, *movement_graph_, a.id, sim::CampaignPreparation::Heat);
+    } else if (action == "prepare_food") {
+        r = sim::prepare_campaign(st, *military_rules_, *movement_graph_, a.id, sim::CampaignPreparation::Provisions);
+    } else if (action == "pace") {
+        const sim::MarchPace next = a.order.pace == sim::MarchPace::Ordinary ? sim::MarchPace::Forced : a.order.pace == sim::MarchPace::Forced ? sim::MarchPace::Rest : sim::MarchPace::Ordinary;
+        r = sim::set_march_pace(st, *military_rules_, a.id, next);
     } else if (action == "disband") {
         r = sim::disband(st, a.id);
         if (r.ok) {
@@ -549,6 +419,9 @@ bool Application::army_click(float window_x, float window_y) {
     for (auto it = army_boxes_.rbegin(); it != army_boxes_.rend(); ++it) {  // the marker drawn last is on top
         if (!inside(it->first, x, y)) continue;
         selected_army_ = it->second;
+        // P1: a group drawn as one: its armies, listed in the panel (the strongest first, the one selected).
+        const auto g = army_group_ids_.find(it->second);
+        selected_group_ = g != army_group_ids_.end() ? g->second : std::vector<std::uint64_t>{};
         clear_route_preview();
         return true;
     }
@@ -579,6 +452,7 @@ void Application::army_order_at(geo::LonLat point) {
 }
 
 bool Application::confirm_route() {
+    ++card_revision_;
     if (!sim_ || !movement_graph_ || !military_rules_ || route_preview_to_.empty()) return false;
     const sim::ActionResult r = sim::order_move(sim_->state(), *military_rules_, *movement_graph_, selected_army_, route_preview_to_);
     notify(r.ok ? "Ordine dato: " + sim_->state().log.back().text : "Non possibile: " + r.reason);

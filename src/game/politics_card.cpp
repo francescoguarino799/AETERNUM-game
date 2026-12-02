@@ -97,10 +97,11 @@ std::string person_tip(const sim::GameState& s, const sim::PoliticsRules& r, std
     return out + ". Personaggio inventato dal gioco, non storico.";
 }
 
+bool has_politics_tab(const StateCard& card, const sim::GameState& s) { return card.is_state && sim::polity_of(s, card.tag) != nullptr; }
+
 void add_politics_tab(StateCard& card, const sim::GameState& s, const sim::PoliticsRules& r, const std::string& player, const std::string& focus) {
-    if (!card.is_state) return;
+    if (!has_politics_tab(card, s)) return;
     const sim::Polity* p = sim::polity_of(s, card.tag);
-    if (!p) return;
     const sim::RegimeRule* reg = r.regime(p->regime);
     CardTab tab{"Politica", {}, {}};
     // The selected person or family first.

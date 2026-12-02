@@ -460,6 +460,403 @@
 				"status": "draft",
 				"history": []
 			}
+		},
+		{
+			"id": "etopo_2022",
+			"title": "ETOPO 2022 Global Relief Model, 30 arc-second surface",
+			"creator": "NOAA National Centers for Environmental Information",
+			"publisher": "NOAA NCEI",
+			"url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+			"dataset_version": "ETOPO 2022 v1 (30 arc-second surface GeoTIFF)",
+			"accessed_at": "2026-11-02",
+			"publication_date": "2022-10-04",
+			"license": {
+				"name": "Creative Commons Zero 1.0 Universal",
+				"spdx": "CC0-1.0",
+				"url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem:etopo_2022",
+				"status": "verified_compatible",
+				"attribution_required": "no",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "no",
+				"attribution_text": "NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model. https://doi.org/10.25921/fd45-gt74",
+				"conditions": "Citation requested by NOAA. Over land ETOPO 2022 is built from Copernicus GLO-30 and FABDEM (User Guide section 5); FABDEM is non-commercial, NOAA nevertheless releases ETOPO as CC0: recorded as a residual risk (docs/audit/MILITARY_ENVIRONMENT_DATA_SOURCES.md).",
+				"evidence": [
+					{
+						"url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem:etopo_2022",
+						"quote": "NOAA waives any potential copyright and related rights in these data worldwide through the Creative Commons Zero 1.0 Universal Public Domain Dedication (CC0-1.0).",
+						"checked_at": "2026-11-02",
+						"checked_by": "assistant:claude"
+					},
+					{
+						"url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/docs/1.2%20ETOPO%202022%20User%20Guide.pdf",
+						"quote": "ETOPO tiles are freely available to use for all private, academic, or commercial purposes.",
+						"checked_at": "2026-11-02",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"physical_geography"
+			],
+			"historical_period": {
+				"from": "",
+				"to": "",
+				"note": "Present-day relief; not a historical source."
+			},
+			"geographic_coverage": "global",
+			"checksums_in": "data/geo/environment_sources.json",
+			"notes": "Only per-province and per-border statistics derived at import are distributed (data/geo/build/environment.aeenv, docs/environment.md).",
+			"usage": "in_use",
+			"review": {
+				"status": "in_review",
+				"history": [
+					{
+						"from": "draft",
+						"to": "in_review",
+						"by": "assistant:claude",
+						"at": "2026-11-02",
+						"note": "Licence quoted from the official NOAA record and user guide (E1 audit). Needs a maintainer approval before release."
+					}
+				]
+			}
+		},
+		{
+			"id": "copernicus_dem_glo90",
+			"title": "Copernicus DEM GLO-90",
+			"creator": "European Space Agency, Copernicus programme (DLR, Airbus Defence and Space)",
+			"publisher": "ESA (AWS Open Data registry copy)",
+			"url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+			"dataset_version": "GLO-90 COG, 2021 release, licence instance GLO-90-F",
+			"accessed_at": "2026-11-02",
+			"publication_date": "",
+			"license": {
+				"name": "Licence for Copernicus DEM instance COP-DEM-GLO-90-F (free and open)",
+				"spdx": "",
+				"url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+				"status": "verified_compatible",
+				"attribution_required": "yes",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "no",
+				"attribution_text": "produced using Copernicus WorldDEM-90 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-90.",
+				"conditions": "Articles 6(b) (attribution of modified data) and 6(c) (liability clause) must accompany derived data; no implied official endorsement (6(d)).",
+				"evidence": [
+					{
+						"url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+						"quote": "reproduction; distribution; communication to the General Public; adaptation, modification and combination with other data and information",
+						"checked_at": "2026-11-02",
+						"checked_by": "assistant:claude"
+					},
+					{
+						"url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+						"quote": "The use rights granted under this licence are free of charge to the User.",
+						"checked_at": "2026-11-02",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"physical_geography"
+			],
+			"historical_period": {
+				"from": "",
+				"to": "",
+				"note": "Present-day surface model (includes vegetation and buildings)."
+			},
+			"geographic_coverage": "global",
+			"checksums_in": "data/geo/environment_tiles.lock",
+			"notes": "Only the tiles of mountain borders are used, for the height of the lowest passage (docs/environment.md).",
+			"usage": "in_use",
+			"review": {
+				"status": "in_review",
+				"history": [
+					{
+						"from": "draft",
+						"to": "in_review",
+						"by": "assistant:claude",
+						"at": "2026-11-02",
+						"note": "Licence quoted from the official Copernicus licence document (E1 audit). Needs a maintainer approval before release."
+					}
+				]
+			}
+		},
+		{
+			"id": "esa_worldcover_2021",
+			"title": "ESA WorldCover 10 m 2021 v200",
+			"creator": "ESA WorldCover consortium (Zanaga et al.)",
+			"publisher": "European Space Agency",
+			"url": "https://esa-worldcover.org/en/data-access",
+			"dataset_version": "2021 v200 (internal overview 4 used)",
+			"accessed_at": "2026-11-02",
+			"publication_date": "2022-10-28",
+			"license": {
+				"name": "Creative Commons Attribution 4.0 International",
+				"spdx": "CC-BY-4.0",
+				"url": "https://creativecommons.org/licenses/by/4.0/",
+				"status": "verified_compatible",
+				"attribution_required": "yes",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "no",
+				"attribution_text": "(c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Zanaga, D. et al. (2022) ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221",
+				"conditions": "Modern land cover (2021): only snow and ice, bare ground, water and wetland shares are used; forests and crops are not used as a 1444 state.",
+				"evidence": [
+					{
+						"url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+						"quote": "The WorldCover product is provided free of charge, without restriction of use. For the full license information see the Creative Commons Attribution 4.0 International License",
+						"checked_at": "2026-11-02",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"physical_geography"
+			],
+			"historical_period": {
+				"from": "",
+				"to": "",
+				"note": "Land cover of 2021; not a historical source."
+			},
+			"geographic_coverage": "global",
+			"checksums_in": "data/geo/environment_tiles.lock",
+			"notes": "Per-province shares only (docs/environment.md).",
+			"usage": "in_use",
+			"review": {
+				"status": "in_review",
+				"history": [
+					{
+						"from": "draft",
+						"to": "in_review",
+						"by": "assistant:claude",
+						"at": "2026-11-02",
+						"note": "Licence quoted from the Product User Manual v2.0 (E1 audit). Needs a maintainer approval before release."
+					}
+				]
+			}
+		},
+		{
+			"id": "koppen_geiger_beck_2018",
+			"title": "Present and future Koppen-Geiger climate classification maps at 1-km resolution",
+			"creator": "Beck, Zimmermann, McVicar, Vergopolan, Berg, Wood",
+			"publisher": "figshare (record 6396959)",
+			"url": "https://doi.org/10.1038/sdata.2018.214",
+			"dataset_version": "Beck_KG_V1, present 1980-2016, 0.0083 degree",
+			"accessed_at": "2026-11-02",
+			"publication_date": "2018-10-30",
+			"license": {
+				"name": "Creative Commons Attribution 4.0 International",
+				"spdx": "CC-BY-4.0",
+				"url": "https://creativecommons.org/licenses/by/4.0/",
+				"status": "verified_compatible",
+				"attribution_required": "yes",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "no",
+				"attribution_text": "Beck, H.E. et al. (2018) Present and future Koppen-Geiger climate classification maps at 1-km resolution. Scientific Data 5:180214.",
+				"conditions": "Modern reference climate (1980-2016), not a reconstruction of 1444-1821.",
+				"evidence": [
+					{
+						"url": "https://api.figshare.com/v2/articles/6396959",
+						"quote": "CC BY 4.0",
+						"checked_at": "2026-11-02",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"physical_geography"
+			],
+			"historical_period": {
+				"from": "",
+				"to": "",
+				"note": "Climate of 1980-2016; not a historical source."
+			},
+			"geographic_coverage": "global",
+			"checksums_in": "data/geo/environment_sources.json",
+			"notes": "Per-province class shares only (docs/environment.md).",
+			"usage": "in_use",
+			"review": {
+				"status": "in_review",
+				"history": [
+					{
+						"from": "draft",
+						"to": "in_review",
+						"by": "assistant:claude",
+						"at": "2026-11-02",
+						"note": "Licence read from the figshare record (E1 audit). Needs a maintainer approval before release."
+					}
+				]
+			}
+		},
+		{
+			"id": "grwl_v01_01",
+			"title": "Global River Widths from Landsat (GRWL) Database",
+			"creator": "George H. Allen, Tamlin M. Pavelsky",
+			"publisher": "Zenodo",
+			"url": "https://zenodo.org/records/1297434",
+			"dataset_version": "V01.01, summary statistics",
+			"accessed_at": "2026-11-02",
+			"publication_date": "2018-06-04",
+			"license": {
+				"name": "Creative Commons Attribution 4.0 International",
+				"spdx": "CC-BY-4.0",
+				"url": "https://creativecommons.org/licenses/by/4.0/",
+				"status": "verified_compatible",
+				"attribution_required": "yes",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "no",
+				"attribution_text": "Allen, G.H., Pavelsky, T.M. (2018) Global extent of rivers and streams. Science 361(6402):585-588. https://doi.org/10.5281/zenodo.1297434",
+				"conditions": "Measured widths of modern rivers; replaces HydroRIVERS, excluded for its licence (E1 audit).",
+				"evidence": [
+					{
+						"url": "https://zenodo.org/records/1297434",
+						"quote": "Creative Commons Attribution 4.0 International",
+						"checked_at": "2026-11-02",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"physical_geography"
+			],
+			"historical_period": {
+				"from": "",
+				"to": "",
+				"note": "Rivers seen by Landsat (1984-2015); not a historical source."
+			},
+			"geographic_coverage": "global",
+			"checksums_in": "data/geo/environment_sources.json",
+			"notes": "Width of the rivers on and across the links only (docs/environment.md).",
+			"usage": "in_use",
+			"review": {
+				"status": "in_review",
+				"history": [
+					{
+						"from": "draft",
+						"to": "in_review",
+						"by": "assistant:claude",
+						"at": "2026-11-02",
+						"note": "Licence read from the Zenodo record (E1 audit). Needs a maintainer approval before release."
+					}
+				]
+			}
+		},
+		{
+			"id": "chelsa_monthly",
+			"title": "CHELSA-monthly climate data at high resolution (CHELSA V2.1)",
+			"creator": "Karger, D. N.; Brun, P.; Zilker, F. (WSL)",
+			"publisher": "EnviDat",
+			"url": "https://www.chelsa-climate.org/datasets/chelsa_monthly",
+			"dataset_version": "V2.1, tas tasmin tasmax pr, 1991-2020; native resolution 30 arc-seconds, processed here at the 2 arc-minute overview of the COGs",
+			"accessed_at": "2026-11-03",
+			"publication_date": "2025-10-01",
+			"license": {
+				"name": "Creative Commons Zero v1.0 Universal",
+				"spdx": "CC0-1.0",
+				"url": "https://creativecommons.org/publicdomain/zero/1.0/",
+				"status": "verified_compatible",
+				"attribution_required": "no",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "no",
+				"attribution_text": "Data citation: Karger, D. N., Brun, P., Zilker, F. (2025). CHELSA-monthly climate data at high resolution. EnviDat. https://www.doi.org/10.16904/envidat.686. Model citation: Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. Scientific Data 4, 170122. https://doi.org/10.1038/sdata.2017.122",
+				"conditions": "CC0 covers the data; the code of the CHELSA model has its own licence and is not used here. A modern climate, not a reconstruction of 1444-1821. Citation is given as scholarly practice.",
+				"evidence": [
+					{
+						"url": "https://www.chelsa-climate.org/datasets/chelsa_monthly",
+						"quote": "Creative Commons Zero - No Rights Reserved (CC0 1.0)",
+						"checked_at": "2026-11-03",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"physical_geography"
+			],
+			"historical_period": {
+				"from": "",
+				"to": "",
+				"note": "Climate of 1991-2020; not a historical source."
+			},
+			"geographic_coverage": "global, up to 84 N",
+			"checksums_in": "data/geo/chelsa_monthly.lock",
+			"notes": "Monthly climatology by province and terrain class (docs/environment.md). Forced by ERA5 according to the files' metadata, but a dataset of its own: it is not ERA5-Land. Known limits: Antarctica not validated against an independent source; a defect of the original pr files at the South Pole is excluded.",
+			"usage": "in_use",
+			"review": {
+				"status": "verified",
+				"history": [
+					{
+						"from": "draft",
+						"to": "in_review",
+						"by": "assistant:claude",
+						"at": "2026-11-03",
+						"note": "Licence quoted from the official CHELSA page; 1440 files checked by verify-chelsa. Needs a maintainer approval before release."
+					},
+					{
+						"from": "in_review",
+						"to": "verified",
+						"by": "person:Francesco",
+						"at": "2026-11-04",
+						"note": "Source approved by the maintainer in the closing decision of E3: CC0 1.0, data doi:10.16904/envidat.686, model and data citations kept apart. Written into the registry by assistant:claude on that instruction. Approves the source and its licence, not the environmental formulas built on it."
+					}
+				]
+			}
+		},
+		{
+			"id": "modera_valler2024",
+			"title": "ModE-RA: a global monthly paleo-reanalysis of the modern era 1421 to 2008",
+			"creator": "Valler, V.; Franke, J.; Brugnara, Y.; Samakinwa, E.; Hand, R.; Lundstad, E.; Burgdorf, A.-M.; Lipfert, L.; Friedman, A. R.; Brönnimann, S.",
+			"publisher": "World Data Center for Climate (DKRZ); NOAA NCEI Paleoclimatology",
+			"url": "https://www.ncei.noaa.gov/access/paleo-search/study/38239",
+			"dataset_version": "NOAA NCEI study 38239, version 1.0, doi:10.25921/e9ww-z810, contributed 2023-06-14; set 1420-3 and 1850-1, ensemble mean and spread of temp2 and totprec, anomalies against 1901-2000; ModE-Sim spread; files created 2023-02-27",
+			"accessed_at": "2026-11-03",
+			"publication_date": "2024-01-05",
+			"license": {
+				"name": "Creative Commons Attribution 4.0 International",
+				"spdx": "CC-BY-4.0",
+				"url": "https://creativecommons.org/licenses/by/4.0/",
+				"status": "verified_compatible",
+				"attribution_required": "yes",
+				"redistribution_allowed": "yes",
+				"share_alike_required": "no",
+				"attribution_text": "Valler, V., Franke, J., Brugnara, Y., et al. (2024). ModE-RA: a global monthly paleo-reanalysis of the modern era 1421 to 2008. Scientific Data 11, 36. doi:10.1038/s41597-023-02733-8. Data: doi:10.26050/WDCC/ModE-RA_s14203-18501. Files from NOAA NCEI Paleoclimatology, study 38239, doi:10.25921/e9ww-z810, https://www.ncei.noaa.gov/access/paleo-search/study/38239, accessed 2026-11-03.",
+				"conditions": "The province anomalies derived from it keep this attribution. The publication names NOAA and WDCC as the two repositories; the NOAA copy used here is public, its record publishes no licence field of its own and asks to cite the publication, the online resource, the DOIs and the date of access. CC BY 4.0 is documented by the WDCC record of the same dataset, doi:10.26050/WDCC/ModE-RA_s14203-18501.",
+				"evidence": [
+					{
+						"url": "https://www.wdc-climate.de/ui/entry?acronym=ModE-RA_s14203-18501_ensanom",
+						"quote": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+						"checked_at": "2026-11-03",
+						"checked_by": "assistant:claude"
+					}
+				]
+			},
+			"data_type": [
+				"physical_geography"
+			],
+			"historical_period": {
+				"from": "1421-01-01",
+				"to": "2008-12-31",
+				"note": "A reconstruction: model and assimilated proxies, documents and instruments, of uneven support in time and space (docs/environment.md). Not observed weather."
+			},
+			"geographic_coverage": "global, about 1.8 degrees; sparse in the Southern Hemisphere before 1800",
+			"checksums_in": "data/geo/modera.lock",
+			"notes": "Monthly anomalies of the provinces, kept apart from the modern climatology in climate_history.aehist. Centennial variability comes from the model's response to forcings. The authors warn of a trend in the rain of the 19th century in arid regions and tropical oceans.",
+			"usage": "in_use",
+			"review": {
+				"status": "verified",
+				"history": [
+					{
+						"from": "draft",
+						"to": "in_review",
+						"by": "assistant:claude",
+						"at": "2026-11-03",
+						"note": "Licence read on the WDCC record; NOAA record 38239 compared with the publication; six files checked by verify-modera. Needs a maintainer approval before release."
+					},
+					{
+						"from": "in_review",
+						"to": "verified",
+						"by": "person:Francesco",
+						"at": "2026-11-04",
+						"note": "Source approved by the maintainer in the closing decision of E3: CC BY 4.0 documented by the WDCC record, NOAA study 38239 version 1.0 as the distribution, full attribution to Valler et al. Written into the registry by assistant:claude on that instruction. Approves the source and its licence, not the reconstruction as observed weather, nor the environmental formulas built on it."
+					}
+				]
+			}
 		}
 	]
 }

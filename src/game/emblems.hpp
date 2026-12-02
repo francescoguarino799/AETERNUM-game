@@ -4,7 +4,10 @@
 // stands next to a state's name on the map. Pure logic: the app owns the
 // textures and draws them.
 
+#include <array>
+#include <cstdint>
 #include <string>
+#include <vector>
 
 #include "game/state_card.hpp"
 #include "heraldry/heraldry.hpp"
@@ -21,12 +24,30 @@ struct CardSymbol {
     std::string caption;        // "Stemma dello Stato", "Arme della casa regnante", "Insegna della casa regnante", "Simbolo non documentato"
     std::string status;         // "ricostruzione documentata, certezza media — da verificare" / "segnaposto provvisorio"
     heraldry::HistoricalStatus historical = heraldry::HistoricalStatus::Missing;
+    std::string tag;  // phase 2.12.1: the nation it stands for (set by the app), whose colour the provisional mark takes
+    // Phase 2.12.2: drawn on a light parchment plate. Emblems and seals are mostly lines of one dark ink on a transparent
+    // ground (a mon, a tamga, the impression of a seal): on the dark interface they would vanish.
+    bool plate = false;
 };
+inline constexpr std::array<std::uint8_t, 3> kSymbolPlate{236, 226, 200};
 // For lists of sides, journal lines and notifications (wars, battles, peace): the
 // same choice as the card, by nation tag through Application::state_symbols_,
 // which is filled with card_symbol(). Kept in one place so that every part of the
 // interface shows the same symbol for the same state.
 [[nodiscard]] CardSymbol card_symbol(const heraldry::Registry* registry, const std::string& entity);
+
+// Phase 2.12.1: the provisional mark of a state with no documented symbol (or whose image cannot be loaded): its
+// colour on the political map in a field framed by a dashed border of a light and a dark ink. No flag, arms or
+// insignia of the registry looks like it, so it is never taken for a historical symbol; it is drawn by the code, never
+// written to disk nor recorded in the registry. Every place of the interface that shows a state's symbol shows this
+// mark when there is none, so that no place is an empty frame. RGBA, rows top to bottom; 3:2 like most flags.
+struct ProvisionalMark {
+    int width = 0, height = 0;
+    std::vector<std::uint8_t> rgba;
+};
+inline constexpr int kProvisionalMarkWidth = 48, kProvisionalMarkHeight = 32;
+inline constexpr std::array<std::uint8_t, 3> kProvisionalLight{236, 226, 200}, kProvisionalDark{38, 34, 28};
+[[nodiscard]] ProvisionalMark provisional_mark(std::array<std::uint8_t, 3> colour, int width = kProvisionalMarkWidth, int height = kProvisionalMarkHeight);
 
 // Appends the "Simbolo" tab (kind, period, verification, source, author,
 // licence, other symbols); for an entity without symbol, says so.
