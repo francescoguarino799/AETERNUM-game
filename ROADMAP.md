@@ -484,6 +484,18 @@ proprietario.** Nessun dato storico reale, simulazione e checksum invariati (12 
 - 12 test nuovi (`test_stabilization_p53b.cpp`). Suite CI e Release: 2.007 superati, 19 saltati, 0 falliti.
 - Non iniziata: la Fase 5.4.
 
+5.3C (18 dicembre 2026, attivazione GitHub, protezione del repository e verifica Ubuntu,
+[rapporto](docs/reports/PHASE_5_3C_GITHUB_ACTIVATION_REPORT.md)): **completata con riserve, in attesa di revisione del
+proprietario.** Nessun dato storico, simulazione e checksum invariati (12 su 12).
+- Bootstrap `9b65cc3` approvato; `workflow_dispatch` con `base_sha` obbligatorio; 50 casi avversariali.
+- Lavoro locale delle fasi ED-3.1–5.3C pubblicato sulla branch `phase/5.3c-github-activation`,
+  [PR #1](https://github.com/francescoguarino799/AETERNUM-game/pull/1) aperta, non unita.
+- Su Ubuntu (GitHub Actions) `research-history`, `tooling`, `sources` superati.
+- Job del motore rossi: `bad_alloc` Linux preesistente; 3 test Windows senza dati di clima sul runner.
+- `main` protetta e verificata sul server: PR obbligatoria, 4 controlli obbligatori, Code Owner, nessun force push né
+  cancellazione, regole anche per gli admin. Revisore unico: la PR #1 non può essere unita senza un secondo revisore.
+- Non iniziata: la Fase 5.4.
+
 Dipendenze: Fase 2 (eventi), Fase 5 (personaggi), Fase 4 (guerre e trattati).
 
 ## 7. Intelligenza artificiale — 51 %

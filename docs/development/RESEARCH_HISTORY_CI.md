@@ -1,6 +1,6 @@
 # Controllo fail-closed della cronologia di ricerca
 
-Fase 5.3B, 17 dicembre 2026. Il livello di ricerca (`data/history/research/`) non si sovrascrive mai in silenzio. Le regole sono quelle della 5.1/5.2 (`compare_research_sets`): un'affermazione o un record di censimento non si cancella, non perde la propria storia e non cambia senza una nuova revisione. La 5.3B cambia **come** la CI le applica: ogni situazione in cui il confronto non si può fare con certezza è un fallimento, mai un salto.
+Fase 5.3B, 17 dicembre 2026; attivato su GitHub nella Fase 5.3C, 18 dicembre 2026. Il livello di ricerca (`data/history/research/`) non si sovrascrive mai in silenzio. Le regole sono quelle della 5.1/5.2 (`compare_research_sets`): un'affermazione o un record di censimento non si cancella, non perde la propria storia e non cambia senza una nuova revisione. La 5.3B cambia **come** la CI le applica: ogni situazione in cui il confronto non si può fare con certezza è un fallimento, mai un salto.
 
 ## 1. Componenti
 
@@ -66,31 +66,40 @@ Non esiste `SKIP_CHECK` né altra variabile o opzione che salti il controllo (ca
 
 **Attenzione:** la lista di bootstrap viene letta dal candidato, perché il commit di partenza non la contiene. Una PR verso una destinazione senza protocollo 2 potrebbe quindi aggiungere la propria riga. Il rischio esiste solo finché `main` non contiene il protocollo 2, e CODEOWNERS richiede la revisione del proprietario per quel file.
 
-## 5. Impostazioni GitHub da applicare (manuali)
+## 5. Impostazioni GitHub attive (Fase 5.3C)
 
-Verificato il 17 dicembre 2026 con l'API pubblica (`GET /repos/francescoguarino799/AETERNUM-game/branches/main`): `"protected": false`. **Nessuna delle protezioni seguenti è attiva.** Non sono state modificate: richiedono l'autorizzazione esplicita del proprietario.
+Applicate il 18 dicembre 2026 dall'account proprietario `francescoguarino799` (admin, unico collaboratore) con `PUT /repos/francescoguarino799/AETERNUM-game/branches/main/protection`. Prima: nessuna protezione (404) e nessun ruleset, quindi nessuna regola da conservare. Riletta dopo l'applicazione con `GET …/branches/main/protection`:
 
-In *Settings → Branches* (o *Rules → Rulesets*) per `main`:
+| Impostazione | Valore verificato |
+|---|---|
+| `protected` | `true` |
+| Pull request obbligatoria | sì, 1 approvazione |
+| Revisione del Code Owner | sì (`.github/CODEOWNERS`, 0 errori secondo `GET …/codeowners/errors`) |
+| Revisioni obsolete annullate a ogni nuovo commit | sì |
+| Branch aggiornata prima del merge (`strict`) | sì |
+| Controlli obbligatori (app GitHub Actions, id 15368) | `Research history has no silent overwrites (fail-closed)`; `Workflow and shell lint (actionlint, ShellCheck, shfmt)`; `Sources, provenance and verified boundaries (blocking)`; `Data files are well formed` |
+| Regole applicate anche agli amministratori | sì (`enforce_admins: true`) |
+| Force push | vietato |
+| Cancellazione | vietata |
+| Firma dei commit, storia lineare, blocco del ramo | non attivati (non concordati) |
 
-1. **Require a pull request before merging**, con almeno una approvazione.
-2. **Require status checks to pass**:
-   - `Research history has no silent overwrites (fail-closed)`;
-   - `Sources, provenance and verified boundaries (blocking)`;
-   - `Workflow and shell lint (actionlint, ShellCheck, shfmt)`;
-   - **Require branches to be up to date** (coerente con la regola «la PR contiene la base»).
-3. **Block force pushes** (non consentire i force push).
-4. **Restrict deletions** (non consentire la cancellazione del ramo).
-5. **Do not allow bypassing the above settings**, anche per gli amministratori.
-6. Un file `.github/CODEOWNERS` con il proprietario per `.github/`, `scripts/check_research_history.sh`, `scripts/ci/`, `ci/`, `data/history/vocabulary/`, insieme a **Require review from Code Owners**. Il file non è stato creato: assegna revisori, quindi è una decisione del proprietario.
-7. In *Settings → Actions → General*: **Require approval for all outside collaborators** per i workflow delle PR da fork.
+I nomi dei controlli sono quelli pubblicati da GitHub nei check run della PR #1, non quelli dei job YAML.
 
-Come verificare dopo averle applicate:
+**Non obbligatori:** i job `Engine (Windows…)` e `Engine (Linux…)` falliscono su GitHub per cause ambientali preesistenti o estranee alla 5.3C (rapporto 5.3C §6). Renderli obbligatori oggi bloccherebbe ogni merge. `Godot prototype` è un riferimento storico.
 
-- `GET /repos/{owner}/{repo}/branches/main` deve riportare `"protected": true`;
-- `GET /repos/{owner}/{repo}/branches/main/protection` (con token) deve elencare i controlli richiesti e `allow_force_pushes.enabled: false`.
+**Prove sul server** (rapporto 5.3C §7), con una branch di prova con le stesse regole, poi rimossa. Push diretto, force push e cancellazione sono stati tutti respinti (`GH006: Protected branch update failed`), anche dall'account admin. Una PR in bozza che toglieva il job `research-history` dal workflow è rimasta `BLOCKED`: il controllo obbligatorio non arriva mai.
+
+**Revisore unico.** Il proprietario è l'unico collaboratore e GitHub non permette di approvare la propria PR. Con `enforce_admins` e la revisione del Code Owner, nessuna PR può essere unita finché non c'è un secondo revisore con accesso in scrittura, oppure finché il proprietario non decide esplicitamente di cambiare queste regole. È voluto: le regole non sono state indebolite.
+
+**Non modificato:** *Settings → Actions → General* (approvazione dei workflow delle PR da fork) resta sul valore predefinito di GitHub; non rientrava nelle autorizzazioni della fase.
+
+Verifica in qualsiasi momento:
+
+- `GET /repos/{owner}/{repo}/branches/main` → `"protected": true`;
+- `GET /repos/{owner}/{repo}/branches/main/protection` (token con accesso admin).
 
 ## 6. Che cosa non copre
 
-- Un push con `forced: true` è respinto dalla CI, ma il push è già avvenuto: impedirlo spetta alla protezione del ramo (§5.3).
+- Su `main` un force push è impedito dalla protezione del ramo (§5). Su altri rami è respinto dalla CI, ma solo dopo che il push è avvenuto.
 - Il controllo riguarda solo `data/history/research/*.json` (non ricorsivo, come nella 5.2).
 - Sulle tag `v*` la baseline è il merge-base con il ramo predefinito.

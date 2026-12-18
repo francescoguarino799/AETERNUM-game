@@ -2,6 +2,16 @@
 
 17 dicembre 2026. Stato: **completata con riserve, in attesa di revisione del proprietario.** La Fase 5.4 non è iniziata.
 
+> **Aggiornamento 18 dicembre 2026 (Fase 5.3C, [rapporto](PHASE_5_3C_GITHUB_ACTIVATION_REPORT.md)).** Le riserve D1–D4 di questo rapporto sono state affrontate:
+>
+> - bootstrap `9b65cc3…` approvato;
+> - protezione di `main` attiva e verificata sul server;
+> - CODEOWNERS creato;
+> - `workflow_dispatch` con `base_sha` obbligatorio;
+> - primo run su Ubuntu (PR #1): `research-history`, `tooling` e `sources` superati.
+>
+> Restano aperte: il revisore unico (la PR #1 non può essere unita) e i job del motore rossi su GitHub per cause preesistenti o ambientali. Le sezioni seguenti descrivono lo stato al 17 dicembre.
+
 Documenti della fase:
 
 - [POLITICAL_ORGANIZATIONS_TEMPORAL_VALIDATION.md](../history/POLITICAL_ORGANIZATIONS_TEMPORAL_VALIDATION.md): validatore temporale;
