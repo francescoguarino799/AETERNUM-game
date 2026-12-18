@@ -31,6 +31,8 @@ Thumbs.db
 
 # Saved games when --saves points inside the repository
 saves/
+# ...but not the controlled save fixtures the tests load (tests/fixtures/saves/README.md)
+!/tests/fixtures/saves/
 
 # Verification screenshots (about 214 MB of PNG/BMP): kept on disk, not in the
 # history. The session scripts and logs next to them stay versioned, so every
