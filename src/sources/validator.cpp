@@ -4,11 +4,13 @@
 #include <array>
 #include <cctype>
 #include <fstream>
+#include <map>
 #include <nlohmann/json.hpp>
 #include <set>
 #include <sstream>
 
 #include "sources/parse.hpp"
+#include "sources/research.hpp"
 
 namespace aeternum::sources {
 
@@ -278,6 +280,96 @@ bool is_valid_checksum(const Checksum& checksum) {
                        [](char c) { return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'); });
 }
 
+bool is_valid_isbn(const std::string& text) {
+    std::string digits;
+    for (const char c : text) {
+        if (c == '-' || c == ' ') continue;
+        digits.push_back(c);
+    }
+    if (digits.size() == 10) {
+        int sum = 0;
+        for (std::size_t i = 0; i < 10; ++i) {
+            const char c = digits[i];
+            int value = 0;
+            if (c >= '0' && c <= '9') value = c - '0';
+            else if ((c == 'X' || c == 'x') && i == 9) value = 10;
+            else return false;
+            sum += value * static_cast<int>(10 - i);
+        }
+        return sum % 11 == 0;
+    }
+    if (digits.size() == 13) {
+        int sum = 0;
+        for (std::size_t i = 0; i < 13; ++i) {
+            if (digits[i] < '0' || digits[i] > '9') return false;
+            sum += (digits[i] - '0') * (i % 2 == 0 ? 1 : 3);
+        }
+        return sum % 10 == 0;
+    }
+    return false;
+}
+
+bool is_valid_doi(const std::string& text) {
+    // 10.<registrant of 4-9 digits, optionally dotted>/<suffix without spaces>
+    if (text.rfind("10.", 0) != 0) return false;
+    const std::size_t slash = text.find('/');
+    if (slash == std::string::npos || slash + 1 >= text.size()) return false;
+    const std::string registrant = text.substr(3, slash - 3);
+    std::size_t digits = 0;
+    for (const char c : registrant) {
+        if (c >= '0' && c <= '9') ++digits;
+        else if (c != '.') return false;
+    }
+    if (digits < 4) return false;
+    return text.find_first_of(" \t\n", slash) == std::string::npos;
+}
+
+bool is_valid_language_tag(const std::string& tag) {
+    // BCP 47 shape: a 2-3 letter primary subtag, then subtags of 2-8 letters or digits.
+    std::size_t i = 0;
+    std::size_t start = 0;
+    bool first = true;
+    while (i <= tag.size()) {
+        if (i == tag.size() || tag[i] == '-') {
+            const std::size_t len = i - start;
+            if (first) {
+                if (len < 2 || len > 3) return false;
+                for (std::size_t k = start; k < i; ++k) {
+                    if (tag[k] < 'a' || tag[k] > 'z') return false;
+                }
+            } else if (len < 2 || len > 8) {
+                return false;
+            }
+            first = false;
+            start = i + 1;
+        } else if (!std::isalnum(static_cast<unsigned char>(tag[i]))) {
+            return false;
+        }
+        ++i;
+    }
+    return !tag.empty();
+}
+
+bool source_type_fits(SourceClass source_class, const std::string& type) {
+    static const std::map<SourceClass, std::set<std::string>> kTypes{
+        {SourceClass::Primary,
+         {"archival_document", "chronicle", "inscription", "administrative_record", "diplomatic_correspondence",
+          "fiscal_commercial_record", "historical_map", "legal_document", "oral_tradition", "archaeological_evidence"}},
+        {SourceClass::Secondary,
+         {"monograph", "edited_volume", "journal_article", "archaeological_study", "regional_history",
+          "indigenous_studies", "anthropological_study", "linguistic_study", "geographic_reconstruction",
+          "university_publication"}},
+        {SourceClass::Institutional,
+         {"university", "archive", "library", "museum", "research_institute", "scientific_organization",
+          "cultural_institution"}},
+        {SourceClass::Support,
+         {"encyclopedia", "bibliographic_catalog", "reference_work", "academic_database", "mapping_project",
+          "digital_resource", "dataset"}},
+    };
+    const auto it = kTypes.find(source_class);
+    return it != kTypes.end() && it->second.contains(type);
+}
+
 bool is_valid_source_id(const std::string& id) {
     if (id.empty() || id.size() > 80 || !(id[0] >= 'a' && id[0] <= 'z')) return false;
     return std::all_of(id.begin(), id.end(),
@@ -330,13 +422,63 @@ void validate_review(const Review& review, const std::string& context, const Val
     }
 }
 
+namespace {
+
+// Phase 5.1 bibliographic fields: optional, but what is written must be well formed.
+void validate_bibliography(const Source& s, const Registry& registry, const std::string& where,
+                           const ValidationOptions& options, geo::IssueLog& log) {
+    if (!s.source_type.empty()) {
+        if (!s.source_class) {
+            log.error("registry.bad_source_type", where + ": 'source_type' needs a 'source_class'");
+        } else if (!source_type_fits(*s.source_class, s.source_type)) {
+            log.error("registry.bad_source_type", where + ": '" + s.source_type + "' is not a type of " +
+                                                      std::string(to_string(*s.source_class)) + " source");
+        }
+    }
+    if (s.medium == Medium::Archival && (!s.archive || s.archive->institution.empty())) {
+        log.error("registry.archive", where + ": an archival source needs 'archive.institution'");
+    }
+    if (s.archive && s.archive->institution.empty()) {
+        log.error("registry.archive", where + ": 'archive.institution' must not be empty");
+    }
+    if (!s.isbn.empty() && !is_valid_isbn(s.isbn)) {
+        log.error("registry.bad_isbn", where + ": '" + s.isbn + "' is not a valid ISBN (wrong length or check digit)");
+    }
+    if (!s.doi.empty() && !is_valid_doi(s.doi)) log.error("registry.bad_doi", where + ": malformed DOI '" + s.doi + "'");
+    for (const std::string& language : s.languages) {
+        if (!is_valid_language_tag(language)) {
+            log.error("registry.bad_language", where + ": '" + language + "' is not a language tag (it, en, nah, zh-Hant)");
+        }
+    }
+    check_date_field(s.content_updated_at, "content_updated_at", where, false, options, log, "registry.bad_date");
+    if (!s.supersedes.empty()) {
+        if (s.supersedes == s.id) log.error("registry.bad_reference", where + ": a source cannot supersede itself");
+        else if (registry.find(s.supersedes) == nullptr) {
+            log.error("registry.bad_reference", where + ": supersedes unknown source '" + s.supersedes + "'");
+        }
+    }
+    for (const std::string& other : s.depends_on) {
+        if (other == s.id) log.error("registry.bad_reference", where + ": a source cannot depend on itself");
+        else if (registry.find(other) == nullptr) {
+            log.error("registry.bad_reference", where + ": depends on unknown source '" + other + "'");
+        }
+    }
+}
+
+}  // namespace
+
 void validate_registry(const Registry& registry, const ValidationOptions& options, geo::IssueLog& log) {
     std::set<std::string> ids;
     for (const Source& s : registry.sources) {
         const std::string where = "source '" + s.id + "'";
         if (!ids.insert(s.id).second) log.error("registry.duplicate_id", where + ": duplicate id");
         if (!is_valid_source_id(s.id)) log.error("registry.bad_id", where + ": id must be lowercase snake_case");
-        if (!is_valid_url(s.url)) log.error("registry.bad_url", where + ": malformed url '" + s.url + "'");
+        if (s.url.empty() && (s.medium == Medium::Digital || s.medium == Medium::Mixed)) {
+            log.error("schema.required", where + ": a digital source needs a 'url' (print and archival sources do not)");
+        } else if (!s.url.empty() && !is_valid_url(s.url)) {
+            log.error("registry.bad_url", where + ": malformed url '" + s.url + "'");
+        }
+        validate_bibliography(s, registry, where, options, log);
         if (!s.license.url.empty() && !is_valid_url(s.license.url)) {
             log.error("registry.bad_url", where + ": malformed licence url '" + s.license.url + "'");
         }
@@ -574,6 +716,58 @@ RepositoryReport validate_repository(const std::filesystem::path& root, const Va
         }
     }
 
+    // Phase 5.1: the research layer (data/history/research/*.json), validated as
+    // one set, with the technical provinces of the world map as known places.
+    std::vector<ResearchFile> research;
+    for (const auto& path : json_files(root / "data/history/research")) {
+        if (auto file = load_research(path, log)) {
+            file->path = std::filesystem::relative(path, root).generic_string();
+            research.push_back(std::move(*file));
+        }
+    }
+    if (research.empty()) {
+        report.summary.push_back("research: no files yet (data/history/research)");
+    } else {
+        std::set<std::string> provinces, unowned;
+        if (const auto world = campaign_subjects(root / "data/campaigns/world_1444/campaign.json", log)) {
+            for (const auto& [subject, fields] : world->subjects) {
+                if (subject.rfind("province:", 0) != 0) continue;
+                provinces.insert(subject.substr(9));
+                const auto owner = fields.find("owner");
+                if (owner == fields.end() || !owner->second || owner->second->empty()) unowned.insert(subject.substr(9));
+            }
+        }
+        validate_research(research, *registry, provinces, options, log);
+        // Phase 5.2: once a census exists, it covers every province without an owner.
+        std::size_t census = 0, undocumented = 0, verified = 0;
+        for (const ResearchFile& f : research) {
+            census += f.census.size();
+            for (const CensusRecord& r : f.census) {
+                const bool h = std::any_of(r.classifications.begin(), r.classifications.end(),
+                                           [](const CensusClassification& c) { return c.category == "undocumented"; });
+                undocumented += h ? 1u : 0u;
+                verified += r.status == ResearchStatus::ApprovedForIntegration ? 1u : 0u;
+            }
+        }
+        if (census > 0) {
+            validate_census_coverage(research, unowned, provinces, log);
+            report.summary.push_back("census 1444: " + std::to_string(census) + " records for " + std::to_string(unowned.size()) +
+                                     " provinces without an owner; " + std::to_string(undocumented) + " undocumented, " +
+                                     std::to_string(verified) + " approved by a person");
+        }
+        std::size_t claims = 0, entities = 0, approved_claims = 0;
+        for (const ResearchFile& f : research) {
+            entities += f.entities.size();
+            claims += f.claims.size();
+            for (const ResearchClaim& c : f.claims) {
+                approved_claims += c.status == ResearchStatus::ApprovedForIntegration ? 1u : 0u;
+            }
+        }
+        report.summary.push_back("research: " + std::to_string(research.size()) + " files, " + std::to_string(entities) +
+                                 " entities, " + std::to_string(claims) + " claims (" + std::to_string(approved_claims) +
+                                 " approved for integration)");
+    }
+
     // Every historical/design dataset needs a provenance file, and every
     // provenance file must describe a real dataset.
     struct Target {
@@ -610,6 +804,7 @@ RepositoryReport validate_repository(const std::filesystem::path& root, const Va
             log.error("provenance.unknown_target", file->path + ": target must be '" + data_rel + "'");
         }
         validate_provenance(*file, *registry, subjects ? &*subjects : nullptr, options, log);
+        validate_research_links(*file, research, log);
 
         std::size_t verified = 0;
         std::set<std::pair<std::string, std::string>> covered;

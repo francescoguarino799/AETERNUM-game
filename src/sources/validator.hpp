@@ -42,6 +42,11 @@ struct SubjectIndex {
 [[nodiscard]] bool is_valid_url(const std::string& url);
 [[nodiscard]] bool is_valid_checksum(const Checksum& checksum);
 [[nodiscard]] bool is_valid_source_id(const std::string& id);
+// Phase 5.1: bibliographic identifiers are checked, never invented.
+[[nodiscard]] bool is_valid_isbn(const std::string& text);  // ISBN-10 or ISBN-13 with a correct check digit
+[[nodiscard]] bool is_valid_doi(const std::string& text);   // 10.<registrant>/<suffix>
+[[nodiscard]] bool is_valid_language_tag(const std::string& tag);  // BCP 47 shape (it, en, nah, zh-Hant)
+[[nodiscard]] bool source_type_fits(SourceClass source_class, const std::string& type);
 
 void validate_review(const Review& review, const std::string& context, const ValidationOptions& options,
                      geo::IssueLog& log);
