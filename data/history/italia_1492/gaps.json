@@ -1,0 +1,15 @@
+{
+ "schema": "aeternum-history-gaps/1",
+ "start_date": "1492-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "gaps": [
+  {
+   "id": "signorie_minori_1492",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "description": "Le signorie minori (Piombino, Carpi, Mirandola, i vicariati di Romagna, i feudi imperiali della Lunigiana) non sono distinte a questa granularità né registrate come entità.",
+   "status": "open",
+   "review_sources": []
+  }
+ ]
+}

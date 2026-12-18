@@ -20,7 +20,34 @@
 
 namespace aeternum::sim {
 
+// ED-3.6 (data/rules/diplomacy.json, block "treaties"): trust, violations, access, guarantees, claims, cooldowns, the
+// treaty AI and the weights of territorial continuity. Design values, never historical data.
+struct TreatyRules {
+    int trust_min = -100, trust_max = 100;
+    int trust_violation = -50, trust_broken = -20, trust_kept = 10, trust_honoured = 15, trust_refused = -20;
+    int trust_decay_months = 6;          // every this many months trust moves one point towards 0
+    int trust_opinion_permille = 500;    // trust's share in the opinion (the part "fiducia")
+    int violation_opinion = -60;         // the harmed state's opinion of the violator
+    std::vector<int> access_months{60};
+    int access_accept_opinion = 20;
+    int recognition_accept_opinion = 0;  // an AI state recognises an asker it thinks at least this well of
+    int guarantee_months = 120, guarantee_max = 2, guarantee_accept_opinion = 0;
+    int guarantee_honour_permille = 800;  // an AI guarantor joins when its men and the guaranteed's are at least this share of the attacker's side
+    int claim_cession_years = 25, claim_restoration_years = 25, claim_succession_years = 20;
+    int cooldown_refused_months = 24, cooldown_broken_months = 120;
+    int rival_opinion = -100;            // at or below: a rival (or a rivalry of the scenario)
+    // The treaty AI (system "treaty_ai"): one look every ai_every_months per state, chances in thousandths.
+    int ai_every_months = 6, ai_guarantee_chance = 150, ai_access_chance = 500, ai_trade_chance = 100;
+    int ai_guarantee_weak_permille = 500, ai_guarantee_threat_permille = 1500;
+    int ai_break_alliance_opinion = -40, ai_break_alliance_trust = -30, ai_alliance_min_years = 10;
+    // Territorial continuity (sim/territory.hpp): thousandths added to a province's worth in a peace.
+    int demand_adjacent_permille = 300, demand_enclave_permille = 600;  // the winner's view of what it asks
+    int cost_core_permille = 300, cost_exclave_permille = 250;          // the loser's: dearer next to its capital, cheaper (never free) in an exclave
+    int alliance_exclave_bonus = 20, guarantee_enclave_bonus = 20;      // opinion points the AI adds to a partner next to its exclaves
+};
+
 struct DiplomacyRules {
+    TreatyRules treaties;  // ED-3.6
     std::map<std::string, int> relation_opinion;  // by relation type
     int shared_religion = 15, different_religion = -15, shared_culture = 10, border = -10;
     int opinion_min = -200, opinion_max = 200, decay_monthly = 2;

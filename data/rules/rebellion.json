@@ -1,0 +1,120 @@
+{
+	"$comment": "ED-3.2 (docs/reports/phase-ed-3.2/ED_3_2_REPORT.md): discontent of the provinces, movements of opposition, revolts and civil wars. All values are thousandths unless said otherwise. Every cause is read from a value the simulation already has; a cause the simulation does not have (the religion and the culture of the provinces are not in the scenario) is listed with available false and never used. These numbers are conventions of the game, not historical data.",
+	"update_months": 1,
+	"discontent": {
+		"$comment": "Every month the value of a province moves towards its target: up by rise_max at most (half of it where an army of the state stands), down by fall at most. Resentment and relief fade by their fade every month.",
+		"rise_max": 40,
+		"fall": 30,
+		"garrison_damping": 500,
+		"resentment_fade": 15,
+		"relief_fade": 10,
+		"autonomy_damping": 300
+	},
+	"causes": {
+		"stability": { "name": "instabilità dello Stato", "per_point": 100, "max": 300, "kinds": ["popular"], "available": true },
+		"legitimacy": { "name": "regime senza legittimità", "below": 500, "max": 250, "kinds": ["political"], "available": true },
+		"crisis": { "name": "crisi politica", "per_level": 70, "kinds": ["political"], "available": true },
+		"taxes": { "name": "imposte alte", "high": 120, "low": -60, "kinds": ["popular"], "available": true },
+		"occupation": { "name": "occupazione straniera", "value": 150, "kinds": ["popular"], "available": true },
+		"devastation": { "name": "devastazione della guerra", "per_level": 50, "max": 200, "kinds": ["popular"], "available": true },
+		"shortage": { "name": "scarsità di beni essenziali", "divisor": 3, "max": 200, "kinds": ["popular"], "available": true },
+		"war_losses": { "name": "sconfitte in guerra", "value": 80, "kinds": ["popular", "military"], "available": true },
+		"contested_succession": { "name": "successione contestata", "value": 150, "civil_war": 250, "kinds": ["dynastic"], "available": true },
+		"regime_change": { "name": "cambio di regime recente", "value": 120, "months": 24, "kinds": ["political"], "available": true },
+		"ceded": { "name": "provincia ceduta da un altro Stato", "value": 250, "kinds": ["independence"], "available": true },
+		"local_power": { "name": "potere locale sotto il sovrano", "value": 120, "kinds": ["feudal"], "available": true },
+		"centralization": { "name": "accentramento contro i poteri locali", "above": 500, "max": 150, "kinds": ["feudal"], "available": true },
+		"bankruptcy": { "name": "bancarotta dello Stato", "value": 100, "kinds": ["popular", "military"], "available": true },
+		"army_loyalty": { "name": "esercito infedele", "below": 400, "max": 200, "kinds": ["military"], "available": true },
+		"neighbours": { "name": "rivolta nelle province vicine", "value": 80, "kinds": [], "available": true },
+		"repression": { "name": "risentimento per la repressione", "kinds": [], "available": true },
+		"religion": { "name": "differenza religiosa", "kinds": ["religious"], "available": false, "why": "lo scenario non dà la religione delle province" },
+		"culture": { "name": "differenza culturale", "kinds": ["independence"], "available": false, "why": "lo scenario non dà la cultura delle province" }
+	},
+	"regime_factor": {
+		"$comment": "Multiplies the positive part of the target, by family (statehood.json) then by regime: a provisional or military government is held by force, an oligarchic republic absorbs discontent in its councils. Conventions of the game.",
+		"monarchy": 1000, "republic": 900, "other": 1000,
+		"military_government": 1100, "provisional_government": 1200, "revolutionary_republic": 1100
+	},
+	"thresholds": {
+		"$comment": "opposition_from: a province this discontented may give birth to an organised opposition (with min_provinces such provinces connected). support_from: a province joins a movement; leave_below: it leaves. movement_from: organisation that makes an opposition a rebel movement. insurrection: organisation and support, months as a movement. civil_war: share of the state's men, provinces held, or the capital held. dissolve: support below it for dissolve_months.",
+		"opposition_from": 420,
+		"min_provinces": 2,
+		"support_from": 330,
+		"leave_below": 280,
+		"movement_from": 300,
+		"insurrection_organization": 600,
+		"insurrection_support": 500,
+		"insurrection_months": 3,
+		"civil_war_men_share": 400,
+		"civil_war_provinces": 3,
+		"dissolve_below": 300,
+		"dissolve_months": 6,
+		"max_movements_per_state": 3,
+		"spread_per_month": 2
+	},
+	"organization": {
+		"$comment": "Monthly change: (support - opposition_from) / divisor within [-loss_max, gain_max]; minus per_garrison for every province of the movement with an army of the state; plus leader with a leader.",
+		"divisor": 4, "gain_max": 60, "loss_max": 40, "per_garrison": 20, "garrison_max": 80, "leader": 10
+	},
+	"recruitment": {
+		"$comment": "Men a movement in arms can keep: development of its provinces x men_per_development x support x organisation, held provinces count held_factor; never more than max_regiments regiments. It raises one regiment every months_per_regiment months, in a province of its own with no army of the state.",
+		"men_per_development": 100,
+		"held_factor": 1500,
+		"max_regiments": 30,
+		"months_per_regiment": 2,
+		"unit": "infantry",
+		"first_regiments_min": 1
+	},
+	"outcomes": {
+		"$comment": "Rebels win holding the capital, or win_share of the state's provinces, or with win_men_ratio times the state's men on its own provinces (ED-3.2B: not those fighting abroad) for win_months while holding a province. A stalemate: no battle and no province changing hands for stalemate_months with forces between stalemate_low and stalemate_high of each other, or for stalemate_long_months whatever the forces (ED-3.2B: a frozen war). A defeat: no army and no province for the movement.",
+		"win_share": 500,
+		"win_men_ratio": 2000,
+		"win_months": 3,
+		"stalemate_months": 6,
+		"stalemate_low": 600,
+		"stalemate_high": 1600,
+		"stalemate_long_months": 24,
+		"defeat_relief": 100,
+		"defeat_resentment": 100,
+		"government_victory_stability": 200,
+		"government_victory_legitimacy": 30,
+		"rebel_victory_legitimacy": -150,
+		"compromise_relief": 200,
+		"compromise_organization": 200,
+		"relevant_battle_men": 1000
+	},
+	"actions": {
+		"$comment": "What a government can do about a movement. Costs in thousandths of stability points (stability), of legitimacy, of ducati di conto (treasury). The chance of a repression or an arrest is base + (force ratio - 1000) x ratio_weight / 1000, within [min, max], drawn from the stream of the simulation.",
+		"repress": { "stability": -300, "legitimacy": -30, "organization": -350, "discontent": -120, "resentment": 150, "fail_organization": 50, "fail_resentment": 200, "base": 500, "ratio_weight": 300, "min": 100, "max": 900 },
+		"arrest": { "stability": -100, "organization": -200, "resentment": 100, "fail_organization": 30, "base": 400, "ratio_weight": 200, "min": 100, "max": 850 },
+		"concede": { "legitimacy": -20, "relief": 250, "organization": -150, "centralization": -150 },
+		"autonomy": { "stability": -200, "legitimacy": -20, "organization": -300 },
+		"negotiate": { "legitimacy_refused": -20, "organization_refused": 50, "accept_from": 500 },
+		"amnesty": { "legitimacy": -30, "organization": -300, "resentment": -100, "max_organization": 500 },
+		"accept_demands": { "legitimacy": -150 },
+		"cooldown_months": 6
+	},
+	"kinds": {
+		"popular": { "name": "rivolta popolare", "goals": ["lower_taxes", "remove_policies", "privileges", "replace_government"], "title": "Rivolta di {province}" },
+		"independence": { "name": "movimento indipendentista", "goals": ["autonomy", "independence"], "title": "Movimento autonomista di {province}" },
+		"dynastic": { "name": "ribellione dinastica", "goals": ["replace_ruler"], "title": "Partito di {claimant}" },
+		"religious": { "name": "ribellione religiosa", "goals": ["religious_freedom"], "title": "Ribellione religiosa di {province}" },
+		"feudal": { "name": "ribellione aristocratica", "goals": ["restore_privileges", "autonomy", "limit_crown"], "title": "Lega dei signori di {province}" },
+		"political": { "name": "rivoluzione politica", "goals": ["change_regime"], "title": "Moto rivoluzionario di {province}" },
+		"military": { "name": "rivolta militare", "goals": ["replace_government"], "title": "Sedizione militare di {province}" }
+	},
+	"goals": {
+		"lower_taxes": "riduzione delle imposte",
+		"remove_policies": "rimozione delle politiche impopolari",
+		"privileges": "concessione di privilegi",
+		"replace_government": "sostituzione del governo",
+		"autonomy": "autonomia",
+		"independence": "indipendenza (rinviata alle regole della fase ED-3.3)",
+		"replace_ruler": "sostituzione del sovrano",
+		"religious_freedom": "libertà religiosa",
+		"restore_privileges": "ripristino dei privilegi",
+		"limit_crown": "limitazione del potere centrale",
+		"change_regime": "trasformazione del regime"
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"$comment": "ED-3.4 (docs/reports/phase-ed-3.4/ED_3_4_REPORT.md): when and how the heraldic identity of a state changes. The simulation only reads the political events already recorded (phase 3.1, ED-3.2, ED-3.3) and applies these rules; nothing here changes the simulation. 'regime_change': the first rule that matches wins (to = regime id, from_family/to_family = monarchy|republic|other of statehood.json, same_family = only when the family does not change). Actions: none | institutional_variant (same symbol, the ornament of the new order; an original composition gains or loses the arms of the house on the whole) | new_emblem (a new identity, derived from the composition when there is one, else original; a historical symbol stays in the archive) | restore_or_variant (the most recent version borne under the family the state returns to, else a variant). 'founding': how a state born in play gets its identity, by its origin (ED-3.3). 'ornaments': external ornament of the ceremonial and military variants, by regime id or family. 'similarity': the likeness allowed between a new original identity and any active one (max_global) or a related state, its predecessors and sibling successors (max_related), in heraldry::similarity units 0..1. Design values of the game, not historical claims.",
+	"provisional_months": 12,
+	"similarity": { "max_global": 0.85, "max_related": 0.70, "attempts": 24 },
+	"ornaments": { "monarchy": "crown", "republic": "wreath", "military_government": "swords" },
+	"dynastic_inescutcheon": true,
+	"regime_change": [
+		{ "to": "provisional_government", "action": "none", "why": "un governo provvisorio non cambia i simboli dello Stato" },
+		{ "same_family": true, "action": "none", "why": "un cambio di regime nella stessa famiglia non cambia i simboli" },
+		{ "to": "revolutionary_republic", "action": "new_emblem", "why": "la rivoluzione sostituisce i simboli del regime abbattuto" },
+		{ "to": "military_government", "action": "institutional_variant", "why": "il governo militare porta i propri ornamenti" },
+		{ "from_family": "monarchy", "to_family": "republic", "action": "institutional_variant", "why": "abolita la monarchia, lo stemma perde gli ornamenti regi" },
+		{ "to_family": "monarchy", "action": "restore_or_variant", "why": "restaurazione della monarchia" },
+		{ "action": "institutional_variant", "why": "cambio di ordine istituzionale" }
+	],
+	"founding": {
+		"independence": "movement",
+		"civil_war": "movement",
+		"secession": "derived",
+		"fragmentation": "derived",
+		"successor": "derived",
+		"unification": "union",
+		"restoration": "restored"
+	},
+	"claimed_continuity": "claimed",
+	"movement_symbol_events": ["insurrection", "autonomy"]
+}

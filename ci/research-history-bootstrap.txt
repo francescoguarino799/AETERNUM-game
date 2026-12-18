@@ -1,0 +1,10 @@
+# Bootstrap baselines of the research-history check (phases 5.3B and 5.3C).
+# docs/development/RESEARCH_HISTORY_CI.md §4. One line per commit that predates
+# protocol 2 and may be compared using the candidate's own check:
+#   <full 40-hex commit id> approved <YYYY-MM-DD> by <approver>: <reason>
+# Only lines whose second word is "approved" count; a proposed or pending line is
+# refused. Only the owner adds lines, in a reviewed change. Once a commit with
+# protocol 2 is on the default branch this list is no longer consulted for it.
+#
+# Proposed by phase 5.3B on 2026-12-17, approved by the project owner for phase 5.3C.
+9b65cc3f5febd7c245a672cf9207b8844535c64c approved 2026-12-18 by project owner: initial authorised baseline of the research-history check, the last main commit before protocol 2

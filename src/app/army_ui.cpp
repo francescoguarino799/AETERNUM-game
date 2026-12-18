@@ -12,6 +12,8 @@
 #include <iostream>
 
 #include "game/army_sprites.hpp"
+#include "game/map_query.hpp"
+#include "sim/rebellion.hpp"
 
 namespace aeternum::app {
 
@@ -30,6 +32,7 @@ bool inside(const game::ScreenBox& b, float x, float y) { return x >= b.x0 && x 
 
 render::Rgba nation_color(const world::Campaign* c, const std::string& tag) {
     const world::Nation* n = c ? c->nation(tag) : nullptr;
+    if (!n && sim::is_rebel_side(tag)) return render::Rgba{game::kRebel[0], game::kRebel[1], game::kRebel[2], 255};  // ED-3.2: the colour of revolts on the map
     return n ? render::Rgba{n->color[0], n->color[1], n->color[2], 255} : render::Rgba{120, 120, 120, 255};
 }
 
@@ -280,7 +283,12 @@ void Application::draw_map_tooltip() {
         const sim::Army& a = it->second;
         const world::Nation* n = campaign_->nation(a.owner);
         const game::ArmyFigures f = game::army_figures(a);
-        lines.push_back("Esercito " + std::to_string(a.id) + " · " + (n ? n->name : a.owner));
+        if (const sim::RebelMovement* m = sim::movement_of_side(st, a.owner)) {  // ED-3.2: an army of a revolt
+            lines.push_back("Esercito ribelle " + std::to_string(a.id) + " · " + m->name);
+            lines.push_back("In rivolta contro " + (campaign_->nation(m->state) ? campaign_->nation(m->state)->name : m->state) + " · " + sim::stage_name(m->stage));
+        } else {
+            lines.push_back("Esercito " + std::to_string(a.id) + " · " + (n ? n->name : a.owner));
+        }
         std::string mix;
         for (std::size_t i = 0; i < f.units.size(); ++i) {
             const sim::UnitType* u = military_rules_ ? military_rules_->unit(f.units[i]) : nullptr;

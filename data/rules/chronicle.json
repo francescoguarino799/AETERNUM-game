@@ -1,0 +1,22 @@
+{
+  "$comment": "ED-3.7: what the chronicle of the world keeps and how important it is (docs/reports/ED_3_7_CHRONICLE_REPORT.md; calibration ED-3.7B, docs/reports/ED_3_7B_STABILIZATION_REPORT.md). Design values, no historical data. Importance: 1 minor, 2 normal, 3 important, 4 major, 5 epochal. It is given when the event is recorded, from the world of that day, and never computed again (a load changes nothing).",
+  "battle_min_men": 6000,
+  "$comment_battle": "men engaged on both sides: smaller battles are not recorded; from battle_great_men a battle is important",
+  "battle_great_men": 30000,
+  "great_power_permille": 10,
+  "$comment_great": "a state holding this share (thousandths) of the world's development weighs more: its wars, successions, alliances rise one level. ED-3.7B: 25 -> 10 (the weights measured are in the report)",
+  "major_cession_provinces": 5,
+  "world_war_states": 8,
+  "$comment_scope": "ED-3.7B, importance by scope, in thousandths of the world's development: provinces changing owner in one territorial event (major, epochal); a peace moving that much is major, never epochal (its territory is weighed in its cessions)",
+  "major_transfer_permille": 5,
+  "epochal_transfer_permille": 15,
+  "$comment_states": "a state founded, freed, restored or unified (its provinces, or what it holds that day), or ended (its provinces): major, epochal. The end of a dynasty is normal, important in a state of major_state_permille, major in a great power",
+  "major_state_permille": 5,
+  "epochal_state_permille": 15,
+  "$comment_wars": "the end of a war by its whole episode: from great_war_states states important; lasting long_war_years one level more; moving major_transfer_permille major; never epochal (a world war is epochal when the eighth state joins it)",
+  "great_war_states": 4,
+  "long_war_years": 5,
+  "record_occupations": true,
+  "$comment_importance": "overrides, by \"category:kind\" or by \"kind\"",
+  "importance": {}
+}

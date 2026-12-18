@@ -1,0 +1,81 @@
+{
+	"$comment": "ED-3.4 (docs/reports/phase-ed-3.4/ED_3_4_REPORT.md): the controlled catalogue of heraldic elements the game composes ORIGINAL identities from (states born in play, dynastic arms of houses founded in play, symbols of movements). Every element is geometry written for AETERNUM (src/heraldry/composition.cpp draws it from the 'shape' given here): no image of others, no image model. 'traditions' says for which symbolic traditions the generator may use it ('*' = all); 'generator': false = never introduced by the generator (it can only be kept from a predecessor that already had it); 'restriction' explains why. 'drawable': false = listed for the architecture but with no vector drawing yet (never used). The rule of tincture is applied only to the 'shield' form (European heraldry); every form must pass the contrast check. Licence of the elements: original work of the project, licence to be decided by the project owner (same status as the original emblems of Priority 2).",
+	"format": 1,
+	"license": "opera originale del progetto AETERNUM; licenza da decidere dal proprietario del progetto",
+	"rules": {
+		"max_elements": 3,
+		"min_charge_contrast": 2.0,
+		"min_ordinary_contrast": 1.6,
+		"min_partition_contrast": 1.25,
+		"rule_of_tincture_forms": ["shield"],
+		"small_height": 20,
+		"min_small_legibility": 0.05
+	},
+	"tinctures": [
+		{ "id": "or",      "name": "oro",     "kind": "metal",  "rgb": [212, 169, 58] },
+		{ "id": "argent",  "name": "argento", "kind": "metal",  "rgb": [242, 238, 228] },
+		{ "id": "gules",   "name": "rosso",   "kind": "colour", "rgb": [176, 36, 36] },
+		{ "id": "azure",   "name": "azzurro", "kind": "colour", "rgb": [34, 70, 148] },
+		{ "id": "vert",    "name": "verde",   "kind": "colour", "rgb": [28, 108, 58] },
+		{ "id": "sable",   "name": "nero",    "kind": "colour", "rgb": [32, 30, 28] },
+		{ "id": "purpure", "name": "porpora", "kind": "colour", "rgb": [108, 48, 118] },
+		{ "id": "tenne",   "name": "arancio", "kind": "colour", "rgb": [184, 96, 30] }
+	],
+	"traditions": {
+		"shield":  { "form": "shield",  "name": "scudo araldico (Europa latina e Mediterraneo cristiano)" },
+		"banner":  { "form": "banner",  "name": "vessillo (sovrani rappresentati da stendardi)" },
+		"seal":    { "form": "seal",    "name": "sigillo d'ufficio (un solo inchiostro)" },
+		"roundel": { "form": "roundel", "name": "insegna rotonda (forma neutra, nessuno stile regionale inventato)" }
+	},
+	"elements": [
+		{ "id": "shield",  "category": "form", "name": "scudo",            "shape": "code", "traditions": ["shield"], "description": "scudo a punta (heater), proporzioni 5:6" },
+		{ "id": "banner",  "category": "form", "name": "gonfalone",        "shape": "code", "traditions": ["banner"], "description": "drappo verticale a tre code" },
+		{ "id": "seal",    "category": "form", "name": "sigillo",          "shape": "code", "traditions": ["seal"], "description": "impronta quadrata con doppio bordo, un solo inchiostro sulla pergamena" },
+		{ "id": "roundel", "category": "form", "name": "insegna rotonda",  "shape": "code", "traditions": ["roundel"], "description": "disco con bordo" },
+
+		{ "id": "plain",     "category": "partition", "name": "pieno",       "shape": "code", "traditions": ["*"] },
+		{ "id": "per_pale",  "category": "partition", "name": "partito",     "shape": "code", "traditions": ["shield", "banner", "roundel"] },
+		{ "id": "per_fess",  "category": "partition", "name": "troncato",    "shape": "code", "traditions": ["shield", "banner", "roundel"] },
+		{ "id": "per_bend",  "category": "partition", "name": "trinciato",   "shape": "code", "traditions": ["shield", "banner", "roundel"] },
+		{ "id": "quarterly", "category": "partition", "name": "inquartato",  "shape": "code", "traditions": ["shield", "roundel"], "incompatible": ["cross", "saltire"] },
+
+		{ "id": "none",    "category": "ordinary", "name": "nessuna pezza", "shape": "code", "traditions": ["*"] },
+		{ "id": "fess",    "category": "ordinary", "name": "fascia",        "shape": "code", "traditions": ["shield", "banner", "roundel", "seal"], "incompatible": ["per_fess"] },
+		{ "id": "pale",    "category": "ordinary", "name": "palo",          "shape": "code", "traditions": ["shield", "banner", "roundel", "seal"], "incompatible": ["per_pale"] },
+		{ "id": "bend",    "category": "ordinary", "name": "banda",         "shape": "code", "traditions": ["shield", "banner", "roundel"], "incompatible": ["per_bend"] },
+		{ "id": "chevron", "category": "ordinary", "name": "capriolo",      "shape": "code", "traditions": ["shield"], "incompatible": ["per_bend", "per_fess"] },
+		{ "id": "chief",   "category": "ordinary", "name": "capo",          "shape": "code", "traditions": ["shield", "banner"], "incompatible": ["per_fess"] },
+		{ "id": "bordure", "category": "ordinary", "name": "bordura",       "shape": "code", "traditions": ["shield", "banner", "roundel", "seal"] },
+		{ "id": "cross",   "category": "ordinary", "name": "croce",         "shape": "code", "traditions": ["shield", "banner"], "generator": false, "restriction": "religious", "incompatible": ["quarterly", "per_pale", "per_fess"],
+		  "description": "simbolo religioso: mai introdotto dal generatore, solo conservato da un predecessore che lo aveva" },
+		{ "id": "saltire", "category": "ordinary", "name": "croce di Sant'Andrea", "shape": "code", "traditions": ["shield", "banner"], "generator": false, "restriction": "religious", "incompatible": ["quarterly", "per_bend"],
+		  "description": "croce di un santo: mai introdotta dal generatore, solo conservata da un predecessore" },
+
+		{ "id": "nothing",  "category": "charge", "name": "nessuna figura", "shape": "code", "traditions": ["*"] },
+		{ "id": "mullet",   "category": "charge", "name": "stella (mullet)", "shape": "star", "points": 5, "inner": 0.40, "traditions": ["shield", "banner", "roundel", "seal"] },
+		{ "id": "estoile",  "category": "charge", "name": "stella a sei raggi", "shape": "star", "points": 6, "inner": 0.45, "traditions": ["shield", "banner", "roundel", "seal"] },
+		{ "id": "bezant",   "category": "charge", "name": "tondo",          "shape": "circle", "r": 0.5, "traditions": ["*"] },
+		{ "id": "annulet",  "category": "charge", "name": "anello",         "shape": "ring", "r": 0.5, "inner": 0.30, "traditions": ["*"] },
+		{ "id": "lozenge",  "category": "charge", "name": "losanga",        "shape": "polygon", "polygon": [[0, -0.5], [0.34, 0], [0, 0.5], [-0.34, 0]], "traditions": ["*"] },
+		{ "id": "billet",   "category": "charge", "name": "plinto",         "shape": "polygon", "polygon": [[-0.24, -0.4], [0.24, -0.4], [0.24, 0.4], [-0.24, 0.4]], "traditions": ["shield", "banner", "roundel", "seal"] },
+		{ "id": "tower",    "category": "charge", "name": "torre",          "shape": "polygon", "traditions": ["shield", "banner", "roundel"], "count_max": 1,
+		  "polygon": [[-0.40, 0.48], [-0.40, -0.18], [-0.46, -0.18], [-0.46, -0.48], [-0.30, -0.48], [-0.30, -0.36], [-0.16, -0.36], [-0.16, -0.48], [0.0, -0.48], [0.0, -0.36], [0.16, -0.36], [0.16, -0.48], [0.30, -0.48], [0.30, -0.36], [0.46, -0.36], [0.46, -0.48], [0.46, -0.18], [0.40, -0.18], [0.40, 0.48], [0.12, 0.48], [0.12, 0.18], [-0.12, 0.18], [-0.12, 0.48]],
+		  "description": "torre merlata: figura civica e territoriale, senza connotazione religiosa" },
+		{ "id": "crown",    "category": "charge", "name": "corona",         "shape": "polygon", "traditions": ["shield", "banner", "roundel"], "generator": false, "restriction": "monarchy", "count_max": 1,
+		  "polygon": [[-0.48, 0.30], [-0.48, -0.30], [-0.30, -0.04], [-0.16, -0.42], [0.0, -0.06], [0.16, -0.42], [0.30, -0.04], [0.48, -0.30], [0.48, 0.30]],
+		  "description": "corona: solo come ornamento esterno delle monarchie (variante cerimoniale), mai figura generata" },
+		{ "id": "crescent", "category": "charge", "name": "mezzaluna",      "shape": "crescent", "r": 0.5, "inner": 0.40, "traditions": ["shield", "banner", "roundel"], "generator": false, "restriction": "religious",
+		  "description": "simbolo legato a una tradizione religiosa: mai introdotto dal generatore" },
+		{ "id": "cross_couped", "category": "charge", "name": "croce scorciata", "shape": "polygon", "traditions": ["shield", "banner"], "generator": false, "restriction": "religious",
+		  "polygon": [[-0.12, -0.48], [0.12, -0.48], [0.12, -0.12], [0.48, -0.12], [0.48, 0.12], [0.12, 0.12], [0.12, 0.48], [-0.12, 0.48], [-0.12, 0.12], [-0.48, 0.12], [-0.48, -0.12], [-0.12, -0.12]],
+		  "description": "simbolo religioso: mai introdotto dal generatore" },
+		{ "id": "lion",          "category": "charge", "name": "leone",          "shape": "none", "drawable": false, "generator": false, "traditions": ["shield"], "restriction": "not_drawn", "description": "previsto dall'architettura, nessun disegno vettoriale nel catalogo: non usato" },
+		{ "id": "eagle",         "category": "charge", "name": "aquila",         "shape": "none", "drawable": false, "generator": false, "traditions": ["shield"], "restriction": "not_drawn", "description": "previsto dall'architettura, nessun disegno vettoriale nel catalogo: non usato" },
+		{ "id": "double_eagle",  "category": "charge", "name": "aquila bicipite", "shape": "none", "drawable": false, "generator": false, "traditions": ["shield"], "restriction": "not_drawn", "description": "previsto dall'architettura, nessun disegno vettoriale nel catalogo: non usato" },
+		{ "id": "helm",          "category": "ornament", "name": "elmo",         "shape": "none", "drawable": false, "generator": false, "traditions": ["shield"], "restriction": "not_drawn", "description": "previsto dall'architettura, nessun disegno vettoriale nel catalogo: non usato" },
+
+		{ "id": "ornament_crown",  "category": "ornament", "name": "corona sopra lo scudo", "shape": "code", "traditions": ["*"], "restriction": "monarchy", "description": "ornamento esterno della variante cerimoniale delle monarchie" },
+		{ "id": "ornament_wreath", "category": "ornament", "name": "corona civica",        "shape": "code", "traditions": ["*"], "restriction": "republic", "description": "ornamento esterno della variante cerimoniale delle repubbliche" },
+		{ "id": "ornament_swords", "category": "ornament", "name": "spade incrociate",     "shape": "code", "traditions": ["*"], "restriction": "military", "description": "ornamento esterno della variante cerimoniale e militare dei governi militari" }
+	]
+}

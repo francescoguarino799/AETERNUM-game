@@ -1,0 +1,43 @@
+{
+  "_comment": "ED-3.8 (sim/strategy.hpp, docs/reports/ED_3_8_INTEGRATION_REPORT.md): memory and strategic goals of the states the AI governs. Design values, never historical data. Missing keys keep the defaults of sim/strategy.hpp.",
+  "enabled": true,
+  "plans": {
+    "_comment": "A goal is reviewed once a year on the state's own month, or earlier when something new concerns the state; it holds min_hold_months unless survival or consolidation reach emergency_score; a new goal must beat the current one by switch_margin.",
+    "review_months": 12,
+    "min_hold_months": 24,
+    "emergency_score": 700,
+    "switch_margin": 120
+  },
+  "memory": {
+    "_comment": "Weight of a remembered fact: H / (H + age) with H = half_life_years: half after H years, a third after 2H, never zero. Major and epochal events keep floor_permille. The part 'memoria storica' of the opinion stays within memory_min..memory_max. Violations are not counted here: the trust of ED-3.6 weighs them already.",
+    "half_life_years": 25,
+    "floor_permille": 100,
+    "war_grievance": 25,
+    "war_grievance_per_level": 10,
+    "province_grievance": 6,
+    "province_grievance_max": 60,
+    "ally_gratitude": 15,
+    "memory_min": -60,
+    "memory_max": 30,
+    "rival_wars": 2,
+    "rival_years": 100
+  },
+  "goals": {
+    "threat_permille": 1500,
+    "recover_years": 50,
+    "recover_strength_permille": 800,
+    "rebuild_years": 10,
+    "consolidate_years": 5
+  },
+  "effects": {
+    "_comment": "How the goals reach the decisions that exist: points of score a loser bears more in a peace, opinion an ally may lack, the bonus of a common enemy, the chance of war against the target of a recovery (thousandths), how much weaker a remembered enemy looks as a target, the ratio at which a government in danger negotiates with rebels.",
+    "peace_tolerance_consolidate": 15,
+    "peace_tolerance_survive": 10,
+    "peace_tolerance_rebuild": 10,
+    "alliance_opinion_relief": 20,
+    "common_enemy_bonus": 30,
+    "recover_war_chance": 150,
+    "grievance_target_permille": 300,
+    "survive_negotiate_ratio": 600
+  }
+}

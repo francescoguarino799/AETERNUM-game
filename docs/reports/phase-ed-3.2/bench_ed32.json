@@ -1,0 +1,1100 @@
+{
+  "crisis": {
+    "armed_elsewhere": 0,
+    "civil_wars_in_crisis_states": 2,
+    "invariants_broken": 0,
+    "movements_elsewhere": 8,
+    "states": {
+      "CAS": {
+        "crisis_end": 0,
+        "exists": true,
+        "months_in_arms": 0,
+        "movements": [],
+        "stability_end": -460,
+        "tax_end": 0
+      },
+      "ING": {
+        "crisis_end": 0,
+        "exists": true,
+        "months_in_arms": 0,
+        "movements": [
+          {
+            "ended": "1449-08-01",
+            "founded": "1444-12-01",
+            "kind": "popular",
+            "outcome": "sciolto: il malcontento si è spento",
+            "provinces": 0,
+            "raised": 0,
+            "stage": "ended"
+          },
+          {
+            "ended": "1446-04-01",
+            "founded": "1445-07-01",
+            "kind": "popular",
+            "outcome": "sciolto: il malcontento si è spento",
+            "provinces": 0,
+            "raised": 0,
+            "stage": "ended"
+          },
+          {
+            "ended": "1449-08-01",
+            "founded": "1446-11-01",
+            "kind": "popular",
+            "outcome": "sciolto: il malcontento si è spento",
+            "provinces": 0,
+            "raised": 0,
+            "stage": "ended"
+          }
+        ],
+        "stability_end": 420,
+        "tax_end": 0
+      },
+      "UNG": {
+        "crisis_end": 0,
+        "exists": true,
+        "months_in_arms": 11,
+        "movements": [
+          {
+            "ended": "1449-11-01",
+            "founded": "1444-12-01",
+            "kind": "popular",
+            "outcome": "sciolto: il malcontento si è spento",
+            "provinces": 0,
+            "raised": 8000,
+            "stage": "ended"
+          },
+          {
+            "ended": "1448-04-01",
+            "founded": "1446-05-01",
+            "kind": "dynastic",
+            "outcome": "vittoria",
+            "provinces": 51,
+            "raised": 8000,
+            "stage": "ended"
+          },
+          {
+            "ended": "1449-11-01",
+            "founded": "1448-03-01",
+            "kind": "dynastic",
+            "outcome": "sciolto: il malcontento si è spento",
+            "provinces": 0,
+            "raised": 3000,
+            "stage": "ended"
+          }
+        ],
+        "stability_end": 170,
+        "tax_end": 0
+      }
+    },
+    "trace_CAS_month_stability_tax_crisis_legitimacy_maxdiscontent_n450_movements": [
+      [
+        1,
+        -3000,
+        2,
+        3,
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        -2980,
+        0,
+        0,
+        263,
+        80,
+        0,
+        0
+      ],
+      [
+        3,
+        -3000,
+        0,
+        0,
+        200,
+        80,
+        0,
+        0
+      ],
+      [
+        4,
+        -2930,
+        0,
+        0,
+        230,
+        120,
+        0,
+        0
+      ],
+      [
+        5,
+        -2930,
+        0,
+        0,
+        228,
+        160,
+        0,
+        0
+      ],
+      [
+        6,
+        -2930,
+        0,
+        0,
+        227,
+        200,
+        0,
+        0
+      ],
+      [
+        7,
+        -2930,
+        0,
+        0,
+        226,
+        240,
+        0,
+        0
+      ],
+      [
+        8,
+        -2930,
+        0,
+        0,
+        225,
+        280,
+        0,
+        0
+      ],
+      [
+        9,
+        -2930,
+        0,
+        0,
+        225,
+        320,
+        0,
+        0
+      ],
+      [
+        10,
+        -2930,
+        0,
+        0,
+        224,
+        360,
+        0,
+        0
+      ],
+      [
+        11,
+        -2930,
+        0,
+        0,
+        224,
+        371,
+        0,
+        0
+      ],
+      [
+        12,
+        -2930,
+        0,
+        0,
+        224,
+        371,
+        0,
+        0
+      ],
+      [
+        13,
+        -2930,
+        0,
+        0,
+        224,
+        371,
+        0,
+        0
+      ],
+      [
+        14,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        15,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        16,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        17,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        18,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        19,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        20,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        21,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        22,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        23,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        24,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        25,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        26,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        27,
+        -2930,
+        0,
+        0,
+        223,
+        371,
+        0,
+        0
+      ],
+      [
+        28,
+        -2930,
+        0,
+        0,
+        224,
+        371,
+        0,
+        0
+      ],
+      [
+        29,
+        -2930,
+        0,
+        0,
+        224,
+        371,
+        0,
+        0
+      ],
+      [
+        30,
+        -2930,
+        0,
+        0,
+        224,
+        371,
+        0,
+        0
+      ]
+    ]
+  },
+  "crisis_chronicle": [
+    "1444-12-01 ING #1 movement_founded: nasce per instabilità dello Stato, occupazione straniera, regime senza legittimità",
+    "1444-12-01 UNG #2 movement_founded: nasce per instabilità dello Stato, occupazione straniera, regime senza legittimità",
+    "1444-12-01 ING #1 movement_spread: si diffonde a 1 provincia vicina",
+    "1444-12-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-01-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-02-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-03-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-04-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-05-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-06-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-07-01 ING #3 movement_founded: nasce per instabilità dello Stato, occupazione straniera, regime senza legittimità, devastazione della guerra",
+    "1445-07-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-08-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-09-01 ING #1 movement_founded: l'opposizione diventa un movimento ribelle organizzato",
+    "1445-09-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-10-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-11-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1445-12-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-01-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-01-01 UNG #2 movement_founded: l'opposizione diventa un movimento ribelle organizzato",
+    "1446-02-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-02-01 ING #3 movement_founded: l'opposizione diventa un movimento ribelle organizzato",
+    "1446-03-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-04-01 ING #1 movement_lost_support: perde il sostegno di 3 province",
+    "1446-04-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-04-01 ING #3 movement_ended: sciolto: il malcontento si è spento",
+    "1446-05-01 UNG #7 movement_founded: nasce per successione contestata",
+    "1446-05-01 UNG #7 insurrection: il movimento prende le armi",
+    "1446-05-01 UNG #7 rebel_army: si forma un esercito ribelle",
+    "1446-05-01 UNG #7 civil_war: inizia la guerra civile: contesa per il trono diventata guerra civile",
+    "1446-05-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-06-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-06-01 UNG #2 insurrection: il movimento prende le armi",
+    "1446-06-01 UNG #2 rebel_army: si forma un esercito ribelle",
+    "1446-07-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-07-01 UNG #2 civil_war: si unisce alla guerra civile in corso",
+    "1446-07-01 UNG #7 rebel_army: nuovo reggimento ribelle",
+    "1446-08-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-08-01 UNG #7 negotiation: trattativa accettata dai ribelli",
+    "1446-08-01 UNG #7 compromise: compromesso negoziato",
+    "1446-09-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-09-01 UNG #2 rebel_army: nuovo reggimento ribelle",
+    "1446-10-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-10-01 UNG #2 negotiation: trattativa accettata dai ribelli",
+    "1446-10-01 UNG #2 compromise: compromesso negoziato",
+    "1446-11-01 ING #9 movement_founded: nasce per instabilità dello Stato, crisi politica, regime senza legittimità",
+    "1446-11-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1446-12-01 UNG #2 movement_spread: si diffonde a 2 province vicine",
+    "1447-01-01 UNG #2 movement_spread: si diffonde a 1 provincia vicina",
+    "1447-09-01 UNG #2 movement_lost_support: perde il sostegno di 5 province",
+    "1447-09-01 UNG #7 movement_lost_support: perde il sostegno di 5 province",
+    "1448-03-01 UNG #12 movement_founded: nasce per successione contestata",
+    "1448-03-01 UNG #12 insurrection: il movimento prende le armi",
+    "1448-03-01 UNG #12 rebel_army: si forma un esercito ribelle",
+    "1448-03-01 UNG #12 civil_war: inizia la guerra civile: contesa per il trono diventata guerra civile",
+    "1448-03-01 UNG #7 insurrection: il movimento prende le armi",
+    "1448-03-01 UNG #7 rebel_army: si forma un esercito ribelle",
+    "1448-03-31 UNG #12 province_taken: i ribelli prendono Srb Zapadno Backi",
+    "1448-04-01 UNG #2 insurrection: il movimento prende le armi",
+    "1448-04-01 UNG #2 rebel_army: si forma un esercito ribelle",
+    "1448-04-01 UNG #7 rebel_victory: il pretendente ha preso il trono",
+    "1448-05-01 UNG #2 civil_war: si unisce alla guerra civile in corso",
+    "1448-05-01 UNG #12 rebel_army: nuovo reggimento ribelle",
+    "1448-05-06 UNG #12 province_taken: i ribelli prendono Hrv Osjecko Baranjska",
+    "1448-06-01 UNG #12 negotiation: trattativa accettata dai ribelli",
+    "1448-06-01 UNG #12 compromise: compromesso negoziato",
+    "1448-07-01 UNG #2 rebel_army: nuovo reggimento ribelle",
+    "1448-09-01 UNG #2 rebel_army: nuovo reggimento ribelle",
+    "1448-09-01 UNG #2 negotiation: trattativa accettata dai ribelli",
+    "1448-09-01 UNG #2 compromise: compromesso negoziato",
+    "1449-05-01 UNG #2 movement_lost_support: perde il sostegno di 41 province",
+    "1449-05-01 UNG #12 movement_lost_support: perde il sostegno di 41 province",
+    "1449-07-01 ING #9 movement_lost_support: perde il sostegno di 1 provincia",
+    "1449-08-01 ING #1 movement_ended: sciolto: il malcontento si è spento",
+    "1449-08-01 ING #9 movement_ended: sciolto: il malcontento si è spento",
+    "1449-10-01 UNG #2 movement_lost_support: perde il sostegno di 5 province",
+    "1449-10-01 UNG #12 movement_lost_support: perde il sostegno di 5 province",
+    "1449-11-01 UNG #2 movement_ended: sciolto: il malcontento si è spento",
+    "1449-11-01 UNG #12 movement_ended: sciolto: il malcontento si è spento"
+  ],
+  "runs": [
+    {
+      "by_kind": {
+        "independence": 3,
+        "popular": 4
+      },
+      "civil_wars": 0,
+      "diagnostics_recruit": 0,
+      "events": {
+        "movement_ended": 4,
+        "movement_founded": 7,
+        "movement_lost_support": 3,
+        "movement_spread": 3
+      },
+      "invariants_broken": 0,
+      "max_bytes": 153465,
+      "max_simultaneous_armed": 0,
+      "max_simultaneous_civil_wars": 0,
+      "months": 240,
+      "months_with_a_civil_war": 0,
+      "movements": 7,
+      "ms": 79481.7786,
+      "ms_per_day": 11.039135916666668,
+      "outcomes": {
+        "sciolto: il malcontento si è spento": 4
+      },
+      "seed": 1444,
+      "snapshots": [
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 0,
+          "d350": 6,
+          "d450": 0,
+          "high_tax": 0,
+          "low_legitimacy": 0,
+          "max": 377,
+          "mean_cause": {
+            "ceded": 9,
+            "crisis": 9,
+            "devastation": 0,
+            "legitimacy": 0,
+            "local_power": 3,
+            "occupation": 3,
+            "shortage": 9,
+            "stability": 34,
+            "war_losses": 6
+          },
+          "neg_stability": 34,
+          "revolutions": 0,
+          "year": 1448
+        },
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 1,
+          "d350": 3,
+          "d450": 0,
+          "high_tax": 0,
+          "low_legitimacy": 1,
+          "max": 400,
+          "mean_cause": {
+            "army_loyalty": 0,
+            "ceded": 14,
+            "crisis": 4,
+            "devastation": 1,
+            "legitimacy": 1,
+            "local_power": 4,
+            "occupation": 3,
+            "shortage": 7,
+            "stability": 41,
+            "war_losses": 0
+          },
+          "neg_stability": 38,
+          "revolutions": 0,
+          "year": 1453
+        },
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 0,
+          "d350": 15,
+          "d450": 0,
+          "high_tax": 0,
+          "low_legitimacy": 1,
+          "max": 404,
+          "mean_cause": {
+            "ceded": 12,
+            "centralization": 0,
+            "crisis": 3,
+            "devastation": 0,
+            "legitimacy": 0,
+            "local_power": 3,
+            "occupation": 2,
+            "shortage": 4,
+            "stability": 35,
+            "war_losses": 0
+          },
+          "neg_stability": 43,
+          "revolutions": 0,
+          "year": 1458
+        },
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 1,
+          "d350": 19,
+          "d450": 14,
+          "high_tax": 0,
+          "low_legitimacy": 1,
+          "max": 546,
+          "mean_cause": {
+            "army_loyalty": 0,
+            "ceded": 11,
+            "centralization": 7,
+            "crisis": 8,
+            "devastation": 0,
+            "legitimacy": 1,
+            "local_power": 3,
+            "occupation": 2,
+            "shortage": 5,
+            "stability": 24,
+            "war_losses": 1
+          },
+          "neg_stability": 45,
+          "revolutions": 1,
+          "year": 1463
+        }
+      ],
+      "states": 300,
+      "states_with_a_movement": 5,
+      "states_with_civil_war": 0,
+      "yearly": [
+        {
+          "active_movements": 0,
+          "discontent_entries": 299,
+          "discontent_ms": 4.34948,
+          "government_ai_ms": 0.00026,
+          "movements_ms": 0.6717199999999999,
+          "rebel_orders_ms": 0.00016,
+          "year": 1444
+        },
+        {
+          "active_movements": 0,
+          "discontent_entries": 527,
+          "discontent_ms": 4.644500000000001,
+          "government_ai_ms": 0.00026,
+          "movements_ms": 0.74452,
+          "rebel_orders_ms": 0.0002,
+          "year": 1445
+        },
+        {
+          "active_movements": 2,
+          "discontent_entries": 511,
+          "discontent_ms": 4.31758,
+          "government_ai_ms": 0.0353,
+          "movements_ms": 0.88842,
+          "rebel_orders_ms": 0.00028,
+          "year": 1446
+        },
+        {
+          "active_movements": 1,
+          "discontent_entries": 468,
+          "discontent_ms": 4.09178,
+          "government_ai_ms": 0.023039999999999998,
+          "movements_ms": 0.71212,
+          "rebel_orders_ms": 0.00022,
+          "year": 1447
+        },
+        {
+          "active_movements": 0,
+          "discontent_entries": 655,
+          "discontent_ms": 4.626659999999999,
+          "government_ai_ms": 0.00038,
+          "movements_ms": 0.9613000000000002,
+          "rebel_orders_ms": 0.00028,
+          "year": 1448
+        },
+        {
+          "active_movements": 0,
+          "discontent_entries": 596,
+          "discontent_ms": 4.560779999999999,
+          "government_ai_ms": 0.00028,
+          "movements_ms": 0.7078,
+          "rebel_orders_ms": 0.00031999999999999997,
+          "year": 1449
+        },
+        {
+          "active_movements": 0,
+          "discontent_entries": 535,
+          "discontent_ms": 5.13728,
+          "government_ai_ms": 0.00031999999999999997,
+          "movements_ms": 0.7895199999999999,
+          "rebel_orders_ms": 0.00031999999999999997,
+          "year": 1450
+        },
+        {
+          "active_movements": 1,
+          "discontent_entries": 630,
+          "discontent_ms": 4.39748,
+          "government_ai_ms": 0.02188,
+          "movements_ms": 0.79118,
+          "rebel_orders_ms": 0.00026,
+          "year": 1451
+        },
+        {
+          "active_movements": 1,
+          "discontent_entries": 416,
+          "discontent_ms": 4.1836199999999995,
+          "government_ai_ms": 0.02222,
+          "movements_ms": 0.8196199999999999,
+          "rebel_orders_ms": 0.00022,
+          "year": 1452
+        },
+        {
+          "active_movements": 0,
+          "discontent_entries": 520,
+          "discontent_ms": 4.34312,
+          "government_ai_ms": 0.00031999999999999997,
+          "movements_ms": 0.6677600000000001,
+          "rebel_orders_ms": 0.00031999999999999997,
+          "year": 1453
+        },
+        {
+          "active_movements": 1,
+          "discontent_entries": 538,
+          "discontent_ms": 4.591060000000001,
+          "government_ai_ms": 0.025739999999999996,
+          "movements_ms": 0.79546,
+          "rebel_orders_ms": 0.0003,
+          "year": 1454
+        },
+        {
+          "active_movements": 1,
+          "discontent_entries": 582,
+          "discontent_ms": 4.67358,
+          "government_ai_ms": 0.02334,
+          "movements_ms": 0.80404,
+          "rebel_orders_ms": 0.00026,
+          "year": 1455
+        },
+        {
+          "active_movements": 1,
+          "discontent_entries": 471,
+          "discontent_ms": 4.30914,
+          "government_ai_ms": 0.02122,
+          "movements_ms": 0.6837199999999999,
+          "rebel_orders_ms": 0.00028,
+          "year": 1456
+        },
+        {
+          "active_movements": 1,
+          "discontent_entries": 417,
+          "discontent_ms": 5.5616,
+          "government_ai_ms": 0.024160000000000004,
+          "movements_ms": 0.8023199999999999,
+          "rebel_orders_ms": 0.00037999999999999997,
+          "year": 1457
+        },
+        {
+          "active_movements": 0,
+          "discontent_entries": 607,
+          "discontent_ms": 5.5422,
+          "government_ai_ms": 0.00038,
+          "movements_ms": 0.7652599999999999,
+          "rebel_orders_ms": 0.0003,
+          "year": 1458
+        },
+        {
+          "active_movements": 0,
+          "discontent_entries": 805,
+          "discontent_ms": 4.28728,
+          "government_ai_ms": 0.00032,
+          "movements_ms": 0.7503200000000001,
+          "rebel_orders_ms": 0.00033999999999999997,
+          "year": 1459
+        },
+        {
+          "active_movements": 0,
+          "discontent_entries": 828,
+          "discontent_ms": 4.71882,
+          "government_ai_ms": 0.00046,
+          "movements_ms": 0.8186,
+          "rebel_orders_ms": 0.00033999999999999997,
+          "year": 1460
+        },
+        {
+          "active_movements": 0,
+          "discontent_entries": 888,
+          "discontent_ms": 5.438280000000001,
+          "government_ai_ms": 0.00035999999999999997,
+          "movements_ms": 0.9423999999999999,
+          "rebel_orders_ms": 0.00035999999999999997,
+          "year": 1461
+        },
+        {
+          "active_movements": 0,
+          "discontent_entries": 799,
+          "discontent_ms": 5.165939999999999,
+          "government_ai_ms": 0.00035999999999999997,
+          "movements_ms": 0.74026,
+          "rebel_orders_ms": 0.00033999999999999997,
+          "year": 1462
+        },
+        {
+          "active_movements": 3,
+          "discontent_entries": 793,
+          "discontent_ms": 4.374619999999998,
+          "government_ai_ms": 0.0005399999999999999,
+          "movements_ms": 1.03338,
+          "rebel_orders_ms": 0.00035999999999999997,
+          "year": 1463
+        }
+      ]
+    },
+    {
+      "by_kind": {
+        "independence": 3,
+        "popular": 3
+      },
+      "civil_wars": 0,
+      "diagnostics_recruit": 0,
+      "events": {
+        "movement_ended": 6,
+        "movement_founded": 6,
+        "movement_lost_support": 10,
+        "movement_spread": 12
+      },
+      "invariants_broken": 0,
+      "max_bytes": 145805,
+      "max_simultaneous_armed": 0,
+      "max_simultaneous_civil_wars": 0,
+      "months": 240,
+      "months_with_a_civil_war": 0,
+      "movements": 6,
+      "ms": 81408.4078,
+      "ms_per_day": 11.306723305555556,
+      "outcomes": {
+        "sciolto: il malcontento si è spento": 6
+      },
+      "seed": 1515,
+      "snapshots": [
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 0,
+          "d350": 1,
+          "d450": 1,
+          "high_tax": 0,
+          "low_legitimacy": 0,
+          "max": 468,
+          "mean_cause": {
+            "ceded": 14,
+            "crisis": 4,
+            "devastation": 1,
+            "legitimacy": 0,
+            "local_power": 5,
+            "occupation": 4,
+            "shortage": 12,
+            "stability": 15,
+            "war_losses": 1
+          },
+          "neg_stability": 30,
+          "revolutions": 0,
+          "year": 1448
+        },
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 0,
+          "d350": 6,
+          "d450": 1,
+          "high_tax": 0,
+          "low_legitimacy": 1,
+          "max": 476,
+          "mean_cause": {
+            "ceded": 13,
+            "crisis": 4,
+            "devastation": 2,
+            "legitimacy": 0,
+            "local_power": 3,
+            "occupation": 4,
+            "shortage": 6,
+            "stability": 39,
+            "war_losses": 1
+          },
+          "neg_stability": 47,
+          "revolutions": 0,
+          "year": 1453
+        },
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 0,
+          "d350": 3,
+          "d450": 0,
+          "high_tax": 0,
+          "low_legitimacy": 2,
+          "max": 400,
+          "mean_cause": {
+            "army_loyalty": 0,
+            "ceded": 13,
+            "centralization": 0,
+            "crisis": 9,
+            "devastation": 1,
+            "legitimacy": 0,
+            "local_power": 3,
+            "occupation": 2,
+            "shortage": 3,
+            "stability": 24,
+            "war_losses": 5
+          },
+          "neg_stability": 44,
+          "revolutions": 0,
+          "year": 1458
+        },
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 0,
+          "d350": 15,
+          "d450": 0,
+          "high_tax": 0,
+          "low_legitimacy": 1,
+          "max": 400,
+          "mean_cause": {
+            "army_loyalty": 0,
+            "ceded": 16,
+            "centralization": 4,
+            "crisis": 6,
+            "devastation": 0,
+            "legitimacy": 1,
+            "local_power": 3,
+            "occupation": 2,
+            "shortage": 6,
+            "stability": 20,
+            "war_losses": 0
+          },
+          "neg_stability": 44,
+          "revolutions": 0,
+          "year": 1463
+        }
+      ],
+      "states": 300,
+      "states_with_a_movement": 5,
+      "states_with_civil_war": 0,
+      "yearly": []
+    },
+    {
+      "by_kind": {
+        "independence": 2,
+        "popular": 5
+      },
+      "civil_wars": 0,
+      "diagnostics_recruit": 0,
+      "events": {
+        "movement_ended": 7,
+        "movement_founded": 7,
+        "movement_lost_support": 2,
+        "movement_spread": 5
+      },
+      "invariants_broken": 0,
+      "max_bytes": 147678,
+      "max_simultaneous_armed": 0,
+      "max_simultaneous_civil_wars": 0,
+      "months": 240,
+      "months_with_a_civil_war": 0,
+      "movements": 7,
+      "ms": 82850.6718,
+      "ms_per_day": 11.50703775,
+      "outcomes": {
+        "sciolto: il malcontento si è spento": 7
+      },
+      "seed": 2024,
+      "snapshots": [
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 0,
+          "d350": 3,
+          "d450": 0,
+          "high_tax": 0,
+          "low_legitimacy": 0,
+          "max": 418,
+          "mean_cause": {
+            "ceded": 9,
+            "crisis": 5,
+            "devastation": 0,
+            "legitimacy": 0,
+            "local_power": 3,
+            "occupation": 5,
+            "shortage": 9,
+            "stability": 16,
+            "war_losses": 11
+          },
+          "neg_stability": 31,
+          "revolutions": 0,
+          "year": 1448
+        },
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 0,
+          "d350": 4,
+          "d450": 3,
+          "high_tax": 0,
+          "low_legitimacy": 0,
+          "max": 484,
+          "mean_cause": {
+            "army_loyalty": 0,
+            "ceded": 13,
+            "crisis": 4,
+            "devastation": 1,
+            "legitimacy": 0,
+            "local_power": 4,
+            "occupation": 4,
+            "shortage": 7,
+            "stability": 32,
+            "war_losses": 9
+          },
+          "neg_stability": 43,
+          "revolutions": 0,
+          "year": 1453
+        },
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 0,
+          "d350": 2,
+          "d450": 0,
+          "high_tax": 0,
+          "low_legitimacy": 1,
+          "max": 420,
+          "mean_cause": {
+            "army_loyalty": 0,
+            "ceded": 12,
+            "centralization": 0,
+            "crisis": 4,
+            "devastation": 1,
+            "legitimacy": 1,
+            "local_power": 3,
+            "occupation": 2,
+            "shortage": 6,
+            "stability": 34,
+            "war_losses": 1
+          },
+          "neg_stability": 51,
+          "revolutions": 0,
+          "year": 1458
+        },
+        {
+          "contests": 0,
+          "contests_war": 0,
+          "crisis2": 0,
+          "d350": 22,
+          "d450": 1,
+          "high_tax": 0,
+          "low_legitimacy": 0,
+          "max": 470,
+          "mean_cause": {
+            "ceded": 12,
+            "centralization": 7,
+            "crisis": 6,
+            "devastation": 1,
+            "legitimacy": 1,
+            "local_power": 3,
+            "occupation": 5,
+            "shortage": 5,
+            "stability": 27,
+            "war_losses": 1
+          },
+          "neg_stability": 48,
+          "revolutions": 0,
+          "year": 1463
+        }
+      ],
+      "states": 300,
+      "states_with_a_movement": 5,
+      "states_with_civil_war": 0,
+      "yearly": []
+    }
+  ],
+  "stress": {
+    "armed_movements": 40,
+    "armies": 115,
+    "bytes": 98329,
+    "discontent_ms": 4.320180000000001,
+    "government_ai_ms": 0.35412,
+    "invariants_broken": 0,
+    "movements_ms": 2.75158,
+    "rebel_armies": 40,
+    "rebel_orders_ms": 1.7586199999999999,
+    "three_months_ms": 562.8183
+  },
+  "year": [
+    {
+      "checksum": 16868355440760009055,
+      "ms": 1861.7265,
+      "variant": "without"
+    },
+    {
+      "checksum": 109023046764516535,
+      "ms": 3206.3199,
+      "variant": "with"
+    },
+    {
+      "checksum": 16868355440760009055,
+      "ms": 3169.7835,
+      "variant": "idle"
+    },
+    {
+      "checksum": 16868355440760009055,
+      "ms": 3153.8886,
+      "variant": "without"
+    },
+    {
+      "checksum": 109023046764516535,
+      "ms": 3203.2821,
+      "variant": "with"
+    },
+    {
+      "checksum": 16868355440760009055,
+      "ms": 3150.9512,
+      "variant": "idle"
+    }
+  ],
+  "years": 20
+}

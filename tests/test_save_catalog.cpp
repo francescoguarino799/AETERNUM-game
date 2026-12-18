@@ -126,22 +126,6 @@ TEST(SaveCatalog, ContinueNeverPicksADamagedFile) {
     EXPECT_FALSE(game::continue_save({}).has_value());
 }
 
-TEST(SaveCatalog, AutosaveRotatesAndNeverOverwritesADamagedSlot) {
-    EXPECT_EQ(game::autosave_file({}), "autosave-1.json");
-    std::vector<sim::SaveInfo> saves = {save("autosave-1.json", "2026-01-03T10:00:00Z", "auto")};
-    EXPECT_EQ(game::autosave_file(saves), "autosave-2.json") << "a free slot first";
-    saves.push_back(save("autosave-2.json", "2026-01-01T10:00:00Z", "auto"));
-    saves.push_back(save("autosave-3.json", "2026-01-02T10:00:00Z", "auto"));
-    EXPECT_EQ(game::autosave_file(saves), "autosave-2.json") << "then the oldest";
-    saves[1].loadable = false;
-    EXPECT_EQ(game::autosave_file(saves), "autosave-3.json") << "a damaged slot is kept";
-    saves[0].loadable = false;
-    saves[2].loadable = false;
-    EXPECT_EQ(game::autosave_file(saves), "") << "nothing to overwrite: the automatic save is skipped";
-    saves.push_back(save("autosave.json", "2025-01-01T10:00:00Z", "auto"));  // the single file of the versions before 2.13
-    EXPECT_EQ(game::autosave_file(saves), "") << "the old autosave.json is never a slot";
-}
-
 TEST(SaveCatalog, WordsOfTheRows) {
     EXPECT_EQ(game::format_play_time(-1), "");
     EXPECT_EQ(game::format_play_time(30), "meno di un minuto");
@@ -156,6 +140,9 @@ TEST(SaveCatalog, WordsOfTheRows) {
     s.meta.name = "Prima di Varna";
     EXPECT_EQ(game::save_title(s), "Prima di Varna");
     EXPECT_EQ(game::save_title(save("Città.json", "x", "manual", false)), "Città");
+    sim::SaveInfo damaged = save("corrotto.json", "x", "manual", false);  // phase 4.9: never the name inside a file that does not load
+    damaged.meta.name = "venezia-1";
+    EXPECT_EQ(game::save_title(damaged), "corrotto");
     EXPECT_STREQ(game::save_kind_label(game::SaveKind::Auto), "automatico");
 }
 

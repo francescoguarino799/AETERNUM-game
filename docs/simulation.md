@@ -444,6 +444,44 @@ produce lo stesso futuro della partita originale (test
   - scrittura senza fermare il gioco: `save_text` costruisce il testo dalla copia della simulazione, poi
     `write_save_text` lo scrive verificato.
   Migrazione 26 → 27 in [PHASE_2_13_MIGRATIONS.md](reports/gui/PHASE_2_13_MIGRATIONS.md).
+- Identità della campagna (fase 4.8, [rapporto](reports/PHASE_4_8_CAMPAIGN_IDENTITY_REPORT.md)): blocco facoltativo
+  `meta.campaign` nel formato 36, **senza cambiare il numero di formato**: `version`, `id` (32 cifre esadecimali, creato una
+  volta all'avvio con `std::random_device`, mai con i numeri casuali della partita), `name`, `created_at`, `origin`
+  (scenario, `scenario_version`, `scenario_sha256`, `start_date`, `nation`, `nation_name`, `seed`) e `origin_complete`. Solo
+  metadati: fuori dallo stato e dalla checksum, protetti dal sigillo `meta.integrity`. Un file senza blocco (precedente alla
+  4.8, di qualunque formato) viene letto come **legacy**: id ricavato dal contenuto del file (lo stesso a ogni lettura),
+  scenario, data iniziale, nazione e seed dal salvataggio stesso, il resto sconosciuto. Un blocco illeggibile è «danneggiato»
+  (stesso trattamento), uno che contraddice il salvataggio è «non coerente»: la partita si carica comunque.
+  L'id identifica la campagna **d'origine**: non garantisce che i salvataggi collegati formino una sola sequenza lineare né
+  che una sola sessione la stia giocando (due sessioni dallo stesso file restano la stessa campagna; nessuna ramificazione).
+- Sessioni concorrenti e letture difettose (fase 4.9, [rapporto](reports/PHASE_4_9_INTEGRATION_FINALIZATION_REPORT.md)):
+  - una sessione ricorda l'impronta (`game::file_stamp`: ora di scrittura e dimensione) di ogni file che ha caricato o
+    scritto; subito prima di scrivere, `game::save_unchanged` controlla che il file sia ancora quello. Un nuovo
+    salvataggio non sostituisce un file comparso nel frattempo; una sovrascrittura confermata non sostituisce un file
+    cambiato dopo la domanda; F5 non sostituisce il salvataggio rapido se un'altra sessione l'ha riscritto dopo questa (il
+    primo F5 di una sessione lo sostituisce come prima). La domanda di sovrascrittura avvisa se il file è cambiato da
+    quando questa sessione l'ha letto o scritto. Resta aperta la finestra della scrittura stessa;
+  - un campo di tipo inatteso (un numero dove serve un testo) rende il file «danneggiato»: prima della 4.9 un file così
+    nella cartella chiudeva il gioco durante la lettura dell'elenco;
+  - un nuovo nome della campagna non ancora salvato è detto nella pagina Salva e nelle domande di uscita e abbandono.
+  Formato invariato (36).
+- Salvataggi concorrenti e chiusura sicura (fase 4.9B, [rapporto](reports/PHASE_4_9B_SAVE_SAFETY_REPORT.md)), che
+  sostituisce i limiti del punto precedente:
+  - l'impronta è `game::FileVersion` (esistenza, dimensione, hash dei byte); `file_stamp` resta solo per la cache
+    dell'elenco;
+  - salvataggi manuali e F5 passano da `game::write_save_guarded`: blocco fra processi `<cartella>/.aeternum-write.lock`
+    (`game::ProcessLock`, attesa massima 10 s), controllo della versione **sotto il blocco**, poi la scrittura atomica.
+    Senza blocco niente viene scritto;
+  - F5 chiede se `quicksave.json` è sconosciuto alla sessione, cambiato o illeggibile: Annulla, Salva con un nuovo nome,
+    Sovrascrivi comunque (ricontrollato al momento della scrittura);
+  - ogni flusso di autosave ha un proprietario (`autosaves/auto-<flusso>.lock`): una sessione che carica un autosave il
+    cui flusso è tenuto da un'altra ne apre uno suo, con lo stesso id campagna, e non tocca le copie dell'altra. I
+    flussi abbandonati non vengono cancellati;
+  - il marker di sessione ha un proprietario (`autosaves/session.lock`): una seconda sessione sulla stessa cartella non
+    lo legge né lo scrive, quindi niente recupero falso (e niente recupero per lei se cade);
+  - ogni uscita (X della finestra, Alt+F4, Esci, Abbandona) con modifiche non salvate (checksum diversa dall'ultimo
+    salvataggio o caricamento, o nome non salvato) chiede: Salva (esce solo se la scrittura riesce), Esci/Abbandona senza
+    salvare, Annulla.
 - Nel gioco (fase 2.13):
   - **F5** aggiorna il salvataggio rapido (`quicksave.json`, il precedente resta come `.bak`); **F9** lo riprende, dopo
     una conferma;

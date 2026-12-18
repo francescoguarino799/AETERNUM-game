@@ -1,7 +1,9 @@
 #include "sim/military.hpp"
+#include "sim/chronicle.hpp"
 #include "sim/war_city.hpp"
 #include "sim/succession.hpp"
 #include "sim/war_peace.hpp"
+#include "sim/rebels.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -15,6 +17,8 @@
 
 #include "sim/numbers.hpp"
 #include "sim/currency.hpp"
+#include "sim/territory.hpp"
+#include "sim/treaties.hpp"
 
 namespace aeternum::sim {
 
@@ -38,6 +42,15 @@ bool access_relation(const GameState& s, const MilitaryRules& r, const std::stri
 // The states whose lands `tag` may enter: itself, those bound by an access relation, its enemies.
 std::set<std::string> enterable_of(const GameState& s, const MilitaryRules& r, const std::string& tag) {
     std::set<std::string> out{tag};
+    // ED-3.2: a movement in arms enters the provinces of the state it rose in and those it holds; the state enters
+    // those its movements hold.
+    if (const RebelMovement* m = movement_of_side(s, tag)) {
+        if (m->armed()) out.insert(m->state);
+        return out;
+    }
+    for (const auto& [id, m] : s.movements)
+        if (m.state == tag && m.armed()) out.insert(m.side());
+    for (const std::string& grantor : access_granted_to(s, tag)) out.insert(grantor);  // ED-3.6: passage by treaty
     for (const world::Relation& rel : s.campaign.relations) {
         const bool access = std::find(r.access_relations.begin(), r.access_relations.end(), rel.type) != r.access_relations.end();
         if (!access && rel.type != "war") continue;
@@ -49,6 +62,7 @@ std::set<std::string> enterable_of(const GameState& s, const MilitaryRules& r, c
 
 std::string nation_name(const GameState& s, const std::string& tag) {
     const world::Nation* n = s.campaign.nation(tag);
+    if (!n && is_rebel_side(tag)) return rebel_side_name(s, tag);  // ED-3.2
     return n ? n->name : tag;
 }
 
@@ -153,6 +167,7 @@ std::set<std::string> return_lands_of(const GameState& s, const MilitaryRules& r
         if (rel.a == tag) out.insert(rel.b);
         if (rel.b == tag) out.insert(rel.a);
     }
+    for (const std::string& grantor : access_granted_to(s, tag)) out.insert(grantor);  // ED-3.6: passage by treaty
     for (const Truce& t : s.truces)
         if (t.until > s.today) {
             if (t.a == tag) out.insert(t.b);
@@ -192,7 +207,7 @@ bool time_to_look_for_a_way(const GameState& s, const std::string& province) {
     if (s.date().day == 2) return true;
     if (const auto h = s.province_history.find(province); h != s.province_history.end())
         for (const ProvinceChange& c : h->second.changes)
-            if (c.kind == "controller" && c.day >= s.today - 1) return true;
+            if ((c.kind == "controller" || c.kind == "owner") && c.day >= s.today - 1) return true;  // ED-3.5: a cession too
     return false;
 }
 
@@ -234,8 +249,8 @@ void march(GameState& s, const MilitaryRules& r, const MovementGraph& g) {
         const bool free_pace = !a.retreating && !in_forced_return(s, r, a);
         if (tiring && free_pace && a.order.pace == MarchPace::Rest) continue;
         if (a.campaign.quarters) continue;  // E4.4: the order waits, and the share of the leg with it
-        // The route is derived: rebuilt after a load, and again whenever a province
-        // on it can no longer be entered (owners, controllers, relations, wars changed).
+        // The route is kept as taken (saved since format 35, ED-3.7B) and found again when it is missing (a save before 35)
+        // or when a province on it can no longer be entered (owners, controllers, relations, wars changed).
         bool valid = !a.order.path.empty();
         if (valid) {
             const auto passable = passable_for_army(s, r, g, a);
@@ -412,6 +427,9 @@ void end_battle(GameState& s, const MilitaryRules& r, const MovementGraph& g, Ba
     const std::vector<std::uint64_t>& losers = attacker_won ? b.defenders : b.attackers;
     const std::vector<std::uint64_t>& winners = attacker_won ? b.attackers : b.defenders;
     const std::string winner = attacker_won ? b.attacker : b.defender, loser = attacker_won ? b.defender : b.attacker;
+    note_rebel_battle(s, b, attacker_won);  // ED-3.2: the events of a movement in arms and the losses of its civil war
+    if (!movement_of_side(s, b.attacker) && !movement_of_side(s, b.defender))  // ED-3.7: a battle of a revolt is its political event
+        chronicle_battle(s, b, attacker_won, b.attacker_engaged, b.defender_engaged);
     note_battle(s, winner, loser, attacker_won ? b.attacker_losses : b.defender_losses, attacker_won ? b.defender_losses : b.attacker_losses);  // E4.5
     for (const std::uint64_t id : winners) {
         const auto it = s.armies.find(id);
@@ -711,6 +729,7 @@ void occupy(GameState& s, const MilitaryRules& r, const MovementGraph* g) {
         if (p->controller.empty()) s.taken_from.erase(a.province);
         else s.taken_from[a.province] = previous;  // P1.2.1: whom it was taken from
         record_province_change(s, a.province, {s.today, "controller", 0, 0, before, p->controller});
+        note_rebel_control(s, a.province, previous, holder_of(*p));  // ED-3.2
         s.changes.owners = true;
         s.occupations.erase(a.province);
         if (liberation) {
@@ -1671,6 +1690,7 @@ std::optional<MilitaryRules> load_military_rules(const std::filesystem::path& pa
 
 bool at_war(const GameState& s, const std::string& a, const std::string& b) {
     if (a.empty() || b.empty() || a == b) return false;
+    if (rebel_war(s, a, b)) return true;  // ED-3.2: a movement in arms and the state it rose in
     for (const world::Relation& rel : s.campaign.relations)
         if (rel.type == "war" && ((rel.a == a && rel.b == b) || (rel.a == b && rel.b == a))) return true;
     return false;
@@ -2050,13 +2070,13 @@ int supply_of(const GameState& s, const MilitaryRules& r, const Army& a) {
     return static_cast<int>(std::clamp<Quantity>(got * 1000 / wanted, 0, 1000));
 }
 
-ActionResult can_declare_war(const GameState& s, const MilitaryRules& r, const std::string& tag, const std::string& target) {
+ActionResult can_declare_war(const GameState& s, const MilitaryRules& r, const std::string& tag, const std::string& target, bool ignore_pacts) {
     if (tag.empty() || target.empty() || tag == target) return {false, "serve un altro Stato"};
     if (!s.campaign.nation(target)) return {false, "Stato sconosciuto"};
     if (provinces_held(s, tag) == 0 || provinces_held(s, target) == 0) return {false, "entrambi gli Stati devono avere province"};
     if (at_war(s, tag, target)) return {false, "già in guerra"};
     for (const Treaty& t : s.treaties)  // a non-aggression pact in force (docs/diplomacy.md)
-        if (t.type == "non_aggression" && (t.until == 0 || t.until > s.today) && ((t.a == tag && t.b == target) || (t.a == target && t.b == tag)))
+        if (!ignore_pacts && t.type == "non_aggression" && (t.until == 0 || t.until > s.today) && ((t.a == tag && t.b == target) || (t.a == target && t.b == tag)))
             return {false, "patto di non aggressione in vigore fino al " + format_it(from_serial(t.until)) + ": prima va rotto"};
     for (const Truce& t : s.truces)  // after a peace (docs/diplomacy.md)
         if (t.until > s.today && ((t.a == tag && t.b == target) || (t.a == target && t.b == tag)))
@@ -2091,6 +2111,11 @@ ActionResult make_peace(GameState& s, const std::string& tag, const std::string&
     // of the controller with the owner justifies it (P1.2.1: a third state's province taken from the
     // enemy). Ownership never changes; controls of the scenario's data and of other wars stay.
     const auto pair = [&](const std::string& x, const std::string& y) { return (x == tag && y == other) || (x == other && y == tag); };
+    TerritorialEvent header;  // ED-3.5: one event for the controls the peace gives back
+    header.kind = "control_returned";
+    header.category = "diplomatic";
+    header.cause = "pace: il controllo torna ai proprietari";
+    TerritoryScope territorial(s, header);
     for (auto& [id, p] : s.campaign.provinces) {
         if (p.controller.empty() || p.controller == p.owner) continue;
         const auto from = s.taken_from.find(id);

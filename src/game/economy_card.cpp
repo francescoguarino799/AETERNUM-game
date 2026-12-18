@@ -6,6 +6,7 @@
 #include <cstdio>
 
 #include "sim/currency.hpp"
+#include "sim/treaties.hpp"
 #include "game/trade_policy_card.hpp"
 
 namespace aeternum::game {
@@ -203,7 +204,7 @@ void add_economy_tab(StateCard& card, const sim::GameState& s, const sim::Econom
                 free += k.army == 0 ? 1 : 0;
             }
         forces.rows.push_back({"Comandanti", std::to_string(commanders) + ", di cui " + std::to_string(free) + " senza esercito",
-                               "generati dalle regole: il dataset del 1444 non ne documenta", false});
+                               "generati dalle regole: il dataset del " + s.campaign.start_date.substr(0, 4) + " non ne documenta", false});
         for (const sim::UnitType& u : military->units)
             if (const auto* cost = r.unit(u.id))
                 forces.rows.push_back({u.name, u.available ? ducats(cost->recruit) + ", " + std::to_string(u.training_days) + " giorni" : "non disponibile",
@@ -432,6 +433,21 @@ sim::ActionResult run_card_action(sim::GameState& s, const sim::EconomyRules& r,
         if (id.rfind("unpact:", 0) == 0) return sim::break_pact(s, *diplomacy, player, id.substr(7));
         if (id.rfind("marry:", 0) == 0) return sim::propose_marriage(s, *diplomacy, graph, player, id.substr(6));
         if (id.rfind("denounce:", 0) == 0) return sim::denounce(s, *diplomacy, player, id.substr(9));
+        // ED-3.6: access, guarantees, recognition and a war that breaks a pact.
+        const int access_months = diplomacy->treaties.access_months.empty() ? 60 : diplomacy->treaties.access_months.front();
+        if (id.rfind("access_ask:", 0) == 0) return sim::request_access(s, *diplomacy, graph, player, id.substr(11), access_months);
+        if (id.rfind("access_give:", 0) == 0) return sim::grant_access(s, *diplomacy, player, id.substr(12), access_months);
+        if (id.rfind("access_revoke:", 0) == 0) return sim::revoke_access(s, *diplomacy, player, id.substr(14));
+        if (id.rfind("guarantee:", 0) == 0) return sim::offer_guarantee(s, *diplomacy, graph, player, id.substr(10));
+        if (id.rfind("guarantee_ask:", 0) == 0) return sim::request_guarantee(s, *diplomacy, graph, player, id.substr(14));
+        if (id.rfind("unguarantee:", 0) == 0) return sim::withdraw_guarantee(s, *diplomacy, player, id.substr(12));
+        if (id.rfind("recognize:", 0) == 0) return sim::grant_recognition(s, player, id.substr(10));
+        if (id.rfind("unrecognize:", 0) == 0) return sim::withdraw_recognition(s, *diplomacy, player, id.substr(12));
+        if (id.rfind("recognize_ask:", 0) == 0) return sim::request_recognition(s, *diplomacy, graph, player, id.substr(14));
+        if (id.rfind("breakwar:", 0) == 0) {
+            if (!military) return {false, "regole militari assenti"};
+            return sim::declare_war_breaking(s, *diplomacy, *military, player, id.substr(9));
+        }
         if (id.rfind("accept:", 0) == 0 || id.rfind("decline:", 0) == 0) {
             const bool accept = id[0] == 'a';
             const std::uint64_t which = std::stoull(id.substr(accept ? 7 : 8));
@@ -453,7 +469,7 @@ void add_war_tab(StateCard& card, const sim::GameState& s, const sim::MilitaryRu
         const std::string other = rel.a == card.tag ? rel.b : rel.a;
         const world::Nation* n = s.campaign.nation(other);
         std::string note = (rel.since.empty() ? std::string("data d'inizio non nota") : "dal " + rel.since) +
-                           (rel.status == "game" ? ", dichiarata nella partita" : ", dal dataset del 1444 (" + rel.status + ")");
+                           (rel.status == "game" ? ", dichiarata nella partita" : ", dal dataset del " + s.campaign.start_date.substr(0, 4) + " (" + rel.status + ")");
         if (diplomacy) {
             const int score = sim::war_score(s, card.tag, other);
             note += "; punteggio " + std::string(score > 0 ? "+" : "") + std::to_string(score) + ", " + std::to_string(sim::war_months(s, card.tag, other)) + " mesi";

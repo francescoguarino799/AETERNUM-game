@@ -113,7 +113,7 @@ std::vector<RelationMark> relation_marks(const world::Campaign& c, const std::st
 }
 
 void order_tabs(StateCard& card) {
-    static const char* const order[] = {"Provincia", "Governo", "Corte", "Politica", "Società", "Economia", "Commercio", "Guerra", "Diplomazia", "Storia", "Simbolo"};
+    static const char* const order[] = {"Provincia", "Governo", "Corte", "Politica", "Rivolte", "Stato", "Territorio", "Società", "Economia", "Commercio", "Guerra", "Diplomazia", "Storia", "Simbolo"};
     auto rank = [](const CardTab& t) {
         for (std::size_t i = 0; i < std::size(order); ++i)
             if (t.title == order[i]) return static_cast<int>(i);

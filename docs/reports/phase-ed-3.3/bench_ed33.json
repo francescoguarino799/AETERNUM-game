@@ -1,0 +1,336 @@
+{
+  "many": {
+    "census": {
+      "by_origin": {
+        "secession": 60
+      },
+      "by_status": {
+        "exists": 60
+      },
+      "dissolved_scenario_states": 0,
+      "dissolved_total": 0,
+      "dynamic": 60,
+      "estimated_bytes": 313621,
+      "events": {
+        "state_founded": 60
+      },
+      "nations": 360,
+      "recognitions": 149,
+      "refusals": 0
+    },
+    "dissolve_ms": 45.27274,
+    "found_ms_max": 62.657,
+    "found_ms_mean": 40.29548833333333,
+    "founded": 60,
+    "invariants_broken": 0,
+    "memory_after": {
+      "peak_working_set_mb": 411.78515625,
+      "private_mb": 314.21875,
+      "working_set_mb": 314.984375
+    },
+    "memory_before": {
+      "peak_working_set_mb": 411.78515625,
+      "private_mb": 282.14453125,
+      "working_set_mb": 285.79296875
+    },
+    "political_colors_ms": 2.0549,
+    "states_month_ms": 1.0381399999999998,
+    "yearly": [
+      {
+        "dynamic_alive": 60,
+        "ms": 3618.448,
+        "year": 1444
+      },
+      {
+        "dynamic_alive": 60,
+        "ms": 3517.9849,
+        "year": 1445
+      },
+      {
+        "dynamic_alive": 60,
+        "ms": 3094.3904,
+        "year": 1446
+      },
+      {
+        "dynamic_alive": 60,
+        "ms": 3171.7457,
+        "year": 1447
+      },
+      {
+        "dynamic_alive": 60,
+        "ms": 3226.1158,
+        "year": 1448
+      }
+    ]
+  },
+  "memory_end": {
+    "peak_working_set_mb": 411.78515625,
+    "private_mb": 268.5,
+    "working_set_mb": 273.97265625
+  },
+  "memory_start": {
+    "peak_working_set_mb": 411.78515625,
+    "private_mb": 250.859375,
+    "working_set_mb": 255.41796875
+  },
+  "ordinary": [
+    {
+      "autonomous_regions_left": 0,
+      "census": {
+        "by_origin": {},
+        "by_status": {},
+        "dissolved_scenario_states": 0,
+        "dissolved_total": 0,
+        "dynamic": 0,
+        "estimated_bytes": 19800,
+        "events": {},
+        "nations": 300,
+        "recognitions": 0,
+        "refusals": 0
+      },
+      "independence_movements": 3,
+      "invariants_broken": 0,
+      "max_estimated_bytes": 19800,
+      "memory": {
+        "peak_working_set_mb": 411.78515625,
+        "private_mb": 288.39453125,
+        "working_set_mb": 294.36328125
+      },
+      "ms": 76251.7468,
+      "ms_per_year": 3812.5873399999996,
+      "seed": 1444
+    },
+    {
+      "autonomous_regions_left": 0,
+      "census": {
+        "by_origin": {},
+        "by_status": {},
+        "dissolved_scenario_states": 0,
+        "dissolved_total": 0,
+        "dynamic": 0,
+        "estimated_bytes": 19800,
+        "events": {},
+        "nations": 300,
+        "recognitions": 0,
+        "refusals": 0
+      },
+      "independence_movements": 3,
+      "invariants_broken": 0,
+      "max_estimated_bytes": 19800,
+      "memory": {
+        "peak_working_set_mb": 411.78515625,
+        "private_mb": 289.1953125,
+        "working_set_mb": 295.08203125
+      },
+      "ms": 81156.7048,
+      "ms_per_year": 4057.8352400000003,
+      "seed": 1515
+    },
+    {
+      "autonomous_regions_left": 0,
+      "census": {
+        "by_origin": {},
+        "by_status": {},
+        "dissolved_scenario_states": 0,
+        "dissolved_total": 0,
+        "dynamic": 0,
+        "estimated_bytes": 19800,
+        "events": {},
+        "nations": 300,
+        "recognitions": 0,
+        "refusals": 0
+      },
+      "independence_movements": 2,
+      "invariants_broken": 0,
+      "max_estimated_bytes": 19800,
+      "memory": {
+        "peak_working_set_mb": 411.78515625,
+        "private_mb": 289.33203125,
+        "working_set_mb": 295.01953125
+      },
+      "ms": 81937.3658,
+      "ms_per_year": 4096.86829,
+      "seed": 2024
+    }
+  ],
+  "sequence": {
+    "census": {
+      "by_origin": {
+        "fragmentation": 3,
+        "restoration": 1,
+        "secession": 3,
+        "unification": 1
+      },
+      "by_status": {
+        "dissolved": 4,
+        "exists": 4
+      },
+      "dissolved_scenario_states": 0,
+      "dissolved_total": 4,
+      "dynamic": 8,
+      "estimated_bytes": 72168,
+      "events": {
+        "absorbed": 2,
+        "annexation": 1,
+        "capital_moved": 3,
+        "restoration": 1,
+        "state_dissolved": 2,
+        "state_founded": 7,
+        "unification": 1
+      },
+      "nations": 308,
+      "recognitions": 18,
+      "refusals": 0
+    },
+    "invariants_broken": 0,
+    "steps": [
+      {
+        "invariants_broken": 0,
+        "ms": 46.5638,
+        "ok": true,
+        "reason": "",
+        "step": "secessione (6 province)",
+        "tags": [
+          "N001"
+        ]
+      },
+      {
+        "invariants_broken": 0,
+        "ms": 91.0417,
+        "ok": true,
+        "reason": "",
+        "step": "frammentazione in 3",
+        "tags": [
+          "N002",
+          "N003",
+          "N004"
+        ]
+      },
+      {
+        "invariants_broken": 0,
+        "ms": 120.754,
+        "ok": true,
+        "reason": "",
+        "step": "unificazione (nuovo Stato)",
+        "tags": [
+          "N005"
+        ]
+      },
+      {
+        "invariants_broken": 0,
+        "ms": 45.073,
+        "ok": true,
+        "reason": "",
+        "step": "secessione con guerra d'indipendenza",
+        "tags": [
+          "N006"
+        ]
+      },
+      {
+        "invariants_broken": 0,
+        "ms": 40.0952,
+        "ok": true,
+        "reason": "",
+        "step": "secessione poi annessione",
+        "tags": [
+          "N007"
+        ]
+      },
+      {
+        "invariants_broken": 0,
+        "ms": 35.1927,
+        "ok": true,
+        "reason": "",
+        "step": "dissoluzione",
+        "tags": [
+          "N007"
+        ]
+      },
+      {
+        "invariants_broken": 0,
+        "ms": 35.9283,
+        "ok": true,
+        "reason": "",
+        "step": "restaurazione",
+        "tags": [
+          "N008"
+        ]
+      }
+    ],
+    "ten_years_ms": 31902.9738,
+    "war_state_status": "exists"
+  },
+  "victorious_movement": [
+    {
+      "census": {
+        "by_origin": {},
+        "by_status": {},
+        "dissolved_scenario_states": 0,
+        "dissolved_total": 0,
+        "dynamic": 0,
+        "estimated_bytes": 19800,
+        "events": {},
+        "nations": 300,
+        "recognitions": 0,
+        "refusals": 0
+      },
+      "founded": false,
+      "invariants_broken": 0,
+      "months_to_end": 120,
+      "movement_stage": "civil_war",
+      "outcome": "",
+      "state_disarmed": false,
+      "tag": "",
+      "trace": []
+    },
+    {
+      "census": {
+        "by_origin": {},
+        "by_status": {},
+        "dissolved_scenario_states": 0,
+        "dissolved_total": 0,
+        "dynamic": 0,
+        "estimated_bytes": 19800,
+        "events": {},
+        "nations": 300,
+        "recognitions": 0,
+        "refusals": 0
+      },
+      "founded": false,
+      "invariants_broken": 0,
+      "months_to_end": 16,
+      "movement_stage": "ended",
+      "outcome": "sciolto: il malcontento si è spento",
+      "state_disarmed": true,
+      "tag": "",
+      "trace": []
+    }
+  ],
+  "year": [
+    {
+      "checksum": 109023046764516535,
+      "ms": 1978.7579,
+      "round": 0,
+      "states": false
+    },
+    {
+      "checksum": 109023046764516535,
+      "ms": 3246.7934,
+      "round": 0,
+      "states": true
+    },
+    {
+      "checksum": 109023046764516535,
+      "ms": 3313.9863,
+      "round": 1,
+      "states": false
+    },
+    {
+      "checksum": 109023046764516535,
+      "ms": 3258.3542,
+      "round": 1,
+      "states": true
+    }
+  ],
+  "years": 20
+}

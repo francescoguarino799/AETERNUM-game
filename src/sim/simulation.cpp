@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cctype>
 
+#include "sim/territory.hpp"
+
 namespace aeternum::sim {
 
 namespace {
@@ -29,6 +31,7 @@ std::optional<Date> parse_period_end(const std::string& t) {
 }  // namespace
 
 void record_province_change(GameState& s, const std::string& province, ProvinceChange change) {
+    note_territorial_change(s, province, change);  // ED-3.5: the territorial chronology, with its cause
     ProvinceTimeline& t = s.province_history[province];
     if (t.initial_development < 0) {
         const auto pe = s.provinces.find(province);
@@ -230,6 +233,44 @@ std::uint64_t Simulation::checksum() const {
         mix(h, w.losses_b);
     }
     for (const PeaceOffer& o : state_.peace_offers) mix(h, static_cast<std::int64_t>(o.id));
+    // ED-3.2: empty without discontent and movements, so older saves keep their checksum.
+    for (const auto& [id, d] : state_.discontent) {
+        mix(h, id);
+        mix(h, std::int64_t{d.value});
+        mix(h, std::int64_t{d.resentment});
+        mix(h, std::int64_t{d.relief});
+    }
+    for (const auto& [id, m] : state_.movements) {
+        mix(h, static_cast<std::int64_t>(id));
+        mix(h, m.stage);
+        mix(h, std::int64_t{m.organization});
+        mix(h, std::int64_t{m.support});
+        mix(h, static_cast<std::int64_t>(m.provinces.size()));
+    }
+    for (const auto& [id, w] : state_.civil_wars) {
+        mix(h, static_cast<std::int64_t>(id));
+        mix(h, w.status);
+        mix(h, std::int64_t{w.government_losses});
+        mix(h, std::int64_t{w.rebel_losses});
+    }
+    // ED-3.3: only states something happened to (founded, dissolved, landless), so older saves keep their checksum.
+    for (const auto& [tag, x] : state_.identities) {
+        if (!x.dynamic && x.dissolved == 0 && x.landless_since == 0) continue;
+        mix(h, tag);
+        mix(h, std::int64_t{x.dissolved});
+        mix(h, std::int64_t{x.landless_since});
+        mix(h, static_cast<std::int64_t>(x.recognized_by.size()));
+        mix(h, static_cast<std::int64_t>(x.refused_by.size()));
+        mix(h, static_cast<std::int64_t>(x.successors.size()));
+    }
+    // ED-3.8: the strategic plans (none without strategy, so older saves keep their checksum).
+    for (const auto& [tag, p] : state_.strategies) {
+        mix(h, tag);
+        mix(h, p.goal);
+        mix(h, p.target);
+        mix(h, std::int64_t{p.since});
+        mix(h, std::int64_t{p.checked});
+    }
     for (const Reparation& x : state_.reparations) {
         mix(h, x.payer);
         mix(h, x.monthly);
@@ -518,6 +559,7 @@ std::uint64_t Simulation::checksum() const {
         mix(h, p.expires);
     }
     for (const LogEntry& l : state_.log) {
+        if (l.kind.rfind("heraldry", 0) == 0) continue;  // ED-3.4: the heraldry's notices tell, they never change the simulation
         mix(h, l.day);
         mix(h, l.kind);
         mix(h, l.subject);

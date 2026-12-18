@@ -10,6 +10,7 @@
 
 #include "game/state_card.hpp"
 #include "sim/politics.hpp"
+#include "sim/statehood.hpp"
 
 namespace aeternum::game {
 
@@ -21,6 +22,9 @@ namespace aeternum::game {
 // (the bar: Application::player_view).
 [[nodiscard]] bool has_politics_tab(const StateCard& card, const sim::GameState& state);
 // `focus`: "person:<id>" or "family:<id>" selected by the player, or "".
-void add_politics_tab(StateCard& card, const sim::GameState& state, const sim::PoliticsRules& rules, const std::string& player, const std::string& focus);
+// Phase 3.1: with `statehood`, also the state apart from its government (identity, name, government in office, succession,
+// ideology, house), its political chronology and the changes of regime the rules allow.
+void add_politics_tab(StateCard& card, const sim::GameState& state, const sim::PoliticsRules& rules, const std::string& player, const std::string& focus,
+                      const sim::StatehoodRules* statehood = nullptr);
 
 }  // namespace aeternum::game

@@ -42,7 +42,14 @@ void Application::open_start_screen(int scenario) {
     for (std::size_t i = 0; i < scenarios_.size(); ++i)
         if (scenarios_[i].id == options_.campaign) index = static_cast<int>(i);
     if (scenario >= 0 && scenario < static_cast<int>(scenarios_.size())) index = scenario;  // phase 2.13: chosen on the Scenarios page
-    if (scenario < 0) start_from_scenarios_ = false;
+    // Phase 4.6: -2 = the scenario chosen in the catalog (scenario_selection_); otherwise no choice is carried.
+    if (scenario == -2) {
+        for (std::size_t i = 0; i < scenarios_.size(); ++i)
+            if (scenarios_[i].id == scenario_selection_.id) index = static_cast<int>(i);
+    } else {
+        scenario_selection_ = {};
+    }
+    if (scenario == -1) start_from_scenarios_ = false;
     start_select_scenario(index);
     std::cout << "start screen opened: " << start_catalog_.entries().size() << " nations, " << start_catalog_.playable_count() << " playable" << std::endl;
 }
@@ -51,6 +58,7 @@ void Application::close_start_screen() {
     SDL_StopTextInput(window_);
     // The map goes back to the campaign of the game (or of the menu): nothing of it was touched.
     start_preview_.reset();
+    country_selection_.clear();  // phase 4.7: a choice is never carried past the screen
     campaign_ = sim_ ? &sim_->state().campaign : nullptr;
     label_blockers_.clear();
     state_ = {};
@@ -59,9 +67,9 @@ void Application::close_start_screen() {
     open_menu();
     // Phase 2.13: opened from the Scenarios page, "Indietro" goes back to it (the scenario still chosen).
     if (start_from_scenarios_) {
-        const int index = scenario_index_;
+        const std::string chosen = scenario_selection_.id;
         open_scenarios(true);
-        scenario_index_ = index;
+        if (!chosen.empty()) catalog_select(chosen);  // the same card open again
         start_from_scenarios_ = false;
     }
 }
@@ -73,23 +81,51 @@ void Application::start_select_scenario(int index) {
     }
     scenario_index_ = std::clamp(index, 0, static_cast<int>(scenarios_.size()) - 1);
     const std::string& id = scenarios_[static_cast<std::size_t>(scenario_index_)].id;
-    geo::IssueLog log;
-    start_preview_ = world::load_campaign(options_.root / "data/campaigns" / id / "campaign.json", log);
-    if (!start_preview_) {
-        start_notice_ = "Scenario non leggibile: " + id;
-        return;
+    // Phase 4.7: the scenario through the loader and the validator of phase 4.5 (no second reading of the files): the
+    // manifest, the modules and the references. One that does not load is never shown as choosable.
+    world::ScenarioReport report;
+    auto scenario = world::load_scenario(options_.root, id, report);
+    if (scenario) {
+        const std::vector<std::string> units = sim::unit_type_ids(engine_);
+        world::validate_scenario(*scenario, *world_, report, units.empty() ? nullptr : &units);
     }
-    // The map shows the scenario as its file describes it.
-    campaign_ = &*start_preview_;
+    if (!scenario || report.blocked()) {
+        start_notice_ = "Scenario non caricabile: " + id + (report.first_error() ? " (" + report.first_error()->message + ")" : std::string());
+        return;  // the scenario shown before stays as it was
+    }
+    // The map shows the scenario as its files describe it; the game in progress is not touched.
+    start_preview_ = std::move(*scenario);
+    campaign_ = &start_preview_->world;
     state_ = {};
     has_selection_ = false;
     chosen_tag_.clear();
+    country_selection_.clear();
+    // The data the choice refers to: the catalog's, when it chose this scenario, otherwise the ones just read.
+    if (scenario_selection_.id == id) country_selection_.scenario = scenario_selection_;
+    else country_selection_.scenario = {id, start_preview_->manifest.start_date, start_preview_->content_sha256, start_preview_->manifest.data_version};
     apply_mode(render::MapMode::Political);
-    start_catalog_ = game::NationCatalog::build(*start_preview_);
+    start_catalog_ = game::NationCatalog::build(*campaign_);
+    start_territory_ = game::TerritoryIndex::build(*campaign_, *world_);
     start_recommended_ = game::recommended_nations(start_catalog_, heraldry_ ? &*heraldry_ : nullptr, *start_rules_);
     start_refilter();
+    start_fit_view();
+}
+
+void Application::start_fit_view() {
     camera_->fit_world();
     camera_->set_center(geo::Vec2{10.0, 25.0});
+    if (!campaign_ || !start_territory_.regional()) return;
+    // A regional scenario: its provinces framed in the part of the map no panel covers.
+    std::vector<geo::Vec2> points;
+    for (const world::ProvinceRecord& p : world_->provinces)
+        if (campaign_->state(p.id)) points.push_back(projection_->forward(p.label_point));
+    const StartLayout l = start_layout();
+    // Below the band that says the scenario is regional (about 40 units under the top bar).
+    const game::ScreenRect free{l.left.x1 * l.s, (l.top.y1 + 48.0f) * l.s, l.right.x0 * l.s, l.bottom.y0 * l.s};
+    if (const auto fit = game::fit_view(points, camera_->viewport_width(), camera_->viewport_height(), free, camera_->min_pixels_per_unit(), 60.0 * pixel_scale_)) {
+        camera_->set_pixels_per_unit(fit->pixels_per_unit);
+        camera_->set_center(geo::Vec2{fit->center_x, fit->center_y});
+    }
 }
 
 void Application::start_refilter() {
@@ -101,18 +137,14 @@ void Application::start_refilter() {
 // its territory outlined; the camera moves only when asked (list and shortcuts).
 void Application::start_select_nation(const std::string& tag, bool centre) {
     const world::Nation* n = campaign_ ? campaign_->nation(tag) : nullptr;
-    if (!n) return;
+    if (!n || !country_selection_.highlight(start_catalog_, tag)) return;  // only a state of the scenario
     chosen_tag_ = tag;
     start_save_ = -1;
     start_notice_.clear();  // an earlier refusal was about another choice
-    // The province the card follows: the capital, otherwise any province held.
+    start_pulse_at_ = std::chrono::steady_clock::now();
+    // The province the card follows: the capital, otherwise the first held (phase 4.7: from the index, no scan).
     std::optional<std::uint32_t> province;
-    for (std::uint32_t i = 0; i < world_->provinces.size(); ++i) {
-        const auto* p = campaign_->state(world_->provinces[i].id);
-        if (!p || p->owner != tag) continue;
-        if (!province || world_->provinces[i].id == n->capital) province = i;
-        if (world_->provinces[i].id == n->capital) break;
-    }
+    if (const game::Territory* t = start_territory_.of(tag); t && !t->provinces.empty()) province = t->capital ? *t->capital : t->provinces.front();
     state_ = {};
     state_.owner = tag;
     state_.province = province;
@@ -144,23 +176,22 @@ bool Application::start_play() {
         label_blockers_.clear();
         return true;
     }
-    const game::NationEntry* e = start_catalog_.find(chosen_tag_);
-    if (!e) {
-        start_notice_ = "Scegli una nazione sulla mappa o nell'elenco.";
+    // Phase 4.7: "Gioca" is the confirmation: the highlighted state becomes the confirmed one, never on a click alone.
+    if (const game::StartCheck ok = country_selection_.confirm(start_catalog_); !ok.ok) {
+        start_notice_ = ok.reason;
         return false;
     }
-    if (!e->playable) {
-        start_notice_ = e->name + ": " + e->blocked_reason;
-        return false;
-    }
-    // The one start of a campaign: it reloads the scenario from its file and sets the player.
-    const std::string tag = chosen_tag_;
-    if (!start_campaign()) {
-        start_notice_ = menu_notice_.empty() ? std::string("Avvio non riuscito") : menu_notice_;
-        // Back to a coherent screen: the scenario preview again, the same choice.
+    // The one start of a campaign: the scenario read again, checked against the choice, built with its player.
+    const std::string tag = country_selection_.confirmed;
+    if (!start_campaign(&country_selection_)) {
+        const std::string why = menu_notice_.empty() ? std::string("Avvio non riuscito") : menu_notice_;
+        // Back to a coherent screen: the scenario as its files say now, the same state highlighted (not confirmed), the
+        // reason shown. The game in progress was not touched.
         shell_.enter(Scene::Start);
         start_select_scenario(scenario_index_);
         start_select_nation(tag, false);
+        start_notice_ = why;
+        std::cout << "start refused: " << why << std::endl;
         return false;
     }
     // campaign_ now points into the new game: the preview can go.
@@ -203,6 +234,10 @@ void Application::draw_start() {
     options.mode = mode_;
     options.detail = map::choose_detail(camera_->pixels_per_unit() / pixel_scale_);
     options.show_rivers = show_rivers_;
+    // Phase 4.7: the highlighted state washed lightly, its boundary widened for a moment after the choice.
+    options.territory_wash = true;
+    const double since = std::chrono::duration<double>(std::chrono::steady_clock::now() - start_pulse_at_).count();
+    options.territory_pulse = since < 0.6 ? static_cast<float>(1.0 - since / 0.6) : 0.0f;
     if (start_hover_.kind != game::PickKind::None && start_hover_.kind != game::PickKind::Sea && start_hover_.kind != game::PickKind::SeaZone)
         options.hover = render::Selection{start_hover_.layer, start_hover_.feature};
     renderer_->render(*camera_, options);
@@ -267,7 +302,7 @@ void Application::draw_start_ui() {
             const char* what;
         };
         const std::vector<Control> controls = {
-            {"start.map.reset", "Vista iniziale", false, [this] { camera_->fit_world(); camera_->set_center(geo::Vec2{10.0, 25.0}); }, "Rimette la vista sul mondo (tasto H)."},
+            {"start.map.reset", "Vista iniziale", false, [this] { start_fit_view(); }, "Rimette la vista iniziale dello scenario (tasto H)."},
             {"start.map.emblems", "Stemmi", show_emblems_, [this] { show_emblems_ = !show_emblems_; }, "Mostra o nasconde gli stemmi sulla mappa."},
             {"start.map.names", "Nomi", options_.state_labels, [this] { options_.state_labels = !options_.state_labels; }, "Mostra o nasconde i nomi degli Stati."},
             {"start.map.physical", "Fisica", mode_ == render::MapMode::Physical, [this] { apply_mode(render::MapMode::Physical); update_state_highlight(); }, "La mappa fisica."},
@@ -303,6 +338,25 @@ void Application::draw_start_ui() {
         } else {
             const float room = std::max(0.0f, controls_x - 16.0f - (top.x + 16.0f));
             c.text(ui::Face::HistoricCaps, tsize, c.ellipsize(ui::Face::HistoricCaps, tsize, title, room), top.x + 16.0f, base, t.color("text.gold"));
+        }
+    }
+
+    // Phase 4.7: a regional scenario says so over the map: the grey provinces are not part of it, and cannot be chosen.
+    if (start_territory_.regional() && start_preview_) {
+        const std::string region = start_preview_->manifest.region.empty() ? std::string() : start_preview_->manifest.region + ": ";
+        std::string scope = "Scenario regionale. " + region + std::to_string(start_territory_.defined()) +
+                            " province descritte; le aree grigie non fanno parte dello scenario e non si possono scegliere.";
+        const float x0 = l.left.x1 + 16.0f, x1 = l.right.x0 - 16.0f;
+        // Narrow windows: the short form, never the long one cut (the grey areas must be explained whole).
+        if (c.text_width(ui::Face::Ui, t.size("font.sm"), scope) + 32.0f > x1 - x0)
+            scope = "Scenario regionale: " + std::to_string(start_territory_.defined()) + " province. Aree grigie: fuori dallo scenario.";
+        const float sw = std::min(x1 - x0, c.text_width(ui::Face::Ui, t.size("font.sm"), scope) + 32.0f);
+        if (sw > 120.0f) {
+            const ui::Rect band{x0 + (x1 - x0 - sw) * 0.5f, l.top.y1 + 10.0f, sw, lh_sm + 12.0f};
+            c.block("start.scope", band);
+            c.fill(band, t.color("surface.primary", 0.9f), t.size("radius.control"));
+            c.fill(ui::Rect{band.x, band.y + band.h - 1.0f, band.w, 1.0f}, t.color("accent.gold", 0.6f));
+            ui::label(c, ui::inset(band, ui::Insets{16.0f, 6.0f, 16.0f, 6.0f}), c.ellipsize(ui::Face::Ui, t.size("font.sm"), scope, band.w - 32.0f), secondary, "start.scope.text");
         }
     }
 
@@ -342,7 +396,7 @@ void Application::draw_start_ui() {
             }
         });
         if (start_preview_) {
-            const std::string note = start_preview_->description.empty() ? "Nessuna descrizione nel file dello scenario." : start_preview_->description;
+            const std::string note = start_preview_->world.description.empty() ? "Nessuna descrizione nel file dello scenario." : start_preview_->world.description;
             const std::string counts = std::to_string(start_catalog_.entries().size()) + " nazioni: " + std::to_string(start_catalog_.playable_count()) + " avviabili, " +
                                        std::to_string(start_catalog_.entries().size() - start_catalog_.playable_count()) + " senza territorio.";
             const float content = lh_md + ui::paragraph_height(c, ui::scroll_view_width(left.w), note, secondary) + t.size("space.3") + lh_md * 2;
@@ -377,8 +431,14 @@ void Application::draw_start_ui() {
         }
         using T = game::StartFilter::Territory;
         int land = start_filter_.territory == T::Any ? 0 : start_filter_.territory == T::WithTerritory ? 1 : 2;
-        if (ui::choice(c, "start.territory", filters, {"Con e senza territorio", "Con territorio", "Senza territorio"}, land)) {
+        if (ui::choice(c, "start.territory", filters, {"Tutti gli Stati", "Solo avviabili", "Senza territorio (non avviabili)"}, land)) {
             start_filter_.territory = land == 0 ? T::Any : land == 1 ? T::WithTerritory : T::WithoutTerritory;
+            start_refilter();
+        }
+        // Phase 4.7: the order of the list, by name or by territory (most provinces first).
+        int order = start_filter_.sort == game::StartFilter::Sort::Territory ? 1 : 0;
+        if (ui::choice(c, "start.sort", ui::take_top(left, t.size("control.compact"), t.size("space.3")), {"Per nome", "Per territorio"}, order)) {
+            start_filter_.sort = order == 1 ? game::StartFilter::Sort::Territory : game::StartFilter::Sort::Name;
             start_refilter();
         }
         ui::label(c, ui::take_top(left, lh_sm, t.size("space.2")),
@@ -448,7 +508,12 @@ void Application::draw_start_ui() {
     const ui::Rect right_inner = ui::panel(c, "start.right", box_of(l.right));
     const world::Nation* n = campaign_ ? campaign_->nation(chosen_tag_) : nullptr;
     const game::NationEntry* entry = start_catalog_.find(chosen_tag_);
-    std::vector<std::pair<std::string, std::string>> facts;
+    // Phase 4.7: rows of the card; a header starts a block, a missing value is shown quieter.
+    struct Row {
+        std::string k, v;
+        bool header = false, missing = false;
+    };
+    std::vector<Row> facts;
     std::string heading, kind_line, caption_line, warn_line;
     bool caption_missing = false;
     if (start_save_ >= 0 && start_save_ < static_cast<int>(saves_.size())) {
@@ -468,16 +533,14 @@ void Application::draw_start_ui() {
         kind_line = game::entity_type_label(n->entity_type);
         caption_line = symbol.present ? symbol.caption + " · " + symbol.status : "Simbolo non documentato · segnaposto provvisorio";
         caption_missing = !symbol.present;
-        facts.push_back({"Capitale", n->capital_name.empty() ? "non documentata" : n->capital_name});
-        const std::string ruler = n->head.name.empty() ? n->ruler : n->head.name + (n->head.title.empty() ? "" : ", " + n->head.title);
-        facts.push_back({"Capo politico", ruler.empty() ? "non documentato" : ruler});
-        if (!n->head.reign_start.empty()) facts.push_back({"In carica dal", n->head.reign_start + (n->head.reign_end.empty() ? "" : " al " + n->head.reign_end)});
-        facts.push_back({"Governo", n->government.empty() ? "non documentato" : n->government});
-        facts.push_back({"Data dello scenario", start_preview_ ? start_preview_->start_date : std::string("—")});
-        facts.push_back({"Province", std::to_string(entry->provinces)});
-        if (!n->religions.empty()) facts.push_back({"Religione", n->religions.front()});
-        if (!n->cultures.empty()) facts.push_back({"Cultura", n->cultures.front()});
+        // Phase 4.7: the card from the scenario's data only (game::nation_card), block by block.
+        if (start_preview_)
+            for (const game::CardBlock& block : game::nation_card(*start_preview_, *world_, start_territory_, *entry)) {
+                facts.push_back({block.title, "", true, false});
+                for (const game::CardFact& f : block.facts) facts.push_back({f.label, f.value, false, f.missing});
+            }
         const std::string certainty = n->confidence == "high" ? "alta" : n->confidence == "medium" ? "media" : n->confidence == "low" ? "bassa" : n->confidence;
+        facts.push_back({"Fonti", "", true, false});
         facts.push_back({"Dati", (n->status == "draft" ? std::string("bozza") : n->status) + (certainty.empty() ? "" : ", certezza " + certainty)});
         if (!n->notes.empty()) facts.push_back({"Nota del dataset", n->notes});
         if (!entry->playable) warn_line = "Non avviabile: " + entry->blocked_reason + ".";
@@ -494,7 +557,7 @@ void Application::draw_start_ui() {
                                                         ui::paragraph_height(c, head_w, caption_line, caption_missing ? warning : secondary) + t.size("space.2"))
                                  : c.line_height(ui::Face::Historic, t.size("font.xl"), "title") + t.size("space.3");
         float content = head_h + t.size("space.3");
-        for (const auto& [k, v] : facts) content += std::max(lh_md, ui::paragraph_height(c, val_w, v, body)) + t.size("space.2");
+        for (const Row& r : facts) content += r.header ? lh_md + t.size("space.3") : std::max(lh_md, ui::paragraph_height(c, val_w, r.v, r.missing ? secondary : body)) + t.size("space.2");
         if (!warn_line.empty()) content += ui::paragraph_height(c, ui::scroll_view_width(right_inner.w), warn_line, warning) + t.size("space.3");
         const ui::Scroll card = ui::begin_scroll(c, "start.card", right_inner, content);
         float y = card.view.y - card.offset;
@@ -518,11 +581,17 @@ void Application::draw_start_ui() {
         }
         c.fill(ui::Rect{card.view.x, y, card.view.w, 1.0f}, t.color("line.subtle"));
         y += t.size("space.3");
-        for (const auto& [k, v] : facts) {
-            const float hgt = std::max(lh_md, ui::paragraph_height(c, val_w, v, body));
-            ui::label(c, ui::Rect{card.view.x, y, key_w, lh_md}, k, secondary);
-            (void)ui::paragraph(c, ui::Rect{card.view.x + key_w + t.size("space.3"), y, val_w, hgt}, v,
-                                v.starts_with("non documentat") ? secondary : body);
+        for (const Row& r : facts) {
+            if (r.header) {  // a block: its title in gold small capitals, a hairline under it
+                y += t.size("space.1");
+                ui::label(c, ui::Rect{card.view.x, y, card.view.w, lh_md}, r.k, ui::text_style(c, ui::Face::UiBold, "font.sm", "text.gold"));
+                c.fill(ui::Rect{card.view.x, y + lh_md - 1.0f, card.view.w, 1.0f}, t.color("line.subtle"));
+                y += lh_md + t.size("space.2");
+                continue;
+            }
+            const float hgt = std::max(lh_md, ui::paragraph_height(c, val_w, r.v, r.missing ? secondary : body));
+            ui::label(c, ui::Rect{card.view.x, y, key_w, lh_md}, r.k, secondary);
+            (void)ui::paragraph(c, ui::Rect{card.view.x + key_w + t.size("space.3"), y, val_w, hgt}, r.v, r.missing ? secondary : body);
             y += hgt + t.size("space.2");
         }
         if (!warn_line.empty()) (void)ui::paragraph(c, ui::Rect{card.view.x, y + t.size("space.2"), card.view.w, 80.0f}, warn_line, warning);
@@ -613,7 +682,9 @@ void Application::start_update_tooltip() {
     start_tooltip_.push_back(p.name);
     const world::ProvinceState* ps = campaign_->state(p.id);
     const world::Nation* owner = ps && !ps->owner.empty() ? campaign_->nation(ps->owner) : nullptr;
-    start_tooltip_.push_back(owner ? "Stato: " + owner->name : std::string("nessuno Stato: territorio senza titolare nel 1444"));
+    // Phase 4.7: outside the scenario is not "without holder" (game::classify_pick says the same on a click).
+    if (!ps) start_tooltip_.push_back("fuori dallo scenario: non descritta dai suoi dati");
+    else start_tooltip_.push_back(owner ? "Stato: " + owner->name : "nessuno Stato la governa nel " + campaign_->start_date.substr(0, 4));
     if (owner && owner->capital == p.id) start_tooltip_.push_back("capitale dello Stato");
     if (ps && !ps->controller.empty() && ps->controller != ps->owner)
         if (const world::Nation* c = campaign_->nation(ps->controller)) start_tooltip_.push_back("controllata da " + c->name);
@@ -630,11 +701,24 @@ bool Application::start_handle(const SDL_Event& event) {
         case SDL_EVENT_KEY_DOWN:
             if (taken) return true;
             if (event.key.key == SDLK_ESCAPE) {
-                close_start_screen();
+                // Phase 4.7: first the highlighted state goes, then the screen.
+                if (game::on_escape(country_selection_) == game::EscapeAction::ClearHighlight) {
+                    country_selection_.clear();
+                    chosen_tag_.clear();
+                    state_ = {};
+                    update_state_highlight();
+                    start_notice_.clear();
+                } else {
+                    close_start_screen();
+                }
+            } else if (event.key.key == SDLK_DOWN || event.key.key == SDLK_UP) {
+                // Phase 4.7: the next or previous state of the list as it is filtered and ordered.
+                const std::string next = game::step_nation(start_catalog_, start_rows_, country_selection_.highlighted, event.key.key == SDLK_DOWN ? 1 : -1);
+                if (!next.empty() && next != country_selection_.highlighted) start_select_nation(next, true);
             } else if (event.key.key == SDLK_RETURN || event.key.key == SDLK_KP_ENTER) {
                 (void)start_play();
             } else if (event.key.key == SDLK_H) {
-                camera_->fit_world();
+                start_fit_view();
             }
             return true;
         case SDL_EVENT_MOUSE_WHEEL:
@@ -643,34 +727,31 @@ bool Application::start_handle(const SDL_Event& event) {
             return true;
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
             dragging_ = !taken;  // a press on a panel belongs to the panel: no map drag starts there
-            drag_moved_ = false;
-            drag_start_x_ = event.button.x;
-            drag_start_y_ = event.button.y;
+            if (dragging_) start_click_.press(event.button.x, event.button.y);
             return true;
         case SDL_EVENT_MOUSE_BUTTON_UP: {
-            const bool was_drag = drag_moved_, from_map = dragging_;
+            const bool from_map = dragging_;
             dragging_ = false;
-            if (taken || !from_map || event.button.button != SDL_BUTTON_LEFT || was_drag) return true;
-            // On the map: the province, its holder in the scenario, that state.
+            const bool click = start_click_.release();  // a press that moved is a drag: it selects nothing
+            if (taken || !from_map || event.button.button != SDL_BUTTON_LEFT || !click || !campaign_) return true;
+            // On the map (phase 4.7): what the point is in the scenario. Only a state of the scenario is highlighted;
+            // the sea, a province the scenario leaves without holder and one outside it are said, never chosen.
             const game::PickResult pick = query_->pick(to_lonlat(event.button.x, event.button.y));
-            const game::StateSelection sel = game::select_state(campaign_, *world_, pick);
-            if (sel.open && !sel.owner.empty()) {
+            const game::CountryPick what = game::classify_pick(*campaign_, *world_, start_catalog_, pick);
+            if (what.scope == game::PickScope::State) {
                 play_cue("ui.select");
-                start_select_nation(sel.owner, false);
-                state_.province = sel.province;  // the card follows the province clicked
-                start_notice_.clear();
-            } else if (pick.province) {
-                start_notice_ = world_->provinces[*pick.province].name + ": territorio senza titolare nello scenario, non attribuito a nessuno Stato.";
+                start_select_nation(what.tag, false);
+                state_.province = what.province;  // the card follows the province clicked
+                start_notice_ = what.message;     // empty for a state that can start a campaign
+            } else {
+                start_notice_ = what.message;
             }
             return true;
         }
         case SDL_EVENT_MOUSE_MOTION: {
             start_mouse_x_ = event.motion.x * ps;
             start_mouse_y_ = event.motion.y * ps;
-            if (dragging_) {
-                if (std::abs(event.motion.x - drag_start_x_) + std::abs(event.motion.y - drag_start_y_) > 4.0f) drag_moved_ = true;
-                if (drag_moved_) camera_->pan_pixels(event.motion.xrel * ps, event.motion.yrel * ps);
-            }
+            if (dragging_ && start_click_.move(event.motion.x, event.motion.y)) camera_->pan_pixels(event.motion.xrel * ps, event.motion.yrel * ps);
             start_hover_ = taken ? game::PickResult{} : query_->pick(to_lonlat(event.motion.x, event.motion.y));
             start_update_tooltip();
             return true;

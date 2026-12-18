@@ -133,8 +133,12 @@ const char* message_category(const std::string& kind) {
                       "commander_assigned", "commander_removed"}},
         {"Economia", {"accounts", "deficit", "forced_loan", "tax", "invest", "loan", "repay", "bankruptcy"}},
         {"Diplomazia", {"alliance", "alliance_broken", "ally_joins", "pact", "pact_broken", "pact_expired", "denounce", "gift", "proposal_received", "proposal_declined", "proposal_expired",
-                        "marriage", "marriage_ended"}},
-        {"Politica", {"revolution", "coup", "regime_change", "political_crisis", "politics", "election"}},
+                        "marriage", "marriage_ended",
+                        // ED-3.6
+                        "treaty_violated", "treaty_expired", "military_access", "access", "guarantee", "guarantor_joins", "guarantee_prevented", "guarantee_ended", "access_refused", "treaty_reaction",
+                        "recognition", "recognition_revoked", "state_recognized", "state_not_recognized", "trade_treaty", "trade_treaty_ended", "trade_treaty_expired",
+                        "embargo", "embargo_lifted"}},
+        {"Politica", {"revolution", "coup", "regime_change", "political_crisis", "politics", "election", "heraldry_adopted", "heraldry_changed"}},
         {"Corte", {"reign_end", "succession", "succession_crisis", "heir_born", "heir_died", "court_event"}},
     };
     for (const Group& g : groups)

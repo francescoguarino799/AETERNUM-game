@@ -24,6 +24,21 @@ add_executable(aeternum_tests
     test_map_modes.cpp
     test_rulers.cpp
     test_politics.cpp
+    test_statehood.cpp
+    test_rebellion.cpp
+    test_state_formation.cpp
+    test_heraldry_evolution.cpp
+    test_territory.cpp
+    test_diplomacy_ed36.cpp test_chronicle.cpp test_continuity.cpp
+    test_strategy.cpp
+    bench_rebellion.cpp
+    bench_state_formation.cpp
+    bench_heraldry.cpp
+    bench_territory.cpp
+    bench_diplomacy.cpp
+    bench_chronicle.cpp
+    bench_strategy.cpp
+    bench_rebellion_balance.cpp
     test_camera.cpp
     test_campaign.cpp
     test_currency.cpp
@@ -74,6 +89,20 @@ add_executable(aeternum_tests
     test_seas.cpp
     test_save.cpp
     test_save_system.cpp
+    test_save_foundation.cpp
+    test_save_compatibility.cpp
+    test_save_management.cpp
+    test_autosave.cpp
+    test_scenario.cpp
+    test_scenario_catalog.cpp
+    test_country_selection.cpp
+    test_campaign_identity.cpp
+    test_integration_p49.cpp
+    test_save_safety_p49b.cpp
+    test_historical_research_p51.cpp
+    test_province_census_p52.cpp
+    test_political_organizations_p53.cpp
+    test_stabilization_p53b.cpp
     test_sim_engine.cpp
     test_simulation.cpp
     test_start_screen.cpp

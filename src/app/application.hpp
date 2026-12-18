@@ -31,6 +31,7 @@
 #include "game/main_menu.hpp"
 #include "app/audio_device.hpp"
 #include "game/save_catalog.hpp"
+#include "game/autosave.hpp"
 
 #include <chrono>
 #include <future>
@@ -42,6 +43,8 @@
 #include "game/politics.hpp"
 #include "game/state_labels.hpp"
 #include "game/army_sprites.hpp"
+#include "game/country_selection.hpp"
+#include "game/campaign_identity.hpp"
 #include "game/start_screen.hpp"
 #include "game/hud.hpp"
 #include "game/hud_chrome.hpp"
@@ -53,6 +56,7 @@
 #include "game/ruler_identity.hpp"
 #include "game/thematic.hpp"
 #include "geo/projection.hpp"
+#include "heraldry/composition.hpp"
 #include "heraldry/heraldry.hpp"
 #include "sim/court_events.hpp"
 #include "sim/diplomacy.hpp"
@@ -68,6 +72,7 @@
 #include "sources/model.hpp"
 #include "world/campaign.hpp"
 #include "world/environment.hpp"
+#include "world/scenario.hpp"
 #include "world/world_map.hpp"
 #include "ui/context.hpp"
 #include "ui/scale.hpp"
@@ -159,8 +164,11 @@ private:
     void draw_encyclopedia_page(const ui::Rect& area);
     void draw_credits_page(const ui::Rect& area);
     void select_scenario(int index);
-    bool start_campaign();  // Nuova partita: loads the scenario if needed and opens the map
-    bool load_campaign_data(const std::string& id, std::string& error);
+    // Nuova partita: loads the scenario and opens the map. Phase 4.7: with a selection, the confirmed state and the data
+    // chosen are checked against the files read again (game::check_launch) before the candidate is built, and the
+    // candidate carries the player (sim::Setup::player): nothing of the game in progress changes when a check fails.
+    bool start_campaign(const game::CountrySelection* selection = nullptr);
+    bool load_campaign_data(const std::string& id, std::string& error, const game::CountrySelection* selection = nullptr);
     // An option changed (the options page, the script "menu option"): applied now, then saved.
     void set_option(const std::string& id, int value);
     [[nodiscard]] int option_value(const std::string& id) const;
@@ -244,18 +252,85 @@ private:
     // Saved games (docs/simulation.md): F5, autosave, "Carica Partita".
     std::filesystem::path saves_dir_;
     std::vector<sim::SaveInfo> saves_;
-    int autosave_months_ = 12;  // 0 (off), 1, 6, 12 (preferences)
-    std::uint64_t autosave_mark_ = 0;  // months_run at the last autosave
+    // Phase 4.4 (game/autosave.hpp): when, which stream, what the Save page says, and the session marker.
+    game::AutosaveScheduler autosave_;
+    std::string autosave_stream_;                      // "" until a game has one (new game, or loaded from its autosave)
+    // Phase 4.8 (game/campaign_identity.hpp): the campaign in progress: made at a new game, read back at a load, written in
+    // every save (manual, quick, automatic). Never in the simulation.
+    sim::CampaignIdentity campaign_identity_;
+    game::CampaignStart campaign_start_;  // the origin of the campaign made by the last new game (its player may be set after)
+    std::string campaign_name_edit_;  // the Save page's rename field
+    std::string campaign_rename_note_;
+    bool campaign_rename_ok_ = false;
+    std::uint32_t autosave_sequence_ = 0;              // the last one written in this stream
+    std::string autosave_last_date_, autosave_error_;  // the status line
+    game::SessionMarker session_;
+    bool session_tracked_ = false;  // interactive sessions and editor scripts; never --screenshot or --frames runs
+    std::optional<std::future<game::SessionCheck>> recovery_job_;  // the previous session, read on another thread at the start
+    std::optional<game::SessionCheck> recovery_;                   // its answer while the question is open
+    void start_session();     // after saves_dir_: the previous session checked, this one marked running
+    void end_session();       // regular close: the save in progress ends, the marker says closed
+    void write_marker();
+    void continue_stream(const std::filesystem::path& loaded_from);  // after a load: its stream, or a new one
+    void poll_recovery();
+    void draw_recovery(ui::Context& c);
+    [[nodiscard]] std::string autosave_status() const;
     // Phase 2.13: the kind (manual, auto, quick, script) and the name given go in the file, with the time played; a
     // picture of the map is written beside it (<file>.preview.bmp) once the save is in place.
     bool save_game(const std::string& file_name, game::SaveKind kind, const std::string& name, std::string& error);
     bool load_game(const std::filesystem::path& file, std::string& error);  // the whole load, here (editor scripts)
-    void finish_load(sim::Simulation&& loaded, const sim::SaveMeta& meta, std::vector<std::string> warnings, const std::filesystem::path& file);
+    // Phase 4.1: the systems are installed on the loaded game first (sim::complete_load); false with `error` leaves the
+    // game in progress untouched.
+    // `version`: the file before it was read (phase 4.9B: what this session knows of it, by its bytes).
+    bool finish_load(sim::Simulation&& loaded, const sim::SaveMeta& meta, std::vector<std::string> warnings, const std::filesystem::path& file, std::string& error,
+                     const game::FileVersion& version);
+    // Phase 4.9: the saves this session loaded or wrote, by path, with the version they had then (4.9B: by their bytes).
+    // An overwrite of a file that is no longer that one (another session wrote it) is refused or asked about, never done
+    // unseen.
+    std::map<std::filesystem::path, game::FileVersion> known_versions_;
+    // Phase 4.9B: the game as the last save of it holds it (any kind, autosaves too), or as it was loaded or started: what
+    // an exit compares with. The changes in words, "" when none (observer games and no game: never asked).
+    std::uint64_t saved_checksum_ = 0;
+    std::string saved_date_;  // the game date of that save, for the words ("" = never saved)
+    [[nodiscard]] std::string unsaved_changes() const;
+    // Phase 4.9B: every ordinary way out of a game with unsaved changes (the window's X, Alt+F4, "Esci" of the menu,
+    // "Abbandona") asks: save, leave without saving, or stay. Save leaves only when its write succeeded.
+    enum class ExitIntent { Quit, Abandon };
+    struct ExitQuestion {
+        ExitIntent intent = ExitIntent::Quit;
+        std::string changes;
+        bool saving = false;  // "Salva" chosen: the write in progress; leaves when it succeeds
+        std::string save_name;
+    };
+    std::optional<ExitQuestion> exit_question_;
+    bool exit_page_checked_ = false;  // the quit or abandon page open was checked for changes once
+    bool ask_exit(ExitIntent intent);  // false (nothing opened) when there is nothing unsaved
+    void draw_exit_question(ui::Context& c);
+    void leave(ExitIntent intent);     // quits the program or abandons the game, now
+    // Phase 4.9B: F5 on a quick save this session does not know (another session wrote it, or one before): the question.
+    struct QuickConflict {
+        game::FileVersion version;  // the file as it was when the question opened: "Sovrascrivi comunque" replaces only that
+        bool known = false;         // this session had read or written it (it changed since) or never had
+    };
+    std::optional<QuickConflict> quick_conflict_;
+    void draw_quick_conflict(ui::Context& c);
+    std::string fresh_save_name() const;  // the Save page's suggestion, never the name of a file that exists
+    // Phase 4.9B: the autosave stream this session writes, held against other sessions of the game (game::ProcessLock):
+    // a stream is continued only by the session that holds it; another one starts its own.
+    std::unique_ptr<game::ProcessLock> stream_lock_;
+    // Phase 4.9B: the session marker belongs to the first session of the game open on a saves folder (held for its
+    // whole life). A second one leaves the marker alone: it neither reads it as an interrupted session nor writes it.
+    std::unique_ptr<game::ProcessLock> session_lock_;
+    std::uint32_t window_close_events_ = 0;  // SDL_EVENT_QUIT received (scripts check that a close really arrived)
+    [[nodiscard]] std::string unsaved_rename_warning() const;  // " Il nuovo nome … andrà perso." or ""
+    bool campaign_name_unsaved_ = false;     // phase 4.9: a rename not yet in any file (the next save writes it)
+    bool campaign_name_provisional_ = false; // phase 4.9: a legacy campaign's name made from its state, not stored in the file
     // Phase 2.14: a load in two steps. 1, on another thread: reading, checking and rebuilding the world in a new simulation
     // (sim::load_save touches nothing of the game in progress); it can be cancelled, its result is then thrown away. 2,
     // here: the new game takes the place of the old one (finish_load), which cannot be interrupted.
     struct LoadJob {
-        std::future<std::tuple<std::optional<sim::Simulation>, sim::SaveMeta, std::vector<std::string>, std::string>> result;
+        // The last element: the file's version, read just before the load read it (phase 4.9B).
+        std::future<std::tuple<std::optional<sim::Simulation>, sim::SaveMeta, std::vector<std::string>, std::string, game::FileVersion>> result;
         std::filesystem::path file;
         std::string title;
         std::chrono::steady_clock::time_point started;
@@ -275,6 +350,35 @@ private:
     std::vector<std::string> notice_queue_;
     bool journal_open_ = false;
     void queue_notices(std::size_t log_from);  // entries the last advance added
+    // ED-3.7: the world chronicle (chronicle_ui.cpp): filters, period, page and the event read; the map at a past date.
+    struct ChronicleView {
+        int category = 0;    // 0 = all, else 1 + index in sim::chronicle_categories()
+        int importance = 0;  // index in the importance choice (0 = any)
+        int provenance = 0;  // index in the provenance choice (0 = any)
+        int span = 0;        // index in the period choice (0 = the whole history)
+        int period_year = 0; // first year of the period shown (span > 0)
+        bool newest_first = true;
+        std::string text, state, province;
+        std::uint64_t war = 0, treaty = 0, episode = 0;
+        std::size_t page = 0;
+        std::uint64_t selected = 0;
+        // The page in view: the ids of its events, for the filters and the size of the chronicle it was made for.
+        std::string key;
+        std::vector<std::uint64_t> ids;
+        std::size_t total = 0;
+    };
+    bool chronicle_open_ = false;
+    ChronicleView chronicle_;
+    std::optional<world::Campaign> past_campaign_;  // the political layer at past_day_, while the historical map is shown
+    int past_day_ = 0;
+    std::string past_note_;
+    game::ScreenBox chronicle_box_{0, 0, 0, 0};
+    void draw_chronicle_panel(const ui::Rect& r);
+    void draw_past_map_banner(float top);
+    // Opens the chronicle on a scope ("" and 0 = none): a state, a province, a war, a treaty.
+    void open_chronicle(const std::string& state, const std::string& province = {}, std::uint64_t war = 0, std::uint64_t treaty = 0);
+    void show_past_map(int day);
+    void close_past_map();
     // Phase 2.8: the left column on the components (left_panels.cpp): journal, army, battle or siege with the wars.
     struct PanelRow {
         PanelRow(std::string t, const char* tn) : text(std::move(t)), tone(tn) {}
@@ -541,7 +645,12 @@ private:
     std::function<void()> start_deferred_;  // an action of this frame that changes the scene or the scenario, run after it
     bool start_handle(const SDL_Event& event);
     void start_update_tooltip();
-    std::optional<world::Campaign> start_preview_;
+    std::optional<world::Scenario> start_preview_;  // phase 4.7: the whole scenario (armies, treasuries for the card)
+    game::TerritoryIndex start_territory_;           // phase 4.7: built once per scenario shown
+    game::CountrySelection country_selection_;       // phase 4.7: the scenario chosen, the state highlighted and confirmed
+    game::ClickGesture start_click_;                 // a press on the map: a click or a drag
+    std::chrono::steady_clock::time_point start_pulse_at_{};  // when a state was last chosen (the boundary's pulse)
+    void start_fit_view();  // the scenario's provinces framed in the free part of the map (a regional scenario), else the world
     game::NationCatalog start_catalog_;
     game::StartFilter start_filter_;
     std::vector<std::size_t> start_rows_;  // filtered catalogue, rebuilt only when the filter changes
@@ -575,18 +684,30 @@ private:
         bool replace = false;  // Save: replacing an existing file was confirmed
         bool shown = false;    // the "in corso" state has been drawn once
         bool writing = false;  // Save: the snapshot is taken, its file is being written on another thread
+        game::FileVersion expect;  // Save (phase 4.9): the version the file must have when written (exists false = no file there)
     };
     Pending pending_;
     void perform_pending();          // at the start of frame()
     void draw_pending(ui::Context& c);  // the "in corso" window
     void request_load(std::filesystem::path file, std::string title);  // by value: the caller may pass the fields it clears
-    void request_save(const std::string& name, bool replace);
+    // expect: with replace, the version of the file when the question was asked (phase 4.9).
+    void request_save(const std::string& name, bool replace, const game::FileVersion& expect = {});
     void refresh_saves();            // saves_ from the folder (cached by file time and size), the load list re-sorted
-    std::map<std::string, std::pair<std::uint64_t, sim::SaveInfo>> save_scan_;  // path -> (time ^ size, info)
+    game::SaveScan save_scan_;  // phase 4.4: the files read, by path, with the stamp they were read at
+    // Phase 4.4: files not in save_scan_ (new or changed) are read on another thread; until then they are listed as
+    // being checked. One scan at a time; a file changed during it has another stamp and is read again.
+    std::optional<std::future<std::vector<std::pair<std::string, game::SaveScan::Entry>>>> scan_job_;
+    bool poll_scan_job(bool wait = false);  // true when results came in (the list is then rebuilt)
     std::vector<std::size_t> load_rows_;
     game::SaveQuery load_query_;
     std::filesystem::path load_confirm_;  // chosen while a game is in progress: the question first
     std::string load_confirm_title_;
+    // Phase 4.3: a click on the Load page chooses a save (its card beside the list); "Carica" and "Elimina" act on it.
+    std::filesystem::path load_selected_;
+    std::filesystem::path delete_confirm_;  // the save to delete, after the question
+    std::string delete_confirm_title_;
+    std::string load_notice_;               // the outcome of a deletion, under the count
+    void ask_load(const sim::SaveInfo& info);  // the question first when a game is in progress, otherwise the load
     std::string op_error_title_, op_error_;  // a failed load or save: a window says the cause
     void draw_op_error(ui::Context& c);
     void draw_load_confirm(ui::Context& c);
@@ -595,6 +716,7 @@ private:
     std::string save_name_;               // the field of the Save page
     std::string save_replace_;            // a save chosen to be replaced: its name (the question first)
     bool save_replace_confirm_ = false;
+    game::FileVersion save_replace_version_;  // phase 4.9: the file as it was when the question opened
     std::string save_result_;             // the outcome, said under the field
     bool save_result_ok_ = false;
     bool continue_game();                 // "Continua": the newest save that loads
@@ -605,6 +727,19 @@ private:
     bool scenarios_for_new_game_ = false;  // the Scenarios page opened by "Nuova partita" (its title, its first step)
     bool start_from_scenarios_ = false;    // the start screen opened from it: "Indietro" goes back there
     void open_scenarios(bool new_game);
+    // Phase 4.6: the catalog of the Scenarios page, from the manifests only; a card reads and checks its scenario when it
+    // is opened (world::validate_entry), the result kept in the entry, i.e. only as long as this catalog.
+    world::ScenarioCatalog catalog_;
+    world::CatalogQuery catalog_query_;
+    int catalog_period_ = 0, catalog_filter_ = 0, catalog_sort_ = 0;  // indexes of the page's choices
+    std::vector<const world::CatalogEntry*> catalog_rows_;             // the list as shown (search, filters, order)
+    std::string catalog_selected_;                                     // id of the scenario whose card is open
+    // What the choice of a scenario hands to the next step: the start screen today, the nation's choice of phase 4.7.
+    // A new game checks it against the data it loads (load_campaign_data): changed data are not started silently.
+    world::ScenarioSelection scenario_selection_;
+    void refresh_catalog_rows();
+    void catalog_select(const std::string& id);
+    void draw_scenario_card(const world::CatalogEntry& entry, const ui::Rect& body);
     void prepare_scenario_preview();       // before the menu's frame: the map of the scenario shown, rendered once
     std::map<std::string, gl::GLuint> scenario_previews_;  // by scenario id
     gl::GLuint save_preview(const std::filesystem::path& save_file);  // the picture beside a save, if any (cached)
@@ -616,14 +751,16 @@ private:
     // A save written without stopping the game: the text (an immutable snapshot) is built here, the verified write runs on
     // another thread that touches no simulation; poll_write_job, at the start of each frame, reports it when it ends.
     struct WriteJob {
-        std::future<std::pair<bool, std::string>> result;
+        std::future<game::SaveWriteResult> result;
         std::filesystem::path file;
+        std::string stream;  // phase 4.4: an autosave of this stream (verified by loading it back, then the rotation)
         game::SaveKind kind = game::SaveKind::Manual;
         std::string name, date;
         std::vector<std::uint8_t> preview;
         int preview_w = 0, preview_h = 0;
         double snapshot_ms = 0;
         std::chrono::steady_clock::time_point started;
+        std::string campaign_id, campaign_name;  // phase 4.9: the campaign's name this file carries
     };
     std::optional<WriteJob> write_job_;
     // --- sound, phase 2.14 (app/audio_device.*, src/audio; docs/reports/gui/PHASE_2_14_AUDIO.md) ---------------
@@ -632,7 +769,10 @@ private:
     void apply_audio_prefs();   // the volumes and switches of the preferences into the mixer
     void play_cue(const std::string& id);
     void cues_for_notices(std::size_t log_from);  // the game's sounds, from the notices of the state played
-    bool start_save_job(const std::string& file_name, game::SaveKind kind, const std::string& name, std::string& error);
+    // `expect` (phase 4.9): the version the file must still have when written, checked under the folder's lock
+    // (game::write_save_guarded); none = autosaves (their stream is this session's own).
+    bool start_save_job(const std::filesystem::path& file, game::SaveKind kind, const std::string& name, std::string& error,
+                        std::optional<game::FileVersion> expect = std::nullopt);
     void poll_write_job(bool wait = false);
     [[nodiscard]] bool busy_saving() const { return write_job_.has_value() || pending_.kind != PendingKind::None; }
     sim::SaveMeta save_meta(game::SaveKind kind, const std::string& name);
@@ -652,6 +792,12 @@ private:
     // with the anchors) and textures, decoded on first use only.
     std::optional<heraldry::Registry> heraldry_;
     std::map<std::string, game::CardSymbol> state_symbols_;
+    // ED-3.4: the catalogue original compositions are drawn from, and the heraldic record's revision last shown (a change
+    // of any state's identity refreshes the symbols, the map's emblems and the national panel).
+    std::optional<heraldry::Catalog> heraldry_catalog_;
+    std::uint64_t heraldry_revision_ = 0;
+    void refresh_state_symbols();
+    void sync_heraldry();
     struct EmblemTexture {
         gl::GLuint texture = 0;
         int width = 0, height = 0;

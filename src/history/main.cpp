@@ -1,7 +1,7 @@
 // aeternum_history: validates the historical dataset and builds the world campaign.
 //
 //   aeternum_history validate [--root DIR] [--dataset data/history/1444]
-//   aeternum_history build    [--root DIR] [--dataset ...] [--campaign world_1444] [--check]
+//   aeternum_history build    [--root DIR] [--dataset ...] [--campaign world_1444] [--name TEXT] [--check]
 //   aeternum_history coverage [--root DIR] [--dataset ...]      print the coverage summary
 //   aeternum_history titles   [--root DIR] [--dataset ...]      write build/history_titles.txt
 //
@@ -55,7 +55,7 @@ void print(const aeternum::geo::IssueLog& log) {
 int main(int argc, char** argv) {
     std::vector<std::string> args(argv + 1, argv + argc);
     if (args.empty() || args[0] == "--help" || args[0] == "-h") {
-        std::cout << "usage: aeternum_history validate|build|coverage|titles [--root DIR] [--dataset DIR] [--campaign ID] [--check]\n";
+        std::cout << "usage: aeternum_history validate|build|coverage|titles [--root DIR] [--dataset DIR] [--campaign ID] [--name TEXT] [--check]\n";
         return args.empty() ? 2 : 0;
     }
     const std::string command = args[0];
@@ -67,6 +67,7 @@ int main(int argc, char** argv) {
         if (args[i] == "--root" && i + 1 < args.size()) root = args[++i];
         else if (args[i] == "--dataset" && i + 1 < args.size()) dataset_rel = args[++i];
         else if (args[i] == "--campaign" && i + 1 < args.size()) build_options.campaign_id = args[++i];
+        else if (args[i] == "--name" && i + 1 < args.size()) build_options.campaign_name = args[++i];
         else if (args[i] == "--check") check = true;
         else {
             std::cerr << "unknown argument: " << args[i] << "\n";
@@ -87,7 +88,8 @@ int main(int argc, char** argv) {
     aeternum::geo::IssueLog log;
     const auto registry = aeternum::sources::load_registry(root / "data/sources/registry.json", log);
     auto dataset = hist::load_dataset(root / dataset_rel, log);
-    const auto provinces = hist::load_world_provinces(root, log);
+    auto provinces = hist::load_world_provinces(root, log);
+    if (dataset) provinces = hist::dataset_provinces(*dataset, std::move(provinces));  // phase 4.6: a regional dataset
     if (!dataset || !registry || provinces.empty()) {
         print(log);
         std::cout << "cannot load the dataset\n";

@@ -83,5 +83,68 @@
 			"civil_war_weakness": 400,
 			"war_max_own_crisis": 1
 		}
+	},
+	"treaties": {
+		"$comment": "ED-3.6 (docs/reports/ED_3_6_DIPLOMATIC_REPORT.md). Design values, not historical data. Every treaty has a life (in force, then expired, terminated, violated or annulled, and archived), structured clauses, a cause and a provenance.",
+		"trust": {
+			"$comment": "How far A trusts B's word, from min to max, directional, 0 = no record. A violation suffered: violation; a treaty ended early by the other side: broken; a treaty kept to its term: kept (both ways); an obligation honoured (an ally or guarantor joining a defensive war): honoured; an obligation declined: refused. Every decay_months months trust moves one point towards 0. It enters the opinion with opinion_permille thousandths (the part \"fiducia\").",
+			"min": -100,
+			"max": 100,
+			"violation": -50,
+			"broken": -20,
+			"kept": 10,
+			"honoured": 15,
+			"refused": -20,
+			"decay_months": 6,
+			"opinion_permille": 500
+		},
+		"violation_opinion": -60,
+		"$comment_recognition": "A state governed by the AI asked to recognise another does so with an opinion of the asker of at least recognition_accept_opinion, never while at war with it. The states of 1444 recognise each other: nobody withdraws a recognition at the start.",
+		"recognition_accept_opinion": 0,
+		"access": {
+			"$comment": "Military access: a grants b passage through its lands for one of the durations (months). It never changes owner or controller; the movement and the forced return read it. A state governed by the AI grants it with an opinion of the asker of at least accept_opinion, never to an enemy of its allies. Revoking it before its term is a violation.",
+			"durations": [60],
+			"accept_opinion": 20
+		},
+		"guarantee": {
+			"$comment": "A guarantees the independence of b for months. When a state declares war on b, the guarantor joins b's defence as an ally does; a guarantor governed by the AI joins when its men and b's are at least honour_permille thousandths of the attacker's side, otherwise it declines: a violation. Accepted by b with an opinion of the guarantor of at least accept_opinion; at most max guarantees given by each state.",
+			"months": 120,
+			"max": 2,
+			"accept_opinion": 0,
+			"honour_permille": 800
+		},
+		"claims": {
+			"$comment": "Claims made by rules of play (sim/territory.hpp), each with its provenance and an expiry: a province ceded by a peace leaves the old owner a claim for cession_years; a state restored claims the provinces it held before its dissolution for restoration_years; a crown separated from a personal union leaves the former senior a dynastic claim on its capital for succession_years. Claims of the scenario never expire.",
+			"cession_years": 25,
+			"restoration_years": 25,
+			"succession_years": 20
+		},
+		"cooldowns": {
+			"$comment": "A proposal refused or left unanswered is not made again by the same state to the same state before refused_months; an alliance broken is not made again between the two before broken_months.",
+			"refused_months": 24,
+			"broken_months": 120
+		},
+		"rival_opinion": -100,
+		"ai": {
+			"$comment": "The treaty AI looks once every evaluate_every_months per state (its own month, from its tag). Guarantee: to a neighbour whose men are at most guarantee_weak_permille of its own and that borders a state with at least guarantee_threat_permille of the neighbour's men and a bad opinion of it, with guarantee_chance. Access: asked when at war with a state it does not touch, through a neighbour that touches it, with access_chance. Trade: an exemption to a neighbour it likes and that levies no import duties, with trade_chance. An alliance is broken only when opinion is at most break_alliance_opinion and trust at most break_alliance_trust, after alliance_min_years, never while the ally is at war.",
+			"evaluate_every_months": 6,
+			"guarantee_chance": 150,
+			"access_chance": 500,
+			"trade_chance": 100,
+			"guarantee_weak_permille": 500,
+			"guarantee_threat_permille": 1500,
+			"break_alliance_opinion": -40,
+			"break_alliance_trust": -30,
+			"alliance_min_years": 10
+		},
+		"continuity": {
+			"$comment": "Territorial continuity (sim/territory.hpp) in the AI's view, thousandths of a province's worth. The winner of a war asks first what touches its own lands (demand_adjacent) and the enclaves of the loser inside them (demand_enclave). The loser finds dearer a province next to its capital in the capital's part (cost_core) and cheaper one in an exclave (cost_exclave, below 1000: never free). Alliances and guarantees: a partner that borders one of its exclaves counts these opinion points more.",
+			"demand_adjacent_permille": 300,
+			"demand_enclave_permille": 600,
+			"cost_core_permille": 300,
+			"cost_exclave_permille": 250,
+			"alliance_exclave_bonus": 20,
+			"guarantee_enclave_bonus": 20
+		}
 	}
 }

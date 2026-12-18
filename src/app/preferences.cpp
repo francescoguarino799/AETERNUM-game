@@ -17,8 +17,13 @@ const std::vector<WindowSize>& window_sizes() {
 }
 
 const std::vector<int>& autosave_choices() {
-    static const std::vector<int> months{0, 1, 6, 12};
+    static const std::vector<int> months{1, 3, 12, 60};
     return months;
+}
+
+const std::vector<int>& autosave_copy_choices() {
+    static const std::vector<int> copies{2, 3, 4, 5, 6, 7, 8, 9, 10};
+    return copies;
 }
 
 const std::vector<int>& ui_scale_choices() {
@@ -76,7 +81,7 @@ json to_json(const Preferences& p) {
           {"emblems", p.emblems},
           {"rivers", p.rivers},
           {"animations", p.animations}}},
-        {"game", {{"autosave_months", p.autosave_months}}},
+        {"game", {{"autosave", p.autosave}, {"autosave_months", p.autosave_months}, {"autosave_copies", p.autosave_copies}}},
         {"audio",
          {{"master", p.volume_master},
           {"music", p.volume_music},
@@ -111,7 +116,16 @@ Preferences preferences_from_json(const json& j, std::vector<std::string>& warni
     read_bool(j, "interface", "emblems", p.emblems, warnings);
     read_bool(j, "interface", "rivers", p.rivers, warnings);
     read_bool(j, "interface", "animations", p.animations, warnings);
-    read_int(j, "game", "autosave_months", p.autosave_months, [](int m) { return one_of(autosave_choices(), m); }, warnings);
+    // A file of before 4.4 (no "autosave" key) had months 0 (off), 1, 6 or 12: 0 means off, 6 every 3 months, not errors.
+    const json* months = member(j, "game", "autosave_months");
+    if (months && !member(j, "game", "autosave") && (*months == 0 || *months == 6)) {
+        p.autosave = *months != 0;
+        if (*months == 6) p.autosave_months = 3;
+    } else {
+        read_int(j, "game", "autosave_months", p.autosave_months, [](int m) { return one_of(autosave_choices(), m); }, warnings);
+    }
+    read_bool(j, "game", "autosave", p.autosave, warnings);
+    read_int(j, "game", "autosave_copies", p.autosave_copies, [](int c) { return one_of(autosave_copy_choices(), c); }, warnings);
     const auto percent = [](int v) { return v >= 0 && v <= 100; };
     read_int(j, "audio", "master", p.volume_master, percent, warnings);
     read_int(j, "audio", "music", p.volume_music, percent, warnings);

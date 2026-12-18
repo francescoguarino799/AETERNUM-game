@@ -17,6 +17,10 @@
 #include "world/campaign.hpp"
 #include "world/world_map.hpp"
 
+namespace aeternum::sim {
+struct GameState;
+}
+
 namespace aeternum::game {
 
 inline constexpr const char* kNotDocumented = "Non documentato";
@@ -45,9 +49,17 @@ struct CardRow {
     std::string tip{};       // shown on hover (a person, a family, a faction)
     std::string select{};    // a click selects it ("person:<id>", "family:<id>")
 };
+// ED-3.4: an image shown in a strip above a section's rows (a symbol, a flag, a variant, a version of the chronology):
+// `key` is a repository path of an image or a "heraldry:" key the app renders (game::render_heraldic_key).
+struct CardImage {
+    std::string key;
+    std::string caption, note;
+    float aspect = 1.0f;  // width / height, before the image is decoded
+};
 struct CardSection {
     std::string title;
     std::vector<CardRow> rows;
+    std::vector<CardImage> images{};
 };
 // A small chart drawn over the rows of the section with this title (the
 // evolution of a province): (serial day, value) points in order, as steps.
@@ -98,6 +110,9 @@ struct StateCard {
 // `political` (may be null) adds the territory counted on the drawn shapes.
 [[nodiscard]] StateCard build_state_card(const world::Campaign& campaign, const world::WorldMap& map,
                                          const PoliticalMap* political, const StateSelection& selection);
+// ED-3.5: the "Territorio" tab of a state in a running game: what it owns, holds and claims, its capital, the parts of its
+// territory on the real land borders, and its recent territorial changes.
+void add_territory_tab(StateCard& card, const sim::GameState& state, const world::WorldMap& map);
 
 // Phase 2.9: when the national panel's model (the card with its tabs, built from the simulation) can be reused instead
 // of built again. The card changes with the game, not with the frame: the key holds what the card is built from or is

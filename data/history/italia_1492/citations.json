@@ -1,0 +1,1860 @@
+{
+    "schema":  "aeternum-history-citations/1",
+    "source":  "wikipedia_en",
+    "checked_at":  "2026-12-14T13:47:40Z",
+    "method":  "MediaWiki API action=query\u0026prop=info\u0026redirects=1; pageid and lastrevid as returned at checked_at",
+    "count":  264,
+    "missing":  [
+
+                ],
+    "articles":  {
+                     "Aboriginal Australians":  {
+                                                    "resolved_title":  "Aboriginal Australians",
+                                                    "redirected":  false,
+                                                    "pageid":  2912594,
+                                                    "lastrevid":  1387982842,
+                                                    "url":  "https://en.wikipedia.org/?curid=2912594"
+                                                },
+                     "Afar people":  {
+                                         "resolved_title":  "Afar people",
+                                         "redirected":  false,
+                                         "pageid":  2483640,
+                                         "lastrevid":  1385889754,
+                                         "url":  "https://en.wikipedia.org/?curid=2483640"
+                                     },
+                     "Agostino Barbarigo":  {
+                                                "resolved_title":  "Agostino Barbarigo",
+                                                "redirected":  false,
+                                                "pageid":  4604346,
+                                                "lastrevid":  1374412651,
+                                                "url":  "https://en.wikipedia.org/?curid=4604346"
+                                            },
+                     "Ainu people":  {
+                                         "resolved_title":  "Ainu people",
+                                         "redirected":  false,
+                                         "pageid":  1530,
+                                         "lastrevid":  1390606089,
+                                         "url":  "https://en.wikipedia.org/?curid=1530"
+                                     },
+                     "Akan people":  {
+                                         "resolved_title":  "Akan people",
+                                         "redirected":  false,
+                                         "pageid":  1604910,
+                                         "lastrevid":  1389128576,
+                                         "url":  "https://en.wikipedia.org/?curid=1604910"
+                                     },
+                     "Albanian language":  {
+                                               "resolved_title":  "Albanian language",
+                                               "redirected":  false,
+                                               "pageid":  18940550,
+                                               "lastrevid":  1391368377,
+                                               "url":  "https://en.wikipedia.org/?curid=18940550"
+                                           },
+                     "Albanians":  {
+                                       "resolved_title":  "Albanians",
+                                       "redirected":  false,
+                                       "pageid":  2927,
+                                       "lastrevid":  1391069681,
+                                       "url":  "https://en.wikipedia.org/?curid=2927"
+                                   },
+                     "Algonquian peoples":  {
+                                                "resolved_title":  "Algonquian peoples",
+                                                "redirected":  false,
+                                                "pageid":  1106301,
+                                                "lastrevid":  1390498097,
+                                                "url":  "https://en.wikipedia.org/?curid=1106301"
+                                            },
+                     "Amharic":  {
+                                     "resolved_title":  "Amharic",
+                                     "redirected":  false,
+                                     "pageid":  95135,
+                                     "lastrevid":  1391352274,
+                                     "url":  "https://en.wikipedia.org/?curid=95135"
+                                 },
+                     "Arabic":  {
+                                    "resolved_title":  "Arabic",
+                                    "redirected":  false,
+                                    "pageid":  803,
+                                    "lastrevid":  1391351235,
+                                    "url":  "https://en.wikipedia.org/?curid=803"
+                                },
+                     "Arabs":  {
+                                   "resolved_title":  "Arabs",
+                                   "redirected":  false,
+                                   "pageid":  2185,
+                                   "lastrevid":  1391006091,
+                                   "url":  "https://en.wikipedia.org/?curid=2185"
+                               },
+                     "Armenian Apostolic Church":  {
+                                                       "resolved_title":  "Armenian Apostolic Church",
+                                                       "redirected":  false,
+                                                       "pageid":  229447,
+                                                       "lastrevid":  1384878006,
+                                                       "url":  "https://en.wikipedia.org/?curid=229447"
+                                                   },
+                     "Armenian language":  {
+                                               "resolved_title":  "Armenian language",
+                                               "redirected":  false,
+                                               "pageid":  2217,
+                                               "lastrevid":  1391351267,
+                                               "url":  "https://en.wikipedia.org/?curid=2217"
+                                           },
+                     "Armenians":  {
+                                       "resolved_title":  "Armenians",
+                                       "redirected":  false,
+                                       "pageid":  387816,
+                                       "lastrevid":  1390469803,
+                                       "url":  "https://en.wikipedia.org/?curid=387816"
+                                   },
+                     "Australian Aboriginal religion and mythology":  {
+                                                                          "resolved_title":  "Australian Aboriginal religion and mythology",
+                                                                          "redirected":  false,
+                                                                          "pageid":  94155,
+                                                                          "lastrevid":  1386602204,
+                                                                          "url":  "https://en.wikipedia.org/?curid=94155"
+                                                                      },
+                     "Aymara language":  {
+                                             "resolved_title":  "Aymara language",
+                                             "redirected":  false,
+                                             "pageid":  341876,
+                                             "lastrevid":  1391353292,
+                                             "url":  "https://en.wikipedia.org/?curid=341876"
+                                         },
+                     "Aymara people":  {
+                                           "resolved_title":  "Aymara people",
+                                           "redirected":  false,
+                                           "pageid":  219781,
+                                           "lastrevid":  1385881146,
+                                           "url":  "https://en.wikipedia.org/?curid=219781"
+                                       },
+                     "Balinese people":  {
+                                             "resolved_title":  "Balinese people",
+                                             "redirected":  false,
+                                             "pageid":  1035944,
+                                             "lastrevid":  1385883932,
+                                             "url":  "https://en.wikipedia.org/?curid=1035944"
+                                         },
+                     "Baloch people":  {
+                                           "resolved_title":  "Baloch people",
+                                           "redirected":  false,
+                                           "pageid":  64985,
+                                           "lastrevid":  1391426984,
+                                           "url":  "https://en.wikipedia.org/?curid=64985"
+                                       },
+                     "Balts":  {
+                                   "resolved_title":  "Balts",
+                                   "redirected":  false,
+                                   "pageid":  4540,
+                                   "lastrevid":  1385878889,
+                                   "url":  "https://en.wikipedia.org/?curid=4540"
+                               },
+                     "Bamar people":  {
+                                          "resolved_title":  "Bamar people",
+                                          "redirected":  false,
+                                          "pageid":  2347873,
+                                          "lastrevid":  1386623612,
+                                          "url":  "https://en.wikipedia.org/?curid=2347873"
+                                      },
+                     "Basques":  {
+                                     "resolved_title":  "Basques",
+                                     "redirected":  false,
+                                     "pageid":  4660,
+                                     "lastrevid":  1388302778,
+                                     "url":  "https://en.wikipedia.org/?curid=4660"
+                                 },
+                     "Beja people":  {
+                                         "resolved_title":  "Beja people",
+                                         "redirected":  false,
+                                         "pageid":  470361,
+                                         "lastrevid":  1385882297,
+                                         "url":  "https://en.wikipedia.org/?curid=470361"
+                                     },
+                     "Bengali language":  {
+                                              "resolved_title":  "Bengali language",
+                                              "redirected":  false,
+                                              "pageid":  21378419,
+                                              "lastrevid":  1391369236,
+                                              "url":  "https://en.wikipedia.org/?curid=21378419"
+                                          },
+                     "Bengalis":  {
+                                      "resolved_title":  "Bengalis",
+                                      "redirected":  false,
+                                      "pageid":  4198908,
+                                      "lastrevid":  1391170217,
+                                      "url":  "https://en.wikipedia.org/?curid=4198908"
+                                  },
+                     "Berber languages":  {
+                                              "resolved_title":  "Berber languages",
+                                              "redirected":  false,
+                                              "pageid":  4693,
+                                              "lastrevid":  1388262594,
+                                              "url":  "https://en.wikipedia.org/?curid=4693"
+                                          },
+                     "Berbers":  {
+                                     "resolved_title":  "Berbers",
+                                     "redirected":  false,
+                                     "pageid":  48132,
+                                     "lastrevid":  1391007188,
+                                     "url":  "https://en.wikipedia.org/?curid=48132"
+                                 },
+                     "Bon":  {
+                                 "resolved_title":  "Bon",
+                                 "redirected":  false,
+                                 "pageid":  197394,
+                                 "lastrevid":  1390179947,
+                                 "url":  "https://en.wikipedia.org/?curid=197394"
+                             },
+                     "Boniface III of Montferrat":  {
+                                                        "resolved_title":  "Boniface III of Montferrat",
+                                                        "redirected":  false,
+                                                        "pageid":  32294011,
+                                                        "lastrevid":  1362030623,
+                                                        "url":  "https://en.wikipedia.org/?curid=32294011"
+                                                    },
+                     "Bretons":  {
+                                     "resolved_title":  "Bretons",
+                                     "redirected":  false,
+                                     "pageid":  3362281,
+                                     "lastrevid":  1389742417,
+                                     "url":  "https://en.wikipedia.org/?curid=3362281"
+                                 },
+                     "Bugis":  {
+                                   "resolved_title":  "Bugis",
+                                   "redirected":  false,
+                                   "pageid":  595541,
+                                   "lastrevid":  1391337737,
+                                   "url":  "https://en.wikipedia.org/?curid=595541"
+                               },
+                     "Burmese language":  {
+                                              "resolved_title":  "Burmese language",
+                                              "redirected":  false,
+                                              "pageid":  338207,
+                                              "lastrevid":  1391353256,
+                                              "url":  "https://en.wikipedia.org/?curid=338207"
+                                          },
+                     "Byzantine Greeks":  {
+                                              "resolved_title":  "Byzantines",
+                                              "redirected":  true,
+                                              "pageid":  3610935,
+                                              "lastrevid":  1385892201,
+                                              "url":  "https://en.wikipedia.org/?curid=3610935"
+                                          },
+                     "Catalan language":  {
+                                              "resolved_title":  "Catalan language",
+                                              "redirected":  false,
+                                              "pageid":  5282,
+                                              "lastrevid":  1391351337,
+                                              "url":  "https://en.wikipedia.org/?curid=5282"
+                                          },
+                     "Chagatai language":  {
+                                               "resolved_title":  "Chagatai language",
+                                               "redirected":  false,
+                                               "pageid":  202337,
+                                               "lastrevid":  1391352839,
+                                               "url":  "https://en.wikipedia.org/?curid=202337"
+                                           },
+                     "Cham people":  {
+                                         "resolved_title":  "Chams",
+                                         "redirected":  true,
+                                         "pageid":  153025,
+                                         "lastrevid":  1385879855,
+                                         "url":  "https://en.wikipedia.org/?curid=153025"
+                                     },
+                     "Charles II of Savoy":  {
+                                                 "resolved_title":  "Charles II of Savoy",
+                                                 "redirected":  false,
+                                                 "pageid":  25166037,
+                                                 "lastrevid":  1380738083,
+                                                 "url":  "https://en.wikipedia.org/?curid=25166037"
+                                             },
+                     "Chibchan languages":  {
+                                                "resolved_title":  "Chibchan languages",
+                                                "redirected":  false,
+                                                "pageid":  295735,
+                                                "lastrevid":  1383231838,
+                                                "url":  "https://en.wikipedia.org/?curid=295735"
+                                            },
+                     "Chichimeca":  {
+                                        "resolved_title":  "Chichimeca",
+                                        "redirected":  false,
+                                        "pageid":  1226947,
+                                        "lastrevid":  1380364684,
+                                        "url":  "https://en.wikipedia.org/?curid=1226947"
+                                    },
+                     "Chimú culture":  {
+                                           "resolved_title":  "Chimor",
+                                           "redirected":  true,
+                                           "pageid":  1263567,
+                                           "lastrevid":  1389527730,
+                                           "url":  "https://en.wikipedia.org/?curid=1263567"
+                                       },
+                     "Church Slavonic":  {
+                                             "resolved_title":  "Church Slavonic",
+                                             "redirected":  false,
+                                             "pageid":  488969,
+                                             "lastrevid":  1391354007,
+                                             "url":  "https://en.wikipedia.org/?curid=488969"
+                                         },
+                     "Church of the East":  {
+                                                "resolved_title":  "Church of the East",
+                                                "redirected":  false,
+                                                "pageid":  26176567,
+                                                "lastrevid":  1390465525,
+                                                "url":  "https://en.wikipedia.org/?curid=26176567"
+                                            },
+                     "Circassians":  {
+                                         "resolved_title":  "Circassians",
+                                         "redirected":  false,
+                                         "pageid":  517916,
+                                         "lastrevid":  1388202384,
+                                         "url":  "https://en.wikipedia.org/?curid=517916"
+                                     },
+                     "Classical Chinese":  {
+                                               "resolved_title":  "Classical Chinese",
+                                               "redirected":  false,
+                                               "pageid":  123516,
+                                               "lastrevid":  1391352343,
+                                               "url":  "https://en.wikipedia.org/?curid=123516"
+                                           },
+                     "Classical Malay":  {
+                                             "resolved_title":  "History of the Malay language",
+                                             "redirected":  true,
+                                             "pageid":  5662829,
+                                             "lastrevid":  1391361457,
+                                             "url":  "https://en.wikipedia.org/?curid=5662829"
+                                         },
+                     "Classical Nahuatl":  {
+                                               "resolved_title":  "Classical Nahuatl",
+                                               "redirected":  false,
+                                               "pageid":  2307492,
+                                               "lastrevid":  1391357966,
+                                               "url":  "https://en.wikipedia.org/?curid=2307492"
+                                           },
+                     "Classical Tibetan":  {
+                                               "resolved_title":  "Classical Tibetan",
+                                               "redirected":  false,
+                                               "pageid":  5070772,
+                                               "lastrevid":  1391360914,
+                                               "url":  "https://en.wikipedia.org/?curid=5070772"
+                                           },
+                     "Confucianism":  {
+                                          "resolved_title":  "Confucianism",
+                                          "redirected":  false,
+                                          "pageid":  5820,
+                                          "lastrevid":  1390736522,
+                                          "url":  "https://en.wikipedia.org/?curid=5820"
+                                      },
+                     "Coptic Orthodox Church":  {
+                                                    "resolved_title":  "Coptic Orthodox Church",
+                                                    "redirected":  false,
+                                                    "pageid":  7601,
+                                                    "lastrevid":  1389469112,
+                                                    "url":  "https://en.wikipedia.org/?curid=7601"
+                                                },
+                     "Crown of Aragon":  {
+                                             "resolved_title":  "Crown of Aragon",
+                                             "redirected":  false,
+                                             "pageid":  824490,
+                                             "lastrevid":  1390845052,
+                                             "url":  "https://en.wikipedia.org/?curid=824490"
+                                         },
+                     "Czech language":  {
+                                            "resolved_title":  "Czech language",
+                                            "redirected":  false,
+                                            "pageid":  6343,
+                                            "lastrevid":  1391351375,
+                                            "url":  "https://en.wikipedia.org/?curid=6343"
+                                        },
+                     "Czechs":  {
+                                    "resolved_title":  "Czechs",
+                                    "redirected":  false,
+                                    "pageid":  151873,
+                                    "lastrevid":  1385879809,
+                                    "url":  "https://en.wikipedia.org/?curid=151873"
+                                },
+                     "Danish language":  {
+                                             "resolved_title":  "Danish language",
+                                             "redirected":  false,
+                                             "pageid":  8227,
+                                             "lastrevid":  1391351385,
+                                             "url":  "https://en.wikipedia.org/?curid=8227"
+                                         },
+                     "Dayak people":  {
+                                          "resolved_title":  "Dayak people",
+                                          "redirected":  false,
+                                          "pageid":  170699,
+                                          "lastrevid":  1390738084,
+                                          "url":  "https://en.wikipedia.org/?curid=170699"
+                                      },
+                     "Diaguita":  {
+                                      "resolved_title":  "Diaguita",
+                                      "redirected":  false,
+                                      "pageid":  2559629,
+                                      "lastrevid":  1389040335,
+                                      "url":  "https://en.wikipedia.org/?curid=2559629"
+                                  },
+                     "Dravidian peoples":  {
+                                               "resolved_title":  "Dravidian peoples",
+                                               "redirected":  false,
+                                               "pageid":  12937349,
+                                               "lastrevid":  1389890675,
+                                               "url":  "https://en.wikipedia.org/?curid=12937349"
+                                           },
+                     "Duchy of Ferrara":  {
+                                              "resolved_title":  "Duchy of Ferrara",
+                                              "redirected":  false,
+                                              "pageid":  6079004,
+                                              "lastrevid":  1389695546,
+                                              "url":  "https://en.wikipedia.org/?curid=6079004"
+                                          },
+                     "Duchy of Milan":  {
+                                            "resolved_title":  "Duchy of Milan",
+                                            "redirected":  false,
+                                            "pageid":  679080,
+                                            "lastrevid":  1389425965,
+                                            "url":  "https://en.wikipedia.org/?curid=679080"
+                                        },
+                     "Duchy of Savoy":  {
+                                            "resolved_title":  "Duchy of Savoy",
+                                            "redirected":  false,
+                                            "pageid":  882811,
+                                            "lastrevid":  1388972978,
+                                            "url":  "https://en.wikipedia.org/?curid=882811"
+                                        },
+                     "Duchy of Urbino":  {
+                                             "resolved_title":  "Duchy of Urbino",
+                                             "redirected":  false,
+                                             "pageid":  5654350,
+                                             "lastrevid":  1371770567,
+                                             "url":  "https://en.wikipedia.org/?curid=5654350"
+                                         },
+                     "Eastern Orthodox Church":  {
+                                                     "resolved_title":  "Eastern Orthodox Church",
+                                                     "redirected":  false,
+                                                     "pageid":  10186,
+                                                     "lastrevid":  1390885055,
+                                                     "url":  "https://en.wikipedia.org/?curid=10186"
+                                                 },
+                     "Edo language":  {
+                                          "resolved_title":  "Edo language",
+                                          "redirected":  false,
+                                          "pageid":  1901116,
+                                          "lastrevid":  1391357240,
+                                          "url":  "https://en.wikipedia.org/?curid=1901116"
+                                      },
+                     "Edo people":  {
+                                        "resolved_title":  "Edo people",
+                                        "redirected":  false,
+                                        "pageid":  13609806,
+                                        "lastrevid":  1390604900,
+                                        "url":  "https://en.wikipedia.org/?curid=13609806"
+                                    },
+                     "Egyptians":  {
+                                       "resolved_title":  "Egyptians",
+                                       "redirected":  false,
+                                       "pageid":  31912046,
+                                       "lastrevid":  1391310802,
+                                       "url":  "https://en.wikipedia.org/?curid=31912046"
+                                   },
+                     "English people":  {
+                                            "resolved_title":  "English people",
+                                            "redirected":  false,
+                                            "pageid":  18803164,
+                                            "lastrevid":  1390875815,
+                                            "url":  "https://en.wikipedia.org/?curid=18803164"
+                                        },
+                     "Ercole I d\u0027Este":  {
+                                                  "resolved_title":  "Ercole I d\u0027Este",
+                                                  "redirected":  false,
+                                                  "pageid":  9888817,
+                                                  "lastrevid":  1371844310,
+                                                  "url":  "https://en.wikipedia.org/?curid=9888817"
+                                              },
+                     "Ethiopian Orthodox Tewahedo Church":  {
+                                                                "resolved_title":  "Ethiopian Orthodox Tewahedo Church",
+                                                                "redirected":  false,
+                                                                "pageid":  229435,
+                                                                "lastrevid":  1391338110,
+                                                                "url":  "https://en.wikipedia.org/?curid=229435"
+                                                            },
+                     "Ferdinand I of Naples":  {
+                                                   "resolved_title":  "Ferdinand I of Naples",
+                                                   "redirected":  false,
+                                                   "pageid":  156954,
+                                                   "lastrevid":  1386605919,
+                                                   "url":  "https://en.wikipedia.org/?curid=156954"
+                                               },
+                     "Ferdinand II of Aragon":  {
+                                                    "resolved_title":  "Ferdinand II of Aragon",
+                                                    "redirected":  false,
+                                                    "pageid":  18836110,
+                                                    "lastrevid":  1387857035,
+                                                    "url":  "https://en.wikipedia.org/?curid=18836110"
+                                                },
+                     "Filipinos":  {
+                                       "resolved_title":  "Filipinos",
+                                       "redirected":  false,
+                                       "pageid":  2298105,
+                                       "lastrevid":  1391148592,
+                                       "url":  "https://en.wikipedia.org/?curid=2298105"
+                                   },
+                     "Finnic peoples":  {
+                                            "resolved_title":  "Finnic peoples",
+                                            "redirected":  false,
+                                            "pageid":  61992739,
+                                            "lastrevid":  1375981389,
+                                            "url":  "https://en.wikipedia.org/?curid=61992739"
+                                        },
+                     "Francesco II Gonzaga of Mantua":  {
+                                                            "resolved_title":  "Francesco II Gonzaga of Mantua",
+                                                            "redirected":  false,
+                                                            "pageid":  214232,
+                                                            "lastrevid":  1387490362,
+                                                            "url":  "https://en.wikipedia.org/?curid=214232"
+                                                        },
+                     "French people":  {
+                                           "resolved_title":  "French people",
+                                           "redirected":  false,
+                                           "pageid":  962731,
+                                           "lastrevid":  1391412375,
+                                           "url":  "https://en.wikipedia.org/?curid=962731"
+                                       },
+                     "Fula people":  {
+                                         "resolved_title":  "Fula people",
+                                         "redirected":  false,
+                                         "pageid":  102383,
+                                         "lastrevid":  1389128874,
+                                         "url":  "https://en.wikipedia.org/?curid=102383"
+                                     },
+                     "Gaels":  {
+                                   "resolved_title":  "Gaels",
+                                   "redirected":  false,
+                                   "pageid":  22216220,
+                                   "lastrevid":  1390179714,
+                                   "url":  "https://en.wikipedia.org/?curid=22216220"
+                               },
+                     "Galician-Portuguese":  {
+                                                 "resolved_title":  "Galician–Portuguese",
+                                                 "redirected":  true,
+                                                 "pageid":  586956,
+                                                 "lastrevid":  1391354429,
+                                                 "url":  "https://en.wikipedia.org/?curid=586956"
+                                             },
+                     "Ge\u0027ez":  {
+                                        "resolved_title":  "Geʽez",
+                                        "redirected":  true,
+                                        "pageid":  69495,
+                                        "lastrevid":  1391352164,
+                                        "url":  "https://en.wikipedia.org/?curid=69495"
+                                    },
+                     "Georgian language":  {
+                                               "resolved_title":  "Georgian language",
+                                               "redirected":  false,
+                                               "pageid":  153734,
+                                               "lastrevid":  1391352510,
+                                               "url":  "https://en.wikipedia.org/?curid=153734"
+                                           },
+                     "Georgians":  {
+                                       "resolved_title":  "Georgians",
+                                       "redirected":  false,
+                                       "pageid":  448609,
+                                       "lastrevid":  1390911922,
+                                       "url":  "https://en.wikipedia.org/?curid=448609"
+                                   },
+                     "Germans":  {
+                                     "resolved_title":  "Germans",
+                                     "redirected":  false,
+                                     "pageid":  152735,
+                                     "lastrevid":  1388452698,
+                                     "url":  "https://en.wikipedia.org/?curid=152735"
+                                 },
+                     "Gian Galeazzo Sforza":  {
+                                                  "resolved_title":  "Gian Galeazzo Sforza",
+                                                  "redirected":  false,
+                                                  "pageid":  3595800,
+                                                  "lastrevid":  1390209506,
+                                                  "url":  "https://en.wikipedia.org/?curid=3595800"
+                                              },
+                     "Giovanni II Bentivoglio":  {
+                                                     "resolved_title":  "Giovanni II Bentivoglio",
+                                                     "redirected":  false,
+                                                     "pageid":  30858676,
+                                                     "lastrevid":  1364211373,
+                                                     "url":  "https://en.wikipedia.org/?curid=30858676"
+                                                 },
+                     "Great Lakes Bantu":  {
+                                               "resolved_title":  "Great Lakes Bantu languages",
+                                               "redirected":  true,
+                                               "pageid":  22327904,
+                                               "lastrevid":  1370279654,
+                                               "url":  "https://en.wikipedia.org/?curid=22327904"
+                                           },
+                     "Guidobaldo da Montefeltro":  {
+                                                       "resolved_title":  "Guidobaldo da Montefeltro",
+                                                       "redirected":  false,
+                                                       "pageid":  6803808,
+                                                       "lastrevid":  1384393791,
+                                                       "url":  "https://en.wikipedia.org/?curid=6803808"
+                                                   },
+                     "Gujarati language":  {
+                                               "resolved_title":  "Gujarati language",
+                                               "redirected":  false,
+                                               "pageid":  143117,
+                                               "lastrevid":  1391352399,
+                                               "url":  "https://en.wikipedia.org/?curid=143117"
+                                           },
+                     "Habesha peoples":  {
+                                             "resolved_title":  "Habesha peoples",
+                                             "redirected":  false,
+                                             "pageid":  2300927,
+                                             "lastrevid":  1391369996,
+                                             "url":  "https://en.wikipedia.org/?curid=2300927"
+                                         },
+                     "Han Chinese":  {
+                                         "resolved_title":  "Han Chinese",
+                                         "redirected":  false,
+                                         "pageid":  152827,
+                                         "lastrevid":  1389089575,
+                                         "url":  "https://en.wikipedia.org/?curid=152827"
+                                     },
+                     "Hausa language":  {
+                                            "resolved_title":  "Hausa language",
+                                            "redirected":  false,
+                                            "pageid":  14216,
+                                            "lastrevid":  1391351489,
+                                            "url":  "https://en.wikipedia.org/?curid=14216"
+                                        },
+                     "Hausa people":  {
+                                          "resolved_title":  "Hausa people",
+                                          "redirected":  false,
+                                          "pageid":  11442998,
+                                          "lastrevid":  1389497806,
+                                          "url":  "https://en.wikipedia.org/?curid=11442998"
+                                      },
+                     "Hawaiian language":  {
+                                               "resolved_title":  "Hawaiian language",
+                                               "redirected":  false,
+                                               "pageid":  14240,
+                                               "lastrevid":  1391351494,
+                                               "url":  "https://en.wikipedia.org/?curid=14240"
+                                           },
+                     "Hinduism":  {
+                                      "resolved_title":  "Hinduism",
+                                      "redirected":  false,
+                                      "pageid":  13543,
+                                      "lastrevid":  1391297382,
+                                      "url":  "https://en.wikipedia.org/?curid=13543"
+                                  },
+                     "History of Corsica":  {
+                                                "resolved_title":  "History of Corsica",
+                                                "redirected":  false,
+                                                "pageid":  11515829,
+                                                "lastrevid":  1381001601,
+                                                "url":  "https://en.wikipedia.org/?curid=11515829"
+                                            },
+                     "History of San Marino":  {
+                                                   "resolved_title":  "History of San Marino",
+                                                   "redirected":  false,
+                                                   "pageid":  27249,
+                                                   "lastrevid":  1384348949,
+                                                   "url":  "https://en.wikipedia.org/?curid=27249"
+                                               },
+                     "Huastec people":  {
+                                            "resolved_title":  "Tének",
+                                            "redirected":  true,
+                                            "pageid":  113735,
+                                            "lastrevid":  1391412040,
+                                            "url":  "https://en.wikipedia.org/?curid=113735"
+                                        },
+                     "Hungarian language":  {
+                                                "resolved_title":  "Hungarian language",
+                                                "redirected":  false,
+                                                "pageid":  13972,
+                                                "lastrevid":  1391351472,
+                                                "url":  "https://en.wikipedia.org/?curid=13972"
+                                            },
+                     "Hungarians":  {
+                                        "resolved_title":  "Hungarians",
+                                        "redirected":  false,
+                                        "pageid":  17106358,
+                                        "lastrevid":  1391252962,
+                                        "url":  "https://en.wikipedia.org/?curid=17106358"
+                                    },
+                     "Ibadi Islam":  {
+                                         "resolved_title":  "Ibadism",
+                                         "redirected":  true,
+                                         "pageid":  632373,
+                                         "lastrevid":  1390363778,
+                                         "url":  "https://en.wikipedia.org/?curid=632373"
+                                     },
+                     "Iberian Peninsula":  {
+                                               "resolved_title":  "Iberian Peninsula",
+                                               "redirected":  false,
+                                               "pageid":  14883,
+                                               "lastrevid":  1391169072,
+                                               "url":  "https://en.wikipedia.org/?curid=14883"
+                                           },
+                     "Igbo people":  {
+                                         "resolved_title":  "Igbo people",
+                                         "redirected":  false,
+                                         "pageid":  265554,
+                                         "lastrevid":  1390385981,
+                                         "url":  "https://en.wikipedia.org/?curid=265554"
+                                     },
+                     "Inca religion":  {
+                                           "resolved_title":  "Religion in the Inca Empire",
+                                           "redirected":  true,
+                                           "pageid":  1253138,
+                                           "lastrevid":  1381702594,
+                                           "url":  "https://en.wikipedia.org/?curid=1253138"
+                                       },
+                     "Indigenous peoples in Brazil":  {
+                                                          "resolved_title":  "Indigenous peoples in Brazil",
+                                                          "redirected":  false,
+                                                          "pageid":  55510,
+                                                          "lastrevid":  1388851848,
+                                                          "url":  "https://en.wikipedia.org/?curid=55510"
+                                                      },
+                     "Indigenous peoples of Siberia":  {
+                                                           "resolved_title":  "Indigenous peoples of Siberia",
+                                                           "redirected":  false,
+                                                           "pageid":  9680036,
+                                                           "lastrevid":  1385896817,
+                                                           "url":  "https://en.wikipedia.org/?curid=9680036"
+                                                       },
+                     "Indigenous peoples of the Americas":  {
+                                                                "resolved_title":  "Indigenous peoples of the Americas",
+                                                                "redirected":  false,
+                                                                "pageid":  2402376,
+                                                                "lastrevid":  1391350090,
+                                                                "url":  "https://en.wikipedia.org/?curid=2402376"
+                                                            },
+                     "Indo-Aryan peoples":  {
+                                                "resolved_title":  "Indo-Aryan peoples",
+                                                "redirected":  false,
+                                                "pageid":  1481651,
+                                                "lastrevid":  1390327617,
+                                                "url":  "https://en.wikipedia.org/?curid=1481651"
+                                            },
+                     "Inuit":  {
+                                   "resolved_title":  "Inuit",
+                                   "redirected":  false,
+                                   "pageid":  15704166,
+                                   "lastrevid":  1390684611,
+                                   "url":  "https://en.wikipedia.org/?curid=15704166"
+                               },
+                     "Iroquoian peoples":  {
+                                               "resolved_title":  "Iroquoian peoples",
+                                               "redirected":  false,
+                                               "pageid":  51485854,
+                                               "lastrevid":  1390514864,
+                                               "url":  "https://en.wikipedia.org/?curid=51485854"
+                                           },
+                     "Italian language":  {
+                                              "resolved_title":  "Italian language",
+                                              "redirected":  false,
+                                              "pageid":  14708,
+                                              "lastrevid":  1391351501,
+                                              "url":  "https://en.wikipedia.org/?curid=14708"
+                                          },
+                     "Italians":  {
+                                      "resolved_title":  "Italians",
+                                      "redirected":  false,
+                                      "pageid":  385155,
+                                      "lastrevid":  1390869391,
+                                      "url":  "https://en.wikipedia.org/?curid=385155"
+                                  },
+                     "Jainism":  {
+                                     "resolved_title":  "Jainism",
+                                     "redirected":  false,
+                                     "pageid":  16016,
+                                     "lastrevid":  1388130783,
+                                     "url":  "https://en.wikipedia.org/?curid=16016"
+                                 },
+                     "Japanese people":  {
+                                             "resolved_title":  "Japanese people",
+                                             "redirected":  false,
+                                             "pageid":  186932,
+                                             "lastrevid":  1389981166,
+                                             "url":  "https://en.wikipedia.org/?curid=186932"
+                                         },
+                     "Javanese people":  {
+                                             "resolved_title":  "Javanese people",
+                                             "redirected":  false,
+                                             "pageid":  491665,
+                                             "lastrevid":  1391114090,
+                                             "url":  "https://en.wikipedia.org/?curid=491665"
+                                         },
+                     "Judaism":  {
+                                     "resolved_title":  "Judaism",
+                                     "redirected":  false,
+                                     "pageid":  15624,
+                                     "lastrevid":  1389760650,
+                                     "url":  "https://en.wikipedia.org/?curid=15624"
+                                 },
+                     "Jurchen people":  {
+                                            "resolved_title":  "Jurchen people",
+                                            "redirected":  false,
+                                            "pageid":  166321,
+                                            "lastrevid":  1376647544,
+                                            "url":  "https://en.wikipedia.org/?curid=166321"
+                                        },
+                     "K\u0027iche\u0027 language":  {
+                                                        "resolved_title":  "Kʼicheʼ language",
+                                                        "redirected":  true,
+                                                        "pageid":  33699160,
+                                                        "lastrevid":  1391379138,
+                                                        "url":  "https://en.wikipedia.org/?curid=33699160"
+                                                    },
+                     "Kalinago":  {
+                                      "resolved_title":  "Kalinago",
+                                      "redirected":  false,
+                                      "pageid":  65384,
+                                      "lastrevid":  1387716297,
+                                      "url":  "https://en.wikipedia.org/?curid=65384"
+                                  },
+                     "Kannada":  {
+                                     "resolved_title":  "Kannada",
+                                     "redirected":  false,
+                                     "pageid":  37445,
+                                     "lastrevid":  1391351908,
+                                     "url":  "https://en.wikipedia.org/?curid=37445"
+                                 },
+                     "Kanuri language":  {
+                                             "resolved_title":  "Kanuri language",
+                                             "redirected":  false,
+                                             "pageid":  125285,
+                                             "lastrevid":  1391352347,
+                                             "url":  "https://en.wikipedia.org/?curid=125285"
+                                         },
+                     "Kanuri people":  {
+                                           "resolved_title":  "Kanuri people",
+                                           "redirected":  false,
+                                           "pageid":  590535,
+                                           "lastrevid":  1387466358,
+                                           "url":  "https://en.wikipedia.org/?curid=590535"
+                                       },
+                     "Kashmiri language":  {
+                                               "resolved_title":  "Kashmiri language",
+                                               "redirected":  false,
+                                               "pageid":  371343,
+                                               "lastrevid":  1391353567,
+                                               "url":  "https://en.wikipedia.org/?curid=371343"
+                                           },
+                     "Khmer language":  {
+                                            "resolved_title":  "Khmer language",
+                                            "redirected":  false,
+                                            "pageid":  5216,
+                                            "lastrevid":  1391351326,
+                                            "url":  "https://en.wikipedia.org/?curid=5216"
+                                        },
+                     "Khmer people":  {
+                                          "resolved_title":  "Khmer people",
+                                          "redirected":  false,
+                                          "pageid":  1429661,
+                                          "lastrevid":  1390916073,
+                                          "url":  "https://en.wikipedia.org/?curid=1429661"
+                                      },
+                     "Khoisan":  {
+                                     "resolved_title":  "Khoisan",
+                                     "redirected":  false,
+                                     "pageid":  190811,
+                                     "lastrevid":  1386014122,
+                                     "url":  "https://en.wikipedia.org/?curid=190811"
+                                 },
+                     "Kingdom of Naples":  {
+                                               "resolved_title":  "Kingdom of Naples",
+                                               "redirected":  false,
+                                               "pageid":  258779,
+                                               "lastrevid":  1389999186,
+                                               "url":  "https://en.wikipedia.org/?curid=258779"
+                                           },
+                     "Kingdom of Sardinia":  {
+                                                 "resolved_title":  "Kingdom of Sardinia",
+                                                 "redirected":  false,
+                                                 "pageid":  21486771,
+                                                 "lastrevid":  1388874831,
+                                                 "url":  "https://en.wikipedia.org/?curid=21486771"
+                                             },
+                     "Kingdom of Sicily":  {
+                                               "resolved_title":  "Kingdom of Sicily",
+                                               "redirected":  false,
+                                               "pageid":  641373,
+                                               "lastrevid":  1390276115,
+                                               "url":  "https://en.wikipedia.org/?curid=641373"
+                                           },
+                     "Kipchak languages":  {
+                                               "resolved_title":  "Kipchak languages",
+                                               "redirected":  false,
+                                               "pageid":  6857185,
+                                               "lastrevid":  1381687554,
+                                               "url":  "https://en.wikipedia.org/?curid=6857185"
+                                           },
+                     "Kongo language":  {
+                                            "resolved_title":  "Kongo language",
+                                            "redirected":  false,
+                                            "pageid":  538629,
+                                            "lastrevid":  1391354242,
+                                            "url":  "https://en.wikipedia.org/?curid=538629"
+                                        },
+                     "Kongo people":  {
+                                          "resolved_title":  "Kongo people",
+                                          "redirected":  false,
+                                          "pageid":  627770,
+                                          "lastrevid":  1385882952,
+                                          "url":  "https://en.wikipedia.org/?curid=627770"
+                                      },
+                     "Korean language":  {
+                                             "resolved_title":  "Korean language",
+                                             "redirected":  false,
+                                             "pageid":  16756,
+                                             "lastrevid":  1391351531,
+                                             "url":  "https://en.wikipedia.org/?curid=16756"
+                                         },
+                     "Koreans":  {
+                                     "resolved_title":  "Koreans",
+                                     "redirected":  false,
+                                     "pageid":  335941,
+                                     "lastrevid":  1387862107,
+                                     "url":  "https://en.wikipedia.org/?curid=335941"
+                                 },
+                     "Kurds":  {
+                                   "resolved_title":  "Kurds",
+                                   "redirected":  false,
+                                   "pageid":  17068,
+                                   "lastrevid":  1389721117,
+                                   "url":  "https://en.wikipedia.org/?curid=17068"
+                               },
+                     "Lamberto, Lord of Monaco":  {
+                                                      "resolved_title":  "Lamberto, Lord of Monaco",
+                                                      "redirected":  false,
+                                                      "pageid":  9468701,
+                                                      "lastrevid":  1388906371,
+                                                      "url":  "https://en.wikipedia.org/?curid=9468701"
+                                                  },
+                     "Late Middle Japanese":  {
+                                                  "resolved_title":  "Late Middle Japanese",
+                                                  "redirected":  false,
+                                                  "pageid":  15684410,
+                                                  "lastrevid":  1391366491,
+                                                  "url":  "https://en.wikipedia.org/?curid=15684410"
+                                              },
+                     "Latin Church":  {
+                                          "resolved_title":  "Latin Church",
+                                          "redirected":  false,
+                                          "pageid":  30869117,
+                                          "lastrevid":  1390546240,
+                                          "url":  "https://en.wikipedia.org/?curid=30869117"
+                                      },
+                     "Lorenzo de\u0027 Medici":  {
+                                                     "resolved_title":  "Lorenzo de\u0027 Medici",
+                                                     "redirected":  false,
+                                                     "pageid":  18633,
+                                                     "lastrevid":  1386667538,
+                                                     "url":  "https://en.wikipedia.org/?curid=18633"
+                                                 },
+                     "Low Countries":  {
+                                           "resolved_title":  "Low Countries",
+                                           "redirected":  false,
+                                           "pageid":  51402,
+                                           "lastrevid":  1385816107,
+                                           "url":  "https://en.wikipedia.org/?curid=51402"
+                                       },
+                     "Ludovico II of Saluzzo":  {
+                                                    "resolved_title":  "Ludovico II of Saluzzo",
+                                                    "redirected":  false,
+                                                    "pageid":  9120906,
+                                                    "lastrevid":  1383949579,
+                                                    "url":  "https://en.wikipedia.org/?curid=9120906"
+                                                },
+                     "Mahayana":  {
+                                      "resolved_title":  "Mahayana",
+                                      "redirected":  false,
+                                      "pageid":  27937488,
+                                      "lastrevid":  1391451436,
+                                      "url":  "https://en.wikipedia.org/?curid=27937488"
+                                  },
+                     "Malagasy people":  {
+                                             "resolved_title":  "Malagasy peoples",
+                                             "redirected":  true,
+                                             "pageid":  3486874,
+                                             "lastrevid":  1390148218,
+                                             "url":  "https://en.wikipedia.org/?curid=3486874"
+                                         },
+                     "Malayalam":  {
+                                       "resolved_title":  "Malayalam",
+                                       "redirected":  false,
+                                       "pageid":  37299,
+                                       "lastrevid":  1391351904,
+                                       "url":  "https://en.wikipedia.org/?curid=37299"
+                                   },
+                     "Malays (ethnic group)":  {
+                                                   "resolved_title":  "Malays (ethnic group)",
+                                                   "redirected":  false,
+                                                   "pageid":  279720,
+                                                   "lastrevid":  1385881388,
+                                                   "url":  "https://en.wikipedia.org/?curid=279720"
+                                               },
+                     "Mandinka language":  {
+                                               "resolved_title":  "Mandinka language",
+                                               "redirected":  false,
+                                               "pageid":  1234228,
+                                               "lastrevid":  1391355976,
+                                               "url":  "https://en.wikipedia.org/?curid=1234228"
+                                           },
+                     "Mandé peoples":  {
+                                           "resolved_title":  "Mandé peoples",
+                                           "redirected":  false,
+                                           "pageid":  1568418,
+                                           "lastrevid":  1385886101,
+                                           "url":  "https://en.wikipedia.org/?curid=1568418"
+                                       },
+                     "Mapuche":  {
+                                     "resolved_title":  "Mapuche",
+                                     "redirected":  false,
+                                     "pageid":  392305,
+                                     "lastrevid":  1391131321,
+                                     "url":  "https://en.wikipedia.org/?curid=392305"
+                                 },
+                     "Marathi language":  {
+                                              "resolved_title":  "Marathi language",
+                                              "redirected":  false,
+                                              "pageid":  20617,
+                                              "lastrevid":  1391351593,
+                                              "url":  "https://en.wikipedia.org/?curid=20617"
+                                          },
+                     "March of Montferrat":  {
+                                                 "resolved_title":  "March of Montferrat",
+                                                 "redirected":  false,
+                                                 "pageid":  8998633,
+                                                 "lastrevid":  1359218701,
+                                                 "url":  "https://en.wikipedia.org/?curid=8998633"
+                                             },
+                     "Marquisate of Mantua":  {
+                                                  "resolved_title":  "Marquisate of Mantua",
+                                                  "redirected":  false,
+                                                  "pageid":  41876527,
+                                                  "lastrevid":  1330615303,
+                                                  "url":  "https://en.wikipedia.org/?curid=41876527"
+                                              },
+                     "Marquisate of Saluzzo":  {
+                                                   "resolved_title":  "Marquisate of Saluzzo",
+                                                   "redirected":  false,
+                                                   "pageid":  4954648,
+                                                   "lastrevid":  1373662876,
+                                                   "url":  "https://en.wikipedia.org/?curid=4954648"
+                                               },
+                     "Maya peoples":  {
+                                          "resolved_title":  "Maya peoples",
+                                          "redirected":  false,
+                                          "pageid":  355254,
+                                          "lastrevid":  1391100020,
+                                          "url":  "https://en.wikipedia.org/?curid=355254"
+                                      },
+                     "Medieval Greek":  {
+                                            "resolved_title":  "Medieval Greek",
+                                            "redirected":  false,
+                                            "pageid":  21220008,
+                                            "lastrevid":  1391369162,
+                                            "url":  "https://en.wikipedia.org/?curid=21220008"
+                                        },
+                     "Medieval Latin":  {
+                                            "resolved_title":  "Medieval Latin",
+                                            "redirected":  false,
+                                            "pageid":  898044,
+                                            "lastrevid":  1391355360,
+                                            "url":  "https://en.wikipedia.org/?curid=898044"
+                                        },
+                     "Melanesians":  {
+                                         "resolved_title":  "Melanesians",
+                                         "redirected":  false,
+                                         "pageid":  1122216,
+                                         "lastrevid":  1388182407,
+                                         "url":  "https://en.wikipedia.org/?curid=1122216"
+                                     },
+                     "Mesoamerican religion":  {
+                                                   "resolved_title":  "Mesoamerican religion",
+                                                   "redirected":  false,
+                                                   "pageid":  27091417,
+                                                   "lastrevid":  1386265190,
+                                                   "url":  "https://en.wikipedia.org/?curid=27091417"
+                                               },
+                     "Micronesians":  {
+                                          "resolved_title":  "Micronesians",
+                                          "redirected":  false,
+                                          "pageid":  1122206,
+                                          "lastrevid":  1390825075,
+                                          "url":  "https://en.wikipedia.org/?curid=1122206"
+                                      },
+                     "Middle Dutch":  {
+                                          "resolved_title":  "Middle Dutch",
+                                          "redirected":  false,
+                                          "pageid":  406083,
+                                          "lastrevid":  1391353696,
+                                          "url":  "https://en.wikipedia.org/?curid=406083"
+                                      },
+                     "Middle English":  {
+                                            "resolved_title":  "Middle English",
+                                            "redirected":  false,
+                                            "pageid":  50711,
+                                            "lastrevid":  1391352063,
+                                            "url":  "https://en.wikipedia.org/?curid=50711"
+                                        },
+                     "Middle French":  {
+                                           "resolved_title":  "Middle French",
+                                           "redirected":  false,
+                                           "pageid":  694163,
+                                           "lastrevid":  1391354774,
+                                           "url":  "https://en.wikipedia.org/?curid=694163"
+                                       },
+                     "Middle High German":  {
+                                                "resolved_title":  "Middle High German",
+                                                "redirected":  false,
+                                                "pageid":  406293,
+                                                "lastrevid":  1391413709,
+                                                "url":  "https://en.wikipedia.org/?curid=406293"
+                                            },
+                     "Middle Irish":  {
+                                          "resolved_title":  "Middle Irish",
+                                          "redirected":  false,
+                                          "pageid":  2518259,
+                                          "lastrevid":  1391358259,
+                                          "url":  "https://en.wikipedia.org/?curid=2518259"
+                                      },
+                     "Mississippian culture":  {
+                                                   "resolved_title":  "Mississippian period (archaeology)",
+                                                   "redirected":  true,
+                                                   "pageid":  1279493,
+                                                   "lastrevid":  1391165350,
+                                                   "url":  "https://en.wikipedia.org/?curid=1279493"
+                                               },
+                     "Mixtec":  {
+                                    "resolved_title":  "Mixtec",
+                                    "redirected":  false,
+                                    "pageid":  195744,
+                                    "lastrevid":  1389310500,
+                                    "url":  "https://en.wikipedia.org/?curid=195744"
+                                },
+                     "Moluccans":  {
+                                       "resolved_title":  "Moluccans",
+                                       "redirected":  false,
+                                       "pageid":  26709147,
+                                       "lastrevid":  1385907606,
+                                       "url":  "https://en.wikipedia.org/?curid=26709147"
+                                   },
+                     "Mon language":  {
+                                          "resolved_title":  "Mon language",
+                                          "redirected":  false,
+                                          "pageid":  43527,
+                                          "lastrevid":  1391351975,
+                                          "url":  "https://en.wikipedia.org/?curid=43527"
+                                      },
+                     "Mon people":  {
+                                        "resolved_title":  "Mon people",
+                                        "redirected":  false,
+                                        "pageid":  158967,
+                                        "lastrevid":  1385879872,
+                                        "url":  "https://en.wikipedia.org/?curid=158967"
+                                    },
+                     "Monaco":  {
+                                    "resolved_title":  "Monaco",
+                                    "redirected":  false,
+                                    "pageid":  19261,
+                                    "lastrevid":  1390912526,
+                                    "url":  "https://en.wikipedia.org/?curid=19261"
+                                },
+                     "Mongolian language":  {
+                                                "resolved_title":  "Mongolian language",
+                                                "redirected":  false,
+                                                "pageid":  154909,
+                                                "lastrevid":  1391352517,
+                                                "url":  "https://en.wikipedia.org/?curid=154909"
+                                            },
+                     "Mongols":  {
+                                     "resolved_title":  "Mongols",
+                                     "redirected":  false,
+                                     "pageid":  18984,
+                                     "lastrevid":  1390259085,
+                                     "url":  "https://en.wikipedia.org/?curid=18984"
+                                 },
+                     "Mossi people":  {
+                                          "resolved_title":  "Mossi people",
+                                          "redirected":  false,
+                                          "pageid":  743341,
+                                          "lastrevid":  1385883310,
+                                          "url":  "https://en.wikipedia.org/?curid=743341"
+                                      },
+                     "Muisca":  {
+                                    "resolved_title":  "Muisca",
+                                    "redirected":  false,
+                                    "pageid":  469555,
+                                    "lastrevid":  1388769102,
+                                    "url":  "https://en.wikipedia.org/?curid=469555"
+                                },
+                     "Muisca language":  {
+                                             "resolved_title":  "Muisca language",
+                                             "redirected":  false,
+                                             "pageid":  1830093,
+                                             "lastrevid":  1391357128,
+                                             "url":  "https://en.wikipedia.org/?curid=1830093"
+                                         },
+                     "Māori people":  {
+                                          "resolved_title":  "Māori people",
+                                          "redirected":  false,
+                                          "pageid":  23202689,
+                                          "lastrevid":  1391185168,
+                                          "url":  "https://en.wikipedia.org/?curid=23202689"
+                                      },
+                     "Nahuas":  {
+                                    "resolved_title":  "Nahuas",
+                                    "redirected":  false,
+                                    "pageid":  385801,
+                                    "lastrevid":  1389476461,
+                                    "url":  "https://en.wikipedia.org/?curid=385801"
+                                },
+                     "Native American religions":  {
+                                                       "resolved_title":  "Native American religions",
+                                                       "redirected":  false,
+                                                       "pageid":  14749516,
+                                                       "lastrevid":  1383780697,
+                                                       "url":  "https://en.wikipedia.org/?curid=14749516"
+                                                   },
+                     "Newar people":  {
+                                          "resolved_title":  "Newar people",
+                                          "redirected":  false,
+                                          "pageid":  997963,
+                                          "lastrevid":  1386943472,
+                                          "url":  "https://en.wikipedia.org/?curid=997963"
+                                      },
+                     "Nguni people":  {
+                                          "resolved_title":  "Nguni peoples",
+                                          "redirected":  true,
+                                          "pageid":  10840880,
+                                          "lastrevid":  1385897348,
+                                          "url":  "https://en.wikipedia.org/?curid=10840880"
+                                      },
+                     "Nilotic peoples":  {
+                                             "resolved_title":  "Nilotic peoples",
+                                             "redirected":  false,
+                                             "pageid":  67052,
+                                             "lastrevid":  1383856723,
+                                             "url":  "https://en.wikipedia.org/?curid=67052"
+                                         },
+                     "Norwegian language":  {
+                                                "resolved_title":  "Norwegian language",
+                                                "redirected":  false,
+                                                "pageid":  21704,
+                                                "lastrevid":  1391351614,
+                                                "url":  "https://en.wikipedia.org/?curid=21704"
+                                            },
+                     "Nubians":  {
+                                     "resolved_title":  "Nubians",
+                                     "redirected":  false,
+                                     "pageid":  247406,
+                                     "lastrevid":  1391267969,
+                                     "url":  "https://en.wikipedia.org/?curid=247406"
+                                 },
+                     "Odia language":  {
+                                           "resolved_title":  "Odia language",
+                                           "redirected":  false,
+                                           "pageid":  342044,
+                                           "lastrevid":  1391353301,
+                                           "url":  "https://en.wikipedia.org/?curid=342044"
+                                       },
+                     "Old East Slavic":  {
+                                             "resolved_title":  "Old East Slavic",
+                                             "redirected":  false,
+                                             "pageid":  472248,
+                                             "lastrevid":  1391353930,
+                                             "url":  "https://en.wikipedia.org/?curid=472248"
+                                         },
+                     "Old Javanese":  {
+                                          "resolved_title":  "Old Javanese",
+                                          "redirected":  false,
+                                          "pageid":  366935,
+                                          "lastrevid":  1391353514,
+                                          "url":  "https://en.wikipedia.org/?curid=366935"
+                                      },
+                     "Old Spanish":  {
+                                         "resolved_title":  "Old Spanish",
+                                         "redirected":  false,
+                                         "pageid":  17017272,
+                                         "lastrevid":  1391367763,
+                                         "url":  "https://en.wikipedia.org/?curid=17017272"
+                                     },
+                     "Oromo people":  {
+                                          "resolved_title":  "Oromo people",
+                                          "redirected":  false,
+                                          "pageid":  22686,
+                                          "lastrevid":  1391449281,
+                                          "url":  "https://en.wikipedia.org/?curid=22686"
+                                      },
+                     "Ottoman Turkish":  {
+                                             "resolved_title":  "Ottoman Turkish",
+                                             "redirected":  false,
+                                             "pageid":  554464,
+                                             "lastrevid":  1391354344,
+                                             "url":  "https://en.wikipedia.org/?curid=554464"
+                                         },
+                     "Papal States":  {
+                                          "resolved_title":  "Papal States",
+                                          "redirected":  false,
+                                          "pageid":  59534,
+                                          "lastrevid":  1391175142,
+                                          "url":  "https://en.wikipedia.org/?curid=59534"
+                                      },
+                     "Papuan people":  {
+                                           "resolved_title":  "Papuans",
+                                           "redirected":  true,
+                                           "pageid":  78827328,
+                                           "lastrevid":  1283242380,
+                                           "url":  "https://en.wikipedia.org/?curid=78827328"
+                                       },
+                     "Pashtuns":  {
+                                      "resolved_title":  "Pashtuns",
+                                      "redirected":  false,
+                                      "pageid":  36973,
+                                      "lastrevid":  1389897284,
+                                      "url":  "https://en.wikipedia.org/?curid=36973"
+                                  },
+                     "Persian language":  {
+                                              "resolved_title":  "Persian language",
+                                              "redirected":  false,
+                                              "pageid":  11600,
+                                              "lastrevid":  1391351430,
+                                              "url":  "https://en.wikipedia.org/?curid=11600"
+                                          },
+                     "Persians":  {
+                                      "resolved_title":  "Persians",
+                                      "redirected":  false,
+                                      "pageid":  24607,
+                                      "lastrevid":  1388413111,
+                                      "url":  "https://en.wikipedia.org/?curid=24607"
+                                  },
+                     "Poles":  {
+                                   "resolved_title":  "Pole",
+                                   "redirected":  true,
+                                   "pageid":  49752,
+                                   "lastrevid":  1377683044,
+                                   "url":  "https://en.wikipedia.org/?curid=49752"
+                               },
+                     "Polish language":  {
+                                             "resolved_title":  "Polish language",
+                                             "redirected":  false,
+                                             "pageid":  22975,
+                                             "lastrevid":  1391351690,
+                                             "url":  "https://en.wikipedia.org/?curid=22975"
+                                         },
+                     "Polynesian mythology":  {
+                                                  "resolved_title":  "Polynesian mythology",
+                                                  "redirected":  false,
+                                                  "pageid":  95283,
+                                                  "lastrevid":  1382414378,
+                                                  "url":  "https://en.wikipedia.org/?curid=95283"
+                                              },
+                     "Polynesians":  {
+                                         "resolved_title":  "Polynesians",
+                                         "redirected":  false,
+                                         "pageid":  350969,
+                                         "lastrevid":  1391357257,
+                                         "url":  "https://en.wikipedia.org/?curid=350969"
+                                     },
+                     "Pope Innocent VIII":  {
+                                                "resolved_title":  "Pope Innocent VIII",
+                                                "redirected":  false,
+                                                "pageid":  24643,
+                                                "lastrevid":  1390102100,
+                                                "url":  "https://en.wikipedia.org/?curid=24643"
+                                            },
+                     "Puebloans":  {
+                                       "resolved_title":  "Pueblo peoples",
+                                       "redirected":  true,
+                                       "pageid":  53090,
+                                       "lastrevid":  1389682756,
+                                       "url":  "https://en.wikipedia.org/?curid=53090"
+                                   },
+                     "Purépecha":  {
+                                       "resolved_title":  "Purépecha",
+                                       "redirected":  false,
+                                       "pageid":  195755,
+                                       "lastrevid":  1391399150,
+                                       "url":  "https://en.wikipedia.org/?curid=195755"
+                                   },
+                     "Purépecha language":  {
+                                                "resolved_title":  "Purépecha language",
+                                                "redirected":  false,
+                                                "pageid":  6780699,
+                                                "lastrevid":  1391362135,
+                                                "url":  "https://en.wikipedia.org/?curid=6780699"
+                                            },
+                     "Quechua people":  {
+                                            "resolved_title":  "Quechua people",
+                                            "redirected":  false,
+                                            "pageid":  1891445,
+                                            "lastrevid":  1391396710,
+                                            "url":  "https://en.wikipedia.org/?curid=1891445"
+                                        },
+                     "Quechuan languages":  {
+                                                "resolved_title":  "Quechuan languages",
+                                                "redirected":  false,
+                                                "pageid":  25286,
+                                                "lastrevid":  1390766758,
+                                                "url":  "https://en.wikipedia.org/?curid=25286"
+                                            },
+                     "Rakhine people":  {
+                                            "resolved_title":  "Rakhine people",
+                                            "redirected":  false,
+                                            "pageid":  3939498,
+                                            "lastrevid":  1390695757,
+                                            "url":  "https://en.wikipedia.org/?curid=3939498"
+                                        },
+                     "Republic of Florence":  {
+                                                  "resolved_title":  "Republic of Florence",
+                                                  "redirected":  false,
+                                                  "pageid":  292676,
+                                                  "lastrevid":  1387762032,
+                                                  "url":  "https://en.wikipedia.org/?curid=292676"
+                                              },
+                     "Republic of Genoa":  {
+                                               "resolved_title":  "Republic of Genoa",
+                                               "redirected":  false,
+                                               "pageid":  559961,
+                                               "lastrevid":  1389972472,
+                                               "url":  "https://en.wikipedia.org/?curid=559961"
+                                           },
+                     "Republic of Lucca":  {
+                                               "resolved_title":  "Republic of Lucca",
+                                               "redirected":  false,
+                                               "pageid":  2391339,
+                                               "lastrevid":  1387843303,
+                                               "url":  "https://en.wikipedia.org/?curid=2391339"
+                                           },
+                     "Republic of Siena":  {
+                                               "resolved_title":  "Republic of Siena",
+                                               "redirected":  false,
+                                               "pageid":  6078846,
+                                               "lastrevid":  1378092360,
+                                               "url":  "https://en.wikipedia.org/?curid=6078846"
+                                           },
+                     "Republic of Venice":  {
+                                                "resolved_title":  "Republic of Venice",
+                                                "redirected":  false,
+                                                "pageid":  613492,
+                                                "lastrevid":  1386599561,
+                                                "url":  "https://en.wikipedia.org/?curid=613492"
+                                            },
+                     "Romanian language":  {
+                                               "resolved_title":  "Romanian language",
+                                               "redirected":  false,
+                                               "pageid":  25534,
+                                               "lastrevid":  1391351746,
+                                               "url":  "https://en.wikipedia.org/?curid=25534"
+                                           },
+                     "Romanians":  {
+                                       "resolved_title":  "Romanians",
+                                       "redirected":  false,
+                                       "pageid":  322831,
+                                       "lastrevid":  1388524168,
+                                       "url":  "https://en.wikipedia.org/?curid=322831"
+                                   },
+                     "Ruthenian language":  {
+                                                "resolved_title":  "Ruthenian language",
+                                                "redirected":  false,
+                                                "pageid":  397520,
+                                                "lastrevid":  1391353677,
+                                                "url":  "https://en.wikipedia.org/?curid=397520"
+                                            },
+                     "Ruthenians":  {
+                                        "resolved_title":  "Ruthenians",
+                                        "redirected":  false,
+                                        "pageid":  262838,
+                                        "lastrevid":  1377948004,
+                                        "url":  "https://en.wikipedia.org/?curid=262838"
+                                    },
+                     "Ryukyuan people":  {
+                                             "resolved_title":  "Ryukyuans",
+                                             "redirected":  true,
+                                             "pageid":  166271,
+                                             "lastrevid":  1389861567,
+                                             "url":  "https://en.wikipedia.org/?curid=166271"
+                                         },
+                     "Sanskrit":  {
+                                      "resolved_title":  "Sanskrit",
+                                      "redirected":  false,
+                                      "pageid":  27698,
+                                      "lastrevid":  1391351782,
+                                      "url":  "https://en.wikipedia.org/?curid=27698"
+                                  },
+                     "Scandinavians":  {
+                                           "resolved_title":  "Scandinavia",
+                                           "redirected":  true,
+                                           "pageid":  26740,
+                                           "lastrevid":  1386029119,
+                                           "url":  "https://en.wikipedia.org/?curid=26740"
+                                       },
+                     "Scots language":  {
+                                            "resolved_title":  "Scots language",
+                                            "redirected":  false,
+                                            "pageid":  63892,
+                                            "lastrevid":  1391352143,
+                                            "url":  "https://en.wikipedia.org/?curid=63892"
+                                        },
+                     "Scottish people":  {
+                                             "resolved_title":  "Scottish people",
+                                             "redirected":  false,
+                                             "pageid":  34850722,
+                                             "lastrevid":  1386648768,
+                                             "url":  "https://en.wikipedia.org/?curid=34850722"
+                                         },
+                     "Serbo-Croatian":  {
+                                            "resolved_title":  "Serbo-Croatian",
+                                            "redirected":  false,
+                                            "pageid":  27730,
+                                            "lastrevid":  1391379432,
+                                            "url":  "https://en.wikipedia.org/?curid=27730"
+                                        },
+                     "Shamanism in Siberia":  {
+                                                  "resolved_title":  "Shamanism in Siberia",
+                                                  "redirected":  false,
+                                                  "pageid":  7135515,
+                                                  "lastrevid":  1382522829,
+                                                  "url":  "https://en.wikipedia.org/?curid=7135515"
+                                              },
+                     "Shinto":  {
+                                    "resolved_title":  "Shinto",
+                                    "redirected":  false,
+                                    "pageid":  28272,
+                                    "lastrevid":  1390314529,
+                                    "url":  "https://en.wikipedia.org/?curid=28272"
+                                },
+                     "Shona people":  {
+                                          "resolved_title":  "Shona people",
+                                          "redirected":  false,
+                                          "pageid":  2173526,
+                                          "lastrevid":  1390075498,
+                                          "url":  "https://en.wikipedia.org/?curid=2173526"
+                                      },
+                     "Sikhism":  {
+                                     "resolved_title":  "Sikhism",
+                                     "redirected":  false,
+                                     "pageid":  27964,
+                                     "lastrevid":  1388341831,
+                                     "url":  "https://en.wikipedia.org/?curid=27964"
+                                 },
+                     "Sinhala language":  {
+                                              "resolved_title":  "Sinhala language",
+                                              "redirected":  false,
+                                              "pageid":  366377,
+                                              "lastrevid":  1391353491,
+                                              "url":  "https://en.wikipedia.org/?curid=366377"
+                                          },
+                     "Sinhalese people":  {
+                                              "resolved_title":  "Sinhalese people",
+                                              "redirected":  false,
+                                              "pageid":  29359,
+                                              "lastrevid":  1391411080,
+                                              "url":  "https://en.wikipedia.org/?curid=29359"
+                                          },
+                     "Somali language":  {
+                                             "resolved_title":  "Somali language",
+                                             "redirected":  false,
+                                             "pageid":  441357,
+                                             "lastrevid":  1391353788,
+                                             "url":  "https://en.wikipedia.org/?curid=441357"
+                                         },
+                     "Somalis":  {
+                                     "resolved_title":  "Somalis",
+                                     "redirected":  false,
+                                     "pageid":  1571696,
+                                     "lastrevid":  1387009861,
+                                     "url":  "https://en.wikipedia.org/?curid=1571696"
+                                 },
+                     "Songhai people":  {
+                                            "resolved_title":  "Songhai people",
+                                            "redirected":  false,
+                                            "pageid":  624630,
+                                            "lastrevid":  1385882941,
+                                            "url":  "https://en.wikipedia.org/?curid=624630"
+                                        },
+                     "Songhay languages":  {
+                                               "resolved_title":  "Songhay languages",
+                                               "redirected":  false,
+                                               "pageid":  505175,
+                                               "lastrevid":  1358887566,
+                                               "url":  "https://en.wikipedia.org/?curid=505175"
+                                           },
+                     "South Slavs":  {
+                                         "resolved_title":  "South Slavs",
+                                         "redirected":  false,
+                                         "pageid":  2843455,
+                                         "lastrevid":  1389645623,
+                                         "url":  "https://en.wikipedia.org/?curid=2843455"
+                                     },
+                     "Sundanese people":  {
+                                              "resolved_title":  "Sundanese people",
+                                              "redirected":  false,
+                                              "pageid":  1204451,
+                                              "lastrevid":  1389897936,
+                                              "url":  "https://en.wikipedia.org/?curid=1204451"
+                                          },
+                     "Sunni Islam":  {
+                                         "resolved_title":  "Sunni Islam",
+                                         "redirected":  false,
+                                         "pageid":  29402,
+                                         "lastrevid":  1391108355,
+                                         "url":  "https://en.wikipedia.org/?curid=29402"
+                                     },
+                     "Swahili language":  {
+                                              "resolved_title":  "Swahili",
+                                              "redirected":  true,
+                                              "pageid":  28450,
+                                              "lastrevid":  1391351826,
+                                              "url":  "https://en.wikipedia.org/?curid=28450"
+                                          },
+                     "Swahili people":  {
+                                            "resolved_title":  "Swahili people",
+                                            "redirected":  false,
+                                            "pageid":  1543991,
+                                            "lastrevid":  1391162007,
+                                            "url":  "https://en.wikipedia.org/?curid=1543991"
+                                        },
+                     "Swedish language":  {
+                                              "resolved_title":  "Swedish language",
+                                              "redirected":  false,
+                                              "pageid":  26689,
+                                              "lastrevid":  1391351753,
+                                              "url":  "https://en.wikipedia.org/?curid=26689"
+                                          },
+                     "Sámi":  {
+                                  "resolved_title":  "Sámi people",
+                                  "redirected":  true,
+                                  "pageid":  27122,
+                                  "lastrevid":  1390945450,
+                                  "url":  "https://en.wikipedia.org/?curid=27122"
+                              },
+                     "Sámi shamanism":  {
+                                            "resolved_title":  "Ancient Sámi religion",
+                                            "redirected":  true,
+                                            "pageid":  627269,
+                                            "lastrevid":  1391271511,
+                                            "url":  "https://en.wikipedia.org/?curid=627269"
+                                        },
+                     "Tai peoples":  {
+                                         "resolved_title":  "Tai peoples",
+                                         "redirected":  false,
+                                         "pageid":  32411786,
+                                         "lastrevid":  1385218858,
+                                         "url":  "https://en.wikipedia.org/?curid=32411786"
+                                     },
+                     "Tajiks":  {
+                                    "resolved_title":  "Tajiks",
+                                    "redirected":  false,
+                                    "pageid":  37778,
+                                    "lastrevid":  1387336154,
+                                    "url":  "https://en.wikipedia.org/?curid=37778"
+                                },
+                     "Tamil language":  {
+                                            "resolved_title":  "Tamil language",
+                                            "redirected":  false,
+                                            "pageid":  29919,
+                                            "lastrevid":  1391351833,
+                                            "url":  "https://en.wikipedia.org/?curid=29919"
+                                        },
+                     "Tamils":  {
+                                    "resolved_title":  "Tamils",
+                                    "redirected":  false,
+                                    "pageid":  300548,
+                                    "lastrevid":  1390986521,
+                                    "url":  "https://en.wikipedia.org/?curid=300548"
+                                },
+                     "Tatars":  {
+                                    "resolved_title":  "Tatars",
+                                    "redirected":  false,
+                                    "pageid":  56877,
+                                    "lastrevid":  1391036932,
+                                    "url":  "https://en.wikipedia.org/?curid=56877"
+                                },
+                     "Taíno":  {
+                                   "resolved_title":  "Taíno",
+                                   "redirected":  false,
+                                   "pageid":  31998621,
+                                   "lastrevid":  1391392434,
+                                   "url":  "https://en.wikipedia.org/?curid=31998621"
+                               },
+                     "Tehuelche people":  {
+                                              "resolved_title":  "Tehuelche people",
+                                              "redirected":  false,
+                                              "pageid":  5208498,
+                                              "lastrevid":  1386701809,
+                                              "url":  "https://en.wikipedia.org/?curid=5208498"
+                                          },
+                     "Telugu language":  {
+                                             "resolved_title":  "Telugu language",
+                                             "redirected":  false,
+                                             "pageid":  39202,
+                                             "lastrevid":  1391351922,
+                                             "url":  "https://en.wikipedia.org/?curid=39202"
+                                         },
+                     "Tengrism":  {
+                                      "resolved_title":  "Tengrism",
+                                      "redirected":  false,
+                                      "pageid":  4504155,
+                                      "lastrevid":  1391020360,
+                                      "url":  "https://en.wikipedia.org/?curid=4504155"
+                                  },
+                     "Thai language":  {
+                                           "resolved_title":  "Thai language",
+                                           "redirected":  false,
+                                           "pageid":  48647,
+                                           "lastrevid":  1391352046,
+                                           "url":  "https://en.wikipedia.org/?curid=48647"
+                                       },
+                     "Theravada":  {
+                                       "resolved_title":  "Theravada",
+                                       "redirected":  false,
+                                       "pageid":  30994,
+                                       "lastrevid":  1389192700,
+                                       "url":  "https://en.wikipedia.org/?curid=30994"
+                                   },
+                     "Tibetan Buddhism":  {
+                                              "resolved_title":  "Tibetan Buddhism",
+                                              "redirected":  false,
+                                              "pageid":  30988,
+                                              "lastrevid":  1388382440,
+                                              "url":  "https://en.wikipedia.org/?curid=30988"
+                                          },
+                     "Tibetan people":  {
+                                            "resolved_title":  "Tibetans",
+                                            "redirected":  true,
+                                            "pageid":  249458,
+                                            "lastrevid":  1390527276,
+                                            "url":  "https://en.wikipedia.org/?curid=249458"
+                                        },
+                     "Tibeto-Burman languages":  {
+                                                     "resolved_title":  "Tibeto-Burman languages",
+                                                     "redirected":  false,
+                                                     "pageid":  24335531,
+                                                     "lastrevid":  1373341256,
+                                                     "url":  "https://en.wikipedia.org/?curid=24335531"
+                                                 },
+                     "Tongan language":  {
+                                             "resolved_title":  "Tongan language",
+                                             "redirected":  false,
+                                             "pageid":  371446,
+                                             "lastrevid":  1391353601,
+                                             "url":  "https://en.wikipedia.org/?curid=371446"
+                                         },
+                     "Totonac":  {
+                                     "resolved_title":  "Totonac",
+                                     "redirected":  false,
+                                     "pageid":  343500,
+                                     "lastrevid":  1391156500,
+                                     "url":  "https://en.wikipedia.org/?curid=343500"
+                                 },
+                     "Traditional African religions":  {
+                                                           "resolved_title":  "African traditional religions",
+                                                           "redirected":  true,
+                                                           "pageid":  4655918,
+                                                           "lastrevid":  1387345049,
+                                                           "url":  "https://en.wikipedia.org/?curid=4655918"
+                                                       },
+                     "Tuareg people":  {
+                                           "resolved_title":  "Tuareg people",
+                                           "redirected":  false,
+                                           "pageid":  103054,
+                                           "lastrevid":  1390668425,
+                                           "url":  "https://en.wikipedia.org/?curid=103054"
+                                       },
+                     "Tupi people":  {
+                                         "resolved_title":  "Tupi people",
+                                         "redirected":  false,
+                                         "pageid":  171132,
+                                         "lastrevid":  1387118533,
+                                         "url":  "https://en.wikipedia.org/?curid=171132"
+                                     },
+                     "Turkic peoples":  {
+                                            "resolved_title":  "Turkic peoples",
+                                            "redirected":  false,
+                                            "pageid":  44740,
+                                            "lastrevid":  1391314144,
+                                            "url":  "https://en.wikipedia.org/?curid=44740"
+                                        },
+                     "Turkmens":  {
+                                      "resolved_title":  "Turkmens",
+                                      "redirected":  false,
+                                      "pageid":  1100924,
+                                      "lastrevid":  1391216581,
+                                      "url":  "https://en.wikipedia.org/?curid=1100924"
+                                  },
+                     "Twelver Shi\u0027ism":  {
+                                                  "resolved_title":  "Twelver Shi\u0027ism",
+                                                  "redirected":  false,
+                                                  "pageid":  18369071,
+                                                  "lastrevid":  1389940648,
+                                                  "url":  "https://en.wikipedia.org/?curid=18369071"
+                                              },
+                     "Utraquism":  {
+                                       "resolved_title":  "Utraquism",
+                                       "redirected":  false,
+                                       "pageid":  2073585,
+                                       "lastrevid":  1378713115,
+                                       "url":  "https://en.wikipedia.org/?curid=2073585"
+                                   },
+                     "Vietnamese language":  {
+                                                 "resolved_title":  "Vietnamese language",
+                                                 "redirected":  false,
+                                                 "pageid":  32511,
+                                                 "lastrevid":  1391351870,
+                                                 "url":  "https://en.wikipedia.org/?curid=32511"
+                                             },
+                     "Vietnamese people":  {
+                                               "resolved_title":  "Demographics of Vietnam",
+                                               "redirected":  true,
+                                               "pageid":  32379,
+                                               "lastrevid":  1391198383,
+                                               "url":  "https://en.wikipedia.org/?curid=32379"
+                                           },
+                     "Welsh people":  {
+                                          "resolved_title":  "Welsh people",
+                                          "redirected":  false,
+                                          "pageid":  2030193,
+                                          "lastrevid":  1390621393,
+                                          "url":  "https://en.wikipedia.org/?curid=2030193"
+                                      },
+                     "Wolof people":  {
+                                          "resolved_title":  "Wolof people",
+                                          "redirected":  false,
+                                          "pageid":  2911940,
+                                          "lastrevid":  1388340225,
+                                          "url":  "https://en.wikipedia.org/?curid=2911940"
+                                      },
+                     "Yoruba language":  {
+                                             "resolved_title":  "Yoruba language",
+                                             "redirected":  false,
+                                             "pageid":  356375,
+                                             "lastrevid":  1391353452,
+                                             "url":  "https://en.wikipedia.org/?curid=356375"
+                                         },
+                     "Yoruba people":  {
+                                           "resolved_title":  "Yoruba people",
+                                           "redirected":  false,
+                                           "pageid":  19996678,
+                                           "lastrevid":  1391144670,
+                                           "url":  "https://en.wikipedia.org/?curid=19996678"
+                                       },
+                     "Yucatec Maya language":  {
+                                                   "resolved_title":  "Yucatec Maya language",
+                                                   "redirected":  false,
+                                                   "pageid":  974396,
+                                                   "lastrevid":  1391355482,
+                                                   "url":  "https://en.wikipedia.org/?curid=974396"
+                                               },
+                     "Zaidiyyah":  {
+                                       "resolved_title":  "Zaydism",
+                                       "redirected":  true,
+                                       "pageid":  430074,
+                                       "lastrevid":  1391186820,
+                                       "url":  "https://en.wikipedia.org/?curid=430074"
+                                   }
+                 }
+}

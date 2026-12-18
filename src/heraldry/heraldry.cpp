@@ -54,7 +54,8 @@ constexpr std::pair<DesignType, std::string_view> kDesignTypes[] = {
     {DesignType::Historical, "historical"},
     {DesignType::HistoricalReconstruction, "historical_reconstruction"},
     {DesignType::AiOriginal, "ai_original"},
-    {DesignType::Provisional, "provisional"}};
+    {DesignType::Provisional, "provisional"},
+    {DesignType::AiReconstruction, "ai_reconstruction"}};
 constexpr std::pair<Status, std::string_view> kStatuses[] = {
     {Status::Candidate, "candidate"}, {Status::Verified, "verified"}, {Status::Rejected, "rejected"}};
 constexpr std::pair<Certainty, std::string_view> kCertainties[] = {
@@ -114,6 +115,7 @@ std::string_view label_it(DesignType v) {
         case DesignType::HistoricalReconstruction: return "disegno moderno da fonti";
         case DesignType::AiOriginal: return "disegno originale, non storico";
         case DesignType::Provisional: return "immagine provvisoria, da valutare";
+        case DesignType::AiReconstruction: return "immagine generata con AI da una blasonatura documentata";
     }
     return "";
 }
@@ -270,6 +272,15 @@ std::optional<Registry> parse_registry(std::string_view text, std::string_view c
                 }
                 sym.reviewed_by = str(s, "reviewed_by");
                 sym.reviewed_on = str(s, "reviewed_on");
+                if (s.contains("usage_approval") && s["usage_approval"].is_object()) {  // P2-R
+                    const auto& u = s["usage_approval"];
+                    sym.usage.approved = str(u, "status") == "approved";
+                    sym.usage.authority = str(u, "authority");
+                    sym.usage.scope = str(u, "scope");
+                    sym.usage.reviewer = str(u, "reviewer");
+                    sym.usage.date = str(u, "date");
+                    sym.usage.note = str(u, "note");
+                }
                 sym.used_from = str(s, "used_from");
                 sym.used_to = str(s, "used_to");
                 sym.attested_from = str(s, "attested_from");
@@ -526,6 +537,14 @@ Coverage check_registry(const Registry& registry, const CheckOptions& options, g
             if (s.status == Status::Verified && !human(s.reviewed_by))
                 log.error("heraldry.verified_by", where + ": only a person (github:/person:) can verify");
             if (s.reviewed_by.empty()) log.error("heraldry.review", where + ": no reviewer");
+            // P2-R: an acceptance for use in the game names its scope, its date and who gave it (the project owner, never a
+            // made-up name, or a person); it never stands in for a historical verification.
+            if (s.usage.approved) {
+                ++cov.usage_approved;
+                const bool owner = s.usage.authority == "project_owner" && s.usage.reviewer == "project_owner";
+                if (s.usage.scope != "in_game_use" || s.usage.date.empty() || (!owner && !human(s.usage.reviewer)))
+                    log.error("heraldry.usage", where + ": an acceptance for use in the game without scope in_game_use, date or authority");
+            }
             if (s.period.empty()) log.error("heraldry.period", where + ": no period");
             // Phase 2.12.1: a flag says what kind of insignia it is (a royal banner, a battle standard, a cartographer's flag...).
             if (s.kind == Kind::Flag && s.insignia == Insignia::None)
@@ -559,11 +578,13 @@ Coverage check_registry(const Registry& registry, const CheckOptions& options, g
                 if (s.design == DesignType::Historical) log.error("heraldry.design_type", where + ": a drawing of the project is not a document of the time");
                 bool sourced = false;
                 for (const HistoricalSource& h : s.historical_sources) sourced = sourced || !h.url.empty();
-                if (s.design == DesignType::HistoricalReconstruction && !sourced)
+                if ((s.design == DesignType::HistoricalReconstruction || s.design == DesignType::AiReconstruction) && !sourced)
                     log.error("heraldry.provenance", where + ": a reconstruction without a source that justifies it");
                 // A Figma design is traced back to its file and node, and an AI drawing is not a documented reconstruction
                 // until a person has looked at it.
                 if (s.source.from_figma()) {
+                    if (s.design != DesignType::AiReconstruction)  // ED-3.9: generated, never a modern drawing by a person
+                        log.error("heraldry.design_type", where + ": an image generated with Figma AI is ai_reconstruction");
                     if (s.source.figma_file_url.empty() || s.source.figma_node.empty() || s.source.generation_prompt.empty())
                         log.error("heraldry.provenance", where + ": a Figma design without its file, node or prompt");
                     if ((s.historical == HistoricalStatus::DocumentedReconstruction || s.historical == HistoricalStatus::VerifiedHistorically) && s.status != Status::Verified)

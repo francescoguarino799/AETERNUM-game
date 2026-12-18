@@ -47,3 +47,106 @@ campi facoltativi, ignorati dalle campagne che non li hanno:
 La validazione controlla anche controllori, autorità locali, pretendenti,
 signori superiori e capitali, e rifiuta `attributed` senza titolare. Cultura e
 religione della popolazione delle province restano non definite.
+
+## Scenari (fase 4.5)
+
+Uno scenario è la fotografia del mondo alla data d'inizio: non è una partita né
+un salvataggio. Tre livelli, tre responsabilità:
+
+- **scenario**: `data/campaigns/<id>/scenario.json` (manifesto) e i moduli che
+  nomina. Letto e controllato da `world/scenario.hpp`, mai scritto dal gioco;
+- **campagna**: la simulazione nata dallo scenario (`sim::start_scenario`, in
+  `sim/engine.hpp`), costruita a parte e poi indipendente dal file;
+- **salvataggio**: lo stato di una campagna (`sim/save.hpp`), ripristinato
+  com'è e mai ricostruito dallo scenario.
+
+### Manifesto, schema 1
+
+| Campo | Obbligatorio | Significato |
+|---|---|---|
+| `schema` | sì | versione dello schema; un altro numero è rifiutato, mai letto come 1 |
+| `id` | sì | id stabile, uguale al nome della cartella, indipendente da `name` |
+| `name`, `description` | `name` sì | testo mostrato |
+| `start_date` | sì | AAAA-MM-GG, uguale a quella del file di campagna |
+| `data_version` | sì | versione dei dati dello scenario (intero ≥ 1), non del gioco né del formato dei salvataggi |
+| `period`, `status`, `enabled` | `status` sì | periodo mostrato; stato dei dati (`draft`, `in_review`, `reviewed`); offerto o no |
+| `geography` | sì | la mappa su cui è disegnato |
+| `modules` | sì | ruolo → `{file, source, section}`, percorsi relativi alla radice del progetto |
+| `provenance`, `limitations`, `requirements` | no | provenienza generale, limiti noti, file di regole richiesti |
+
+Moduli: `politics`, `territory` (obbligatori), `diplomacy`, `military`,
+`economy`, `provenance`. Nello schema 1 politica, territorio e diplomazia sono
+le tre sezioni dello stesso file di campagna (il formato descritto sopra).
+`military` ed `economy` hanno `source: "rules"` (li generano le regole del
+motore: dati originali AETERNUM) oppure un file dello scenario:
+`{"armies": [{"owner", "province", "regiments": {tipo: numero}}]}` (sostituiscono
+gli eserciti iniziali delle regole) e `{"treasuries": {tag: intero}}` (tesoro
+nelle unità del motore, nella valuta dello Stato).
+
+### Validazione
+
+`aeternum_sim scenario ID [--all]` mostra il risultato. Tre gravità:
+**errore** (lo scenario non parte: riferimento impossibile, contraddizione,
+struttura), **avviso** (parte, con un limite noto), **informazione**. Nessun
+dato viene corretto per superare la validazione.
+
+### Provenienza
+
+Dai `kind` di `data/provenance`: `attested` → documentato, `interpretation` →
+ricostruzione storica, `estimate` → approssimazione dichiarata, `design_choice`
+→ dato originale AETERNUM, `unknown` → sconosciuto. Un campo senza attribuzione
+prende la descrizione generale del file (`defaults`).
+
+## Catalogo degli scenari (fase 4.6)
+
+Il catalogo (`world::ScenarioCatalog`, in `world/scenario.hpp`) elenca gli
+scenari leggendo **solo i manifesti**: nessun modulo, nessun mondo. Una
+cartella senza `scenario.json` non è uno scenario (avviso
+`scenario.manifest_missing`); due cartelle con lo stesso id sono un errore ed
+entrambe restano non disponibili. I dati di uno scenario si leggono e si
+controllano (`world::validate_entry`, cioè `load_scenario` + `validate_scenario`)
+solo quando se ne apre la scheda.
+
+Ordinamento per data reale (anno, mese, giorno; una data illeggibile va in
+fondo; a parità, il nome) oppure per nome; ricerca senza distinzione di
+maiuscole su nome, sottotitolo e id; filtri per periodo e per tipo.
+
+### Campi aggiunti al manifesto (facoltativi, schema 1)
+
+| Campo | Valori | Significato |
+|---|---|---|
+| `kind` | `historical`, `demo`, `test` | storico o no; un tipo non dichiarato non è mai offerto come storia |
+| `subtitle`, `summary` | testo | riga sotto il titolo, sintesi della scheda |
+| `region`, `coverage` | testo | area coperta e cosa contiene |
+| `date_precision` | `day` (predefinito), `month`, `year` | come mostrare la data: «1º gennaio 1492», «gennaio 1492», «1492» |
+| `historical_status` | `verified`, `partial`, `reconstruction`, `approximation`, `draft`, `unverified` | stato storico dichiarato |
+| `sources` | elenco di testi | fonti principali mostrate nella scheda |
+| `counts` | `{states, provinces}` | numeri dichiarati; se non coincidono con i dati: avviso `scenario.counts_mismatch` |
+
+Un valore sconosciuto è un errore (`scenario.field_value`). `verified` senza
+una revisione registrata nella provenienza è segnalato
+(`scenario.historical_status_unsupported`) e il catalogo lo tratta come non
+verificato.
+
+### Tre stati separati
+
+- **tecnico**: caricabile, non caricabile, incompleto (un file di modulo
+  manca), non supportato (altro schema), non ancora controllato;
+- **storico**: lo stato dichiarato, corretto solo verso il basso;
+- **giocabilità**: non disponibile (tecnico non caricabile, disattivato,
+  duplicato), sperimentale (non storico, come `demo_1444`), disponibile
+  (verificato), disponibile con avvisi storici (bozza o ricostruzione con limiti
+  dichiarati), in sviluppo (non verificato, o senza limiti dichiarati).
+
+La scelta (`world::select_scenario`) consegna id, data d'inizio, versione dei
+dati e impronta del contenuto; se i dati cambiano dopo la scelta il gioco
+rifiuta di avviarli e chiede di riaprire il catalogo.
+
+### Dataset regionali
+
+Un dataset storico può coprire una sola regione del censimento
+(`"coverage": "regional"` in `regions.json`, elenco in
+`scripts/history/datasets.js`): le regole territoriali sono richieste solo per
+le sue province. `italia_1492` (Penisola italiana e isole, 1º gennaio 1492) è il
+primo: `node scripts/history/run.js italia_1492`, poi
+`aeternum_history build --dataset data/history/italia_1492 --campaign italia_1492 --name "Italia 1492"`.

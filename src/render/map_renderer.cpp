@@ -23,6 +23,7 @@ constexpr Rgba kPhysicalProvinceBorder{40, 30, 24, 72};  // on the physical map:
 constexpr Rgba kGroupBorder{84, 22, 16, 235};      // international border (political map): heavier than coasts
 constexpr Rgba kTerritoryLine{252, 244, 214, 110};  // provinces of the selected state
 constexpr Rgba kTerritoryBorder{214, 172, 82, 235}; // land boundary of the selected state
+constexpr Rgba kTerritoryWash{255, 244, 214, 44};    // phase 4.7: the provinces of the highlighted state (start screen)
 constexpr Rgba kGraticuleColor{214, 200, 160, 40};
 constexpr Rgba kRelief{92, 64, 40, 255};
 constexpr Rgba kModernBorder{176, 74, 58, 170};
@@ -911,6 +912,9 @@ void MapRenderer::render(const map::Camera& camera, const FrameOptions& options)
         // Province borders: hairlines (multisampled), the finest level of the hierarchy.
         if (provinces != nullptr && options.show_province_borders && (options.mode != MapMode::Physical || !coarse))
             draw_lines(*provinces, options.mode == MapMode::Physical ? kPhysicalProvinceBorder : kProvinceBorder);
+        if (options.mode == MapMode::Political && options.territory_wash && provinces != nullptr)
+            for (const std::uint32_t f : highlight_features_)
+                if (f < provinces->source->features.size()) draw_feature_fill(*provinces, f, kTerritoryWash);
         if (options.mode == MapMode::Political) draw_territory_outlines();
         // Hover and selection fills: a faint wash under the cursor, a clearer one on the selection.
         const GpuLayer* hover_layer = options.hover.layer.empty() ? nullptr : find(options.hover.layer);
@@ -957,7 +961,7 @@ void MapRenderer::render(const map::Camera& camera, const FrameOptions& options)
         gl::UseProgram(quad_program_);
         view(u_quad_view_, u_quad_offset_, u_quad_viewport_);
         if (options.mode != MapMode::Physical) draw_quads(border_lods_[map::line_lod_level(ppu, 1.0)], kGroupBorder, 1.1f * ls);  // 1 px of error on a ~2 px line: unseen
-        if (options.mode == MapMode::Political) draw_quads(highlight_quads_, kTerritoryBorder, 1.6f * ls);
+        if (options.mode == MapMode::Political) draw_quads(highlight_quads_, kTerritoryBorder, 1.6f * ls * (1.0f + 0.9f * std::clamp(options.territory_pulse, 0.0f, 1.0f)));
         // The outlines of one feature: few segments, the geometry shader on the layer's own buffers.
         gl::UseProgram(line_program_);
         if (hover_layer != nullptr && !hover_is_selection) draw_wide_feature(*hover_layer, options.hover.feature, kHoverLine, 0.8f * ls);

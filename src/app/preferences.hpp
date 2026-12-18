@@ -29,7 +29,11 @@ struct Preferences {
     bool rivers = true;
     bool animations = true;  // interface animations (the national panel sliding in)
     // Game.
-    int autosave_months = 12;  // 0 (off), 1, 6, 12
+    // Phase 4.4: on or off, every 1, 3, 12 or 60 months of the game, kept copies 2-10 (game::kAutosaveCopiesMin/Max).
+    // A file of before 4.4 had autosave_months 0 (off), 1, 6 or 12: 0 is read as off, 6 as every 3 months.
+    bool autosave = true;
+    int autosave_months = 12;
+    int autosave_copies = 5;
     // Audio (phase 2.14): volumes in percent, 0-100, and the switches. Missing keys (a file of before 2.14) are the defaults.
     int volume_master = 80, volume_music = 60, volume_ui = 70, volume_game = 80, volume_ambient = 60;
     bool mute = false, mute_music = false, mute_effects = false;
@@ -42,7 +46,8 @@ struct WindowSize {
     int width, height;
 };
 [[nodiscard]] const std::vector<WindowSize>& window_sizes();
-[[nodiscard]] const std::vector<int>& autosave_choices();  // months: 0, 1, 6, 12
+[[nodiscard]] const std::vector<int>& autosave_choices();  // months: 1, 3, 12, 60
+[[nodiscard]] const std::vector<int>& autosave_copy_choices();  // 2-10
 // Percent, the steps of the tokens (scale.user_steps, ui::UiScale::default_steps(); a test keeps them equal).
 [[nodiscard]] const std::vector<int>& ui_scale_choices();
 

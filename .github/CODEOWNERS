@@ -1,0 +1,17 @@
+# Phase 5.3C (docs/development/RESEARCH_HISTORY_CI.md §5): changes to the
+# research-history protection need the review of the code owner.
+# The owner is the only collaborator of the repository: see the phase report.
+
+/.github/workflows/                                @francescoguarino799
+/.github/CODEOWNERS                                @francescoguarino799
+/scripts/ci/                                       @francescoguarino799
+/scripts/check_research_history.sh                 @francescoguarino799
+/ci/research-history-bootstrap.txt                 @francescoguarino799
+/data/history/vocabulary/                          @francescoguarino799
+/src/sources/                                      @francescoguarino799
+/tests/test_sources.cpp                            @francescoguarino799
+/tests/test_historical_research_p51.cpp            @francescoguarino799
+/tests/test_province_census_p52.cpp                @francescoguarino799
+/tests/test_political_organizations_p53.cpp        @francescoguarino799
+/tests/test_stabilization_p53b.cpp                 @francescoguarino799
+/tests/fixtures/research/                          @francescoguarino799

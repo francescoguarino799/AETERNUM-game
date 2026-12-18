@@ -1,0 +1,1670 @@
+{
+  "census": [
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.rus_belgorod.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, RYA.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "LIT",
+          "ORA",
+          "RYA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.rus_belgorod"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 27631,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Belgorod",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.rus_belgorod.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_belgorod",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.none.rus_ingush.vainakh"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "dataset_1444": {
+        "attribution": "no_polity_identified",
+        "confidence": "low",
+        "rule": "t.none.rus_ingush"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 16141,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Cecenia",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.none.rus_ingush.vainakh"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_chechnya",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.none.rus_ingush.vainakh"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "dataset_1444": {
+        "attribution": "no_polity_identified",
+        "confidence": "low",
+        "rule": "t.none.rus_ingush"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 3246.7,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Inguscezia",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.none.rus_ingush.vainakh"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_ingush",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.none.rus_nenets.komi",
+            "c1444.none.rus_nenets.nenets"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "dataset_1444": {
+        "attribution": "no_polity_identified",
+        "confidence": "low",
+        "rule": "t.none.rus_nenets"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 414790.4,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Repubblica dei Komi",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.none.rus_nenets.komi",
+          "c1444.none.rus_nenets.nenets"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_komi",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.tributary_peoples.rus_mordovia.mordvini"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "dataset_1444": {
+        "attribution": "tributary_peoples",
+        "claimed_by": [
+          "KAZ",
+          "MOS",
+          "ORA"
+        ],
+        "confidence": "low",
+        "rule": "t.tributary_peoples.rus_mordovia"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 25803.6,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Mordovia",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.tributary_peoples.rus_mordovia.mordvini"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_mordovia",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Il dataset della Fase 2.5 indica un rapporto tributario da documentare (relazione «tributary», autorità esterna da identificare).",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.none.rus_nenets.komi",
+            "c1444.none.rus_nenets.nenets"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "dataset_1444": {
+        "attribution": "no_polity_identified",
+        "confidence": "low",
+        "rule": "t.none.rus_nenets"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 176561.2,
+        "coastal": true,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Nenec",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.none.rus_nenets.komi",
+          "c1444.none.rus_nenets.nenets"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_nenets",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.none.rus_north_ossetia.alani"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "dataset_1444": {
+        "attribution": "no_polity_identified",
+        "confidence": "low",
+        "rule": "t.none.rus_north_ossetia"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 7957.8,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Ossezia Settentrionale-Alania",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.none.rus_north_ossetia.alani"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_north_ossetia",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.tributary_peoples.rus_mordovia.mordvini"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "dataset_1444": {
+        "attribution": "tributary_peoples",
+        "claimed_by": [
+          "KAZ",
+          "MOS",
+          "ORA"
+        ],
+        "confidence": "low",
+        "rule": "t.tributary_peoples.rus_mordovia"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 43219.2,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Penza",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.tributary_peoples.rus_mordovia.mordvini"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_penza",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Il dataset della Fase 2.5 indica un rapporto tributario da documentare (relazione «tributary», autorità esterna da identificare).",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.uncertain.rus_perm.komi"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "dataset_1444": {
+        "attribution": "uncertain",
+        "confidence": "low",
+        "gap": "gap_grande_perm",
+        "rule": "t.uncertain.rus_perm"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 160442.2,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Territorio di Perm'",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.uncertain.rus_perm.komi"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_perm",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Il dataset della Fase 2.5 classifica l'attribuzione come incerta.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.none.rus_sverdlovsk.mansi"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "dataset_1444": {
+        "attribution": "no_polity_identified",
+        "confidence": "low",
+        "rule": "t.none.rus_sverdlovsk"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 193548.4,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Sverdlovsk",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.none.rus_sverdlovsk.mansi"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_sverdlovsk",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.rus_belgorod.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, RYA.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "LIT",
+          "ORA",
+          "RYA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.rus_belgorod"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 34320.5,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Tambov",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.rus_belgorod.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_tambov",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.rus_belgorod.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, RYA.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "LIT",
+          "ORA",
+          "RYA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.rus_belgorod"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 52088.2,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "rus",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Voronež",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.rus_belgorod.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "rus_voronezh",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.ukr_kharkiv.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, CRI.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "CRI",
+          "LIT",
+          "ORA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.ukr_kharkiv"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 31721.1,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "ukr",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Dnipropetrovs'k",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.ukr_kharkiv.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "ukr_dnipropetrovs_k",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.ukr_kharkiv.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, CRI.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "CRI",
+          "LIT",
+          "ORA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.ukr_kharkiv"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 26521,
+        "coastal": true,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "ukr",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Donec'k",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.ukr_kharkiv.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "ukr_donets_k",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.ukr_kharkiv.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, CRI.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "CRI",
+          "LIT",
+          "ORA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.ukr_kharkiv"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 31285.9,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "ukr",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Charkiv",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.ukr_kharkiv.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "ukr_kharkiv",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.ukr_kharkiv.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, CRI.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "CRI",
+          "LIT",
+          "ORA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.ukr_kharkiv"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 26109,
+        "coastal": true,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "ukr",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Cherson",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.ukr_kharkiv.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "ukr_kherson",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.ukr_kharkiv.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, CRI.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "CRI",
+          "LIT",
+          "ORA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.ukr_kharkiv"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 24411.1,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "ukr",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Kirovohrad",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.ukr_kharkiv.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "ukr_kirovohrad",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.ukr_kharkiv.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, CRI.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "CRI",
+          "LIT",
+          "ORA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.ukr_kharkiv"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 26227.5,
+        "coastal": false,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "ukr",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Luhans'k",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.ukr_kharkiv.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "ukr_luhans_k",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.ukr_kharkiv.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, CRI.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "CRI",
+          "LIT",
+          "ORA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.ukr_kharkiv"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 23481.6,
+        "coastal": true,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "ukr",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Mykolaïv",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.ukr_kharkiv.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "ukr_mykolayiv",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "classifications": [
+        {
+          "category": "inhabited_no_identified_polity",
+          "claims": [
+            "c1444.contested_frontier.ukr_kharkiv.tatari"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "controversy": {
+        "reasons": "Il dataset della Fase 2.5 descrive una steppa di frontiera senza controllo stabile, rivendicata da LIT, ORA, CRI.",
+        "status": "open",
+        "unknowns": "Quale autorità, se una, esercitasse un controllo o riscuotesse tributi nel 1444."
+      },
+      "dataset_1444": {
+        "attribution": "contested_frontier",
+        "claimed_by": [
+          "CRI",
+          "LIT",
+          "ORA"
+        ],
+        "confidence": "low",
+        "rule": "t.contested_frontier.ukr_kharkiv"
+      },
+      "gaps": "Una sola fonte di supporto (Wikipedia in inglese), non confrontata affermazione per affermazione; nessuna fonte nelle lingue dell'area.",
+      "geography": {
+        "area_km2": 27006.1,
+        "coastal": true,
+        "continent": "europe",
+        "macroregion": "europe",
+        "modern_reference": "ukr",
+        "subregion": "europa_orientale"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "name": "Zaporižžja",
+      "precision": "approximate_area",
+      "presence": {
+        "claims": [
+          "c1444.contested_frontier.ukr_kharkiv.tatari"
+        ],
+        "status": "probable"
+      },
+      "province": "ukr_zaporizhzhya",
+      "research_needs": "Verificare la presenza a scala di provincia; identificare organizzazioni politiche, comunità e relazioni territoriali; sostituire la fonte enciclopedica con fonti primarie o secondarie dell'area non coperta dall'inventario della Fase 5.1. Frontiera contesa secondo il dataset della Fase 2.5.",
+      "revision": 1,
+      "status": "draft"
+    }
+  ],
+  "claims": [
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "low"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.contested_frontier.rus_belgorod",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "id": "c1444.contested_frontier.rus_belgorod.tatari",
+      "information_type": "territorial_relation",
+      "notes": "Importata dalla regola t.contested_frontier.rus_belgorod (owner_status contested_frontier) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione. Nota della Fase 2.5: Campi selvaggi: steppa di frontiera senza controllo stabile.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "rus_belgorod"
+        },
+        {
+          "fit": "approximate",
+          "province": "rus_tambov"
+        },
+        {
+          "fit": "approximate",
+          "province": "rus_voronezh"
+        }
+      ],
+      "revision": 1,
+      "sources": [
+        {
+          "locator": {
+            "document": "Wild Fields",
+            "resource_id": "rev. 1379051822",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1379051822"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "draft",
+      "subject": "people.tatari",
+      "summary": "Presenza di «Tatari nomadi delle steppe» nelle province della regola t.contested_frontier.rus_belgorod al 1444, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "frequented"
+      }
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "low"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.contested_frontier.ukr_kharkiv",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "id": "c1444.contested_frontier.ukr_kharkiv.tatari",
+      "information_type": "territorial_relation",
+      "notes": "Importata dalla regola t.contested_frontier.ukr_kharkiv (owner_status contested_frontier) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione. Nota della Fase 2.5: Steppa dei Campi selvaggi: nomadi tatari, nessun confine stabile.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "ukr_dnipropetrovs_k"
+        },
+        {
+          "fit": "approximate",
+          "province": "ukr_donets_k"
+        },
+        {
+          "fit": "approximate",
+          "province": "ukr_kharkiv"
+        },
+        {
+          "fit": "approximate",
+          "province": "ukr_kherson"
+        },
+        {
+          "fit": "approximate",
+          "province": "ukr_kirovohrad"
+        },
+        {
+          "fit": "approximate",
+          "province": "ukr_luhans_k"
+        },
+        {
+          "fit": "approximate",
+          "province": "ukr_mykolayiv"
+        },
+        {
+          "fit": "approximate",
+          "province": "ukr_zaporizhzhya"
+        }
+      ],
+      "revision": 1,
+      "sources": [
+        {
+          "locator": {
+            "document": "Wild Fields",
+            "resource_id": "rev. 1379051822",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1379051822"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "draft",
+      "subject": "people.tatari",
+      "summary": "Presenza di «Tatari nomadi delle steppe» nelle province della regola t.contested_frontier.ukr_kharkiv al 1444, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "frequented"
+      }
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "low"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.none.rus_ingush",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "id": "c1444.none.rus_ingush.vainakh",
+      "information_type": "territorial_relation",
+      "notes": "Importata dalla regola t.none.rus_ingush (owner_status no_polity_identified) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "rus_chechnya"
+        },
+        {
+          "fit": "approximate",
+          "province": "rus_ingush"
+        }
+      ],
+      "revision": 1,
+      "sources": [
+        {
+          "locator": {
+            "document": "Vainakh peoples",
+            "resource_id": "rev. 1381248678",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1381248678"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "draft",
+      "subject": "people.vainakh",
+      "summary": "Presenza di «Popoli vainakh (ceceni e ingusci)» nelle province della regola t.none.rus_ingush al 1444, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "inhabited"
+      }
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "low"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.none.rus_nenets",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "id": "c1444.none.rus_nenets.komi",
+      "information_type": "territorial_relation",
+      "notes": "Importata dalla regola t.none.rus_nenets (owner_status no_polity_identified) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione. Nota della Fase 2.5: Novgorod e Mosca riscuotono tributi: nessun controllo territoriale documentato.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "rus_komi"
+        },
+        {
+          "fit": "approximate",
+          "province": "rus_nenets"
+        }
+      ],
+      "revision": 1,
+      "sources": [
+        {
+          "locator": {
+            "document": "Samoyedic peoples",
+            "resource_id": "rev. 1344332199",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1344332199"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "draft",
+      "subject": "people.komi",
+      "summary": "Presenza di «Komi e zirjani» nelle province della regola t.none.rus_nenets al 1444, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "inhabited"
+      }
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "low"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.none.rus_nenets",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "id": "c1444.none.rus_nenets.nenets",
+      "information_type": "territorial_relation",
+      "notes": "Importata dalla regola t.none.rus_nenets (owner_status no_polity_identified) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione. Nota della Fase 2.5: Novgorod e Mosca riscuotono tributi: nessun controllo territoriale documentato.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "rus_komi"
+        },
+        {
+          "fit": "approximate",
+          "province": "rus_nenets"
+        }
+      ],
+      "revision": 1,
+      "sources": [
+        {
+          "locator": {
+            "document": "Samoyedic peoples",
+            "resource_id": "rev. 1344332199",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1344332199"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "draft",
+      "subject": "people.nenets",
+      "summary": "Presenza di «Nenec (samoiedi)» nelle province della regola t.none.rus_nenets al 1444, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "inhabited"
+      }
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "low"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.none.rus_north_ossetia",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "id": "c1444.none.rus_north_ossetia.alani",
+      "information_type": "territorial_relation",
+      "notes": "Importata dalla regola t.none.rus_north_ossetia (owner_status no_polity_identified) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione. Nota della Fase 2.5: Il regno di Alania è distrutto alla fine del XIV secolo.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "rus_north_ossetia"
+        }
+      ],
+      "revision": 1,
+      "sources": [
+        {
+          "locator": {
+            "document": "Alania",
+            "resource_id": "rev. 1381259041",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1381259041"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "draft",
+      "subject": "people.alani",
+      "summary": "Presenza di «Osseti (alani)» nelle province della regola t.none.rus_north_ossetia al 1444, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "inhabited"
+      }
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "low"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.none.rus_sverdlovsk",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "id": "c1444.none.rus_sverdlovsk.mansi",
+      "information_type": "territorial_relation",
+      "notes": "Importata dalla regola t.none.rus_sverdlovsk (owner_status no_polity_identified) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "rus_sverdlovsk"
+        }
+      ],
+      "revision": 1,
+      "sources": [
+        {
+          "locator": {
+            "document": "Mansi people",
+            "resource_id": "rev. 1377950517",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1377950517"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "draft",
+      "subject": "people.mansi",
+      "summary": "Presenza di «Mansi (voguli)» nelle province della regola t.none.rus_sverdlovsk al 1444, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "inhabited"
+      }
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "low"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.tributary_peoples.rus_mordovia",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "id": "c1444.tributary_peoples.rus_mordovia.mordvini",
+      "information_type": "territorial_relation",
+      "notes": "Importata dalla regola t.tributary_peoples.rus_mordovia (owner_status tributary_peoples) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "rus_mordovia"
+        },
+        {
+          "fit": "approximate",
+          "province": "rus_penza"
+        }
+      ],
+      "revision": 1,
+      "sources": [
+        {
+          "locator": {
+            "document": "Mordvins",
+            "resource_id": "rev. 1377935918",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1377935918"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "draft",
+      "subject": "people.mordvini",
+      "summary": "Presenza di «Mordvini (erzja e mokša)» nelle province della regola t.tributary_peoples.rus_mordovia al 1444, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "inhabited"
+      }
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "low"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.uncertain.rus_perm",
+          "revision": 1,
+          "to": "draft"
+        }
+      ],
+      "id": "c1444.uncertain.rus_perm.komi",
+      "information_type": "territorial_relation",
+      "notes": "Importata dalla regola t.uncertain.rus_perm (owner_status uncertain) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione. Nota della Fase 2.5: Principato della Grande Perm' attestato solo dalla metà del secolo.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "rus_perm"
+        }
+      ],
+      "revision": 1,
+      "sources": [
+        {
+          "locator": {
+            "document": "Great Perm",
+            "resource_id": "rev. 1363392819",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1363392819"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "draft",
+      "subject": "people.komi",
+      "summary": "Presenza di «Komi e zirjani» nelle province della regola t.uncertain.rus_perm al 1444, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "inhabited"
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "people.alani",
+      "kind": "people",
+      "names": [
+        {
+          "form": "Osseti (alani)",
+          "rationale": "Nome italiano adottato dal dataset della Fase 2.5; endonimi e forme attestate da documentare.",
+          "type": "game_convention"
+        }
+      ],
+      "notes": "Dataset della Fase 2.5: fonte Wikipedia (en) «Ossetians», stato draft."
+    },
+    {
+      "id": "people.komi",
+      "kind": "people",
+      "names": [
+        {
+          "form": "Komi e zirjani",
+          "rationale": "Nome italiano adottato dal dataset della Fase 2.5; endonimi e forme attestate da documentare.",
+          "type": "game_convention"
+        }
+      ],
+      "notes": "Dataset della Fase 2.5: fonte Wikipedia (en) «Komi peoples», stato draft."
+    },
+    {
+      "id": "people.mansi",
+      "kind": "people",
+      "names": [
+        {
+          "form": "Mansi (voguli)",
+          "rationale": "Nome italiano adottato dal dataset della Fase 2.5; endonimi e forme attestate da documentare.",
+          "type": "game_convention"
+        }
+      ],
+      "notes": "Dataset della Fase 2.5: fonte Wikipedia (en) «Mansi people», stato draft."
+    },
+    {
+      "id": "people.mordvini",
+      "kind": "people",
+      "names": [
+        {
+          "form": "Mordvini (erzja e mokša)",
+          "rationale": "Nome italiano adottato dal dataset della Fase 2.5; endonimi e forme attestate da documentare.",
+          "type": "game_convention"
+        }
+      ],
+      "notes": "Dataset della Fase 2.5: fonte Wikipedia (en) «Mordvins», stato draft."
+    },
+    {
+      "id": "people.nenets",
+      "kind": "people",
+      "names": [
+        {
+          "form": "Nenec (samoiedi)",
+          "rationale": "Nome italiano adottato dal dataset della Fase 2.5; endonimi e forme attestate da documentare.",
+          "type": "game_convention"
+        }
+      ],
+      "notes": "Dataset della Fase 2.5: fonte Wikipedia (en) «Nenets», stato draft."
+    },
+    {
+      "id": "people.tatari",
+      "kind": "people",
+      "names": [
+        {
+          "form": "Tatari nomadi delle steppe",
+          "rationale": "Nome italiano adottato dal dataset della Fase 2.5; endonimi e forme attestate da documentare.",
+          "type": "game_convention"
+        }
+      ],
+      "notes": "Gruppi nomadi della steppa pontica e caspica. Dataset della Fase 2.5: fonte Wikipedia (en) «Nogais», stato draft."
+    },
+    {
+      "id": "people.vainakh",
+      "kind": "people",
+      "names": [
+        {
+          "form": "Popoli vainakh (ceceni e ingusci)",
+          "rationale": "Nome italiano adottato dal dataset della Fase 2.5; endonimi e forme attestate da documentare.",
+          "type": "game_convention"
+        }
+      ],
+      "notes": "Dataset della Fase 2.5: fonte Wikipedia (en) «Vainakh peoples», stato draft."
+    }
+  ],
+  "region": "Censimento 1444 delle province senza proprietario: Europa",
+  "schema": "aeternum-research/1"
+}

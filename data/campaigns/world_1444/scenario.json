@@ -1,0 +1,47 @@
+{
+	"$comment": "Manifesto dello scenario (schema 1, docs/campaigns.md). Scritto a mano: i dati stanno in campaign.json, generato da aeternum_history, e nella sua provenienza. Il gioco non scrive mai questi file.",
+	"schema": 1,
+	"id": "world_1444",
+	"name": "Mondo, 1º gennaio 1444",
+	"subtitle": "Il mondo all'inizio del 1444",
+	"summary": "Trecento entità politiche su tutta la mappa: le province, i sovrani e le relazioni del dataset storico del 1444.",
+	"description": "Il mondo all'inizio del 1444: 300 entità politiche, le loro province, i sovrani e le relazioni documentate nel dataset data/history/1444.",
+	"start_date": "1444-01-01",
+	"date_precision": "day",
+	"data_version": 1,
+	"period": "1444–1821",
+	"status": "draft",
+	"kind": "historical",
+	"historical_status": "draft",
+	"enabled": true,
+	"region": "Mondo intero",
+	"coverage": "Tutte le 2934 province di terra della mappa; per 1122 nessuna entità politica è identificata a questa scala e restano senza titolare (data/history/1444/reports/coverage.md).",
+	"counts": { "states": 300, "provinces": 2934 },
+	"sources": [
+		"Wikipedia in inglese: 957 voci con revisione registrata (data/history/1444/citations.json)",
+		"Wikidata (CC0): cariche, nascite e morti dei sovrani (data/history/1444/wikidata.json)"
+	],
+	"geography": "data/geo/build/world.aegeo",
+	"modules": {
+		"politics": { "file": "data/campaigns/world_1444/campaign.json", "section": "nations" },
+		"territory": { "file": "data/campaigns/world_1444/campaign.json", "section": "provinces" },
+		"diplomacy": { "file": "data/campaigns/world_1444/campaign.json", "section": "relations" },
+		"military": { "source": "rules", "file": "data/rules/military.json" },
+		"economy": { "source": "rules", "file": "data/rules/economy.json" },
+		"provenance": { "file": "data/provenance/campaigns/world_1444.json" }
+	},
+	"provenance": "Generato da aeternum_history build a partire da data/history/1444 (Wikipedia e Wikidata, revisioni citate per ogni attribuzione). Ogni attribuzione è una bozza: nessun dato è stato verificato da una persona.",
+	"limitations": [
+		"Le province sono unità amministrative moderne: ognuna va al titolare prevalente nel 1444, i confini non sono quelli del 1444.",
+		"Eserciti, tesori ed eredi sono generati dalle regole del motore: dati originali AETERNUM, non storici. Dove i dati non identificano un sovrano non ne viene inventato uno.",
+		"Nessuna attribuzione è stata ancora rivista da una persona."
+	],
+	"requirements": [
+		"data/rules/time.json",
+		"data/rules/economy.json",
+		"data/rules/military.json",
+		"data/rules/diplomacy.json",
+		"data/rules/dynasty.json",
+		"data/rules/politics.json"
+	]
+}

@@ -21,6 +21,7 @@ std::string register_game_commands(ui::Shortcuts& s) {
     add("game.quickload", "Caricamento rapido", "Riprende il salvataggio rapido, dopo una conferma.", Scope::Map, {{"F9"}});
     add("game.screenshot", "Schermata", "Salva un'immagine della finestra nella cartella screenshots.", Scope::Map, {{"F12"}});
     add("ui.journal", "Registro", "Apre o chiude il registro della campagna.", Scope::Map, {{"J"}});
+    add("ui.chronicle", "Cronologia del mondo", "Apre o chiude la cronologia del mondo (ED-3.7).", Scope::Map, {{"L"}});
     add("ui.messages", "Messaggi", "Apre o chiude l'anteprima dei messaggi (letti e non letti).", Scope::Map, {{"M"}});
     add("ui.help", "Aiuto", "Mostra o nasconde i comandi.", Scope::Map, {{"F1"}});
     // Map modes and layers

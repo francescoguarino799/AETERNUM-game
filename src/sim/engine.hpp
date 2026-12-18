@@ -23,11 +23,16 @@
 #include "sim/movement_graph.hpp"
 #include "sim/policy.hpp"
 #include "sim/politics.hpp"
+#include "sim/statehood.hpp"
+#include "sim/rebellion.hpp"
+#include "sim/heraldry_evolution.hpp"
+#include "sim/state_formation.hpp"
 #include "sim/simulation.hpp"
 #include "sim/trade.hpp"
 
 namespace aeternum::world {
 struct WorldMap;
+struct Scenario;
 }
 
 namespace aeternum::sim {
@@ -51,7 +56,13 @@ struct EngineRules {
     std::optional<DiplomacyRules> diplomacy;
     std::shared_ptr<const DynastyRules> dynasty;
     std::optional<PoliticsRules> politics;
+    std::shared_ptr<const StatehoodRules> statehood;  // phase 3.1 (sim/statehood.hpp)
+    std::optional<RebellionRules> rebellion;           // ED-3.2 (sim/rebellion.hpp)
+    std::optional<StateRules> states;                  // ED-3.3 (sim/state_formation.hpp)
+    std::shared_ptr<const HeraldryRules> heraldry;     // ED-3.4 (sim/heraldry_evolution.hpp)
     std::shared_ptr<CourtEvents> court_events;
+    std::shared_ptr<const ChronicleRules> chronicle;  // ED-3.7 (sim/chronicle.hpp)
+    std::shared_ptr<const StrategyRules> strategy;    // ED-3.8 (sim/strategy.hpp)
     std::vector<EngineIssue> issues;
     // Phase 1.7, an experiment only: the payback horizon of the economic AI (AiEconomyPolicy::max_payback_months).
     // The game, the CLI and the export always use 240; only `aeternum_sim lab --investment-payback-months` changes it.
@@ -80,6 +91,26 @@ struct EngineInstalled {
 // Adds every system of the engine to a new or a loaded campaign, in the canonical order. Reads nothing
 // from a save: only the rules. Whatever is absent is skipped, so callers that accept a partial world can.
 EngineInstalled install_engine_systems(Simulation& simulation, EngineRules& rules, const world::WorldMap* map, std::shared_ptr<const MovementGraph> graph);
+
+// Phase 4.1: the second half of a load (load_save is the first), on the loaded game before it replaces anything: the
+// core rules and every system, which rebuild the derived data (place names, registries of older formats, indices),
+// then the invariants on the rebuilt state. False with `error`: the loaded game is to be thrown away, the caller's game
+// stays as it was.
+[[nodiscard]] bool complete_load(Simulation& loaded, EngineRules& rules, const world::WorldMap* map, std::shared_ptr<const MovementGraph> graph, std::string& error);
+
+// Phase 4.5: a new campaign from a scenario (world/scenario.hpp), built as a candidate apart from any game in progress:
+// the scenario's world copied (the scenario is never written), the core rules, its dated events, every system, the
+// treasuries and armies the scenario gives (its armies replace those the rules would raise), then the invariants. The
+// scenario should have passed validate_scenario. nullopt with `error`: only the candidate is lost.
+struct ScenarioStart {
+    DataEvents events;
+    EngineInstalled installed;
+};
+[[nodiscard]] std::optional<Simulation> start_scenario(const world::Scenario& scenario, Setup setup, EngineRules& rules, const world::WorldMap* map,
+                                                       std::shared_ptr<const MovementGraph> graph, std::string& error, ScenarioStart* report = nullptr);
+
+// The unit types of the military rules, for validate_scenario (empty without them).
+[[nodiscard]] std::vector<std::string> unit_type_ids(const EngineRules& rules);
 
 // The systems of a complete engine in the order they run: daily, monthly, yearly.
 [[nodiscard]] const std::vector<std::string>& canonical_system_names();

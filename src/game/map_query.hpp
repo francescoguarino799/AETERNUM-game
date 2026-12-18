@@ -4,6 +4,7 @@
 
 #include <array>
 #include <cstdint>
+#include <map>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -54,13 +55,20 @@ private:
 
 using Rgba = std::array<std::uint8_t, 4>;
 
-// Political map: owner colour, or a neutral tone for provinces without owner.
+// Phase 4.7: a province the campaign does not describe at all (outside a regional scenario): a cool, muted grey, apart
+// from the parchment of the provinces the scenario leaves without holder.
+inline constexpr Rgba kOutsideScenario{132, 138, 136, 255};
+// Political map: owner colour, a neutral tone for provinces without owner, kOutsideScenario for those not described.
 [[nodiscard]] std::vector<Rgba> political_colors(const world::WorldMap& map, const world::Campaign* campaign);
 // Occupation (docs/military.md): per province feature, the colour of the state
 // that controls it when that is not its owner (the hatch of the political map),
 // alpha 0 otherwise. Only the `controller` of the campaign counts: an enemy army
 // in the province, or an occupation still under way, is not an occupation.
-[[nodiscard]] std::vector<Rgba> occupation_colors(const world::WorldMap& map, const world::Campaign* campaign);
+// ED-3.2: a province held by a revolt (controller "~R<id>") takes kRebel at full strength; `revolts` (province ->
+// alpha, game::revolt_areas) adds the provinces that support a movement, fainter, where no occupier is drawn.
+inline constexpr Rgba kRebel{70, 26, 34, 255};  // dark oxblood: apart from the battle red and from every state colour's darkening
+[[nodiscard]] std::vector<Rgba> occupation_colors(const world::WorldMap& map, const world::Campaign* campaign,
+                                                  const std::map<std::string, int>* revolts = nullptr);
 // Colour of one province: the holder's colour (washed when the attribution is
 // uncertain), parchment when no polity holds it, lighter when uninhabited.
 [[nodiscard]] Rgba political_color(const world::Campaign& campaign, const world::ProvinceState& state);

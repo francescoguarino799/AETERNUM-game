@@ -31,7 +31,7 @@ struct WarRecord {
 
 // One thing a treaty does. Each kind reads only the fields it needs.
 struct PeaceClause {
-    std::string kind;  // cede_province | return_province | reparations | liberate_state | independence | vassalize | personal_union | common_ruler | abdication | annex | release_prisoner | ransom | status_quo
+    std::string kind;  // cede_province | return_province | reparations | liberate_state | independence | vassalize | personal_union | common_ruler | abdication | annex | release_prisoner | ransom | renounce_claim (ED-3.6) | status_quo
     std::string province;
     std::string tag;              // the state concerned: freed, made independent
     std::int64_t money = 0;       // reparations: d.c. a month; ransom: d.c. once

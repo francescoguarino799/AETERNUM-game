@@ -1,4 +1,5 @@
 #include "sim/succession.hpp"
+#include "sim/state_formation.hpp"
 
 #include <algorithm>
 #include <vector>
@@ -8,6 +9,7 @@
 #include "sim/economy.hpp"
 #include "sim/military.hpp"
 #include "sim/random.hpp"
+#include "sim/territory.hpp"
 
 namespace aeternum::sim {
 
@@ -139,7 +141,7 @@ ActionResult unite_crowns(GameState& s, const std::string& junior, const std::st
     return {true, {}};
 }
 
-void dissolve_union(GameState& s, const std::string& junior, const std::string& why) {
+void dissolve_union(GameState& s, const std::string& junior, const std::string& why, bool leaves_claim) {
     const CrownUnion* u = union_of(s, junior);
     if (!u) return;
     const std::string senior = u->senior;
@@ -148,6 +150,10 @@ void dissolve_union(GameState& s, const std::string& junior, const std::string& 
     s.crown_unions.erase(std::remove_if(s.crown_unions.begin(), s.crown_unions.end(), [&](const CrownUnion& x) { return x.junior == junior; }), s.crown_unions.end());
     s.changes.owners = true;
     s.log.push_back({s.today, "union_ended", junior, "finisce l'unione tra " + name_of(s, junior) + " e " + name_of(s, senior) + ": " + why});
+    if (leaves_claim && s.diplomacy_rules && s.diplomacy_rules->treaties.claim_succession_years > 0)
+        if (const world::Nation* n = s.campaign.nation(junior); n && !n->capital.empty())
+            (void)add_claim(s, senior, n->capital, "succession", "unione con " + name_of(s, junior) + " finita: " + why,
+                            s.today + s.diplomacy_rules->treaties.claim_succession_years * 365);
 }
 
 ActionResult can_incorporate(const GameState& s, const MilitaryRules& r, const std::string& senior, const std::string& junior) {
@@ -166,12 +172,19 @@ ActionResult can_incorporate(const GameState& s, const MilitaryRules& r, const s
 
 ActionResult incorporate(GameState& s, const MilitaryRules& r, const std::string& senior, const std::string& junior, bool record) {
     if (auto check = can_incorporate(s, r, senior, junior); !check.ok) return check;
-    dissolve_union(s, junior, "i due regni diventano uno");
-    for (auto& [id, p] : s.campaign.provinces) {
-        if (p.owner != junior) continue;
-        p.owner = senior;
-        p.controller.clear();
-        s.taken_from.erase(id);
+    dissolve_union(s, junior, "i due regni diventano uno", false);
+    {
+        // ED-3.5: through the one transfer of sovereignty; the senior's capital stays, the junior ends below.
+        TransferRequest q;
+        for (const auto& [id, p] : s.campaign.provinces)
+            if (p.owner == junior) q.provinces.push_back(id);
+        q.to = senior;
+        q.kind = "incorporation";
+        q.category = "dynastic";
+        q.cause = name_of(s, junior) + " è incorporato in " + name_of(s, senior) + " dopo una lunga unione delle corone";
+        q.cession = CessionMark::Keep;
+        q.move_capitals = false;
+        if (!q.provinces.empty()) (void)transfer_provinces(s, q);
     }
     std::vector<std::uint64_t> armies;
     for (const auto& [id, a] : s.armies)
@@ -180,6 +193,8 @@ ActionResult incorporate(GameState& s, const MilitaryRules& r, const std::string
     s.changes.owners = true;
     if (record) s.diplomatic_history.push_back({s.today, "incorporation", senior, junior, name_of(s, junior) + " è incorporato in " + name_of(s, senior)});
     s.log.push_back({s.today, "incorporation", senior, name_of(s, junior) + " è incorporato in " + name_of(s, senior) + " dopo una lunga unione"});
+    // ED-3.3: the junior realm is not left as a state without land: it ends, absorbed by the senior (a dynastic unification).
+    absorb_state(s, junior, senior, "unificazione dinastica: incorporato in " + name_of(s, senior) + " dopo una lunga unione delle corone");
     return {true, {}};
 }
 

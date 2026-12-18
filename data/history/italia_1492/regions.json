@@ -1,0 +1,33 @@
+{
+ "schema": "aeternum-history-regions/1",
+ "start_date": "1492-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "coverage": "regional",
+ "macroregions": [
+  {
+   "id": "europe",
+   "name": "Europa",
+   "subregions": [
+    {
+     "id": "italia",
+     "name": "Penisola italiana e isole",
+     "countries": [
+      "smr",
+      "vat",
+      "mlt",
+      "mco"
+     ],
+     "inventory": "examined",
+     "notes": "Pilota a 46 province storiche; la granularità non distingue le signorie minori.",
+     "review_sources": [
+      "The New Cambridge Medieval History, vol. VII, c.1415–c.1500, a cura di C. Allmand (Cambridge University Press, 1998)"
+     ],
+     "provinces": [],
+     "province_sets": [
+      "italia_pilota"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -43,7 +43,7 @@ licenza, versione e revisione della fonte stanno nel registro, una volta sola.
 | `id` | sì | `snake_case`, stabile, univoco |
 | `title`, `creator` | sì | titolo; autore o istituzione responsabile |
 | `publisher` | no | ente che pubblica, se noto |
-| `url` | sì | URL ufficiale (http/https) |
+| `url` | sì per le fonti digitali | URL ufficiale (http/https); le fonti a stampa e d'archivio (`medium`) non ne hanno bisogno |
 | `dataset_version` | no | versione del dataset |
 | `accessed_at` | no (avviso se `in_use`) | data di consultazione `YYYY-MM-DD`, non futura |
 | `publication_date` | no | `YYYY`, `YYYY-MM` o `YYYY-MM-DD` |
@@ -62,6 +62,8 @@ licenza, versione e revisione della fonte stanno nel registro, una volta sola.
 | `notes` | no | metodo, limiti, affidabilità |
 | `usage` | sì | `in_use` / `candidate` / `excluded` |
 | `review` | sì | stato e storia della revisione (§4) |
+
+La Fase 5.1 ha aggiunto campi bibliografici facoltativi (`source_class`, `source_type`, `medium`, `languages`, `edition`, `isbn`, `doi`, `content_updated_at`, `archive`, `limitations`, `supersedes`, `depends_on`): sono descritti in [history/HISTORICAL_SOURCES_REGISTER.md](history/HISTORICAL_SOURCES_REGISTER.md) §1.1.
 
 Ciò che non è stato verificato resta vuoto o `unknown`: non si inventano date,
 autori, versioni, licenze o hash. Una chiave sconosciuta produce un avviso,
@@ -193,6 +195,7 @@ Una bozza (`draft`) può ancora mancare di fonti (avviso); da `in_review` in poi
 | `high` | fonti primarie o studi concordi; nessuna divergenza nota |
 | `medium` | una sola fonte affidabile, o fonti con differenze minori |
 | `low` | fonti scarse, tarde o in disaccordo; ricostruzione plausibile |
+| `insufficient` | le prove non bastano per affermare nulla (Fase 5.1) |
 
 La confidenza è facoltativa e non è un numero: dice quanto è solido il dato,
 non se è stato rivisto. Un dato `verified` può avere confidenza `low` se le
@@ -217,6 +220,10 @@ Il validatore rifiuta `verified` se manca anche una sola di queste evidenze:
 5. nei dati `official`, ogni fonte ha licenza `verified_compatible` e non è `excluded`.
 
 La sintassi corretta non basta: il giudizio storico resta umano.
+
+### Livello di ricerca storica (Fase 5.1)
+
+Una dichiarazione può citare nel campo facoltativo `research` le affermazioni storiche su cui si regge (`data/history/research/*.json`, schema `aeternum-research/1`). Il validatore controlla che il `kind` sia compatibile con la categoria dell'affermazione e che i contenuti ufficiali si reggano solo su affermazioni approvate. Metodo e schema: [history/HISTORICAL_METHODOLOGY.md](history/HISTORICAL_METHODOLOGY.md), [history/HISTORICAL_PROVENANCE_SCHEMA.md](history/HISTORICAL_PROVENANCE_SCHEMA.md).
 
 ## 6. Distribuzione
 

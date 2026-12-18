@@ -1,0 +1,693 @@
+{
+ "schema": "aeternum-history-entities/1",
+ "start_date": "1492-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "entities": [
+  {
+   "id": "savoia",
+   "tag": "SAV",
+   "name": "Ducato di Savoia",
+   "name_variants": [],
+   "start_date": "1416",
+   "end_date": "1860",
+   "entity_type": "duchy",
+   "government_form": "monarchia feudale (reggenza)",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "savoia",
+    "name": "Chambéry",
+    "note": "capitale fino al 1562, quando passa a Torino"
+   },
+   "ruler_id": "carlo_ii_savoia",
+   "culture_ids": [
+    "italiana",
+    "francese"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [
+    "francese",
+    "italiano",
+    "latino"
+   ],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Savoy"
+    }
+   ],
+   "notes": "Duca bambino: governa come reggente la madre Bianca di Monferrato (1490–1496)."
+  },
+  {
+   "id": "saluzzo",
+   "tag": "SAL",
+   "name": "Marchesato di Saluzzo",
+   "name_variants": [],
+   "start_date": "1142",
+   "end_date": "1548",
+   "entity_type": "marquisate",
+   "government_form": "monarchia feudale",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": null,
+   "ruler_id": "ludovico_ii_saluzzo",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Marquisate of Saluzzo"
+    }
+   ],
+   "notes": "Nessuna provincia propria a questa granularità (dentro la provincia di Torino). Occupato dai Savoia nel 1487, il marchese torna nel 1490."
+  },
+  {
+   "id": "monferrato",
+   "tag": "MON",
+   "name": "Marchesato del Monferrato",
+   "name_variants": [],
+   "start_date": "967",
+   "end_date": "1574",
+   "entity_type": "marquisate",
+   "government_form": "monarchia feudale (Paleologi)",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "monferrato",
+    "name": "Casale"
+   },
+   "ruler_id": "bonifacio_iii_monferrato",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "March of Montferrat"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "milano",
+   "tag": "MIL",
+   "name": "Ducato di Milano",
+   "name_variants": [],
+   "start_date": "1395",
+   "end_date": "1797",
+   "entity_type": "duchy",
+   "government_form": "signoria ducale (Sforza)",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "milano",
+    "name": "Milano"
+   },
+   "ruler_id": "gian_galeazzo_sforza",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [
+    "italiano",
+    "latino"
+   ],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Milan"
+    }
+   ],
+   "notes": "Il duca Gian Galeazzo regna solo di nome: governa lo zio Ludovico Sforza, il Moro."
+  },
+  {
+   "id": "genova",
+   "tag": "GEN",
+   "name": "Repubblica di Genova",
+   "name_variants": [],
+   "start_date": "1005",
+   "end_date": "1797",
+   "entity_type": "republic",
+   "government_form": "repubblica sotto la signoria degli Sforza",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "genova",
+    "name": "Genova"
+   },
+   "ruler_id": null,
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": "milano",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Genoa"
+    }
+   ],
+   "notes": "Tenuta dagli Sforza di Milano dal 1488 al 1499.",
+   "governance": {
+    "kind": "unidentified",
+    "office": "governatore per gli Sforza",
+    "note": "Dal 1488 Genova è tenuta dagli Sforza; il governatore in carica il 1° gennaio 1492 non è stato verificato nelle fonti consultate."
+   }
+  },
+  {
+   "id": "mantova",
+   "tag": "MAN",
+   "name": "Marchesato di Mantova",
+   "name_variants": [],
+   "start_date": "1433",
+   "end_date": "1530",
+   "entity_type": "marquisate",
+   "government_form": "signoria (Gonzaga)",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "mantova",
+    "name": "Mantova"
+   },
+   "ruler_id": "francesco_ii_gonzaga",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Marquisate of Mantua"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "venezia",
+   "tag": "VEN",
+   "name": "Repubblica di Venezia",
+   "name_variants": [],
+   "start_date": "697",
+   "end_date": "1797",
+   "entity_type": "republic",
+   "government_form": "repubblica oligarchica (doge e Maggior Consiglio)",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "venezia",
+    "name": "Venezia"
+   },
+   "ruler_id": "agostino_barbarigo",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [
+    "italiano",
+    "latino"
+   ],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Venice"
+    }
+   ],
+   "notes": "Domini di Terraferma, Ravenna (dal 1441), il Polesine di Rovigo (dal 1484); Stato da Mar fuori dall'area dello scenario."
+  },
+  {
+   "id": "ferrara",
+   "tag": "FER",
+   "name": "Ducato di Ferrara (Este)",
+   "name_variants": [],
+   "start_date": "1471",
+   "end_date": "1598",
+   "entity_type": "duchy",
+   "government_form": "signoria ducale (Este)",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "ferrara",
+    "name": "Ferrara"
+   },
+   "ruler_id": "ercole_i_este",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Ferrara"
+    }
+   ],
+   "notes": "Gli Este tengono Ferrara come vassalli del papa, Modena e Reggio come vassalli dell'imperatore."
+  },
+  {
+   "id": "lucca",
+   "tag": "LUC",
+   "name": "Repubblica di Lucca",
+   "name_variants": [],
+   "start_date": "1160",
+   "end_date": "1805",
+   "entity_type": "republic",
+   "government_form": "repubblica",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "lucca",
+    "name": "Lucca"
+   },
+   "ruler_id": null,
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Lucca"
+    }
+   ],
+   "notes": "",
+   "governance": {
+    "kind": "collective",
+    "office": "Consiglio degli Anziani e gonfaloniere di giustizia",
+    "note": "Magistrature elette a rotazione."
+   }
+  },
+  {
+   "id": "firenze",
+   "tag": "FIR",
+   "name": "Repubblica di Firenze",
+   "name_variants": [],
+   "start_date": "1115",
+   "end_date": "1532",
+   "entity_type": "republic",
+   "government_form": "repubblica (primato di fatto di Lorenzo de' Medici)",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "firenze",
+    "name": "Firenze"
+   },
+   "ruler_id": "lorenzo_medici",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Florence"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "siena",
+   "tag": "SIE",
+   "name": "Repubblica di Siena",
+   "name_variants": [],
+   "start_date": "1125",
+   "end_date": "1555",
+   "entity_type": "republic",
+   "government_form": "repubblica",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "siena",
+    "name": "Siena"
+   },
+   "ruler_id": null,
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Siena"
+    }
+   ],
+   "notes": "I Noveschi tornano in città con Pandolfo Petrucci nel 1487.",
+   "governance": {
+    "kind": "collective",
+    "office": "Balìa e magistrature cittadine",
+    "note": "Pandolfo Petrucci è tornato nel 1487 ma non è ancora signore della città."
+   }
+  },
+  {
+   "id": "stato_chiesa",
+   "tag": "STA",
+   "name": "Stato della Chiesa",
+   "name_variants": [],
+   "start_date": "754",
+   "end_date": "1870",
+   "entity_type": "theocracy",
+   "government_form": "monarchia elettiva teocratica",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "roma",
+    "name": "Roma"
+   },
+   "ruler_id": "innocenzo_viii",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [
+    "latino",
+    "italiano"
+   ],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Papal States"
+    }
+   ],
+   "notes": "Molte città sono rette da vicari e signori locali (Bentivoglio a Bologna, Riario a Forlì e Imola, Manfredi a Faenza, Malatesta a Rimini)."
+  },
+  {
+   "id": "urbino",
+   "tag": "URB",
+   "name": "Ducato di Urbino",
+   "name_variants": [],
+   "start_date": "1443",
+   "end_date": "1631",
+   "entity_type": "duchy",
+   "government_form": "signoria (Montefeltro)",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "urbino",
+    "name": "Urbino"
+   },
+   "ruler_id": "guidobaldo_montefeltro",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": "stato_chiesa",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Urbino"
+    }
+   ],
+   "notes": "Feudo dello Stato della Chiesa."
+  },
+  {
+   "id": "bologna",
+   "tag": "BOL",
+   "name": "Bologna (Bentivoglio)",
+   "name_variants": [],
+   "start_date": "1443",
+   "end_date": "1506",
+   "entity_type": "city_state",
+   "government_form": "comune sotto i Bentivoglio, sovranità papale",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": null,
+   "ruler_id": "giovanni_ii_bentivoglio",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": "stato_chiesa",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Giovanni II Bentivoglio"
+    }
+   ],
+   "notes": "Senza provincia propria: la provincia di Bologna resta allo Stato della Chiesa, con i Bentivoglio come autorità locale."
+  },
+  {
+   "id": "napoli",
+   "tag": "NAP",
+   "name": "Regno di Napoli",
+   "name_variants": [],
+   "start_date": "1282",
+   "end_date": "1816",
+   "entity_type": "kingdom",
+   "government_form": "monarchia feudale",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "napoli",
+    "name": "Napoli"
+   },
+   "ruler_id": "ferdinando_i_napoli",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [
+    "latino",
+    "italiano"
+   ],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Naples"
+    }
+   ],
+   "notes": "I papi rivendicano diritti feudali sul regno."
+  },
+  {
+   "id": "sicilia",
+   "tag": "SIC",
+   "name": "Regno di Sicilia",
+   "name_variants": [],
+   "start_date": "1130",
+   "end_date": "1816",
+   "entity_type": "kingdom",
+   "government_form": "viceregno della Corona d'Aragona",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "val_di_mazara",
+    "name": "Palermo"
+   },
+   "ruler_id": "ferdinando_ii_aragona",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [
+    "latino",
+    "italiano",
+    "catalano"
+   ],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Sicily"
+    }
+   ],
+   "notes": "Regno della Corona d'Aragona governato da un viceré; Malta è un suo feudo. La Corona d'Aragona è fuori dall'area dello scenario."
+  },
+  {
+   "id": "sardegna",
+   "tag": "SAR",
+   "name": "Regno di Sardegna",
+   "name_variants": [],
+   "start_date": "1324",
+   "end_date": "1861",
+   "entity_type": "kingdom",
+   "government_form": "viceregno della Corona d'Aragona",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "cagliari",
+    "name": "Cagliari"
+   },
+   "ruler_id": "ferdinando_ii_aragona",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [
+    "latino",
+    "catalano"
+   ],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Sardinia"
+    }
+   ],
+   "notes": "Regno semi-indipendente della Corona d'Aragona, con un proprio parlamento e un viceré."
+  },
+  {
+   "id": "san_marino",
+   "tag": "SAN",
+   "name": "Repubblica di San Marino",
+   "name_variants": [],
+   "start_date": "301",
+   "end_date": null,
+   "entity_type": "republic",
+   "government_form": "repubblica",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "san_marino",
+    "name": "San Marino"
+   },
+   "ruler_id": null,
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "History of San Marino"
+    }
+   ],
+   "notes": "",
+   "existence_note": "Fondazione tradizionale nel 301; comune autonomo documentato nel medioevo.",
+   "governance": {
+    "kind": "collective",
+    "office": "Capitani reggenti",
+    "note": "Due capitani eletti ogni sei mesi."
+   }
+  },
+  {
+   "id": "monaco",
+   "tag": "MOA",
+   "name": "Signoria di Monaco",
+   "name_variants": [],
+   "start_date": "1419",
+   "end_date": null,
+   "entity_type": "lordship",
+   "government_form": "signoria (Grimaldi)",
+   "macroregion": "europe",
+   "subregion": "italia",
+   "capital": {
+    "province_id": "monaco",
+    "name": "Monaco"
+   },
+   "ruler_id": "lamberto_grimaldi",
+   "culture_ids": [
+    "italiana"
+   ],
+   "religion_ids": [
+    "cattolicesimo"
+   ],
+   "language_ids": [],
+   "overlord_id": null,
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Monaco"
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

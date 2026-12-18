@@ -355,7 +355,16 @@
 					{"id": "war", "name": "commissario alla guerra", "factions": []}
 				]}
 			]
-		}
+		},
+		"$comment_like": "Phase 3.1: regimes reached only by a change of regime during the game (data/rules/statehood.json, transitions); none is assigned to a state of 1444. 'like': they take the factions and institutions of that regime, keep their own name and passages.",
+		"elective_monarchy": { "name": "Monarchia elettiva", "like": "feudal_monarchy", "reform_to": "constitutional_monarchy", "overthrow_to": "oligarchic_republic" },
+		"mercantile_republic": { "name": "Repubblica mercantile", "like": "oligarchic_republic", "overthrow_to": "feudal_monarchy" },
+		"aristocratic_republic": { "name": "Repubblica aristocratica", "like": "oligarchic_republic", "overthrow_to": "feudal_monarchy" },
+		"constitutional_republic": { "name": "Repubblica costituzionale", "like": "revolutionary_republic", "overthrow_to": "military_government" },
+		"parliamentary_republic": { "name": "Repubblica parlamentare", "like": "revolutionary_republic", "overthrow_to": "military_government" },
+		"military_government": { "name": "Governo militare", "like": "absolute_monarchy", "elections": false, "coalitions": false, "overthrow_to": "provisional_government" },
+		"tribal_government": { "name": "Governo tribale", "like": "sacred_kingdom", "overthrow_to": "tribal_government" },
+		"provisional_government": { "name": "Governo provvisorio", "like": "revolutionary_republic", "overthrow_to": "feudal_monarchy" }
 	},
 	"assignment": {
 		"$comment": "Regime of each state at the start: by tag first, then by kind of polity; kingdoms and empires of Africa, the Americas and Oceania are kingdoms of chiefs and lineages unless their court is Muslim (then a sultanate).",

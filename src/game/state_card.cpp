@@ -4,6 +4,8 @@
 
 #include "game/politics.hpp"
 #include "game/ruler_identity.hpp"
+#include "sim/date.hpp"
+#include "sim/territory.hpp"
 
 namespace aeternum::game {
 
@@ -145,7 +147,7 @@ StateCard build_state_card(const world::Campaign& c, const world::WorldMap& map,
             if (!n->government_office.empty()) card.head.rows.push_back(row("Titolo", n->government_office));
         } else {
             const std::string why = !h.notes.empty() ? h.notes
-                                    : hereditary     ? "il sovrano del 1444 non è identificato con certezza nei dati"
+                                    : hereditary     ? "il sovrano del " + c.start_date.substr(0, 4) + " non è identificato con certezza nei dati"
                                                      : "carica o struttura di governo: vedi la forma di governo";
             card.head.rows.push_back(row("Nome", "", why));
         }
@@ -177,7 +179,9 @@ StateCard build_state_card(const world::Campaign& c, const world::WorldMap& map,
         card.facts.push_back(row("Capitale", ""));
     } else {
         const world::ProvinceRecord* p = map.province(n->capital);
-        card.facts.push_back(row("Capitale", n->capital_name.empty() ? n->capital : n->capital_name,
+        // ED-3.5: a capital moved in play (capital_note set) has no documented name of its own: the map's.
+        const bool moved = p != nullptr && ((!n->capital_note.empty() && n->capital_note.rfind("capitale trasferita", 0) == 0) || n->status == "game");
+        card.facts.push_back(row("Capitale", moved ? p->name : n->capital_name.empty() ? n->capital : n->capital_name,
                                  p != nullptr ? "nella provincia " + p->name : ""));
     }
     std::size_t provinces = 0, uncertain = 0;
@@ -238,6 +242,80 @@ StateCard build_state_card(const world::Campaign& c, const world::WorldMap& map,
     story.sections.push_back(std::move(refs));
     card.tabs.push_back(std::move(story));
     return card;
+}
+
+void add_territory_tab(StateCard& card, const sim::GameState& s, const world::WorldMap& map) {
+    if (!card.is_state || card.tag.empty()) return;
+    const world::Campaign& c = s.campaign;
+    const world::Nation* n = c.nation(card.tag);
+    if (n == nullptr) return;
+    CardTab tab{"Territorio", {}, {}};
+    const sim::TerritorySummary sum = sim::territory_summary(s, card.tag);
+    CardSection rule{"Sovranità e controllo", {}};
+    rule.rows.push_back(row("Province possedute", std::to_string(sum.owned)));
+    CardRow held = row("Occupate da altri", std::to_string(sum.held_by_others), sum.held_by_others > 0 ? "restano sue: l'occupazione non cambia la sovranità" : "");
+    rule.rows.push_back(held);
+    rule.rows.push_back(row("Occupazioni sue", std::to_string(sum.holding_of_others), sum.holding_of_others > 0 ? "province di altri Stati che tiene" : ""));
+    rule.rows.push_back(row("Rivendicazioni", std::to_string(sum.claimed), "province di altri che rivendica"));
+    rule.rows.push_back(row("Contese da altri", std::to_string(sum.claimed_on_it), "sue province rivendicate da altri Stati"));
+    if (const world::ProvinceState* cap = n->capital.empty() ? nullptr : c.state(n->capital)) {
+        const bool occupied = !cap->controller.empty() && cap->controller != card.tag;
+        const world::ProvinceRecord* rec = map.province(n->capital);
+        const bool moved = rec != nullptr && ((!n->capital_note.empty() && n->capital_note.rfind("capitale trasferita", 0) == 0) || n->status == "game");  // as the facts
+        rule.rows.push_back(row("Capitale", moved ? rec->name : n->capital_name.empty() ? n->capital : n->capital_name,
+                                occupied ? "occupata da " + nation_name(c, cap->controller) + ": resta la capitale" : n->status == "game" ? "scelta alla nascita dello Stato" : moved ? "trasferita durante la partita" : ""));
+    } else {
+        rule.rows.push_back(row("Capitale", "nessuna", sum.owned == 0 ? "lo Stato non ha territorio" : ""));
+    }
+    tab.sections.push_back(std::move(rule));
+
+    CardSection shape{"Continuità territoriale", {}};
+    const sim::TerritoryShape sh = sim::territory_shape(s, map, card.tag);
+    if (sh.parts.empty()) {
+        shape.rows.push_back(row("Territorio", "nessuno", "uno Stato senza province (esilio o in attesa)"));
+    } else {
+        shape.rows.push_back(row("Territorio", sh.contiguous() ? "contiguo" : std::to_string(sh.parts.size()) + " parti separate",
+                                 "sui confini terrestri reali; la contiguità non è una condizione per esistere"));
+        if (sh.exclaves > 0) shape.rows.push_back(row("Exclavi", std::to_string(sh.exclaves), "parti staccate da quella della capitale"));
+        if (sh.enclaves > 0) shape.rows.push_back(row("Enclavi", std::to_string(sh.enclaves), "parti senza costa circondate da un solo Stato"));
+        std::size_t shown = 0;
+        for (const sim::TerritoryPart& p : sh.parts) {
+            if (shown++ >= 6) break;
+            std::string what = std::to_string(p.provinces.size()) + (p.provinces.size() == 1 ? " provincia" : " province");
+            std::string note = p.capital ? "con la capitale" : (p.enclave ? "enclave in " + nation_name(c, p.surrounded_by) : (p.coastal ? "costiera" : "interna"));
+            shape.rows.push_back(row(shown == 1 ? "Parte principale" : "Parte " + std::to_string(shown), what + ": " + p.provinces.front() + (p.provinces.size() > 1 ? ", …" : ""), note));
+        }
+    }
+    tab.sections.push_back(std::move(shape));
+
+    CardSection recent{"Mutamenti territoriali recenti", {}};
+    for (const sim::TerritorialEvent* e : sim::territorial_events_of_state(s, card.tag, 8)) {
+        int gained = 0, lost = 0, taken = 0, freed = 0;
+        for (const sim::TerritorialChange& ch : e->changes) {
+            if (ch.owner_before != ch.owner_after) {
+                gained += ch.owner_after == card.tag ? 1 : 0;
+                lost += ch.owner_before == card.tag ? 1 : 0;
+            } else if (ch.controller_before != ch.controller_after) {
+                taken += ch.controller_after == card.tag || (ch.owner_after == card.tag && !ch.controller_after.empty()) ? 1 : 0;
+                freed += ch.controller_after.empty() ? 1 : 0;
+            }
+        }
+        std::string what;
+        if (gained > 0) what = "+" + std::to_string(gained) + (gained == 1 ? " provincia" : " province");
+        if (lost > 0) what += (what.empty() ? "" : ", ") + std::string("-") + std::to_string(lost) + (lost == 1 ? " provincia" : " province");
+        if (what.empty() && taken > 0) what = std::to_string(taken) + (taken == 1 ? " provincia occupata" : " province occupate");
+        if (what.empty() && freed > 0) what = std::to_string(freed) + (freed == 1 ? " provincia liberata" : " province liberate");
+        if (what.empty() && !e->capital_after.empty()) what = "capitale a " + e->capital_after;
+        if (what.empty()) what = std::to_string(e->changes.size()) + " province";
+        const std::string other = e->state == card.tag ? e->recipient : e->state;
+        CardRow r = row(sim::format_iso(sim::from_serial(e->day)), sim::territorial_kind_name(e->kind) + ": " + what,
+                        sim::territorial_category_name(e->category) + (other.empty() ? std::string() : " · " + nation_name(c, other)));
+        r.tip = e->treaty.empty() ? e->cause : e->treaty + (e->cause.empty() || e->cause == e->treaty ? std::string() : ": " + e->cause);
+        recent.rows.push_back(std::move(r));
+    }
+    if (recent.rows.empty()) recent.rows.push_back(row("Mutamenti", "nessuno in questa partita"));
+    tab.sections.push_back(std::move(recent));
+    card.tabs.push_back(std::move(tab));
 }
 
 }  // namespace aeternum::game

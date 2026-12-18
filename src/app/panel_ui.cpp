@@ -12,6 +12,8 @@
 #include "game/emblems.hpp"
 #include "game/hud.hpp"
 #include "game/politics_card.hpp"
+#include "game/rebellion_card.hpp"
+#include "game/state_history_card.hpp"
 
 namespace aeternum::app {
 
@@ -110,6 +112,18 @@ double ms_since(Uint64& t0) {
 
 }  // namespace
 
+// ED-3.2: what the rebellion system reads, from the rules of the engine (the same the installed system holds).
+static sim::RebellionContext rebellion_context(const sim::EngineRules& e, const sim::MovementGraph* graph) {
+    return {e.rebellion ? &*e.rebellion : nullptr, e.military ? &*e.military : nullptr, graph, e.economy ? &*e.economy : nullptr,
+            e.politics ? &*e.politics : nullptr, e.dynasty.get(), e.statehood.get(), e.states ? &*e.states : nullptr};
+}
+
+// ED-3.3: what the operations on states read, from the same rules.
+static sim::StateContext state_context(const sim::EngineRules& e, const sim::MovementGraph* graph) {
+    return {e.states ? &*e.states : nullptr, e.statehood.get(), e.politics ? &*e.politics : nullptr, e.dynasty.get(), e.economy ? &*e.economy : nullptr,
+            e.military ? &*e.military : nullptr, graph, e.rebellion ? &*e.rebellion : nullptr, e.diplomacy ? &*e.diplomacy : nullptr};
+}
+
 bool Application::build_card(game::StateCard& card, const game::StateSelection& sel) {
     if (!campaign_ || !world_ || !sel.province) return false;
     PanelProfile& pp = panel_profile_;
@@ -120,7 +134,8 @@ bool Application::build_card(game::StateCard& card, const game::StateSelection& 
     if (card.title.empty()) return false;
     const heraldry::Registry* registry = heraldry_ ? &*heraldry_ : nullptr;
     if (card.is_state) {
-        game::add_symbol_section(card, registry);
+        game::add_symbol_section(card, registry, sim_ ? &sim_->state() : nullptr, heraldry_catalog_ ? &*heraldry_catalog_ : nullptr, engine_.statehood.get());
+        if (sim_) game::add_territory_tab(card, sim_->state(), *world_);  // ED-3.5
         pp.symbol = ms_since(t0);
         if (sim_ && economy_rules_) {
             const std::string province = world_->provinces[*sel.province].id;
@@ -139,7 +154,12 @@ bool Application::build_card(game::StateCard& card, const game::StateSelection& 
         // thematic map tells of it (its rows, the development's chart).
         if (sim_ && dynasty_rules_) game::add_court_tab(card, game::court_view(sim_->state(), *dynasty_rules_, card.tag));
         pp.court = ms_since(t0);
-        if (sim_ && politics_rules_) game::add_politics_tab(card, sim_->state(), *politics_rules_, sim_->state().player, politics_focus_);
+        if (sim_ && politics_rules_) game::add_politics_tab(card, sim_->state(), *politics_rules_, sim_->state().player, politics_focus_, engine_.statehood.get());
+        if (sim_ && politics_rules_ && engine_.rebellion) game::add_rebellion_tab(card, sim_->state(), rebellion_context(engine_, movement_graph_.get()), sim_->state().player);
+        if (sim_ && politics_rules_ && engine_.states) {  // ED-3.3
+            const sim::StateContext sc = state_context(engine_, movement_graph_.get());
+            game::add_state_history_tab(card, sim_->state(), &sc, sim_->state().player);
+        }
         pp.politics = ms_since(t0);
     }
     game::order_tabs(card);
@@ -212,7 +232,8 @@ bool Application::build_card_part(game::CardParts& parts, game::CardPart part, c
         game::StateCard card = game::build_state_card(*campaign_, *world_, political_.get(), sel);
         if (card.title.empty()) return false;
         if (card.is_state) {
-            game::add_symbol_section(card, heraldry_ ? &*heraldry_ : nullptr);
+            game::add_symbol_section(card, heraldry_ ? &*heraldry_ : nullptr, sim_ ? &sim_->state() : nullptr, heraldry_catalog_ ? &*heraldry_catalog_ : nullptr, engine_.statehood.get());
+            if (sim_) game::add_territory_tab(card, sim_->state(), *world_);  // ED-3.5: with the base, as build_card
             if (sim_ && economy_rules_ && diplomacy_rules_)  // as build_card: inside its economy block
                 game::add_diplomacy_tab(card, sim_->state(), *diplomacy_rules_, movement_graph_.get(), sim_->state().player);
         }
@@ -244,7 +265,12 @@ bool Application::build_card_part(game::CardParts& parts, game::CardPart part, c
                     game::add_court_tab(card, game::court_view(sim_->state(), *dynasty_rules_, card.tag));
                     break;
                 case game::CardPart::Politics:
-                    game::add_politics_tab(card, sim_->state(), *politics_rules_, player, politics_focus_);
+                    game::add_politics_tab(card, sim_->state(), *politics_rules_, player, politics_focus_, engine_.statehood.get());
+                    if (engine_.rebellion) game::add_rebellion_tab(card, sim_->state(), rebellion_context(engine_, movement_graph_.get()), player);  // ED-3.2
+                    if (engine_.states) {  // ED-3.3
+                        const sim::StateContext sc = state_context(engine_, movement_graph_.get());
+                        game::add_state_history_tab(card, sim_->state(), &sc, player);
+                    }
                     break;
                 case game::CardPart::Base: break;
             }
@@ -284,7 +310,13 @@ std::vector<std::string> Application::card_part_titles(const game::CardParts& pa
         case game::CardPart::War: has = game::has_war_tab(card), title = "Guerra"; break;
         case game::CardPart::Trade: has = game::has_trade_policy_tab(card, s), title = "Commercio"; break;
         case game::CardPart::Court: has = game::has_court_tab(card, game::court_view(s, *dynasty_rules_, card.tag)), title = "Corte"; break;
-        case game::CardPart::Politics: has = game::has_politics_tab(card, s), title = "Politica"; break;
+        case game::CardPart::Politics: {  // "Politica", then the tabs added with it (ED-3.2 "Rivolte", ED-3.3 "Stato"): the same conditions as the builders
+            std::vector<std::string> out;
+            if (game::has_politics_tab(card, s)) out.emplace_back("Politica");
+            if (engine_.rebellion && s.campaign.nation(card.tag)) out.emplace_back("Rivolte");
+            if (engine_.states && s.campaign.nation(card.tag)) out.emplace_back("Stato");
+            return out;
+        }
         case game::CardPart::Base: break;
     }
     if (!has) return {};
@@ -362,6 +394,23 @@ void Application::run_card_button(const std::string& id) {
     } else if (id.rfind("pol:", 0) == 0 && sim_ && politics_rules_ && dynasty_rules_) {  // a political decision of the state played
         const sim::ActionResult r = sim::political_action(sim_->state(), *politics_rules_, *dynasty_rules_, sim_->state().player, id.substr(4));
         notify(r.ok ? "Fatto: " + sim_->state().polities.at(sim_->state().player).history.back().substr(11) : "Non possibile: " + r.reason);
+    } else if (id.rfind("stc:", 0) == 0 && sim_ && politics_rules_ && dynasty_rules_ && engine_.statehood) {  // phase 3.1: a change of regime
+        const sim::ActionResult r = sim::apply_transition(sim_->state(), *engine_.statehood, *politics_rules_, *dynasty_rules_, sim_->state().player, id.substr(4),
+                                                          "decisione del governo");
+        notify(r.ok ? "Fatto: cambio di regime" : "Non possibile: " + r.reason);
+    } else if (id.rfind("reb:", 0) == 0 && sim_ && engine_.rebellion) {  // ED-3.2: "reb:<action>:<movement>", the government's action on a movement
+        const std::string rest = id.substr(4);
+        const std::size_t colon = rest.find(':');
+        const std::uint64_t movement = colon == std::string::npos ? 0 : std::strtoull(rest.c_str() + colon + 1, nullptr, 10);
+        const sim::ActionResult r = sim::rebel_action(sim_->state(), rebellion_context(engine_, movement_graph_.get()), sim_->state().player, movement, rest.substr(0, colon));
+        notify(!r.ok ? "Non possibile: " + r.reason : r.reason.empty() ? "Fatto" : "Eseguito: " + r.reason);
+        if (r.ok && mode_ == render::MapMode::Political) apply_mode(mode_);  // the hatching of revolts may change at once
+    } else if (id.rfind("stf:", 0) == 0 && sim_ && engine_.states) {  // ED-3.3: independence granted, recognition given or withdrawn
+        const sim::ActionResult r = game::run_state_action(sim_->state(), state_context(engine_, movement_graph_.get()), sim_->state().player, id);
+        notify(!r.ok ? "Non possibile: " + r.reason : r.reason.empty() ? "Fatto" : "Fatto: " + r.reason);
+        if (r.ok && mode_ == render::MapMode::Political) apply_mode(mode_);  // new borders at once
+    } else if (id.rfind("chr:state:", 0) == 0) {  // ED-3.7: the chronicle of a state (no game action)
+        open_chronicle(id.substr(10));
     } else if (id.rfind("view:range:", 0) == 0) {  // how much of the evolution the chart shows: no game action
         const std::string r = id.substr(11);
         history_range_ = r == "1y" ? game::HistoryRange::OneYear : (r == "10y" ? game::HistoryRange::TenYears : game::HistoryRange::Game);

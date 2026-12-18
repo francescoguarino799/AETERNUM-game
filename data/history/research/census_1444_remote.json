@@ -1,0 +1,1121 @@
+{
+  "census": [
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 12235748.5,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "ata",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Antartide",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "ata_antarctica",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 22636.1,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "ata",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Antarctica ATA+99?",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "ata_antarctica_ata_99",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 204.8,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "atf",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Isole Crozet",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "atf_archipel_des_crozet",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 6964.3,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "atf",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Isole Kerguelen",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "atf_archipel_des_kerguelen",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 25.2,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "atf",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Isole Sparse dell'oceano Indiano",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "atf_iles_eparses_de_l_ocean_indien",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 62.9,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "atf",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Isole Saint-Paul e Nuova Amsterdam",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "atf_iles_saint_paul_et_nouvelle_amsterdam",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 49.3,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "iot",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Territorio britannico dell'oceano Indiano",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "british_indian_ocean_territory",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 5,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "clp",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Clipperton Island",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "clipperton_island",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 2183.9,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "cpv",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Ilhas de Barlavento",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "cpv_ilhas_de_barlavento",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 1756.5,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "cpv",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Ilhas de Sotavento",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "cpv_ilhas_de_sotavento",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 393.2,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "hmd",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Isole Heard e McDonald",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "heard_island_and_mcdonald_islands",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.nor_svalbard"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.nor_svalbard"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata non tratta lo stato delle Svalbard prima della scoperta e non tratta l'isola Bouvet. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 55,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "nor",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Isola Bouvet",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "nor_bouvet_island",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.nor_svalbard"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.nor_svalbard"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata non tratta lo stato delle Svalbard prima della scoperta e non tratta l'isola Bouvet. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 61559.9,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "nor",
+        "research_area": "arctic",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Isole Svalbard",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "nor_svalbard",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 367.3,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "shn",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Sant'Elena",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "saint_helena",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    },
+    {
+      "alternatives": [
+        {
+          "category": "documented_uninhabited",
+          "claims": [
+            "c1444.uninhabited.ata_antarctica"
+          ],
+          "note": "Proposta della Fase 2.5 («uninhabited»), non sostenuta dalla fonte citata."
+        }
+      ],
+      "classifications": [
+        {
+          "category": "undocumented",
+          "claims": []
+        }
+      ],
+      "confidence": "insufficient",
+      "dataset_1444": {
+        "attribution": "uninhabited",
+        "confidence": "high",
+        "rule": "t.uninhabited.ata_antarctica"
+      },
+      "gaps": "Fonte citata dalla Fase 2.5 inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola. L'assenza di fonti non è prova di disabitazione.",
+      "geography": {
+        "area_km2": 3940.6,
+        "coastal": true,
+        "continent": "antarctica_and_remote_islands",
+        "macroregion": "remote",
+        "modern_reference": "sgs",
+        "subregion": "remote"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "Record creato dal censimento della Fase 5.2 a partire dal dataset della Fase 2.5.",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Fonte citata letta per intero; classificazione decisa secondo PROVINCE_CLASSIFICATION_RULES.md.",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "name": "Georgia del Sud e Isole Sandwich Australi",
+      "precision": "uncertain",
+      "presence": {
+        "claims": [],
+        "status": "insufficient"
+      },
+      "province": "sgs_south_georgia_and_the_south_sandwich_islands",
+      "research_needs": "Trovare una fonte specifica (archeologia, resoconti di navigazione, tradizioni delle comunità vicine) sulla presenza umana nel 1444.",
+      "revision": 2,
+      "status": "researching"
+    }
+  ],
+  "claims": [
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "insufficient"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.uninhabited.ata_antarctica",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Lettura integrale della revisione citata (Fase 5.2).",
+          "revision": 2,
+          "to": "researching"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "researching",
+          "note": "Fonte inadeguata: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola.",
+          "revision": 3,
+          "to": "needs_revision"
+        }
+      ],
+      "id": "c1444.uninhabited.ata_antarctica",
+      "information_type": "human_presence",
+      "notes": "Importata dalla regola t.uninhabited.ata_antarctica (owner_status uninhabited) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione. Nota della Fase 2.5: Nessuna popolazione stabile documentata nel 1444 (Capo Verde scoperto nel 1456). Confidenza della Fase 2.5 «high» ridotta a «medium»: una sola fonte enciclopedica. Fase 5.2: la revisione citata (voce «Uninhabited island») definisce il concetto di isola disabitata e non tratta nessuna delle tredici province della regola; serve una fonte specifica.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "ata_antarctica"
+        },
+        {
+          "fit": "approximate",
+          "province": "ata_antarctica_ata_99"
+        },
+        {
+          "fit": "approximate",
+          "province": "atf_archipel_des_crozet"
+        },
+        {
+          "fit": "approximate",
+          "province": "atf_archipel_des_kerguelen"
+        },
+        {
+          "fit": "approximate",
+          "province": "atf_iles_eparses_de_l_ocean_indien"
+        },
+        {
+          "fit": "approximate",
+          "province": "atf_iles_saint_paul_et_nouvelle_amsterdam"
+        },
+        {
+          "fit": "approximate",
+          "province": "british_indian_ocean_territory"
+        },
+        {
+          "fit": "approximate",
+          "province": "clipperton_island"
+        },
+        {
+          "fit": "approximate",
+          "province": "cpv_ilhas_de_barlavento"
+        },
+        {
+          "fit": "approximate",
+          "province": "cpv_ilhas_de_sotavento"
+        },
+        {
+          "fit": "approximate",
+          "province": "heard_island_and_mcdonald_islands"
+        },
+        {
+          "fit": "approximate",
+          "province": "saint_helena"
+        },
+        {
+          "fit": "approximate",
+          "province": "sgs_south_georgia_and_the_south_sandwich_islands"
+        }
+      ],
+      "revision": 3,
+      "sources": [
+        {
+          "locator": {
+            "document": "Uninhabited island",
+            "resource_id": "rev. 1382120283",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1382120283"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "needs_revision",
+      "subject": "territory.uninhabited.ata_antarctica",
+      "summary": "Nessun insediamento umano stabile al 1444 nelle province della regola t.uninhabited.ata_antarctica, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "undocumented"
+      }
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "insufficient"
+      },
+      "history": [
+        {
+          "at": "2026-12-16",
+          "by": "script:census_1444",
+          "from": "draft",
+          "note": "creata dal censimento della Fase 5.2 a partire dalla regola t.uninhabited.nor_svalbard",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "draft",
+          "note": "Lettura integrale della revisione citata (Fase 5.2).",
+          "revision": 2,
+          "to": "researching"
+        },
+        {
+          "at": "2026-12-16",
+          "by": "assistant:claude",
+          "from": "researching",
+          "note": "Fonte inadeguata: la revisione citata non tratta lo stato delle Svalbard prima della scoperta e non tratta l'isola Bouvet.",
+          "revision": 3,
+          "to": "needs_revision"
+        }
+      ],
+      "id": "c1444.uninhabited.nor_svalbard",
+      "information_type": "human_presence",
+      "notes": "Importata dalla regola t.uninhabited.nor_svalbard (owner_status uninhabited) del dataset della Fase 2.5: la fonte è citata per titolo e revisione, ma la Fase 2.5 non ne ha confrontato il contenuto con questa affermazione. Confidenza della Fase 2.5 «high» ridotta a «medium»: una sola fonte enciclopedica. Fase 5.2: la revisione citata non tratta lo stato delle Svalbard prima della scoperta e non tratta l'isola Bouvet; serve una fonte specifica.",
+      "period": {
+        "from": "1444",
+        "note": "Stato al 1° gennaio 1444 secondo il dataset della Fase 2.5.",
+        "precision": "year",
+        "to": "1444"
+      },
+      "provinces": [
+        {
+          "fit": "approximate",
+          "province": "nor_bouvet_island"
+        },
+        {
+          "fit": "approximate",
+          "province": "nor_svalbard"
+        }
+      ],
+      "revision": 3,
+      "sources": [
+        {
+          "locator": {
+            "document": "Svalbard",
+            "resource_id": "rev. 1381664439",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1381664439"
+          },
+          "note": "",
+          "source": "wikipedia_en"
+        }
+      ],
+      "status": "needs_revision",
+      "subject": "territory.uninhabited.nor_svalbard",
+      "summary": "Nessun insediamento umano stabile al 1444 nelle province della regola t.uninhabited.nor_svalbard, secondo il dataset della Fase 2.5",
+      "territory": {
+        "boundary": "unknown",
+        "localization": "approximate",
+        "relation": "undocumented"
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "territory.uninhabited.ata_antarctica",
+      "kind": "territory",
+      "names": [
+        {
+          "form": "Antartide, Antarctica ATA+99?, Isole Crozet, Isole Kerguelen, Isole Sparse dell'oceano Indiano, Isole Saint-Paul e Nuova Amsterdam, Territorio britannico dell'oceano Indiano, Clipperton Island, Ilhas de Barlavento, Ilhas de Sotavento, Isole Heard e McDonald, Sant'Elena, Georgia del Sud e Isole Sandwich Australi",
+          "rationale": "Nomi tecnici delle province del gioco: non sono toponimi storici.",
+          "type": "game_convention"
+        }
+      ],
+      "notes": "Area geografica, non un'organizzazione: soggetto delle affermazioni sulla presenza umana."
+    },
+    {
+      "id": "territory.uninhabited.nor_svalbard",
+      "kind": "territory",
+      "names": [
+        {
+          "form": "Isola Bouvet, Isole Svalbard",
+          "rationale": "Nomi tecnici delle province del gioco: non sono toponimi storici.",
+          "type": "game_convention"
+        }
+      ],
+      "notes": "Area geografica, non un'organizzazione: soggetto delle affermazioni sulla presenza umana."
+    }
+  ],
+  "region": "Censimento 1444 delle province senza proprietario: Isole e territori remoti, Antartide",
+  "schema": "aeternum-research/1"
+}

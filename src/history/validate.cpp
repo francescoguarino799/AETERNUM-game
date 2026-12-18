@@ -79,6 +79,11 @@ std::string census_of(const Dataset& ds, const ProvinceInfo& p) {
     return by_set.empty() ? by_region : by_set;
 }
 
+std::vector<ProvinceInfo> dataset_provinces(const Dataset& ds, std::vector<ProvinceInfo> provinces) {
+    if (ds.coverage == "regional") std::erase_if(provinces, [&](const ProvinceInfo& p) { return census_of(ds, p).empty(); });
+    return provinces;
+}
+
 void validate_dataset(const Dataset& ds, const std::vector<ProvinceInfo>& provinces, const ValidationOptions& options,
                       geo::IssueLog& log) {
     const std::string& day = ds.start_date;

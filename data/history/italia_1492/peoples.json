@@ -1,0 +1,6 @@
+{
+ "schema": "aeternum-history-peoples/1",
+ "start_date": "1492-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "peoples": []
+}

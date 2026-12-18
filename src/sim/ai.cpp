@@ -6,6 +6,7 @@
 
 #include "sim/currency.hpp"
 #include "sim/diplomacy.hpp"
+#include "sim/rebels.hpp"
 
 namespace aeternum::sim {
 
@@ -660,6 +661,7 @@ void command(GameState& s, const EconomyRules& r, const MilitaryRules& m, const 
         if (lit == ledgers.end()) continue;
         const Ledger& l = lit->second.first;
         const bool war = !enemies_of(s, tag).empty();
+        const bool revolt = facing_revolt(s, tag);  // ED-3.2: a movement in arms against the state (sim/rebellion.cpp leads that fight)
         CampaignDiagnostics* diagnostics = s.campaign_diagnostics.get();
         if (diagnostics) diagnostics->note_month_of(tag, war, s.today);
         const bool season_ai = campaign_active(m, g) && m.campaign.season_ai;  // E4.4
@@ -669,7 +671,7 @@ void command(GameState& s, const EconomyRules& r, const MilitaryRules& m, const 
 
         // 1. Peace and a deficit: disband the smallest army (its upkeep is the cause).
         const bool cuts = campaign_active(m, g) ? deficit_calls_for_cuts(m.campaign, l.balance(), l.campaign + l.war, l.reinforcement, treasury_account(s, tag)) : l.balance() < 0;  // E4.4.1
-        if (!war && cuts && !mine.empty()) {
+        if (!war && !revolt && cuts && !mine.empty()) {
             std::uint64_t smallest = mine.front();
             for (const std::uint64_t id : mine)
                 if (s.armies.at(id).men() < s.armies.at(smallest).men()) smallest = id;

@@ -10,7 +10,7 @@ add_executable(aeternum
     options.cpp
     politics_ui.cpp
     rml_prototype.cpp
-    start_ui.cpp save_ui.cpp hud_ui.cpp province_ui.cpp panel_ui.cpp miniature_ui.cpp thematic_ui.cpp
+    start_ui.cpp save_ui.cpp hud_ui.cpp province_ui.cpp chronicle_ui.cpp panel_ui.cpp miniature_ui.cpp thematic_ui.cpp
     sea_ui.cpp war_ui.cpp left_panels.cpp ui_components.cpp process_memory.cpp commands.cpp shell.cpp preferences.cpp audio_device.cpp)
 # The version shown in the game comes from project(VERSION): generated once here.
 configure_file(version.hpp.in "${CMAKE_CURRENT_BINARY_DIR}/generated/app/version.hpp" @ONLY)

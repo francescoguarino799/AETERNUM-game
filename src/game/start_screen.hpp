@@ -47,6 +47,8 @@ struct StartFilter {
     std::string type;    // "" = every type
     enum class Territory { Any, WithTerritory, WithoutTerritory } territory = Territory::Any;
     bool playable_only = false;
+    // Phase 4.7: by name (the catalogue order) or by territory (most provinces first, then by name).
+    enum class Sort { Name, Territory } sort = Sort::Name;
 };
 
 class NationCatalog {

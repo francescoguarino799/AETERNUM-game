@@ -83,7 +83,7 @@ SubjectIndex subjects() {
 
 ValidationOptions today() {
     ValidationOptions o;
-    o.today = "2026-11-04";  // latest date recorded in the checked-in data (approval of CHELSA and ModE-RA, E3)
+    o.today = "2026-12-16";  // latest date recorded in the checked-in data (the 1444 census, phase 5.2)
     return o;
 }
 
@@ -482,7 +482,9 @@ TEST(SourceRepository, CheckedInDataPassesValidation) {
         ADD_FAILURE() << issue.code << ": " << issue.message;
     }
     EXPECT_EQ(report.log.error_count(), 0u);
-    EXPECT_EQ(report.summary.size(), 6u) << "registry + one line per provenance file (two campaigns, pilot, world, seas)";
+    EXPECT_EQ(report.summary.size(), 9u)
+        << "registry + census (phase 5.2) + research layer (phase 5.1) + one line per provenance file (three campaigns, "
+           "pilot, world, seas)";
 }
 
 TEST(SourceRepository, ReleaseGateBlocksUntilAMaintainerApproves) {

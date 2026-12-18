@@ -128,12 +128,12 @@ void end_scroll(Context& ctx, const Scroll& s);
 // A long list: only the rows in view are drawn (partial rows at the edges, clipped), whatever the count.
 void list(Context& ctx, const std::string& id, const Rect& r, int count, float row_height, const std::function<void(int index, const Rect& row)>& draw_row);
 
-enum class ConfirmResult { None, Confirm, Cancel };
+enum class ConfirmResult { None, Confirm, Cancel, Extra };
 // A confirmation: a veil over everything, title, consequences, Cancel (the default focus) and the action. Esc and
 // Cancel cancel; a click on the veil does nothing and does not move the focus. Its width follows the text, between a
 // minimum and a maximum; a body longer than the window scrolls.
 ConfirmResult confirm(Context& ctx, const std::string& id, const std::string& title, const std::string& body, const std::string& confirm_label,
-                      const std::string& cancel_label, bool danger = true);
+                      const std::string& cancel_label, bool danger = true, const std::string& extra_label = {});  // phase 4.4: a third, neutral answer (Extra)
 
 // A value between min and max: drag, click on the track, or Left/Right/Home/End with the focus. True when changed.
 bool slider(Context& ctx, const std::string& id, const Rect& r, float& value, float min, float max, float step);

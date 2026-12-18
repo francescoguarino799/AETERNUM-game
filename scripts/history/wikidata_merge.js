@@ -1,6 +1,6 @@
 // Offline comparison of the rulers with the Wikidata snapshot (docs/rulers.md).
 //
-// For each ruler with a Q-id, from data/history/1444/wikidata.json:
+// For each ruler with a Q-id, from data/history/<dataset>/wikidata.json:
 //   - birth and death: the statement of best rank, then of finest precision
 //     (day, month or year; anything vaguer is not used). Statements that
 //     disagree are listed; when the best ones disagree among themselves the date
@@ -17,7 +17,7 @@
 // Nothing here reads the network.
 'use strict';
 
-const START = { y: 1444, m: 1, d: 1 };
+let START = { y: 1444, m: 1, d: 1 };  // set by merge() from the dataset's start date
 const GENERIC_CHRISTIANITY = 'Q5043';
 
 function parse(t) {
@@ -40,7 +40,9 @@ function span(p) {
   if (p.precision === 10) return [p.y * 10000 + p.m * 100 + 1, p.y * 10000 + p.m * 100 + 31];
   return [p.y * 10000 + 101, p.y * 10000 + 1231];
 }
-const startKey = START.y * 10000 + START.m * 100 + START.d;
+let startKey = START.y * 10000 + START.m * 100 + START.d;
+let startLabel = '';
+const { dayLabel } = require('./datasets');
 
 // Best date among statements; `issues` gets the disagreements.
 function best(list, what, issues) {
@@ -74,7 +76,11 @@ function label(items, q) {
   return i ? (i.label.it || i.label.en || q) : q;
 }
 
-function merge(rulers, entities, snapshot) {
+function merge(rulers, entities, snapshot, start = '1444-01-01') {
+  const [sy, sm, sd] = start.split('-').map(Number);
+  START = { y: sy, m: sm, d: sd };
+  startKey = START.y * 10000 + START.m * 100 + START.d;
+  startLabel = dayLabel(start);
   const report = [];
   const polityOf = id => snapshot.polities[id] || null;
   for (const r of rulers) {
@@ -122,8 +128,8 @@ function merge(rulers, entities, snapshot) {
           const f = ties.map(inForce);
           const what = ties.map(x => (x.item === 'P35' ? 'capo di Stato' : label(snapshot.items, x.item)) + (x.start || x.end ? ` (${x.start ? iso(parse(x.start)) : '…'}–${x.end ? iso(parse(x.end)) : '…'})` : '')).join('; ');
           if (f.includes(true)) { status = 'confirmed'; detail = what; }
-          else if (f.includes(null)) { status = 'compatible'; detail = what + ': date troppo imprecise per confermare il 1° gennaio 1444'; }
-          else { status = 'conflict'; detail = what + ': non in carica il 1° gennaio 1444 secondo Wikidata'; }
+          else if (f.includes(null)) { status = 'compatible'; detail = what + ': date troppo imprecise per confermare il ' + startLabel; }
+          else { status = 'conflict'; detail = what + ': non in carica il ' + startLabel + ' secondo Wikidata'; }
         }
       }
       r.association = { status, detail };

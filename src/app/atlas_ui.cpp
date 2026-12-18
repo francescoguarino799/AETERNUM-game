@@ -268,12 +268,21 @@ void Application::refresh_state_labels() {
     // Capital markers and the size of each state change with holders, not with the camera.
     capital_markers_ = game::capital_markers(*campaign_, *world_);
     for (const auto& [id, s] : campaign_->provinces) ++provinces_held_[s.owner];
+    refresh_state_symbols();
+}
+
+void Application::refresh_state_symbols() {
     state_symbols_.clear();
+    if (!campaign_) return;
+    // ED-3.4: the symbol of each state's current heraldic version (the registry's, an original composition, a
+    // provisional mark); without a game running, the registry's.
+    const sim::GameState* game = sim_ ? &sim_->state() : nullptr;
     for (const world::Nation& n : campaign_->nations) {
         game::CardSymbol& symbol = state_symbols_[n.tag];
-        symbol = game::card_symbol(heraldry_ ? &*heraldry_ : nullptr, n.entity_id);
+        symbol = game::state_symbol(heraldry_ ? &*heraldry_ : nullptr, game, n.tag, n.entity_id);
         symbol.tag = n.tag;  // phase 2.12.1: the provisional mark's colour
     }
+    if (game) heraldry_revision_ = game->heraldry.revision;
 }
 
 void Application::draw_frame() {

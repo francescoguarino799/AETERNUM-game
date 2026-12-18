@@ -11,8 +11,19 @@
 #include <ctime>
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <set>
 #include <sstream>
+
+#ifdef _WIN32
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>  // os-close: the window's real close messages (phase 4.9B)
+#endif
 
 #include "app/application.hpp"
 #include "game/war_card.hpp"
@@ -25,8 +36,16 @@
 #include "map/text.hpp"
 #include "provinces/io.hpp"
 #include "provinces/provenance.hpp"
+#include "provinces/sha256.hpp"
 #include "provinces/topology.hpp"
+#include "sim/heraldry_evolution.hpp"
 #include "sim/journal.hpp"
+#include "sim/political_events.hpp"
+#include "sim/state_formation.hpp"
+#include "sim/territory.hpp"
+#include "sim/invariants.hpp"
+#include "sim/treaties.hpp"
+#include "sim/war_peace.hpp"
 #include "sources/parse.hpp"
 #include "world/world_map_io.hpp"
 
@@ -792,6 +811,10 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
         std::istringstream words(line);
         std::string command;
         if (!(words >> command) || command[0] == '#') continue;
+        if (!running_) {  // phase 4.9B: the game was closed by a line before (a window close, an exit answered)
+            std::cout << "script: the game has closed; line " << number << " and those after are not run" << std::endl;
+            return true;
+        }
         std::cout << "script> " << line << "\n";
         std::string error;
         auto point = [&](geo::LonLat& p) { return static_cast<bool>(words >> p.lon >> p.lat); };
@@ -938,7 +961,7 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
         if (command == "start") {  // start screen (docs/start-screen.md): real events through handle()
             std::string what;
             words >> what;
-            if (shell_.scene() != Scene::Start && what != "status") return fail_line("start: open the start screen first (menu open new_game)");
+            if (shell_.scene() != Scene::Start && what != "status" && what != "expect") return fail_line("start: open the start screen first (menu open new_game)");
             auto send = [this](SDL_EventType type, float x, float y, float wheel = 0) {
                 SDL_Event e{};
                 e.type = type;
@@ -973,6 +996,49 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
                     send(SDL_EVENT_MOUSE_BUTTON_DOWN, x, y);
                     send(SDL_EVENT_MOUSE_BUTTON_UP, x, y);
                 }
+            } else if (what == "drag") {  // phase 4.7: press, move, release: a drag of the map (it must select nothing)
+                float x0 = 0, y0 = 0, x1 = 0, y1 = 0;
+                if (!(words >> x0 >> y0 >> x1 >> y1)) return fail_line("start drag X0 Y0 X1 Y1");
+                frame();
+                send(SDL_EVENT_MOUSE_MOTION, x0, y0);
+                send(SDL_EVENT_MOUSE_BUTTON_DOWN, x0, y0);
+                for (int i = 1; i <= 8; ++i) {
+                    SDL_Event e{};
+                    e.type = SDL_EVENT_MOUSE_MOTION;
+                    e.motion.x = x0 + (x1 - x0) * static_cast<float>(i) / 8.0f;
+                    e.motion.y = y0 + (y1 - y0) * static_cast<float>(i) / 8.0f;
+                    e.motion.xrel = (x1 - x0) / 8.0f;
+                    e.motion.yrel = (y1 - y0) / 8.0f;
+                    handle(e);
+                }
+                send(SDL_EVENT_MOUSE_BUTTON_UP, x1, y1);
+            } else if (what == "key") {  // phase 4.7: up | down | escape | enter | h, as pressed
+                std::string k;
+                words >> k;
+                SDL_Event e{};
+                e.type = SDL_EVENT_KEY_DOWN;
+                e.key.down = true;
+                e.key.key = k == "up" ? SDLK_UP : k == "down" ? SDLK_DOWN : k == "escape" ? SDLK_ESCAPE : k == "enter" ? SDLK_RETURN : k == "h" ? SDLK_H : 0;
+                if (e.key.key == 0) return fail_line("start key up|down|escape|enter|h");
+                frame();
+                handle(e);
+            } else if (what == "sort") {  // phase 4.7: name | territory
+                std::string order;
+                words >> order;
+                start_filter_.sort = order == "territory" ? game::StartFilter::Sort::Territory : game::StartFilter::Sort::Name;
+                start_refilter();
+            } else if (what == "expect") {  // phase 4.7: chosen TAG|none, confirmed TAG|none, scene start|map, player TAG, notice WORD
+                std::string field, value;
+                words >> field >> value;
+                std::string actual;
+                if (field == "chosen") actual = country_selection_.highlighted.empty() ? "none" : country_selection_.highlighted;
+                else if (field == "confirmed") actual = country_selection_.confirmed.empty() ? "none" : country_selection_.confirmed;
+                else if (field == "scene") actual = shell_.scene() == Scene::Start ? "start" : shell_.scene() == Scene::Map ? "map" : "menu";
+                else if (field == "player") actual = sim_ ? sim_->state().player : std::string("none");
+                else if (field == "notice") actual = start_notice_.find(value) != std::string::npos ? value : start_notice_;
+                else return fail_line("start expect chosen|confirmed|scene|player|notice VALUE");
+                if (actual != value) return fail_line("start expect " + field + ": expected " + value + ", got " + actual);
+                std::cout << "  expect " << field << " " << value << ": ok" << std::endl;
             } else if (what == "type") {  // text into the search box, as typed
                 std::string text;
                 std::getline(words >> std::ws, text);
@@ -1008,13 +1074,14 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
                 if (!campaign_ || !(out << game::incomplete_nations_report(*campaign_, start_catalog_, registry))) return fail_line("start report: cannot write " + file);
                 std::cout << "  report: " << file << "\n";
             } else if (what != "status") {
-                return fail_line("start click|move|wheel X Y|pick LON LAT|type TEXT|clear|tab N|list N|recommended N|random|save N|play|report FILE|status");
+                return fail_line("start click|move|wheel X Y|pick LON LAT|drag X0 Y0 X1 Y1|key K|sort name|territory|expect F V|type TEXT|clear|tab N|list N|recommended N|random|save N|play|report FILE|status");
             }
             const game::NationEntry* e = start_catalog_.find(chosen_tag_);
             std::cout << "  start: scene " << (shell_.scene() == Scene::Start ? "start" : shell_.scene() == Scene::Map ? "map" : "menu") << ", scenario "
                       << (scenarios_.empty() ? std::string("-") : scenarios_[static_cast<std::size_t>(scenario_index_)].id) << ", nations "
                       << start_catalog_.entries().size() << " (" << start_catalog_.playable_count() << " playable), rows " << start_rows_.size()
                       << ", query \"" << start_filter_.query << "\", chosen " << (chosen_tag_.empty() ? "-" : chosen_tag_)
+                      << ", confirmed " << (country_selection_.confirmed.empty() ? "-" : country_selection_.confirmed)
                       << (e ? (e->playable ? " (playable)" : " (blocked)") : "") << ", card " << (state_.open ? state_.owner : "closed") << ", player "
                       << (sim_ && shell_.scene() == Scene::Map ? sim_->state().player : std::string("-")) << ", zoom " << camera_->pixels_per_unit()
                       << (start_notice_.empty() ? "" : ", notice: " + start_notice_) << std::endl;
@@ -1695,7 +1762,7 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
                     {"up", SDLK_UP},   {"down", SDLK_DOWN},     {"left", SDLK_LEFT},    {"right", SDLK_RIGHT}, {"f1", SDLK_F1},
                     {"f3", SDLK_F3},   {"f5", SDLK_F5},         {"f7", SDLK_F7},        {"f8", SDLK_F8},       {"f10", SDLK_F10},
                     {"e", SDLK_E},     {"3", SDLK_3},           {"4", SDLK_4},          {"5", SDLK_5},         {"6", SDLK_6},
-                    {"m", SDLK_M},     {"j", SDLK_J},           {"pageup", SDLK_PAGEUP}, {"pagedown", SDLK_PAGEDOWN},
+                    {"m", SDLK_M},     {"j", SDLK_J},     {"l", SDLK_L},           {"pageup", SDLK_PAGEUP}, {"pagedown", SDLK_PAGEDOWN},
                     {"p", SDLK_P},     {"o", SDLK_O},     {"1", SDLK_1},           {"2", SDLK_2},          {"7", SDLK_7},         {"8", SDLK_8},
                     {"9", SDLK_9},     {"f9", SDLK_F9},   {"backspace", SDLK_BACKSPACE}, {"delete", SDLK_DELETE}, {"home", SDLK_HOME}, {"end", SDLK_END},
                     {"selectall", SDLK_A}, {"copy", SDLK_C}, {"paste", SDLK_V}};  // phase 2.14: home, end and the editing chords (with Ctrl)  // 1, 2, 7-9: the map modes (phase 2.9); f9, backspace, delete: phase 2.13
@@ -1954,9 +2021,345 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
             journal_open_ = v != "off";
             continue;
         }
+        if (command == "chronicle") {  // ED-3.7: the world chronicle as the panel shows it (key L), its filters, the map at a date
+            std::string what;
+            words >> what;
+            if (!sim_) return fail_line("chronicle: no campaign");
+            const sim::GameState& gs = sim_->state();
+            std::string arg;
+            words >> arg;
+            ChronicleView& cv = chronicle_;
+            const auto reset = [&] { cv.page = 0; cv.key.clear(); };
+            if (what == "open") open_chronicle(arg);                       // chronicle open [TAG]
+            else if (what == "province") open_chronicle({}, arg);          // chronicle province ID
+            else if (what == "war") open_chronicle({}, {}, std::strtoull(arg.c_str(), nullptr, 10));
+            else if (what == "treaty") open_chronicle({}, {}, 0, std::strtoull(arg.c_str(), nullptr, 10));
+            else if (what == "episode") { cv.episode = std::strtoull(arg.c_str(), nullptr, 10); reset(); }
+            else if (what == "close") chronicle_open_ = false;
+            else if (what == "card") { chronicle_open_ = false; open_nation_panel(arg, "Stato"); }  // the "Stato" tab with its chronicle
+            else if (what == "category") {                                 // chronicle category all|war|territory|...
+                const auto& cats = sim::chronicle_categories();
+                const auto it = std::find(cats.begin(), cats.end(), arg);
+                cv.category = it == cats.end() ? 0 : static_cast<int>(it - cats.begin()) + 1;
+                reset();
+            } else if (what == "importance") { cv.importance = std::clamp(std::atoi(arg.c_str()), 0, 4); reset(); }
+            else if (what == "provenance") { cv.provenance = std::clamp(std::atoi(arg.c_str()), 0, 6); reset(); }
+            else if (what == "text") { cv.text = arg == "-" ? std::string() : arg; reset(); }
+            else if (what == "span") { cv.span = std::clamp(std::atoi(arg.c_str()), 0, 4); reset(); }
+            else if (what == "period") { cv.period_year = std::atoi(arg.c_str()); reset(); }
+            else if (what == "order") { cv.newest_first = arg != "oldest"; reset(); }
+            else if (what == "page") { cv.page = static_cast<std::size_t>(std::max(0, std::atoi(arg.c_str()))); cv.key.clear(); }
+            else if (what == "select") cv.selected = std::strtoull(arg.c_str(), nullptr, 10);
+            else if (what == "scope") {  // chronicle scope war|treaty|episode: the history of the event selected, as its buttons do
+                const sim::ChronicleEvent* e = cv.selected ? sim::chronicle_event(gs, cv.selected) : nullptr;
+                if (e == nullptr) return fail_line("chronicle scope: no event selected");
+                if (arg == "war") cv.war = e->war;
+                else if (arg == "treaty") cv.treaty = e->treaty;
+                else cv.episode = e->episode ? e->episode : e->id;
+                reset();
+            }
+            else if (what == "find") {                                     // chronicle find KIND: the latest event of that kind, selected
+                cv.selected = 0;
+                for (auto it = gs.chronicle.events.rbegin(); it != gs.chronicle.events.rend(); ++it)
+                    if (it->kind == arg) { cv.selected = it->id; break; }
+                if (cv.selected == 0) return fail_line("chronicle find: no event of kind " + arg);
+            } else if (what == "map") show_past_map(arg == "event" && cv.selected ? sim::chronicle_event(gs, cv.selected)->day : std::atoi(arg.c_str()));
+            else if (what == "mapbefore" && cv.selected) show_past_map(sim::chronicle_event(gs, cv.selected)->day - 1);  // the day before the event selected
+            else if (what == "mapyear") show_past_map(sim::to_serial(sim::Date{std::atoi(arg.c_str()), 1, 1}));
+            else if (what == "present") close_past_map();
+            else if (what != "status") return fail_line("chronicle: unknown " + what);
+            frame();
+            frame();
+            const sim::ChronicleEvent* sel = cv.selected ? sim::chronicle_event(gs, cv.selected) : nullptr;
+            std::cout << "chronicle: " << (chronicle_open_ ? "open" : "closed") << (past_campaign_ ? ", past map " + sim::format_iso(sim::from_serial(past_day_)) : std::string(", present map")) << ", " << gs.chronicle.events.size() << " events, " << cv.total << " match, page " << cv.page + 1
+                      << ", selected " << (sel ? std::to_string(sel->id) + " " + sel->kind + " \"" + sim::chronicle_title(gs, *sel) + "\"" : std::string("none"))
+                      << (past_campaign_ ? ", map at " + sim::format_iso(sim::from_serial(past_day_)) : std::string()) << "\n";
+            continue;
+        }
+        if (command == "territory") {  // ED-3.5, verification only: forced territorial changes through the simulation's own API
+            std::string what;
+            words >> what;
+            if (!sim_) return fail_line("territory: no campaign");
+            sim::GameState& gs = sim_->state();
+            std::vector<std::string> rest;
+            for (std::string x; words >> x;) rest.push_back(x);
+            std::string done;
+            if (what == "war" && rest.size() == 2) {  // territory war A B: a war between A and B (so that an occupation is sustained)
+                gs.campaign.relations.push_back({"war", rest[0], rest[1], sim::format_iso(gs.date()), "game", "", "verifica del territorio (script)"});
+                done = rest[0] + " at war with " + rest[1];
+            } else if (what == "occupy" && rest.size() >= 2) {  // territory occupy BY P...: as sim/military records an occupation
+                for (std::size_t i = 1; i < rest.size(); ++i) {
+                    world::ProvinceState* p = gs.campaign.provinces.count(rest[i]) ? &gs.campaign.provinces.at(rest[i]) : nullptr;
+                    if (!p) return fail_line("territory occupy: no province " + rest[i]);
+                    const std::string before = p->controller;
+                    p->controller = rest[0];
+                    gs.taken_from[rest[i]] = p->owner;
+                    sim::record_province_change(gs, rest[i], {gs.today, "controller", 0, 0, before, rest[0]});
+                }
+                gs.changes.owners = true;
+                done = rest[0] + " occupies " + std::to_string(rest.size() - 1);
+            } else if ((what == "cede" || what == "annex") && rest.size() >= 2) {  // territory cede TO P... | territory annex TAG INTO
+                sim::TransferRequest q;
+                if (what == "cede") {
+                    q.to = rest[0];
+                    q.provinces.assign(rest.begin() + 1, rest.end());
+                    q.kind = "cession";
+                } else {
+                    q.to = rest[1];
+                    for (const auto& [id, p] : gs.campaign.provinces)
+                        if (p.owner == rest[0]) q.provinces.push_back(id);
+                    q.kind = "annexation";
+                }
+                q.category = "diplomatic";
+                q.cause = "verifica del territorio (script, scenario forzato)";
+                q.treaty = "trattato di prova (script)";
+                q.source = "developer";
+                q.cession = sim::CessionMark::Record;
+                const sim::TransferResult r = sim::transfer_provinces(gs, q);
+                if (!r.ok) return fail_line("territory " + what + ": " + r.error);
+                done = std::to_string(r.moved.size()) + " provinces to " + q.to;
+            } else if (what == "claim" && rest.size() >= 3) {  // territory claim TAG P REASON...
+                std::string reason;
+                for (std::size_t i = 2; i < rest.size(); ++i) reason += (i > 2 ? " " : "") + rest[i];
+                const sim::ClaimResult r = sim::add_claim(gs, rest[0], rest[1], "developer", reason);
+                if (!r.ok) return fail_line("territory claim: " + r.error);
+                done = rest[0] + " claims " + rest[1];
+            } else if (what == "show" && rest.size() == 1) {  // territory show TAG: the national panel on «Territorio»
+                const std::string tag = rest[0] == "last" && !gs.territory.events.empty() ? gs.territory.events.back().recipient : rest[0];  // last: the latest recipient
+                open_nation_panel(tag, "Territorio");
+                frame();
+                frame();
+                done = "panel of " + tag;
+            } else if (what == "print" && rest.size() == 1) {  // territory print TAG: the summary, the shape and the last events
+                const sim::TerritorySummary sum = sim::territory_summary(gs, rest[0]);
+                std::cout << "  " << rest[0] << ": owned " << sum.owned << ", held by others " << sum.held_by_others << ", holding " << sum.holding_of_others
+                          << ", claims " << sum.claimed << ", claimed " << sum.claimed_on_it;
+                if (const auto id = gs.identities.find(rest[0]); id != gs.identities.end())
+                    std::cout << ", landless since " << (id->second.landless_since != 0 ? sim::format_iso(sim::from_serial(id->second.landless_since)) : std::string("-"))
+                              << ", dissolved " << (id->second.dissolved != 0 ? "yes" : "no");
+                std::cout << "\n";
+                if (world_) {
+                    const sim::TerritoryShape sh = sim::territory_shape(gs, *world_, rest[0]);
+                    std::cout << "  parts " << sh.parts.size() << ", exclaves " << sh.exclaves << ", enclaves " << sh.enclaves << "\n";
+                }
+                for (const sim::TerritorialEvent* e : sim::territorial_events_of_state(gs, rest[0], 6))
+                    std::cout << "  event " << e->id << " " << sim::format_iso(sim::from_serial(e->day)) << " " << e->kind << " (" << e->category << ") " << e->changes.size()
+                              << " provinces, capital " << e->capital_before << " -> " << e->capital_after << "\n";
+                done = "printed";
+            } else {
+                return fail_line("territory war A B | occupy BY P... | cede TO P... | annex TAG INTO | claim TAG P REASON | show TAG | print TAG");
+            }
+            ++card_revision_;
+            // Changed outside an advance (here or by another script command): the map follows now, as apply_report does after one.
+            if (mode_ == render::MapMode::Political) apply_mode(mode_);
+            std::cout << "  territory " << what << ": " << done << std::endl;
+            continue;
+        }
+        if (command == "diplomacy") {  // ED-3.6, verification only: forced diplomatic situations through the simulation's own API
+            std::string what;
+            words >> what;
+            if (!sim_ || !diplomacy_rules_ || !military_rules_) return fail_line("diplomacy: no campaign or rules");
+            sim::GameState& gs = sim_->state();
+            const sim::DiplomacyRules& dr = *diplomacy_rules_;
+            std::vector<std::string> rest;
+            for (std::string x; words >> x;) rest.push_back(x);
+            std::string done;
+            sim::ActionResult r{true, {}};
+            const int access_months = dr.treaties.access_months.empty() ? 60 : dr.treaties.access_months.front();
+            if (what == "alliance" && rest.size() == 2) {  // diplomacy alliance A B: the relation and its treaty
+                sim::form_alliance(gs, rest[0], rest[1], "verifica della diplomazia (script, scenario forzato)");
+                done = rest[0] + " allied with " + rest[1];
+            } else if (what == "pact" && rest.size() == 3) {  // diplomacy pact A B MONTHS
+                sim::Treaty x;
+                x.type = "non_aggression";
+                x.a = rest[0];
+                x.b = rest[1];
+                x.until = gs.today + std::stoi(rest[2]) * 365 / 12;
+                x.cause = "verifica della diplomazia (script, scenario forzato)";
+                done = "treaty " + std::to_string(sim::sign_treaty(gs, std::move(x)));
+            } else if (what == "access" && rest.size() == 2) {  // diplomacy access GRANTOR GRANTEE
+                r = sim::grant_access(gs, dr, rest[0], rest[1], access_months);
+                done = rest[0] + " grants access to " + rest[1];
+            } else if (what == "revoke" && rest.size() == 2) {  // diplomacy revoke GRANTOR GRANTEE: a violation
+                r = sim::revoke_access(gs, dr, rest[0], rest[1]);
+                done = rest[0] + " revokes " + rest[1];
+            } else if (what == "guarantee" && rest.size() == 2) {  // diplomacy guarantee GUARANTOR GUARANTEED (signed, forced)
+                sim::Treaty x;
+                x.type = "guarantee";
+                x.a = rest[0];
+                x.b = rest[1];
+                x.until = gs.today + dr.treaties.guarantee_months * 365 / 12;
+                x.cause = "verifica della diplomazia (script, scenario forzato)";
+                done = "treaty " + std::to_string(sim::sign_treaty(gs, std::move(x)));
+            } else if (what == "war" && rest.size() == 2) {  // diplomacy war A B: declare_war_on (allies and guarantors answer)
+                r = sim::declare_war_on(gs, dr, *military_rules_, rest[0], rest[1]);
+                done = rest[0] + " declares war on " + rest[1];
+            } else if (what == "breakwar" && rest.size() == 2) {  // diplomacy breakwar A B: a war against a pact (a violation)
+                r = sim::declare_war_breaking(gs, dr, *military_rules_, rest[0], rest[1]);
+                done = rest[0] + " breaks the pact with " + rest[1];
+            } else if (what == "unally" && rest.size() == 2) {  // diplomacy unally A B: break_alliance (a violation when B is at war)
+                r = sim::break_alliance(gs, dr, rest[0], rest[1]);
+                done = rest[0] + " leaves " + rest[1];
+            } else if (what == "withdraw" && rest.size() == 2) {  // diplomacy withdraw BY OF: recognition withdrawn
+                r = sim::withdraw_recognition(gs, dr, rest[0], rest[1]);
+                done = rest[0] + " no longer recognises " + rest[1];
+            } else if (what == "request" && rest.size() == 2) {  // diplomacy request ASKER BY: a request of recognition (a proposal to the player)
+                r = sim::request_recognition(gs, dr, movement_graph_.get(), rest[0], rest[1]);
+                done = rest[0] + " asks " + rest[1];
+            } else if (what == "peace" && rest.size() >= 2) {  // diplomacy peace WINNER LOSER P...: a treaty ceding P... (occupied first)
+                std::vector<sim::PeaceClause> clauses;
+                for (std::size_t i = 2; i < rest.size(); ++i) {
+                    world::ProvinceState* p = gs.campaign.provinces.count(rest[i]) ? &gs.campaign.provinces.at(rest[i]) : nullptr;
+                    if (!p) return fail_line("diplomacy peace: no province " + rest[i]);
+                    const std::string before = p->controller;
+                    p->controller = rest[0];
+                    gs.taken_from[rest[i]] = p->owner;
+                    sim::record_province_change(gs, rest[i], {gs.today, "controller", 0, 0, before, rest[0]});
+                    clauses.push_back({"cede_province", rest[i], rest[0]});
+                }
+                if (clauses.empty()) clauses.push_back({"status_quo"});
+                r = sim::apply_treaty(gs, *military_rules_, rest[0], rest[1], clauses);
+                done = "peace between " + rest[0] + " and " + rest[1];
+            } else if (what == "show" && (rest.size() == 1 || rest.size() == 2)) {  // diplomacy show TAG [TAB]: the national panel on a tab
+                open_nation_panel(rest[0], rest.size() == 2 ? (rest[1] == "trattati" ? "Trattati" : "Diplomazia") : "Diplomazia");
+                frame();
+                frame();
+                done = "panel of " + rest[0];
+            } else if (what == "print" && rest.size() == 1) {  // diplomacy print TAG: treaties, violations, recognition records
+                for (const sim::Treaty* x : sim::treaties_of_state(gs, rest[0], true))
+                    std::cout << "  treaty " << x->id << " " << x->type << " " << x->a << "-" << x->b << " " << x->status << " source " << x->source << " clauses " << x->clauses.size()
+                              << (x->end_reason.empty() ? "" : " (" + x->end_reason + ")") << "\n";
+                for (const sim::TreatyViolation* v : sim::violations_of(gs, rest[0], 8))
+                    std::cout << "  violation " << v->id << " " << v->treaty_type << ":" << v->clause << " by " << v->by << " against " << v->against << "\n";
+                for (const sim::RecognitionRecord* x : sim::recognition_records(gs, rest[0], 8))
+                    std::cout << "  recognition " << x->id << " " << x->by << " " << x->kind << " " << x->of << "\n";
+                std::cout << "  invariants " << sim::check_invariants(gs).size() << "\n";
+                done = "printed";
+            } else {
+                return fail_line("diplomacy alliance A B | pact A B MONTHS | access G T | revoke G T | guarantee G T | war A B | breakwar A B | unally A B | withdraw BY OF | request ASKER BY | peace W L P... | show TAG [trattati] | print TAG");
+            }
+            if (!r.ok) return fail_line("diplomacy " + what + ": " + r.reason);
+            ++card_revision_;
+            if (mode_ == render::MapMode::Political) apply_mode(mode_);
+            std::cout << "  diplomacy " << what << ": " << done << std::endl;
+            continue;
+        }
         if (command == "heraldry") {  // phase 2.9: "inventory FILE": every nation's symbols as the game loads them
             std::string what, file;
             words >> what >> file;
+            if (what != "inventory" && sim_ && engine_.heraldry) {
+                // ED-3.4, verification only: real political events through the simulation's own functions, so that the
+                // heraldry reacts as in play (the next "advance 1" runs its daily system). "last" = the last state born here.
+                static std::string last;
+                sim::GameState& gs = sim_->state();
+                const sim::StateContext sc{engine_.states ? &*engine_.states : nullptr, engine_.statehood.get(), engine_.politics ? &*engine_.politics : nullptr,
+                                           engine_.dynasty.get(), engine_.economy ? &*engine_.economy : nullptr, engine_.military ? &*engine_.military : nullptr,
+                                           movement_graph_.get(), engine_.rebellion ? &*engine_.rebellion : nullptr, engine_.diplomacy ? &*engine_.diplomacy : nullptr};
+                const auto tag_of = [&](const std::string& t) { return t == "last" ? last : t; };
+                std::string done;
+                if (what == "show") {  // heraldry show TAG: the national panel on its «Simbolo» tab
+                    open_nation_panel(tag_of(file), "Simbolo");
+                    frame();
+                    frame();
+                    done = "panel of " + tag_of(file);
+                } else if (what == "regime") {  // heraldry regime TAG REGIME
+                    std::string regime;
+                    words >> regime;
+                    if (!engine_.politics || !engine_.dynasty) return fail_line("heraldry regime: no politics rules");
+                    sim::change_regime(gs, *engine_.politics, *engine_.dynasty, tag_of(file), regime, "verifica dell'araldica (script)");
+                    done = tag_of(file) + " -> " + regime;
+                } else if (what == "secede") {  // heraldry secede FROM N leader|none
+                    std::size_t n = 2;
+                    std::string leader;
+                    words >> n >> leader;
+                    const world::Nation* from = gs.campaign.nation(file);
+                    if (!from || !movement_graph_) return fail_line("heraldry secede: no state " + file);
+                    std::set<std::string> taken;  // connected provinces of FROM, not its capital
+                    std::vector<std::string> ps;
+                    for (const auto& [id, p] : gs.campaign.provinces) {
+                        if (p.owner != file || id == from->capital || movement_graph_->index(id) < 0) continue;
+                        ps = {id};
+                        taken = {id};
+                        for (std::size_t i = 0; i < ps.size() && ps.size() < n; ++i)
+                            for (const int v : movement_graph_->neighbours(movement_graph_->index(ps[i]))) {
+                                const std::string x = movement_graph_->id(v);
+                                const world::ProvinceState* xs = gs.campaign.state(x);
+                                if (ps.size() < n && !taken.count(x) && xs && xs->owner == file && x != from->capital) ps.push_back(x), taken.insert(x);
+                            }
+                        if (ps.size() == n) break;
+                    }
+                    if (ps.size() != n) return fail_line("heraldry secede: no connected provinces");
+                    std::uint64_t head = 0;
+                    if (leader == "leader") {
+                        std::set<std::uint64_t> rulers;
+                        for (const auto& [t, c] : gs.courts) rulers.insert(c.ruler);
+                        for (const auto& [id, ch] : gs.characters)
+                            if (ch.alive() && ch.nation == file && !rulers.count(id) && !ch.dynasty.empty()) {
+                                head = id;
+                                break;
+                            }
+                    }
+                    sim::FoundingRequest q;
+                    q.from = file;
+                    q.provinces = ps;
+                    q.origin = "secession";
+                    q.source = "agreement";
+                    q.cause = "verifica dell'araldica (script)";
+                    q.leader = head;
+                    q.continuity = "new";
+                    q.recognized_by_predecessor = true;
+                    const sim::ChangeResult r = sim::found_state(gs, sc, q);
+                    if (!r.ok) return fail_line("heraldry secede: " + r.reason);
+                    last = r.tag;
+                    done = "founded " + r.tag;
+                } else if (what == "restore") {  // heraldry restore TAG INTO: TAG annexed by INTO, dissolved, then restored
+                    std::string into;
+                    words >> into;
+                    std::vector<std::string> land;
+                    for (const auto& [id, p] : gs.campaign.provinces)
+                        if (p.owner == file) land.push_back(id);
+                    sim::TransferRequest tq;  // ED-3.5: through the one transfer of sovereignty
+                    tq.provinces = land;
+                    tq.to = into;
+                    tq.kind = "annexation";
+                    tq.category = "administrative";
+                    tq.cause = "verifica dell'araldica (script)";
+                    tq.source = "developer";
+                    if (!land.empty() && !sim::transfer_provinces(gs, tq).ok) return fail_line("heraldry restore: cannot annex " + file);
+                    if (!sim::dissolve_state(gs, file, {"verifica dell'araldica (script)", "dissolution", {into}, {}, {}}).ok) return fail_line("heraldry restore: cannot dissolve " + file);
+                    sim::heraldry_update(gs, *engine_.heraldry, engine_.statehood.get());
+                    gs.today += 30;
+                    const sim::ChangeResult r = sim::restore_state(gs, sc, file, into, land, "verifica dell'araldica (script)", "agreement");
+                    if (!r.ok) return fail_line("heraldry restore: " + r.reason);
+                    last = r.tag;
+                    done = "restored " + file + " as " + r.tag;
+                } else if (what == "succession") {  // heraldry succession TAG: a ruler of another house takes the throne
+                    const std::string tag = tag_of(file);
+                    const auto court = gs.courts.find(tag);
+                    if (court == gs.courts.end()) return fail_line("heraldry succession: no court of " + tag);
+                    const auto ruler = gs.characters.find(court->second.ruler);
+                    const std::string before = ruler == gs.characters.end() ? std::string() : ruler->second.dynasty;
+                    std::uint64_t other = 0;
+                    for (const auto& [id, ch] : gs.characters)
+                        if (!other && ch.alive() && !ch.dynasty.empty() && ch.dynasty != before) other = id;
+                    if (!other) return fail_line("heraldry succession: no other house");
+                    sim::PoliticalEvent e;
+                    e.state = tag;
+                    e.kind = "succession";
+                    e.ruler_before = court->second.ruler;
+                    e.ruler_after = other;
+                    e.dynasty_before = before;
+                    e.dynasty_after = gs.characters.at(other).dynasty;
+                    court->second.ruler = other;
+                    sim::record_political_event(gs, e);
+                    done = tag + ": house " + before + " -> " + e.dynasty_after;
+                } else {
+                    return fail_line("heraldry inventory FILE | show TAG | regime TAG REGIME | secede FROM N leader|none | restore TAG INTO | succession TAG");
+                }
+                ++card_revision_;
+                std::cout << "  heraldry " << what << ": " << done << std::endl;
+                continue;
+            }
             if (what != "inventory" || file.empty()) return fail_line("heraldry inventory FILE");
             if (!campaign_) return fail_line("heraldry: no campaign");
             std::set<std::string> at_war, in_battle;
@@ -2201,7 +2604,271 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
                 std::cout << "  notice" << (n.warning ? " (warning)" : "") << ": " << sim::format_iso(sim::from_serial(n.day)) << " " << n.text << "\n";
             continue;
         }
-        if (command == "scene" || command == "menu" || command == "pause-menu" || command == "shell" || command == "saves" || command == "hold-load" || command == "wait-load" || command == "audio") {  // the shell (docs/main-menu.md)
+        // Phase 4.4: "play N" runs N days one at a time through the safe point of the main loop (autosaves included, written
+        // on their thread while the days go on; the last one waited for at the end). "crash" ends the process at once,
+        // without the regular close (no marker update, no wait): a killed process, not a power cut. "expect-recovery
+        // offer|none" and "autosave-status" read what the start found and what the autosaves did.
+        if (command == "play") {
+            int days = 0;
+            if (!(words >> days) || days < 0 || !sim_) return fail_line("play N (needs a campaign)");
+            for (int d = 0; d < days; ++d) {
+                const std::size_t log_from = sim_->state().log.size();
+                apply_report(sim_->run(1));
+                queue_notices(log_from);
+                maybe_autosave();
+                poll_write_job();
+            }
+            poll_write_job(true);
+            std::cout << "  played " << days << " days, now " << sim::format_iso(sim_->state().date()) << std::endl;
+            continue;
+        }
+        if (command == "crash") {
+            std::cout << "  crash: the process ends now (std::_Exit), nothing is closed" << std::endl;
+            std::_Exit(3);
+        }
+        if (command == "expect-recovery") {
+            std::string want;
+            words >> want;
+            poll_recovery();
+            const bool offer = recovery_ && recovery_->offer;
+            if ((want == "offer") != offer) return fail_line("expect-recovery " + want + ": " + (offer ? "an offer" : "no offer"));
+            std::cout << "  expect-recovery ok: " << (offer ? game::utf8_path(recovery_->offer->file.filename()) + (recovery_->offer->fell_back ? " (fell back)" : "") : want)
+                      << (menu_notice_.empty() ? "" : " | " + menu_notice_) << std::endl;
+            continue;
+        }
+        if (command == "campaign") {  // phase 4.8: status | mark | expect same|new | expect-name TEXT | expect-status STATUS
+            static std::string marked;
+            std::string what;
+            words >> what;
+            const sim::CampaignIdentity& c = campaign_identity_;
+            if (what == "status") {
+                const auto& o = c.origin;
+                std::cout << "  campaign " << (c.id.empty() ? "-" : c.id) << " \"" << c.name << "\" [" << game::campaign_status_label(c.status) << "] origin "
+                          << o.scenario << " v" << o.scenario_version << " sha " << (o.scenario_sha256.empty() ? "-" : o.scenario_sha256.substr(0, 12)) << " start "
+                          << o.start_date << " nation " << (o.nation.empty() ? "-" : o.nation) << " \"" << o.nation_name << "\" seed "
+                          << (o.seed ? std::to_string(*o.seed) : std::string("-")) << " created " << (c.created_at.empty() ? "-" : c.created_at) << " | now "
+                          << (sim_ ? sim_->state().player + " " + sim::format_iso(sim_->state().date()) : std::string("-")) << ", saves "
+                          << game::saves_of_campaign(saves_, c.id) << std::endl;
+            } else if (what == "mark") {
+                marked = c.id;
+                std::cout << "  campaign marked " << marked << std::endl;
+            } else if (what == "expect") {
+                std::string want;
+                words >> want;
+                const bool same = !c.id.empty() && c.id == marked;
+                if ((want == "same") != same) return fail_line("campaign expect " + want + ": id " + c.id + ", marked " + marked);
+                std::cout << "  campaign expect " << want << " ok: " << c.id << std::endl;
+            } else if (what == "expect-name") {
+                std::string want;
+                std::getline(words >> std::ws, want);
+                if (c.name != want) return fail_line("campaign expect-name: \"" + c.name + "\"");
+                std::cout << "  campaign expect-name ok" << std::endl;
+            } else if (what == "expect-file") {  // phase 4.9: NAME same|other: the campaign of a file of the saves folder, across sessions
+                std::string name, want;
+                words >> name >> want;
+                const sim::SaveInfo info = sim::read_save_info(saves_dir_ / name, options_.root);
+                if (!info.loadable) return fail_line("campaign expect-file " + name + ": " + info.problem);
+                if ((want == "same") != (info.meta.campaign.id == c.id)) return fail_line("campaign expect-file " + name + " " + want + ": file " + info.meta.campaign.id + ", now " + c.id);
+                std::cout << "  campaign expect-file " << name << " " << want << " ok: " << info.meta.campaign.id << std::endl;
+            } else if (what == "expect-status") {
+                std::string want;
+                words >> want;
+                const char* ids[] = {"complete", "legacy", "damaged", "inconsistent"};
+                if (want != ids[static_cast<int>(c.status)]) return fail_line("campaign expect-status " + want + ": " + ids[static_cast<int>(c.status)]);
+                std::cout << "  campaign expect-status ok: " << want << std::endl;
+            } else {
+                return fail_line("campaign status|mark|expect same|new|expect-name TEXT|expect-status complete|legacy|damaged|inconsistent");
+            }
+            continue;
+        }
+        // Phase 4.9: the end-to-end runs. "game mark|expect same|changed": the game in progress (checksum, date, player,
+        // scenario, campaign) against the mark. "file mark|expect NAME same|changed|absent": a file of the saves folder,
+        // by its bytes. "write-fault disk|denied|interrupted|rename": the next write fails there (sim::save_testing).
+        // "load-ui NAME": a load along the Load page's path (request_load, the other thread, finish_load, the error
+        // window). "expect-error TEXT|none" and "expect-result TEXT": the error window and the Save page's outcome.
+        // "touch NAME" and "wait-for NAME SECONDS": two sessions in step. "first-frame LABEL": the time of one frame.
+        if (command == "game") {
+            struct Mark {
+                std::uint64_t checksum = 0;
+                std::string date, player, scenario, campaign;
+            };
+            static Mark marked;
+            std::string what;
+            words >> what;
+            if (!sim_) return fail_line("game needs a campaign");
+            const Mark now{sim_->checksum(), sim::format_iso(sim_->state().date()), sim_->state().player, sim_->state().scenario, campaign_identity_.id};
+            const auto text = [](const Mark& m) {
+                char hex[20];
+                std::snprintf(hex, sizeof hex, "%016llx", static_cast<unsigned long long>(m.checksum));
+                return std::string(hex) + " " + m.date + " " + m.player + " " + m.scenario + " " + m.campaign;
+            };
+            if (what == "mark") {
+                marked = now;
+                std::cout << "  game marked: " << text(now) << std::endl;
+            } else if (what == "expect") {
+                std::string want;
+                words >> want;
+                const bool same = now.checksum == marked.checksum && now.date == marked.date && now.player == marked.player && now.scenario == marked.scenario &&
+                                  now.campaign == marked.campaign;
+                if ((want == "same") != same) return fail_line("game expect " + want + ": marked " + text(marked) + ", now " + text(now));
+                std::cout << "  game expect " << want << " ok: " << text(now) << std::endl;
+            } else {
+                return fail_line("game mark|expect same|changed");
+            }
+            continue;
+        }
+        if (command == "file") {
+            static std::map<std::string, std::string> marked;
+            std::string what, name, want;
+            words >> what >> name >> want;
+            const std::filesystem::path p = saves_dir_ / std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(name.data()), name.size()));
+            std::string now = "absent";
+            if (std::filesystem::exists(p)) {
+                std::ifstream bytes(p, std::ios::binary);
+                std::ostringstream b;
+                b << bytes.rdbuf();
+                now = provinces::sha256_hex(b.str());
+            }
+            if (what == "mark") {
+                marked[name] = now;
+                std::cout << "  file marked: " << name << " " << now.substr(0, 16) << std::endl;
+            } else if (what == "expect") {
+                const bool ok = want == "absent" ? now == "absent" : want == "same" ? now == marked[name] : now != marked[name] && now != "absent";
+                if (!ok) return fail_line("file expect " + name + " " + want + ": marked " + marked[name].substr(0, 16) + ", now " + now.substr(0, 16));
+                std::cout << "  file expect " << name << " " << want << " ok: " << now.substr(0, 16) << std::endl;
+            } else {
+                return fail_line("file mark NAME | file expect NAME same|changed|absent");
+            }
+            continue;
+        }
+        if (command == "write-fault") {
+            std::string what;
+            words >> what;
+            using F = sim::save_testing::Fault;
+            const F f = what == "disk" ? F::DiskFull : what == "denied" ? F::Denied : what == "interrupted" ? F::Interrupted : what == "rename" ? F::Rename : F::None;
+            if (f == F::None) return fail_line("write-fault disk|denied|interrupted|rename");
+            sim::save_testing::inject_write_fault(f);
+            std::cout << "  write-fault: the next write fails (" << what << ")" << std::endl;
+            continue;
+        }
+        if (command == "load-ui") {
+            std::string name;
+            std::getline(words >> std::ws, name);
+            const std::filesystem::path p = saves_dir_ / std::filesystem::path(std::u8string(reinterpret_cast<const char8_t*>(name.data()), name.size()));
+            request_load(p, name);
+            for (int i = 0; i < 20 && pending_.kind != PendingKind::None; ++i) frame();  // drawn, started, waited for (scripts), finished
+            std::cout << "  load-ui " << name << ": " << (op_error_.empty() ? "loaded" : "refused: " + op_error_) << std::endl;
+            continue;
+        }
+        if (command == "expect-error" || command == "expect-result") {
+            std::string want;
+            std::getline(words >> std::ws, want);
+            const std::string& got = command == "expect-error" ? op_error_ : save_result_;
+            if (want == "none" ? !got.empty() : got.find(want) == std::string::npos) return fail_line(command + " \"" + want + "\": \"" + got + "\"");
+            std::cout << "  " << command << " ok: " << (got.empty() ? "none" : got) << std::endl;
+            continue;
+        }
+        if (command == "touch" || command == "wait-for") {
+            std::string name;
+            int seconds = 0;
+            words >> name >> seconds;
+            const std::filesystem::path p = saves_dir_ / name;
+            if (command == "touch") {
+                std::ofstream(p, std::ios::binary) << "step\n";
+                std::cout << "  touch " << name << std::endl;
+                continue;
+            }
+            const auto until = std::chrono::steady_clock::now() + std::chrono::seconds(std::max(1, seconds));
+            while (!std::filesystem::exists(p) && std::chrono::steady_clock::now() < until) SDL_Delay(100);
+            if (!std::filesystem::exists(p)) return fail_line("wait-for " + name + ": not there after " + std::to_string(seconds) + " s");
+            std::cout << "  wait-for " << name << " ok" << std::endl;
+            continue;
+        }
+        if (command == "first-frame") {
+            std::string label;
+            words >> label;
+            const auto t0 = std::chrono::steady_clock::now();
+            frame();
+            std::cout << "  first-frame " << label << ": " << std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count() << " ms" << std::endl;
+            continue;
+        }
+        if (command == "os-close") {
+            // Phase 4.9B: a real close of the window, by the message Windows itself sends: "x" the system command of the
+            // title bar's X (WM_SYSCOMMAND SC_CLOSE), "altf4" the Alt+F4 key as the window receives it (WM_SYSKEYDOWN F4,
+            // Alt held: Windows turns it into the same close), "close" WM_CLOSE (the taskbar's "Chiudi finestra"). Then
+            // the events go through handle(), as in the main loop, until SDL's quit arrives (up to 3 s).
+            std::string how;
+            words >> how;
+#ifdef _WIN32
+            HWND hwnd = static_cast<HWND>(SDL_GetPointerProperty(SDL_GetWindowProperties(window_), SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr));
+            if (!hwnd) return fail_line("os-close: no window handle");
+            const std::uint32_t before = window_close_events_;
+            if (how == "x") PostMessageW(hwnd, WM_SYSCOMMAND, SC_CLOSE, 0);
+            else if (how == "close") PostMessageW(hwnd, WM_CLOSE, 0, 0);
+            else if (how == "altf4") {
+                // The keys as Windows delivers Alt+F4 to the window: Alt down, F4 down (SDL sees Alt held and asks to close,
+                // SDL_windowsevents.c), F4 up, Alt up. Posted messages, not a physical keyboard.
+                const auto key = [hwnd](UINT msg, WPARAM vk, bool up) {
+                    LPARAM l = 1 | (static_cast<LPARAM>(MapVirtualKeyW(static_cast<UINT>(vk), MAPVK_VK_TO_VSC)) << 16) | (LPARAM{1} << 29);
+                    if (up) l |= (LPARAM{1} << 30) | (LPARAM{1} << 31);
+                    PostMessageW(hwnd, msg, vk, l);
+                };
+                key(WM_SYSKEYDOWN, VK_MENU, false);
+                key(WM_SYSKEYDOWN, VK_F4, false);
+                key(WM_SYSKEYUP, VK_F4, true);
+                key(WM_KEYUP, VK_MENU, true);
+            } else {
+                return fail_line("os-close x|altf4|close");
+            }
+            const Uint64 until = SDL_GetTicks() + 3000;
+            while (SDL_GetTicks() < until && window_close_events_ == before) {
+                for (SDL_Event e; SDL_PollEvent(&e);) handle(e);
+                if (running_) frame();
+                SDL_Delay(5);
+            }
+            if (window_close_events_ == before) return fail_line("os-close " + how + ": no quit event from SDL within 3 s");
+            if (running_) frame();
+            std::cout << "  os-close " << how << ": quit event received; " << (running_ ? (exit_question_ ? "the exit question is open" : "the game goes on") : "the game is closing")
+                      << std::endl;
+            continue;
+#else
+            return fail_line("os-close: Windows only");
+#endif
+        }
+        if (command == "exit-question" || command == "quick-conflict") {  // expect open|closed (phase 4.9B)
+            std::string what, want;
+            words >> what >> want;
+            const bool open = command == "exit-question" ? exit_question_.has_value() : quick_conflict_.has_value();
+            if (what != "expect" || (want != "open" && want != "closed")) return fail_line(command + " expect open|closed");
+            if (open != (want == "open")) return fail_line(command + " expect " + want + ": it is " + (open ? "open" : "closed"));
+            std::cout << "  " << command << " " << want << " ok" << (exit_question_ && command == "exit-question" ? ": " + exit_question_->changes : std::string()) << std::endl;
+            continue;
+        }
+        if (command == "unsaved") {  // expect yes|no: what an exit would ask about (phase 4.9B)
+            std::string what, want;
+            words >> what >> want;
+            const std::string changes = unsaved_changes();
+            if (what != "expect" || (want != "yes" && want != "no")) return fail_line("unsaved expect yes|no");
+            if (changes.empty() == (want == "yes")) return fail_line("unsaved expect " + want + ": \"" + changes + "\"");
+            std::cout << "  unsaved " << want << " ok" << (changes.empty() ? std::string() : ": " + changes) << std::endl;
+            continue;
+        }
+        if (command == "autosave-stream") {  // expect FILE same|other: this session writes the stream of that autosave or not
+            std::string what, name, want;
+            words >> what >> name >> want;
+            const auto n = game::parse_autosave_name(name);
+            if (what != "expect" || !n || (want != "same" && want != "other")) return fail_line("autosave-stream expect AUTOSAVE-FILE same|other");
+            const bool same = autosave_stream_ == n->stream;
+            if (same != (want == "same")) return fail_line("autosave-stream expect " + want + ": this session writes " + (autosave_stream_.empty() ? std::string("none yet") : autosave_stream_));
+            std::cout << "  autosave-stream " << want << " ok: " << (autosave_stream_.empty() ? std::string("none yet (its own at the first autosave)") : autosave_stream_) << std::endl;
+            continue;
+        }
+        if (command == "autosave-status") {
+            std::cout << "  autosave: " << autosave_status() << " | stream " << (autosave_stream_.empty() ? "-" : autosave_stream_) << ", marker "
+                      << (session_.running ? "running" : "closed") << ", last " << (session_.last_autosave.empty() ? "-" : session_.last_autosave) << std::endl;
+            continue;
+        }
+        if (command == "scene" || command == "menu" || command == "pause-menu" || command == "shell" || command == "saves" || command == "hold-load" || command == "wait-load" || command == "audio" || command == "catalog") {  // the shell (docs/main-menu.md)
             if (!run_menu_command(line, error)) return fail_line(error);
             continue;
         }
@@ -2266,6 +2933,8 @@ bool Application::run_editor_script(const std::filesystem::path& path) {
         }
         if (command == "close") {
             close_state_card();
+            std::string what;
+            if ((words >> what) && what == "province") close_province_panel();  // ED-3.5: "close province" closes its panel too
             continue;
         }
         if (command == "emblems") {  // key C

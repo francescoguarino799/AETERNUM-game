@@ -391,6 +391,8 @@ void parse_into(Dataset& ds, std::string_view kind, std::string_view source, std
                 target.push_back(CatalogEntry{required(o, "id"), required(o, "name"), citations(o), text(o, "notes")});
             });
         } else if (kind == "regions") {
+            ds.coverage = text(root, "coverage");
+            if (!ds.coverage.empty() && ds.coverage != "regional") log.error("history.coverage", where + ": coverage '" + ds.coverage + "' is not 'regional'");
             each(list(root, "macroregions"), where, "macroregion", log, [&](const json& o) {
                 MacroRegion m{required(o, "id"), required(o, "name"), {}};
                 for (const json& s : o.value("subregions", json::array())) {

@@ -54,6 +54,10 @@ struct FrameOptions {
     const std::vector<std::uint32_t>* neighbours = nullptr;
     bool selection_own = false;
     bool show_province_borders = true;
+    // Phase 4.7 (start screen): a faint wash over the provinces of the highlighted state, and a short widening of its
+    // boundary right after it is chosen (0 = none, 1 = widest), the feedback of a selection. Off in the game.
+    bool territory_wash = false;
+    float territory_pulse = 0.0f;
 };
 
 class MapRenderer {

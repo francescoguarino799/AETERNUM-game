@@ -1,0 +1,470 @@
+{
+ "schema": "aeternum-history-rulers/1",
+ "start_date": "1492-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "rulers": [
+  {
+   "id": "carlo_ii_savoia",
+   "name": "Carlo II di Savoia",
+   "entity_id": "savoia",
+   "title": "duca",
+   "reign_start": "1490",
+   "reign_end": "1496",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Charles II of Savoy"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q520508"
+    }
+   ],
+   "notes": "Carlo Giovanni Amedeo, nato nel 1489: reggente la madre Bianca di Monferrato.",
+   "wikidata": "Q520508",
+   "short_name": "Carlo II",
+   "wikidata_rev": 2553976229,
+   "label_it": "Carlo Giovanni Amedeo di Savoia",
+   "birth": "1489-06-23",
+   "birth_calendar": "julian",
+   "death": "1496-04-16",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "confirmed",
+    "detail": "Duca di Savoia; Duca di Savoia (1490–1496)"
+   }
+  },
+  {
+   "id": "ludovico_ii_saluzzo",
+   "name": "Ludovico II di Saluzzo",
+   "entity_id": "saluzzo",
+   "title": "marchese",
+   "reign_start": "1475",
+   "reign_end": "1504",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ludovico II of Saluzzo"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1063295"
+    }
+   ],
+   "notes": "In esilio in Provenza dal 1487 al 1490, mentre i Savoia occupano Saluzzo.",
+   "wikidata": "Q1063295",
+   "short_name": "Ludovico II di Saluzzo",
+   "wikidata_rev": 2571628861,
+   "birth": "1438-03-23",
+   "birth_calendar": "julian",
+   "death": "1504-01-27",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "bonifacio_iii_monferrato",
+   "name": "Bonifacio III del Monferrato",
+   "entity_id": "monferrato",
+   "title": "marchese",
+   "reign_start": "1483",
+   "reign_end": "1494",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Boniface III of Montferrat"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1072294"
+    }
+   ],
+   "notes": "Nascita: 10 agosto 1426 secondo la voce di Wikipedia, 1424 secondo Wikidata (usata dal gioco).",
+   "wikidata": "Q1072294",
+   "short_name": "Bonifacio III",
+   "wikidata_rev": 2520658393,
+   "birth": "1424-08-10",
+   "birth_calendar": "gregorian",
+   "death": "1494",
+   "death_calendar": "gregorian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "gian_galeazzo_sforza",
+   "name": "Gian Galeazzo Maria Sforza",
+   "entity_id": "milano",
+   "title": "duca",
+   "reign_start": "1476",
+   "reign_end": "1494",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Gian Galeazzo Sforza"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q314514"
+    }
+   ],
+   "notes": "Duca di nome: il potere è dello zio Ludovico il Moro, che gli succede nel 1494.",
+   "wikidata": "Q314514",
+   "short_name": "Gian Galeazzo Sforza",
+   "wikidata_rev": 2574379846,
+   "birth": "1469-06-20",
+   "birth_calendar": "julian",
+   "death": "1494-10-21",
+   "death_calendar": "julian",
+   "association": {
+    "status": "confirmed",
+    "detail": "duca di Milano (1476–1494); capo di Stato (1476–1479)"
+   }
+  },
+  {
+   "id": "francesco_ii_gonzaga",
+   "name": "Francesco II Gonzaga",
+   "entity_id": "mantova",
+   "title": "marchese",
+   "reign_start": "1484",
+   "reign_end": "1519",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Francesco II Gonzaga of Mantua"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q715191"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q715191",
+   "short_name": "Francesco II Gonzaga",
+   "wikidata_rev": 2580914611,
+   "birth": "1466-08-10",
+   "birth_calendar": "julian",
+   "death": "1519-03-29",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "agostino_barbarigo",
+   "name": "Agostino Barbarigo",
+   "entity_id": "venezia",
+   "title": "doge",
+   "reign_start": "1486",
+   "reign_end": "1501",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Agostino Barbarigo"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q395582"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q395582",
+   "short_name": "Agostino Barbarigo",
+   "wikidata_rev": 2567382304,
+   "birth": "1419-06-03",
+   "birth_calendar": "julian",
+   "death": "1501-08-20",
+   "death_calendar": "julian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Doge della Repubblica di Venezia (1486-08-30–1501-09-20)"
+   }
+  },
+  {
+   "id": "ercole_i_este",
+   "name": "Ercole I d'Este",
+   "entity_id": "ferrara",
+   "title": "duca",
+   "reign_start": "1471",
+   "reign_end": "1505",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ercole I d'Este"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1348708"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q1348708",
+   "short_name": "Ercole I d'Este",
+   "wikidata_rev": 2578906791,
+   "birth": "1431-10-26",
+   "birth_calendar": "julian",
+   "death": "1505-01-25",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "lorenzo_medici",
+   "name": "Lorenzo de' Medici",
+   "entity_id": "firenze",
+   "title": "capo di fatto della Repubblica (nessuna carica sovrana)",
+   "reign_start": "1469",
+   "reign_end": "1492",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lorenzo de' Medici"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q177854"
+    }
+   ],
+   "notes": "Firenze resta una repubblica; Lorenzo la guida senza una carica sovrana. Muore l'8 aprile 1492.",
+   "wikidata": "Q177854",
+   "short_name": "Lorenzo de' Medici",
+   "de_facto": true,
+   "wikidata_rev": 2582208013,
+   "birth": "1449-01-01",
+   "birth_calendar": "julian",
+   "death": "1492-04-08",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "innocenzo_viii",
+   "name": "Innocenzo VIII",
+   "entity_id": "stato_chiesa",
+   "title": "papa",
+   "reign_start": "1484-08-29",
+   "reign_end": "1492-07-25",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Pope Innocent VIII"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q161351"
+    }
+   ],
+   "notes": "Giovanni Battista Cybo; muore il 25 luglio 1492.",
+   "wikidata": "Q161351",
+   "short_name": "Innocenzo VIII",
+   "wikidata_rev": 2576570284,
+   "label_it": "papa Innocenzo VIII",
+   "birth": "1432",
+   "birth_calendar": "julian",
+   "death": "1492-07-25",
+   "death_calendar": "julian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "papa (1484-09-07–1492-07-25)"
+   }
+  },
+  {
+   "id": "guidobaldo_montefeltro",
+   "name": "Guidobaldo da Montefeltro",
+   "entity_id": "urbino",
+   "title": "duca",
+   "reign_start": "1482",
+   "reign_end": "1508",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Guidobaldo da Montefeltro"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q969797"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q969797",
+   "short_name": "Guidobaldo da Montefeltro",
+   "wikidata_rev": 2567058868,
+   "birth": "1472-01-17",
+   "birth_calendar": "julian",
+   "death": "1508-04-10",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "giovanni_ii_bentivoglio",
+   "name": "Giovanni II Bentivoglio",
+   "entity_id": "bologna",
+   "title": "capo di fatto del comune",
+   "reign_start": "1463",
+   "reign_end": "1506",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Giovanni II Bentivoglio"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q194996"
+    }
+   ],
+   "notes": "Nessuna carica formale: «primo cittadino» sotto la sovranità papale.",
+   "wikidata": "Q194996",
+   "short_name": "Giovanni II Bentivoglio",
+   "de_facto": true,
+   "wikidata_rev": 2579085993,
+   "birth": "1443-02-12",
+   "birth_calendar": "julian",
+   "death": "1508-02-15",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ferdinando_i_napoli",
+   "name": "Ferdinando I d'Aragona (Ferrante)",
+   "entity_id": "napoli",
+   "title": "re",
+   "reign_start": "1458",
+   "reign_end": "1494",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ferdinand I of Naples"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q437838"
+    }
+   ],
+   "notes": "",
+   "wikidata": "Q437838",
+   "short_name": "Ferrante",
+   "wikidata_rev": 2578603726,
+   "label_it": "Ferdinando I di Napoli",
+   "birth": "1423-06-02",
+   "birth_calendar": "julian",
+   "death": "1494-01-28",
+   "death_calendar": "julian",
+   "association": {
+    "status": "not_in_wikidata",
+    "detail": "nessuna carica su Wikidata lega la persona a questa entità"
+   }
+  },
+  {
+   "id": "ferdinando_ii_aragona",
+   "name": "Ferdinando II d'Aragona",
+   "entity_id": "sicilia",
+   "title": "re",
+   "reign_start": "1479",
+   "reign_end": "1516",
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Ferdinand II of Aragon"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q12860"
+    }
+   ],
+   "notes": "Re d'Aragona dal 1479: eredita con la Corona i regni di Sicilia e di Sardegna, governati da viceré.",
+   "wikidata": "Q12860",
+   "short_name": "Ferdinando il Cattolico",
+   "wikidata_rev": 2575249872,
+   "birth": "1452-03-10",
+   "birth_calendar": "julian",
+   "death": "1516-01-23",
+   "death_calendar": "julian",
+   "religion": "cattolicesimo",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "Re di Sicilia"
+   }
+  },
+  {
+   "id": "lamberto_grimaldi",
+   "name": "Lamberto Grimaldi",
+   "entity_id": "monaco",
+   "title": "signore di Monaco",
+   "reign_start": "1458-03-16",
+   "reign_end": "1494",
+   "status": "draft",
+   "confidence": "medium",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Lamberto, Lord of Monaco"
+    },
+    {
+     "source": "wikidata",
+     "citation": "Q1801360"
+    }
+   ],
+   "notes": "Signore insieme alla moglie Claudina, che regna mentre lui governa.",
+   "wikidata": "Q1801360",
+   "short_name": "Lamberto Grimaldi",
+   "wikidata_rev": 2523170570,
+   "birth": "1420",
+   "birth_calendar": "gregorian",
+   "death": "1494-03",
+   "death_calendar": "gregorian",
+   "religion": "Chiesa cattolica",
+   "religion_source": "wikidata",
+   "association": {
+    "status": "confirmed",
+    "detail": "principe di Monaco"
+   }
+  }
+ ]
+}

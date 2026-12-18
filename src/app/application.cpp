@@ -12,16 +12,19 @@
 #include "app/version.hpp"
 #include "sim/ai.hpp"
 #include "sim/economy.hpp"
+#include "sim/experiment.hpp"
 #include "sim/journal.hpp"
 #include "sim/war_city.hpp"
 #include "sim/war_crown.hpp"
 #include "sim/war_peace.hpp"
+#include "game/rebellion_card.hpp"
 #include "game/seas.hpp"
 #include "geodata/raster.hpp"
 #include "map/lod.hpp"
 #include "map/text.hpp"
 #include "provinces/sha256.hpp"
 #include "render/offscreen.hpp"
+#include "world/scenario.hpp"
 #include "world/world_map_io.hpp"
 #include "ui/components.hpp"
 #include "ui/sdl_input.hpp"
@@ -72,6 +75,7 @@ const char* mode_name(render::MapMode mode) {
 Application::Application(Options options) : options_(std::move(options)) {}
 
 Application::~Application() {
+    end_session();  // phase 4.4: the save in progress ends, the marker says the session closed regularly
     audio_.close();  // phase 2.14: the audio thread ends first, before anything it could reach
     // GL objects go while the context still exists: RmlUi, emblems, fonts, renderer.
     rml_stop();
@@ -149,6 +153,8 @@ bool Application::load_data() {
     heraldry_ = heraldry::load_registry(options_.root / "data/heraldry/heraldry.json", heraldry_log);
     for (const geo::Issue& issue : heraldry_log.items()) std::cerr << "heraldry: " << issue.message << "\n";
     if (heraldry_) std::cout << "heraldry: " << heraldry_->records.size() << " records\n";
+    heraldry_catalog_ = heraldry::load_catalog(options_.root / "data/heraldry/catalog.json", heraldry_log);  // ED-3.4
+    if (!heraldry_catalog_) std::cerr << "heraldry: catalog.json not read; original compositions show the provisional mark\n";
     show_emblems_ = options_.emblems;
     return true;
 }
@@ -175,6 +181,7 @@ sim::SaveMeta Application::save_meta(game::SaveKind kind, const std::string& nam
     meta.name = name;
     meta.play_seconds = static_cast<std::int64_t>(play_seconds_);
     if (!sim_) return meta;
+    meta.campaign = campaign_identity_;  // phase 4.8: the same campaign in every save of this game
     std::ifstream in(options_.root / "data/campaigns" / sim_->state().scenario / "campaign.json", std::ios::binary);
     std::ostringstream text;
     text << in.rdbuf();
@@ -196,6 +203,10 @@ bool Application::save_game(const std::string& file_name, game::SaveKind kind, c
     const bool ok = sim::write_save(*sim_, meta, file, error);
     const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
     if (!ok) return false;
+    known_versions_[file] = game::file_version(file);  // phase 4.9: this session wrote it
+    saved_checksum_ = sim_->checksum();  // phase 4.9B: what an exit compares with
+    saved_date_ = sim::format_it(sim_->state().date());
+    if (meta.campaign.id == campaign_identity_.id && meta.campaign.name == campaign_identity_.name) campaign_name_unsaved_ = campaign_name_provisional_ = false;
     // The picture of the map beside the save, once the save is in place: without it the save is still whole.
     const bool picture = write_save_preview(file);
     std::cout << "saved " << game::utf8_path(file) << " (" << sim::format_iso(sim_->state().date()) << ", " << game::save_kind_label(kind) << ", written and verified in "
@@ -206,17 +217,22 @@ bool Application::save_game(const std::string& file_name, game::SaveKind kind, c
 bool Application::load_game(const std::filesystem::path& file, std::string& error) {
     std::vector<std::string> warnings;
     sim::SaveMeta meta;
+    const game::FileVersion version = game::file_version(file);  // before reading: what this session knows of the file
     auto loaded = sim::load_save(file, options_.root, error, warnings, &meta);
     if (!loaded) return false;
-    finish_load(std::move(*loaded), meta, std::move(warnings), file);
-    return true;
+    return finish_load(std::move(*loaded), meta, std::move(warnings), file, error, version);
 }
 
 // Phase 2.14: the part of a load that replaces the game in progress, on the game's thread (load_save, which builds the
-// new simulation apart, may have run on another one).
-void Application::finish_load(sim::Simulation&& loaded_sim, const sim::SaveMeta& meta, std::vector<std::string> warnings, const std::filesystem::path& file) {
+// new simulation apart, may have run on another one). Phase 4.1: the rules and systems go on the loaded game first, as
+// for a new game (its events are in the save); only a loaded game that installed and passed the invariants replaces the
+// one in progress.
+bool Application::finish_load(sim::Simulation&& loaded_sim, const sim::SaveMeta& meta, std::vector<std::string> warnings, const std::filesystem::path& file,
+                              std::string& error, const game::FileVersion& version) {
     std::optional<sim::Simulation> loaded;
     loaded.emplace(std::move(loaded_sim));
+    if (!sim::complete_load(*loaded, engine_, &*world_, movement_graph_, error)) return false;
+    std::cerr << "AETERNUM: caricato " << file.filename().string() << ": " << sim::describe_migration(meta.migration) << "\n";  // phase 4.2: technical log
     std::ifstream in(options_.root / "data/campaigns" / meta.scenario / "campaign.json", std::ios::binary);
     std::ostringstream text;
     text << in.rdbuf();
@@ -225,11 +241,25 @@ void Application::finish_load(sim::Simulation&& loaded_sim, const sim::SaveMeta&
     reset_campaign();
     sim_.emplace(std::move(*loaded));
     new_game_session();
-    sim::install_core_rules(*sim_);  // the same rules as a new game; its events are in the save
-    install_systems();  // as a new game; the saved economy, armies and diplomacy are kept
     campaign_ = &sim_->state().campaign;
     options_.campaign = meta.scenario;
-    autosave_mark_ = sim_->state().months_run;
+    // Phase 4.8: the campaign of the file, never a new one (a legacy file has the id derived from its content).
+    campaign_identity_ = meta.campaign;
+    known_versions_[file] = version;
+    saved_checksum_ = sim_->checksum();  // phase 4.9B: the game as the file holds it
+    saved_date_ = sim::format_it(sim_->state().date());
+    campaign_name_unsaved_ = false;
+    campaign_name_provisional_ = campaign_identity_.name.empty();  // phase 4.9: a name made here is said to be provisional
+    if (campaign_identity_.name.empty()) {
+        std::string scenario_name = meta.scenario;
+        for (const game::ScenarioInfo& s : scenarios_)
+            if (s.id == meta.scenario) scenario_name = s.name;
+        campaign_identity_.name = game::campaign_display_name(meta, scenario_name);
+    }
+    campaign_name_edit_.clear();
+    campaign_rename_note_.clear();
+    autosave_.reset(sim_->state().months_run);  // a load is not a reason to save: the next deadline counts from here
+    continue_stream(file);
     has_selection_ = false;
     close_state_card();
     apply_mode(render::MapMode::Political);
@@ -246,14 +276,17 @@ void Application::finish_load(sim::Simulation&& loaded_sim, const sim::SaveMeta&
         }
     }
     play_seconds_ = meta.play_seconds > 0 ? static_cast<double>(meta.play_seconds) : 0.0;  // phase 2.13: the time played goes on
-    std::string note = "Partita caricata: " + game::utf8_path(file.filename()) + ", " + sim::format_it(sim_->state().date());
+    // Phase 4.4: an autosave says it is one (a recovery or a load from the list), with the date the game resumes from.
+    std::string note = (autosave_stream_.empty() ? "Partita caricata: " : "Partita recuperata dal salvataggio automatico: ") + game::utf8_path(file.filename()) +
+                       ", " + sim::format_it(sim_->state().date());
     for (const std::string& w : warnings) note += " — " + w;
     notify(note);
     std::cout << "loaded " << game::utf8_path(file) << (warnings.empty() ? "" : " with warnings") << "\n";
     for (const std::string& w : warnings) std::cout << "  " << w << "\n";
+    return true;
 }
 
-// The systems of a campaign after its core rules, for a new game and a loaded one:
+// The systems of a campaign after its core rules, for a new game (a loaded one: sim::complete_load):
 // economy and its AI, armies and their AI (docs/military.md), diplomacy and its AI
 // (docs/diplomacy.md). Installing reads nothing from the save: it only adds the rules.
 void Application::install_systems() { (void)sim::install_engine_systems(*sim_, engine_, &*world_, movement_graph_); }
@@ -269,20 +302,147 @@ void Application::apply_report(const sim::AdvanceReport& report) {
     }
 }
 
+// Phase 4.4: at the safe point (step_simulation, after whole days of the simulation, their events, deadlines and monthly
+// passes): on the game's calendar, one save per interval, the newest state when a deadline met a save in progress.
 void Application::maybe_autosave() {
-    const int every = autosave_months_;
-    if (!sim_ || every == 0 || sim_->state().months_run < autosave_mark_ + static_cast<std::uint64_t>(every)) return;
-    autosave_mark_ = sim_->state().months_run;
-    if (busy_saving()) return;  // never two writes at once: the next month tries again
-    // Phase 2.13: a rotation over kAutosaveSlots files (the oldest valid one is replaced; a damaged one never is).
-    refresh_saves();
-    const std::string slot = game::autosave_file(saves_);
-    if (slot.empty()) {
-        notify("Salvataggio automatico non riuscito: ogni file automatico è danneggiato e nessuno viene sovrascritto");
+    if (!sim_ || !sim_->running().empty()) return;  // never inside a day (run() has returned at the safe point)
+    const int every = prefs_.autosave ? prefs_.autosave_months : 0;
+    const std::string date = sim::format_iso(sim_->state().date());
+    const auto decision = autosave_.at_safe_point(sim_->state().months_run, every, busy_saving());
+    if (decision == game::AutosaveScheduler::Decision::Busy)
+        std::cout << "autosave: the deadline of " << date << " met a save in progress: postponed to the next free safe point (" << autosave_.skipped
+                  << " postponed so far)" << std::endl;
+    if (decision != game::AutosaveScheduler::Decision::Save) return;
+    if (autosave_stream_.empty()) {  // the first autosave of this game: its stream
+        autosave_stream_ = game::new_stream_id();
+        // Phase 4.9B: held by this session for as long as it writes it (a new id: nobody else has it).
+        stream_lock_ = game::ProcessLock::acquire(game::autosave_dir(saves_dir_) / ("auto-" + autosave_stream_ + ".lock"), 0);
+        autosave_sequence_ = 0;
+        session_.stream = autosave_stream_;
+        session_.last_autosave.clear();
+        session_.last_sequence = 0;
+        write_marker();
+        std::cout << "autosave: new stream " << autosave_stream_ << std::endl;
+    }
+    const std::filesystem::path dir = game::autosave_dir(saves_dir_);
+    autosave_sequence_ = game::next_sequence(dir, autosave_stream_, autosave_sequence_);
+    // Written on another thread from a snapshot taken now (start_save_job); the game goes on.
+    if (std::string error; !start_save_job(dir / game::autosave_file_name(autosave_stream_, autosave_sequence_, date), game::SaveKind::Auto, "", error)) {
+        autosave_error_ = error;
+        notify("Salvataggio automatico non riuscito: " + error);
+    }
+}
+
+void Application::continue_stream(const std::filesystem::path& loaded_from) {
+    const auto name = loaded_from.parent_path() == game::autosave_dir(saves_dir_) ? game::parse_autosave_name(game::utf8_path(loaded_from.filename())) : std::nullopt;
+    // From one of its autosaves the stream goes on; any other save (manual, quick, of before 4.4) starts a new one at the
+    // first autosave: a manual save is never mixed with the autosaves of another game.
+    autosave_stream_ = name ? name->stream : std::string();
+    autosave_sequence_ = name ? name->sequence : 0;
+    // Phase 4.9B: a stream is continued only by the session that holds it. Another session of the game writing it (the
+    // same autosave loaded twice) keeps it: this one starts its own at its first autosave, same campaign id, and never
+    // writes, numbers or rotates the other's files.
+    stream_lock_.reset();
+    if (name) {
+        stream_lock_ = game::ProcessLock::acquire(game::autosave_dir(saves_dir_) / ("auto-" + name->stream + ".lock"), 0);
+        if (!stream_lock_) {
+            std::cout << "autosave: stream " << name->stream << " is written by another session of the game: this one will start its own" << std::endl;
+            autosave_stream_.clear();
+            autosave_sequence_ = 0;
+        } else {
+            std::cout << "autosave: stream " << name->stream << " continued (held by this session)" << std::endl;
+        }
+    }
+    autosave_last_date_.clear();
+    autosave_error_.clear();
+    session_.stream = autosave_stream_;
+    session_.last_autosave = name && stream_lock_ ? game::utf8_path(loaded_from.filename()) : std::string();
+    session_.last_sequence = autosave_sequence_;
+    write_marker();
+}
+
+namespace {
+
+std::int64_t now_seconds() {
+    return std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+}
+
+}  // namespace
+
+void Application::start_session() {
+    // Interactive sessions, and editor scripts given their own folder (--saves); never plain captures nor --frames runs.
+    session_tracked_ = options_.frames == 0 && (options_.editor_script.empty() ? options_.screenshot.empty() : !options_.saves.empty());
+    if (!session_tracked_) return;
+    session_lock_ = game::ProcessLock::acquire(game::autosave_dir(saves_dir_) / "session.lock", 0);
+    if (!session_lock_) {
+        std::cout << "session: another session of the game is open on this folder: the marker stays its own (no recovery question here)" << std::endl;
+        session_tracked_ = false;
         return;
     }
-    // Phase 2.13: written on another thread; the game goes on (poll_write_job says when it is done).
-    if (std::string error; !start_save_job(slot, game::SaveKind::Auto, "", error)) notify("Salvataggio automatico non riuscito: " + error);
+    // The previous session's marker and files are read on another thread (each file's integrity check reads all of it);
+    // until it ends this session writes no marker, so a crash meanwhile leaves the previous one as it was.
+    recovery_job_ = std::async(std::launch::async, [dir = saves_dir_, root = options_.root]() { return game::check_previous_session(dir, root); });
+    if (!options_.editor_script.empty()) poll_recovery();
+}
+
+void Application::poll_recovery() {
+    if (!recovery_job_) return;
+    if (options_.editor_script.empty() && recovery_job_->wait_for(std::chrono::seconds(0)) != std::future_status::ready) return;
+    game::SessionCheck check = recovery_job_->get();
+    recovery_job_.reset();
+    // Phase 4.9B: a marker that says "running" while its stream is still held is another session of the game, open now,
+    // not an interrupted one: nothing to recover (its files stay its own).
+    if (check.interrupted && check.offer && !check.offer->stream.empty() &&
+        !game::ProcessLock::acquire(game::autosave_dir(saves_dir_) / ("auto-" + check.offer->stream + ".lock"), 0)) {
+        std::cout << "session: the marker's stream " << check.offer->stream << " is held by another session of the game, open now: no recovery offered" << std::endl;
+        check.interrupted = false;
+        check.offer.reset();
+    }
+    const char* marker = check.marker == game::MarkerRead::Ok ? "read" : check.marker == game::MarkerRead::Missing ? "missing (first start)" : "damaged (ignored)";
+    std::cout << "session: previous marker " << marker << (check.interrupted ? ", interrupted" : "")
+              << (check.offer ? ", recovery point " + game::utf8_path(check.offer->file.filename()) : std::string()) << std::endl;
+    // This session's marker: what a game started meanwhile already wrote is kept.
+    game::SessionMarker m = game::starting_marker(check, now_seconds());
+    m.stream = session_.stream;
+    m.last_autosave = session_.last_autosave;
+    m.last_sequence = session_.last_sequence;
+    session_ = m;
+    write_marker();
+    if (check.interrupted && check.offer) recovery_ = std::move(check);
+    else if (check.interrupted)
+        menu_notice_ = "La sessione precedente non si è chiusa regolarmente, ma non ha lasciato un salvataggio automatico valido: nessun punto di recupero disponibile.";
+}
+
+void Application::write_marker() {
+    if (!session_tracked_ || recovery_job_) return;  // not tracked, or the previous session not read yet
+    session_.updated = now_seconds();
+    if (const std::string e = game::write_session_marker(saves_dir_, session_); !e.empty()) std::cout << "session: marker not written: " << e << std::endl;
+}
+
+void Application::end_session() {
+    if (write_job_) std::cout << "exit: the save in progress (" << game::utf8_path(write_job_->file.filename()) << ") is finished first" << std::endl;
+    poll_write_job(true);  // never a worker left running; its temporary file is either in place, verified, or gone
+    if (scan_job_) scan_job_->wait();
+    scan_job_.reset();
+    if (recovery_job_) {  // closed before the previous session was even read: its marker stays as it was
+        recovery_job_->wait();
+        recovery_job_.reset();
+        return;
+    }
+    if (!session_tracked_) return;
+    session_.running = false;
+    write_marker();
+    std::cout << "session: closed regularly" << (session_.pending_recovery.empty() ? "" : " (the recovery question stays for the next start)") << std::endl;
+}
+
+std::string Application::autosave_status() const {
+    if (!prefs_.autosave) return "Salvataggio automatico disattivato (Opzioni).";
+    if (write_job_ && write_job_->kind == game::SaveKind::Auto) return "Salvataggio automatico in corso…";
+    if (!autosave_error_.empty()) return "Ultimo salvataggio automatico non riuscito: " + autosave_error_ + ". I precedenti sono intatti.";
+    const int m = prefs_.autosave_months;
+    const std::string every = m == 1 ? "ogni mese" : m == 12 ? "ogni anno" : m % 12 == 0 ? "ogni " + std::to_string(m / 12) + " anni" : "ogni " + std::to_string(m) + " mesi";
+    return "Salvataggio automatico " + every + ", " + std::to_string(prefs_.autosave_copies) + " copie · " +
+           (autosave_last_date_.empty() ? std::string("nessuno ancora in questa sessione") : "ultimo: " + autosave_last_date_);
 }
 
 namespace {
@@ -399,30 +559,76 @@ void Application::draw_notice(float top) {
     panel_blockers_.push_back({x, y, x + w, y + 34.0f * ps});  // a surface: no click through it to the map (phase 2.4)
 }
 
-bool Application::load_campaign_data(const std::string& id, std::string& error) {
-    geo::IssueLog log;
-    auto campaign = world::load_campaign(options_.root / "data/campaigns" / id / "campaign.json", log);
-    if (campaign) world::validate_campaign(*campaign, *world_, log);
-    if (!campaign || log.has_errors()) {
-        error = log.items().empty() ? "campaign " + id + " not found" : log.items().front().message;
-        for (const geo::Issue& issue : log.items()) std::cerr << "campaign: " << issue.message << "\n";
+bool Application::load_campaign_data(const std::string& id, std::string& error, const game::CountrySelection* selection) {
+    // Phase 4.5: manifest and modules, then their references, then a candidate built apart (sim::start_scenario).
+    // The game in progress is replaced only by a candidate that was built whole.
+    world::ScenarioReport report;
+    auto scenario = world::load_scenario(options_.root, id, report);
+    if (scenario) {
+        const std::vector<std::string> units = sim::unit_type_ids(engine_);
+        world::validate_scenario(*scenario, *world_, report, units.empty() ? nullptr : &units);
+    }
+    for (const world::ScenarioFinding& f : report.findings)
+        if (f.severity != world::ScenarioSeverity::Info) std::cerr << "scenario: " << f.message << "\n";
+    if (!scenario || report.blocked()) {
+        error = report.first_error() ? report.first_error()->message : "scenario " + id + " non trovato";
+        return false;
+    }
+    // Phase 4.7: the state confirmed on the start screen, against the data just read: same scenario, same version, same
+    // content, the state still there with a territory. A failure here leaves the game in progress as it was.
+    if (selection) {
+        if (const game::StartCheck launch = game::check_launch(*selection, &*scenario, report); !launch.ok) {
+            error = launch.reason;
+            return false;
+        }
+    }
+    // Phase 4.6: the scenario chosen in the catalog is started only if its data are still the ones chosen.
+    if (scenario_selection_.id == id && scenario_selection_.content_sha256 != scenario->content_sha256) {
+        error = "i dati dello scenario " + id + " sono cambiati dopo la scelta: riaprilo dal catalogo";
         return false;
     }
     // A new simulation every time: a new game starts from the scenario, not from the last state.
     sim::Setup setup;
-    setup.scenario = id;
     setup.seed = options_.seed;
     setup.end = clock_.config().end_date;  // data/rules/time.json
-    sim_.emplace(std::move(*campaign), setup);
+    if (selection) setup.player = selection->confirmed;  // phase 4.7: the candidate is built, and checked, with its player
+    sim::ScenarioStart started;
+    auto candidate = sim::start_scenario(*scenario, setup, engine_, &*world_, movement_graph_, error, &started);
+    if (!candidate) return false;
+    const sim::DataEvents events = started.events;
+    sim_.reset();
+    sim_.emplace(std::move(*candidate));
     notice_queue_.clear();
     new_game_session();
     selected_army_ = 0;
     clear_route_preview();
-    sim::install_core_rules(*sim_);
-    const sim::DataEvents events = sim::schedule_documented_events(*sim_);
-    install_systems();
     campaign_ = &sim_->state().campaign;
-    autosave_mark_ = 0;
+    autosave_.reset(0);
+    autosave_stream_.clear();  // phase 4.4: a new game has its own stream, made at its first autosave
+    {
+        // Phase 4.8: a new campaign, with the origin of this start (the menu's path sets its player after: start_campaign).
+        game::CampaignStart start;
+        start.scenario = scenario->manifest.id.empty() ? id : scenario->manifest.id;
+        start.scenario_name = scenario->manifest.name;
+        start.scenario_version = scenario->manifest.data_version;
+        start.scenario_sha256 = scenario->content_sha256;
+        start.start_date = sim::format_iso(sim_->state().date());
+        start.nation = sim_->state().player;
+        if (const world::Nation* n = sim_->state().campaign.nation(start.nation)) start.nation_name = n->name;
+        start.seed = sim_->state().seed;
+        start.created_at = sim::now_utc_iso();
+        campaign_identity_ = game::new_campaign(start);
+        campaign_identity_.name = game::unique_campaign_name(campaign_identity_.name, campaign_identity_.id, saves_);
+        campaign_start_ = start;
+        campaign_name_unsaved_ = campaign_name_provisional_ = false;
+        saved_checksum_ = sim_->checksum();  // phase 4.9B: the start of a game (the menu's path sets it again with its player)
+        saved_date_.clear();
+        campaign_name_edit_.clear();
+        campaign_rename_note_.clear();
+    }
+    autosave_sequence_ = 0;
+    autosave_last_date_.clear();
+    autosave_error_.clear();
     clock_.reset();  // a new campaign starts paused
     std::cout << "campaign " << id << ": " << events.scheduled << " dated events scheduled, " << events.imprecise
               << " of them known only to the year or month (applied after that period), seed " << setup.seed << "\n";
@@ -441,7 +647,16 @@ const Application::EmblemTexture* Application::emblem_texture(const std::string&
     --emblem_loads_left_;
     EmblemTexture& t = emblem_textures_[file];
     std::string error;
-    const auto image = heraldry::decode_image(options_.root / file, error);
+    std::optional<heraldry::Image> image;
+    if (game::is_heraldic_key(file)) {  // ED-3.4: a composition, a flag or a variant drawn by the code, never on disk
+        if (heraldry_catalog_) {
+            if (auto r = game::render_heraldic_key(*heraldry_catalog_, options_.root, file, error)) image = heraldry::Image{r->width, r->height, std::move(r->rgba)};
+        } else {
+            error = "catalog.json non letto";
+        }
+    } else {
+        image = heraldry::decode_image(options_.root / file, error);
+    }
     if (image) t.texture = render::MapRenderer::create_image_texture(image->width, image->height, image->rgba.data());
     if (!image || !t.texture) {
         std::cerr << "heraldry: " << (error.empty() ? file + ": no texture" : error) << " (placeholder shown)\n";
@@ -585,6 +800,7 @@ bool Application::init() {
         saves_dir_ = options_.root / "saves";
     }
     std::cout << "saves: " << saves_dir_.generic_string() << "\n";
+    start_session();  // phase 4.4: the previous session checked (another thread), this one marked running
     // The map opened directly (--skip-menu and the options of a view) is a game in progress: it has the pause.
     if (options_.skip_menu) {
         shell_.enter(Scene::Map);
@@ -629,7 +845,8 @@ void Application::load_terrain() {
 
 void Application::apply_mode(render::MapMode mode) {
     mode_ = mode;
-    const world::Campaign* campaign = campaign_ ? &*campaign_ : nullptr;
+    // ED-3.7: the historical map shows the political layer of a past day (show_past_map), never the simulation's.
+    const world::Campaign* campaign = past_campaign_ ? &*past_campaign_ : campaign_ ? &*campaign_ : nullptr;
     // Holders per feature and international borders (docs/political-map.md).
     // Rebuilt here because the edges change after a re-import from the editor.
     political_ = std::make_unique<game::PoliticalMap>(*world_, edges_);
@@ -650,7 +867,9 @@ void Application::apply_mode(render::MapMode mode) {
     if (render::thematic(mode)) refresh_thematic();  // uploads its own colours (or falls back to the political map)
     if (!thematic_) renderer_->set_province_colors(mode_, to_render(colors));
     // Occupied provinces (controller != owner): hatched over the owner's colour.
-    renderer_->set_province_occupiers(to_render(game::occupation_colors(*world_, campaign)));
+    // ED-3.2: provinces held by a revolt in its colour, those supporting a movement fainter (its area of influence).
+    const std::map<std::string, int> revolts = sim_ && !past_campaign_ ? game::revolt_areas(sim_->state()) : std::map<std::string, int>{};
+    renderer_->set_province_occupiers(to_render(game::occupation_colors(*world_, campaign, &revolts)));
     renderer_->set_sea_colors(to_render(game::sea_colors(*world_, mode == render::MapMode::Seas)));
     update_borders();
     update_state_highlight();
@@ -732,8 +951,15 @@ void Application::handle(const SDL_Event& event) {
     // Interface components (phase 2.2b): top layer first; what they take is not the map's.
     if (ui_handle(event)) return;
     switch (event.type) {
-        case SDL_EVENT_QUIT:
-            running_ = false;
+        case SDL_EVENT_QUIT:  // the window's X, Alt+F4, the system closing it (phase 4.9B: asked first when something would be lost)
+            ++window_close_events_;
+            if (exit_question_) break;  // already asked: the answer is awaited
+            if (!ask_exit(ExitIntent::Quit)) {
+                std::cout << "exit: the window was closed, nothing unsaved" << std::endl;
+                running_ = false;
+            } else {
+                std::cout << "exit: the window was closed with unsaved changes: asked first" << std::endl;
+            }
             break;
         case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED: {
             int pw = 0, ph = 0, ww = 0, wh = 0;
@@ -867,6 +1093,10 @@ void Application::run_command(const std::string& id) {
     else if (id == "map.rivers") show_rivers_ = !show_rivers_;
     else if (id == "map.world") camera_->fit_world();
     else if (id == "ui.journal") journal_open_ = !journal_open_;
+    else if (id == "ui.chronicle") {
+        if (chronicle_open_) chronicle_open_ = false;
+        else open_chronicle({});
+    }
     else if (id == "ui.messages") toggle_messages();
     else if (id == "map.province_borders") show_province_borders_ = !show_province_borders_;
     else if (id == "map.occupation") show_occupation_ = !show_occupation_;
@@ -887,6 +1117,10 @@ void Application::run_command(const std::string& id) {
             selected_siege_.clear();
         } else if (selected_army_ != 0) {
             selected_army_ = 0;
+        } else if (past_campaign_) {
+            close_past_map();
+        } else if (chronicle_open_) {
+            chronicle_open_ = false;
         } else if (journal_open_) {
             journal_open_ = false;
         } else if (province_panel_open_ && !state_.open) {
@@ -1005,6 +1239,7 @@ void Application::draw_hud() {
     // Phase 2.8: journal, army, battle or siege in the left column, on the components (left_panels.cpp).
     debug_box_ = help_box_ = game::ScreenBox{0, 0, 0, 0};
     draw_left_column();
+    draw_past_map_banner(bar);  // ED-3.7: the historical map says so, with the way back
     if (show_debug_ && !editing()) draw_debug_panel();
     if (mode_ == render::MapMode::Political && !editing() && show_legend_) draw_political_legend();
     // A thematic map is read through its legend: shown unless the player closes it (minimap button, phase 2.4).
@@ -1384,9 +1619,19 @@ void Application::draw_editor_help() {
     renderer_->overlay_text(help_x + pad, help_y + pad, help, s * 0.75f, kTextDim);
 }
 
+void Application::sync_heraldry() {
+    if (!sim_ || sim_->state().heraldry.revision == heraldry_revision_) return;
+    heraldry_revision_ = sim_->state().heraldry.revision;
+    refresh_state_symbols();
+    ++card_revision_;  // the national panel's "Simbolo" shows the new version
+}
+
 void Application::frame() {
+    sync_heraldry();    // ED-3.4: a new heraldic version anywhere refreshes the symbols shown
     poll_write_job();   // phase 2.13: a save written on another thread is reported when it ends
     poll_load_job();    // phase 2.14: a load read on another thread takes the game's place when it is ready
+    if (poll_scan_job()) refresh_saves();  // phase 4.4: the files the catalog read on another thread
+    poll_recovery();    // phase 4.4: the previous session's check, when it ends
     perform_pending();  // phase 2.13: a load or save asked for and shown as "in corso" is done now, outside the drawing
     if (shell_.scene() == Scene::Menu) {
         draw_menu();

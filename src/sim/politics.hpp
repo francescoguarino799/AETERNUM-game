@@ -150,6 +150,12 @@ ActionResult start_uprising(GameState& state, const PoliticsRules& rules, const 
 void resolve_uprising(GameState& state, const PoliticsRules& rules, const DynastyRules& dynasty, const std::string& tag);
 // Changes the regime of a state and rebuilds its institutions; families and people stay.
 void change_regime(GameState& state, const PoliticsRules& rules, const DynastyRules& dynasty, const std::string& tag, const std::string& regime, const std::string& why);
+// Phase 3.1: a new government of the same state under the same regime (a new coalition and its leaders): the state,
+// its ruler, its provinces and its relations stay; recorded as a political event.
+void replace_government(GameState& state, const PoliticsRules& rules, const DynastyRules& dynasty, const std::string& tag, const std::string& why);
+// Phase 3.1: the head of the state after a deposition or a change of regime (`who` 0 or `republic`: no single ruler, a
+// collective government with this title). Recorded as a political event; the house's claim is set again by the rules.
+void install_head(GameState& state, const std::string& tag, std::uint64_t who, const std::string& title, bool republic);
 
 // The society of a state now: drivers from the game's state, shares of the groups
 // (thousandths, summing to 1000). The yearly system smooths them into Polity::society.

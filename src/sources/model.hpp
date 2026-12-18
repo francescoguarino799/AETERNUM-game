@@ -33,8 +33,18 @@ enum class ClaimKind {
     Unknown,         // explicitly not known; carries no value
 };
 
-// Documented confidence scale (independent from the review status).
-enum class Confidence { High, Medium, Low };
+// Documented confidence scale (independent from the review status and from the
+// nature of a claim). Insufficient (phase 5.1): the evidence does not support a
+// reliable reconstruction at all.
+enum class Confidence { High, Medium, Low, Insufficient };
+
+// Phase 5.1: what kind of evidence a source is (docs/history/HISTORICAL_METHODOLOGY.md §3).
+// No class is ranked above another: the weight of a source depends on the
+// society, the period and the kind of information.
+enum class SourceClass { Primary, Secondary, Institutional, Support };
+
+// Phase 5.1: how the source is reached. Print and archival sources need no URL.
+enum class Medium { Digital, Print, Archival, Mixed };
 
 // Content shipped in official packages must satisfy the release rules.
 enum class Distribution { Development, Official };
@@ -83,12 +93,34 @@ struct Period {
     std::string note;
 };
 
+// Phase 5.1: where an archival document is kept (all optional but the institution).
+struct ArchiveReference {
+    std::string institution;
+    std::string fonds;
+    std::string series;
+    std::string unit;
+    std::string shelfmark;
+};
+
 struct Source {
     std::string id;
     std::string title;
     std::string creator;
     std::string publisher;
-    std::string url;
+    std::string url;  // required for digital sources only
+    // Phase 5.1 bibliographic fields, all optional (older entries stay valid).
+    std::optional<SourceClass> source_class;
+    std::string source_type;  // closed list per class (validator)
+    Medium medium = Medium::Digital;
+    std::vector<std::string> languages;
+    std::string edition;
+    std::string isbn;  // checked digit by digit, never invented
+    std::string doi;
+    std::string content_updated_at;  // digital content revision date, when stated
+    std::optional<ArchiveReference> archive;
+    std::string limitations;
+    std::string supersedes;               // id of the earlier edition this entry replaces
+    std::vector<std::string> depends_on;  // sources this one repeats or derives from (not independent)
     std::string dataset_version;
     std::string accessed_at;
     std::string publication_date;
@@ -141,6 +173,7 @@ struct Claim {
     std::string estimate_method;  // for kind=estimate
     std::vector<Alternative> alternatives;  // disagreeing sources
     std::string notes;
+    std::vector<std::string> research;  // phase 5.1: ids of the historical claims (data/history/research) behind it
     Review review;
 };
 
@@ -162,6 +195,8 @@ struct ProvenanceFile {
 [[nodiscard]] std::string_view to_string(ClaimKind v);
 [[nodiscard]] std::string_view to_string(Confidence v);
 [[nodiscard]] std::string_view to_string(Distribution v);
+[[nodiscard]] std::string_view to_string(SourceClass v);
+[[nodiscard]] std::string_view to_string(Medium v);
 
 [[nodiscard]] std::optional<LicenseStatus> parse_license_status(std::string_view s);
 [[nodiscard]] std::optional<Tri> parse_tri(std::string_view s);
@@ -170,6 +205,8 @@ struct ProvenanceFile {
 [[nodiscard]] std::optional<ClaimKind> parse_claim_kind(std::string_view s);
 [[nodiscard]] std::optional<Confidence> parse_confidence(std::string_view s);
 [[nodiscard]] std::optional<Distribution> parse_distribution(std::string_view s);
+[[nodiscard]] std::optional<SourceClass> parse_source_class(std::string_view s);
+[[nodiscard]] std::optional<Medium> parse_medium(std::string_view s);
 
 // --- review workflow ---------------------------------------------------------
 //   draft          -> in_review

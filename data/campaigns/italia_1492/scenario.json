@@ -1,0 +1,50 @@
+{
+	"$comment": "Manifesto dello scenario (schema 1, docs/campaigns.md). Scritto a mano: i dati stanno in campaign.json, generato da aeternum_history a partire da data/history/italia_1492 (scripts/history/italia_1492.js). Il gioco non scrive mai questi file.",
+	"schema": 1,
+	"id": "italia_1492",
+	"name": "Italia, 1º gennaio 1492",
+	"subtitle": "L'equilibrio italiano alla vigilia delle guerre d'Italia",
+	"summary": "Gli Stati della penisola e delle isole all'inizio del 1492: Lorenzo de' Medici e Innocenzo VIII sono ancora vivi, Milano è governata da Ludovico il Moro per il nipote, Genova è tenuta dagli Sforza.",
+	"description": "Diciannove entità politiche tra la penisola italiana, la Sicilia, la Sardegna, la Corsica, Malta, San Marino e Monaco al 1º gennaio 1492. Gli Stati sono gli stessi del 1444 solo dove le fonti lo dicono: Ferrara è un ducato dal 1471, Genova è sotto la signoria degli Sforza dal 1488, Sicilia e Sardegna sono regni della Corona d'Aragona retti da viceré, i domini di Francesco Sforza nella Marca non esistono più. Sovrani, date di regno e nascite vengono dalle voci di Wikipedia citate e da Wikidata; dove le fonti consultate non nominano una persona (Genova) o il governo è collegiale (Lucca, Siena, San Marino), nessun sovrano è inventato.",
+	"start_date": "1492-01-01",
+	"date_precision": "day",
+	"data_version": 1,
+	"period": "1492–1821",
+	"status": "draft",
+	"kind": "historical",
+	"historical_status": "draft",
+	"enabled": true,
+	"region": "Penisola italiana e isole",
+	"coverage": "Le 46 province storiche del set italiano, più San Marino, Città del Vaticano, Malta e Monaco: 50 province. Il resto della mappa è fuori dallo scenario e resta senza titolare.",
+	"counts": { "states": 19, "provinces": 50 },
+	"sources": [
+		"Wikipedia in inglese: 34 voci per Stati, sovrani e territori, con revisione registrata (data/history/italia_1492/citations.json)",
+		"Wikidata (CC0): nascite, morti e cariche dei 14 sovrani (data/history/italia_1492/wikidata.json)"
+	],
+	"geography": "data/geo/build/world.aegeo",
+	"modules": {
+		"politics": { "file": "data/campaigns/italia_1492/campaign.json", "section": "nations" },
+		"territory": { "file": "data/campaigns/italia_1492/campaign.json", "section": "provinces" },
+		"diplomacy": { "file": "data/campaigns/italia_1492/campaign.json", "section": "relations" },
+		"military": { "source": "rules", "file": "data/rules/military.json" },
+		"economy": { "source": "rules", "file": "data/rules/economy.json" },
+		"provenance": { "file": "data/provenance/campaigns/italia_1492.json" }
+	},
+	"provenance": "Generato da aeternum_history build a partire da data/history/italia_1492 (Wikipedia e Wikidata, revisioni citate per ogni attribuzione). Ogni attribuzione è una bozza: nessun dato è stato verificato da una persona.",
+	"limitations": [
+		"Scenario regionale: solo la penisola italiana e le isole. Gli Stati con domini anche fuori dall'area (Corona d'Aragona, Venezia, Genova) hanno nello scenario solo le province italiane; Francia, Impero e Ottomani non ci sono.",
+		"Il 1º gennaio è una data di convenzione scelta da AETERNUM: le fonti datano gli eventi del 1492 (la morte di Lorenzo l'8 aprile, quella di Innocenzo VIII il 25 luglio), non quel giorno.",
+		"Le province sono unità storiche del set italiano: ognuna va al titolare prevalente, le signorie minori (Piombino, Carpi, Mirandola, i vicariati di Romagna) non sono distinte.",
+		"Relazioni solo dove le fonti le documentano: l'unione dei regni di Sicilia e Sardegna e le dipendenze di Genova da Milano e di Urbino e Bologna dal papa. Nessuna alleanza o guerra in corso è registrata.",
+		"Eserciti, tesori ed eredi sono generati dalle regole del motore: dati originali AETERNUM, non storici.",
+		"Nessuna attribuzione è stata ancora rivista da una persona."
+	],
+	"requirements": [
+		"data/rules/time.json",
+		"data/rules/economy.json",
+		"data/rules/military.json",
+		"data/rules/diplomacy.json",
+		"data/rules/dynasty.json",
+		"data/rules/politics.json"
+	]
+}

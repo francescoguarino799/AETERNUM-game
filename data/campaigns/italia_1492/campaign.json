@@ -1,0 +1,1350 @@
+{
+	"$comment": "File generato: non modificarlo a mano. Correzioni in data/history/italia_1492/overrides.json.",
+	"id": "italia_1492",
+	"name": "Italia 1492",
+	"status": "draft",
+	"start_date": "1492-01-01",
+	"description": "Generata da aeternum_history build a partire da data/history/italia_1492. Ogni attribuzione è una bozza (draft) con un livello di confidenza: nessun dato è verificato. Scenario regionale: contiene solo le 50 province della sua area, le altre sono fuori dallo scenario. Ogni unità va al titolare prevalente il 1492-01-01.",
+	"source_dataset": "data/history/italia_1492",
+	"nations": [
+		{
+			"tag": "SAV",
+			"name": "Ducato di Savoia",
+			"color": "#9d7296",
+			"government": "monarchia feudale (reggenza)",
+			"entity": "savoia",
+			"type": "duchy",
+			"region": "europe/italia",
+			"capital": "savoia",
+			"capital_name": "Chambéry",
+			"ruler": "Carlo II di Savoia, duca",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "Duca bambino: governa come reggente la madre Bianca di Monferrato (1490–1496).",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)",
+				"Gruppo culturale francese e occitano"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"languages": [
+				"Francese",
+				"Volgari italiani",
+				"Latino"
+			],
+			"capital_note": "capitale fino al 1562, quando passa a Torino",
+			"start_date": "1416",
+			"end_date": "1860",
+			"head": {
+				"name": "Carlo II di Savoia",
+				"title": "duca",
+				"reign_start": "1490",
+				"reign_end": "1496",
+				"status": "draft",
+				"confidence": "high",
+				"notes": "Carlo Giovanni Amedeo, nato nel 1489: reggente la madre Bianca di Monferrato.",
+				"sources": [
+					"Wikipedia (en): Charles II of Savoy (rev. 1380738083)",
+					"Wikidata: Q520508 (rev. 2553976229)"
+				],
+				"wikidata": "Q520508",
+				"short_name": "Carlo II",
+				"birth": "1489-06-23",
+				"birth_calendar": "julian",
+				"death": "1496-04-16",
+				"death_calendar": "gregorian",
+				"association": "confirmed",
+				"association_detail": "Duca di Savoia; Duca di Savoia (1490–1496)"
+			},
+			"sources": [
+				"Wikipedia (en): Duchy of Savoy (rev. 1388972978)"
+			]
+		},
+		{
+			"tag": "SAL",
+			"name": "Marchesato di Saluzzo",
+			"color": "#af6eac",
+			"government": "monarchia feudale",
+			"entity": "saluzzo",
+			"type": "marquisate",
+			"region": "europe/italia",
+			"ruler": "Ludovico II di Saluzzo, marchese",
+			"status": "draft",
+			"confidence": "medium",
+			"notes": "Nessuna provincia propria a questa granularità (dentro la provincia di Torino). Occupato dai Savoia nel 1487, il marchese torna nel 1490.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "1142",
+			"end_date": "1548",
+			"head": {
+				"name": "Ludovico II di Saluzzo",
+				"title": "marchese",
+				"reign_start": "1475",
+				"reign_end": "1504",
+				"status": "draft",
+				"confidence": "medium",
+				"notes": "In esilio in Provenza dal 1487 al 1490, mentre i Savoia occupano Saluzzo.",
+				"sources": [
+					"Wikipedia (en): Ludovico II of Saluzzo (rev. 1383949579)",
+					"Wikidata: Q1063295 (rev. 2571628861)"
+				],
+				"wikidata": "Q1063295",
+				"short_name": "Ludovico II di Saluzzo",
+				"birth": "1438-03-23",
+				"birth_calendar": "julian",
+				"death": "1504-01-27",
+				"death_calendar": "julian",
+				"association": "not_in_wikidata",
+				"association_detail": "nessuna carica su Wikidata lega la persona a questa entità"
+			},
+			"sources": [
+				"Wikipedia (en): Marquisate of Saluzzo (rev. 1373662876)"
+			]
+		},
+		{
+			"tag": "MON",
+			"name": "Marchesato del Monferrato",
+			"color": "#8178b5",
+			"government": "monarchia feudale (Paleologi)",
+			"entity": "monferrato",
+			"type": "marquisate",
+			"region": "europe/italia",
+			"capital": "monferrato",
+			"capital_name": "Casale",
+			"ruler": "Bonifacio III del Monferrato, marchese",
+			"status": "draft",
+			"confidence": "high",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "967",
+			"end_date": "1574",
+			"head": {
+				"name": "Bonifacio III del Monferrato",
+				"title": "marchese",
+				"reign_start": "1483",
+				"reign_end": "1494",
+				"status": "draft",
+				"confidence": "high",
+				"notes": "Nascita: 10 agosto 1426 secondo la voce di Wikipedia, 1424 secondo Wikidata (usata dal gioco).",
+				"sources": [
+					"Wikipedia (en): Boniface III of Montferrat (rev. 1362030623)",
+					"Wikidata: Q1072294 (rev. 2520658393)"
+				],
+				"wikidata": "Q1072294",
+				"short_name": "Bonifacio III",
+				"birth": "1424-08-10",
+				"birth_calendar": "gregorian",
+				"death": "1494",
+				"death_calendar": "gregorian",
+				"association": "not_in_wikidata",
+				"association_detail": "nessuna carica su Wikidata lega la persona a questa entità"
+			},
+			"sources": [
+				"Wikipedia (en): March of Montferrat (rev. 1359218701)"
+			]
+		},
+		{
+			"tag": "MIL",
+			"name": "Ducato di Milano",
+			"color": "#8abc95",
+			"government": "signoria ducale (Sforza)",
+			"entity": "milano",
+			"type": "duchy",
+			"region": "europe/italia",
+			"capital": "milano",
+			"capital_name": "Milano",
+			"ruler": "Gian Galeazzo Maria Sforza, duca",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "Il duca Gian Galeazzo regna solo di nome: governa lo zio Ludovico Sforza, il Moro.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"languages": [
+				"Volgari italiani",
+				"Latino"
+			],
+			"start_date": "1395",
+			"end_date": "1797",
+			"head": {
+				"name": "Gian Galeazzo Maria Sforza",
+				"title": "duca",
+				"reign_start": "1476",
+				"reign_end": "1494",
+				"status": "draft",
+				"confidence": "high",
+				"notes": "Duca di nome: il potere è dello zio Ludovico il Moro, che gli succede nel 1494.",
+				"sources": [
+					"Wikipedia (en): Gian Galeazzo Sforza (rev. 1390209506)",
+					"Wikidata: Q314514 (rev. 2574379846)"
+				],
+				"wikidata": "Q314514",
+				"short_name": "Gian Galeazzo Sforza",
+				"birth": "1469-06-20",
+				"birth_calendar": "julian",
+				"death": "1494-10-21",
+				"death_calendar": "julian",
+				"association": "confirmed",
+				"association_detail": "duca di Milano (1476–1494); capo di Stato (1476–1479)"
+			},
+			"sources": [
+				"Wikipedia (en): Duchy of Milan (rev. 1389425965)"
+			]
+		},
+		{
+			"tag": "GEN",
+			"name": "Repubblica di Genova",
+			"color": "#71a366",
+			"government": "repubblica sotto la signoria degli Sforza",
+			"entity": "genova",
+			"type": "republic",
+			"region": "europe/italia",
+			"capital": "genova",
+			"capital_name": "Genova",
+			"overlord": "MIL",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "Tenuta dagli Sforza di Milano dal 1488 al 1499.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "1005",
+			"end_date": "1797",
+			"governance": {
+				"kind": "unidentified",
+				"office": "governatore per gli Sforza",
+				"note": "Dal 1488 Genova è tenuta dagli Sforza; il governatore in carica il 1° gennaio 1492 non è stato verificato nelle fonti consultate."
+			},
+			"sources": [
+				"Wikipedia (en): Republic of Genoa (rev. 1389972472)"
+			]
+		},
+		{
+			"tag": "MAN",
+			"name": "Marchesato di Mantova",
+			"color": "#8389aa",
+			"government": "signoria (Gonzaga)",
+			"entity": "mantova",
+			"type": "marquisate",
+			"region": "europe/italia",
+			"capital": "mantova",
+			"capital_name": "Mantova",
+			"ruler": "Francesco II Gonzaga, marchese",
+			"status": "draft",
+			"confidence": "high",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "1433",
+			"end_date": "1530",
+			"head": {
+				"name": "Francesco II Gonzaga",
+				"title": "marchese",
+				"reign_start": "1484",
+				"reign_end": "1519",
+				"status": "draft",
+				"confidence": "high",
+				"sources": [
+					"Wikipedia (en): Francesco II Gonzaga of Mantua (rev. 1387490362)",
+					"Wikidata: Q715191 (rev. 2580914611)"
+				],
+				"wikidata": "Q715191",
+				"short_name": "Francesco II Gonzaga",
+				"birth": "1466-08-10",
+				"birth_calendar": "julian",
+				"death": "1519-03-29",
+				"death_calendar": "julian",
+				"association": "not_in_wikidata",
+				"association_detail": "nessuna carica su Wikidata lega la persona a questa entità"
+			},
+			"sources": [
+				"Wikipedia (en): Marquisate of Mantua (rev. 1330615303)"
+			]
+		},
+		{
+			"tag": "VEN",
+			"name": "Repubblica di Venezia",
+			"color": "#717298",
+			"government": "repubblica oligarchica (doge e Maggior Consiglio)",
+			"entity": "venezia",
+			"type": "republic",
+			"region": "europe/italia",
+			"capital": "venezia",
+			"capital_name": "Venezia",
+			"ruler": "Agostino Barbarigo, doge",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "Domini di Terraferma, Ravenna (dal 1441), il Polesine di Rovigo (dal 1484); Stato da Mar fuori dall'area dello scenario.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"languages": [
+				"Volgari italiani",
+				"Latino"
+			],
+			"start_date": "697",
+			"end_date": "1797",
+			"head": {
+				"name": "Agostino Barbarigo",
+				"title": "doge",
+				"reign_start": "1486",
+				"reign_end": "1501",
+				"status": "draft",
+				"confidence": "high",
+				"sources": [
+					"Wikipedia (en): Agostino Barbarigo (rev. 1374412651)",
+					"Wikidata: Q395582 (rev. 2567382304)"
+				],
+				"wikidata": "Q395582",
+				"short_name": "Agostino Barbarigo",
+				"birth": "1419-06-03",
+				"birth_calendar": "julian",
+				"death": "1501-08-20",
+				"death_calendar": "julian",
+				"religion": "cattolicesimo",
+				"religion_source": "wikidata",
+				"association": "confirmed",
+				"association_detail": "Doge della Repubblica di Venezia (1486-08-30–1501-09-20)"
+			},
+			"sources": [
+				"Wikipedia (en): Republic of Venice (rev. 1386599561)"
+			]
+		},
+		{
+			"tag": "FER",
+			"name": "Ducato di Ferrara (Este)",
+			"color": "#8489b8",
+			"government": "signoria ducale (Este)",
+			"entity": "ferrara",
+			"type": "duchy",
+			"region": "europe/italia",
+			"capital": "ferrara",
+			"capital_name": "Ferrara",
+			"ruler": "Ercole I d'Este, duca",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "Gli Este tengono Ferrara come vassalli del papa, Modena e Reggio come vassalli dell'imperatore.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "1471",
+			"end_date": "1598",
+			"head": {
+				"name": "Ercole I d'Este",
+				"title": "duca",
+				"reign_start": "1471",
+				"reign_end": "1505",
+				"status": "draft",
+				"confidence": "high",
+				"sources": [
+					"Wikipedia (en): Ercole I d'Este (rev. 1371844310)",
+					"Wikidata: Q1348708 (rev. 2578906791)"
+				],
+				"wikidata": "Q1348708",
+				"short_name": "Ercole I d'Este",
+				"birth": "1431-10-26",
+				"birth_calendar": "julian",
+				"death": "1505-01-25",
+				"death_calendar": "julian",
+				"association": "not_in_wikidata",
+				"association_detail": "nessuna carica su Wikidata lega la persona a questa entità"
+			},
+			"sources": [
+				"Wikipedia (en): Duchy of Ferrara (rev. 1389695546)"
+			]
+		},
+		{
+			"tag": "LUC",
+			"name": "Repubblica di Lucca",
+			"color": "#be9d8e",
+			"government": "repubblica",
+			"entity": "lucca",
+			"type": "republic",
+			"region": "europe/italia",
+			"capital": "lucca",
+			"capital_name": "Lucca",
+			"status": "draft",
+			"confidence": "high",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "1160",
+			"end_date": "1805",
+			"governance": {
+				"kind": "collective",
+				"office": "Consiglio degli Anziani e gonfaloniere di giustizia",
+				"note": "Magistrature elette a rotazione."
+			},
+			"sources": [
+				"Wikipedia (en): Republic of Lucca (rev. 1387843303)"
+			]
+		},
+		{
+			"tag": "FIR",
+			"name": "Repubblica di Firenze",
+			"color": "#a7bd89",
+			"government": "repubblica (primato di fatto di Lorenzo de' Medici)",
+			"entity": "firenze",
+			"type": "republic",
+			"region": "europe/italia",
+			"capital": "firenze",
+			"capital_name": "Firenze",
+			"ruler": "Lorenzo de' Medici, capo di fatto della Repubblica (nessuna carica sovrana)",
+			"status": "draft",
+			"confidence": "high",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "1115",
+			"end_date": "1532",
+			"head": {
+				"name": "Lorenzo de' Medici",
+				"title": "capo di fatto della Repubblica (nessuna carica sovrana)",
+				"reign_start": "1469",
+				"reign_end": "1492",
+				"status": "draft",
+				"confidence": "high",
+				"notes": "Firenze resta una repubblica; Lorenzo la guida senza una carica sovrana. Muore l'8 aprile 1492.",
+				"sources": [
+					"Wikipedia (en): Lorenzo de' Medici (rev. 1386667538)",
+					"Wikidata: Q177854 (rev. 2582208013)"
+				],
+				"wikidata": "Q177854",
+				"short_name": "Lorenzo de' Medici",
+				"birth": "1449-01-01",
+				"birth_calendar": "julian",
+				"death": "1492-04-08",
+				"death_calendar": "julian",
+				"religion": "Chiesa cattolica",
+				"religion_source": "wikidata",
+				"de_facto": true,
+				"association": "not_in_wikidata",
+				"association_detail": "nessuna carica su Wikidata lega la persona a questa entità"
+			},
+			"sources": [
+				"Wikipedia (en): Republic of Florence (rev. 1387762032)"
+			]
+		},
+		{
+			"tag": "SIE",
+			"name": "Repubblica di Siena",
+			"color": "#7d97a1",
+			"government": "repubblica",
+			"entity": "siena",
+			"type": "republic",
+			"region": "europe/italia",
+			"capital": "siena",
+			"capital_name": "Siena",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "I Noveschi tornano in città con Pandolfo Petrucci nel 1487.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "1125",
+			"end_date": "1555",
+			"governance": {
+				"kind": "collective",
+				"office": "Balìa e magistrature cittadine",
+				"note": "Pandolfo Petrucci è tornato nel 1487 ma non è ancora signore della città."
+			},
+			"sources": [
+				"Wikipedia (en): Republic of Siena (rev. 1378092360)"
+			]
+		},
+		{
+			"tag": "STA",
+			"name": "Stato della Chiesa",
+			"color": "#97b07d",
+			"government": "monarchia elettiva teocratica",
+			"entity": "stato_chiesa",
+			"type": "theocracy",
+			"region": "europe/italia",
+			"capital": "roma",
+			"capital_name": "Roma",
+			"ruler": "Innocenzo VIII, papa",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "Molte città sono rette da vicari e signori locali (Bentivoglio a Bologna, Riario a Forlì e Imola, Manfredi a Faenza, Malatesta a Rimini).",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"languages": [
+				"Latino",
+				"Volgari italiani"
+			],
+			"start_date": "754",
+			"end_date": "1870",
+			"head": {
+				"name": "Innocenzo VIII",
+				"title": "papa",
+				"reign_start": "1484-08-29",
+				"reign_end": "1492-07-25",
+				"status": "draft",
+				"confidence": "high",
+				"notes": "Giovanni Battista Cybo; muore il 25 luglio 1492.",
+				"sources": [
+					"Wikipedia (en): Pope Innocent VIII (rev. 1390102100)",
+					"Wikidata: Q161351 (rev. 2576570284)"
+				],
+				"wikidata": "Q161351",
+				"short_name": "Innocenzo VIII",
+				"birth": "1432",
+				"birth_calendar": "julian",
+				"death": "1492-07-25",
+				"death_calendar": "julian",
+				"religion": "Chiesa cattolica",
+				"religion_source": "wikidata",
+				"association": "confirmed",
+				"association_detail": "papa (1484-09-07–1492-07-25)"
+			},
+			"sources": [
+				"Wikipedia (en): Papal States (rev. 1391175142)"
+			]
+		},
+		{
+			"tag": "URB",
+			"name": "Ducato di Urbino",
+			"color": "#87b5a9",
+			"government": "signoria (Montefeltro)",
+			"entity": "urbino",
+			"type": "duchy",
+			"region": "europe/italia",
+			"capital": "urbino",
+			"capital_name": "Urbino",
+			"overlord": "STA",
+			"ruler": "Guidobaldo da Montefeltro, duca",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "Feudo dello Stato della Chiesa.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "1443",
+			"end_date": "1631",
+			"head": {
+				"name": "Guidobaldo da Montefeltro",
+				"title": "duca",
+				"reign_start": "1482",
+				"reign_end": "1508",
+				"status": "draft",
+				"confidence": "high",
+				"sources": [
+					"Wikipedia (en): Guidobaldo da Montefeltro (rev. 1384393791)",
+					"Wikidata: Q969797 (rev. 2567058868)"
+				],
+				"wikidata": "Q969797",
+				"short_name": "Guidobaldo da Montefeltro",
+				"birth": "1472-01-17",
+				"birth_calendar": "julian",
+				"death": "1508-04-10",
+				"death_calendar": "julian",
+				"association": "not_in_wikidata",
+				"association_detail": "nessuna carica su Wikidata lega la persona a questa entità"
+			},
+			"sources": [
+				"Wikipedia (en): Duchy of Urbino (rev. 1371770567)"
+			]
+		},
+		{
+			"tag": "BOL",
+			"name": "Bologna (Bentivoglio)",
+			"color": "#ba82b8",
+			"government": "comune sotto i Bentivoglio, sovranità papale",
+			"entity": "bologna",
+			"type": "city_state",
+			"region": "europe/italia",
+			"overlord": "STA",
+			"ruler": "Giovanni II Bentivoglio, capo di fatto del comune",
+			"status": "draft",
+			"confidence": "medium",
+			"notes": "Senza provincia propria: la provincia di Bologna resta allo Stato della Chiesa, con i Bentivoglio come autorità locale.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "1443",
+			"end_date": "1506",
+			"head": {
+				"name": "Giovanni II Bentivoglio",
+				"title": "capo di fatto del comune",
+				"reign_start": "1463",
+				"reign_end": "1506",
+				"status": "draft",
+				"confidence": "high",
+				"notes": "Nessuna carica formale: «primo cittadino» sotto la sovranità papale.",
+				"sources": [
+					"Wikipedia (en): Giovanni II Bentivoglio (rev. 1364211373)",
+					"Wikidata: Q194996 (rev. 2579085993)"
+				],
+				"wikidata": "Q194996",
+				"short_name": "Giovanni II Bentivoglio",
+				"birth": "1443-02-12",
+				"birth_calendar": "julian",
+				"death": "1508-02-15",
+				"death_calendar": "julian",
+				"de_facto": true,
+				"association": "not_in_wikidata",
+				"association_detail": "nessuna carica su Wikidata lega la persona a questa entità"
+			},
+			"sources": [
+				"Wikipedia (en): Giovanni II Bentivoglio (rev. 1364211373)"
+			]
+		},
+		{
+			"tag": "NAP",
+			"name": "Regno di Napoli",
+			"color": "#7b769e",
+			"government": "monarchia feudale",
+			"entity": "napoli",
+			"type": "kingdom",
+			"region": "europe/italia",
+			"capital": "napoli",
+			"capital_name": "Napoli",
+			"ruler": "Ferdinando I d'Aragona (Ferrante), re",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "I papi rivendicano diritti feudali sul regno.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"languages": [
+				"Latino",
+				"Volgari italiani"
+			],
+			"start_date": "1282",
+			"end_date": "1816",
+			"head": {
+				"name": "Ferdinando I d'Aragona (Ferrante)",
+				"title": "re",
+				"reign_start": "1458",
+				"reign_end": "1494",
+				"status": "draft",
+				"confidence": "high",
+				"sources": [
+					"Wikipedia (en): Ferdinand I of Naples (rev. 1386605919)",
+					"Wikidata: Q437838 (rev. 2578603726)"
+				],
+				"wikidata": "Q437838",
+				"short_name": "Ferrante",
+				"birth": "1423-06-02",
+				"birth_calendar": "julian",
+				"death": "1494-01-28",
+				"death_calendar": "julian",
+				"association": "not_in_wikidata",
+				"association_detail": "nessuna carica su Wikidata lega la persona a questa entità"
+			},
+			"sources": [
+				"Wikipedia (en): Kingdom of Naples (rev. 1389999186)"
+			]
+		},
+		{
+			"tag": "SIC",
+			"name": "Regno di Sicilia",
+			"color": "#6e98aa",
+			"government": "viceregno della Corona d'Aragona",
+			"entity": "sicilia",
+			"type": "kingdom",
+			"region": "europe/italia",
+			"capital": "val_di_mazara",
+			"capital_name": "Palermo",
+			"ruler": "Ferdinando II d'Aragona, re",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "Regno della Corona d'Aragona governato da un viceré; Malta è un suo feudo. La Corona d'Aragona è fuori dall'area dello scenario.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"languages": [
+				"Latino",
+				"Volgari italiani",
+				"Catalano"
+			],
+			"start_date": "1130",
+			"end_date": "1816",
+			"head": {
+				"name": "Ferdinando II d'Aragona",
+				"title": "re",
+				"reign_start": "1479",
+				"reign_end": "1516",
+				"status": "draft",
+				"confidence": "high",
+				"notes": "Re d'Aragona dal 1479: eredita con la Corona i regni di Sicilia e di Sardegna, governati da viceré.",
+				"sources": [
+					"Wikipedia (en): Ferdinand II of Aragon (rev. 1387857035)",
+					"Wikidata: Q12860 (rev. 2575249872)"
+				],
+				"wikidata": "Q12860",
+				"short_name": "Ferdinando il Cattolico",
+				"birth": "1452-03-10",
+				"birth_calendar": "julian",
+				"death": "1516-01-23",
+				"death_calendar": "julian",
+				"religion": "cattolicesimo",
+				"religion_source": "wikidata",
+				"association": "confirmed",
+				"association_detail": "Re di Sicilia"
+			},
+			"sources": [
+				"Wikipedia (en): Kingdom of Sicily (rev. 1390276115)"
+			]
+		},
+		{
+			"tag": "SAR",
+			"name": "Regno di Sardegna",
+			"color": "#be93b5",
+			"government": "viceregno della Corona d'Aragona",
+			"entity": "sardegna",
+			"type": "kingdom",
+			"region": "europe/italia",
+			"capital": "cagliari",
+			"capital_name": "Cagliari",
+			"ruler": "Ferdinando II d'Aragona, re",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "Regno semi-indipendente della Corona d'Aragona, con un proprio parlamento e un viceré.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"languages": [
+				"Latino",
+				"Catalano"
+			],
+			"start_date": "1324",
+			"end_date": "1861",
+			"head": {
+				"name": "Ferdinando II d'Aragona",
+				"title": "re",
+				"reign_start": "1479",
+				"reign_end": "1516",
+				"status": "draft",
+				"confidence": "high",
+				"notes": "Re d'Aragona dal 1479: eredita con la Corona i regni di Sicilia e di Sardegna, governati da viceré.",
+				"sources": [
+					"Wikipedia (en): Ferdinand II of Aragon (rev. 1387857035)",
+					"Wikidata: Q12860 (rev. 2575249872)"
+				],
+				"wikidata": "Q12860",
+				"short_name": "Ferdinando il Cattolico",
+				"birth": "1452-03-10",
+				"birth_calendar": "julian",
+				"death": "1516-01-23",
+				"death_calendar": "julian",
+				"religion": "cattolicesimo",
+				"religion_source": "wikidata",
+				"association": "confirmed",
+				"association_detail": "Re di Sicilia"
+			},
+			"sources": [
+				"Wikipedia (en): Kingdom of Sardinia (rev. 1388874831)"
+			]
+		},
+		{
+			"tag": "SAN",
+			"name": "Repubblica di San Marino",
+			"color": "#a57ea4",
+			"government": "repubblica",
+			"entity": "san_marino",
+			"type": "republic",
+			"region": "europe/italia",
+			"capital": "san_marino",
+			"capital_name": "San Marino",
+			"status": "draft",
+			"confidence": "medium",
+			"notes": "Fondazione tradizionale nel 301; comune autonomo documentato nel medioevo.",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "301",
+			"governance": {
+				"kind": "collective",
+				"office": "Capitani reggenti",
+				"note": "Due capitani eletti ogni sei mesi."
+			},
+			"sources": [
+				"Wikipedia (en): History of San Marino (rev. 1384348949)"
+			]
+		},
+		{
+			"tag": "MOA",
+			"name": "Signoria di Monaco",
+			"color": "#a9b587",
+			"government": "signoria (Grimaldi)",
+			"entity": "monaco",
+			"type": "lordship",
+			"region": "europe/italia",
+			"capital": "monaco",
+			"capital_name": "Monaco",
+			"ruler": "Lamberto Grimaldi, signore di Monaco",
+			"status": "draft",
+			"confidence": "medium",
+			"cultures": [
+				"Gruppo culturale italiano (volgari italo-romanzi)"
+			],
+			"religions": [
+				"Cristianesimo latino (Chiesa cattolica)"
+			],
+			"start_date": "1419",
+			"head": {
+				"name": "Lamberto Grimaldi",
+				"title": "signore di Monaco",
+				"reign_start": "1458-03-16",
+				"reign_end": "1494",
+				"status": "draft",
+				"confidence": "medium",
+				"notes": "Signore insieme alla moglie Claudina, che regna mentre lui governa.",
+				"sources": [
+					"Wikipedia (en): Lamberto, Lord of Monaco (rev. 1388906371)",
+					"Wikidata: Q1801360 (rev. 2523170570)"
+				],
+				"wikidata": "Q1801360",
+				"short_name": "Lamberto Grimaldi",
+				"birth": "1420",
+				"birth_calendar": "gregorian",
+				"death": "1494-03",
+				"death_calendar": "gregorian",
+				"religion": "Chiesa cattolica",
+				"religion_source": "wikidata",
+				"association": "confirmed",
+				"association_detail": "principe di Monaco"
+			},
+			"sources": [
+				"Wikipedia (en): Monaco (rev. 1390912526)"
+			]
+		}
+	],
+	"relations": [
+		{
+			"id": "personal_union.sicilia.sardegna",
+			"type": "personal_union",
+			"a": "SIC",
+			"b": "SAR",
+			"since": "1479",
+			"status": "draft",
+			"confidence": "high",
+			"notes": "Entrambi i regni appartengono alla Corona d'Aragona di Ferdinando II.",
+			"sources": [
+				"Wikipedia (en): Crown of Aragon (rev. 1390845052)"
+			]
+		}
+	],
+	"provinces": {
+		"savoia": {
+			"owner": "SAV",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.savoia.savoia",
+			"notes": "Torino comprende il marchesato di Saluzzo.",
+			"sources": [
+				"Wikipedia (en): Duchy of Savoy (rev. 1388972978)"
+			]
+		},
+		"aosta": {
+			"owner": "SAV",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.savoia.savoia",
+			"notes": "Torino comprende il marchesato di Saluzzo.",
+			"sources": [
+				"Wikipedia (en): Duchy of Savoy (rev. 1388972978)"
+			]
+		},
+		"torino": {
+			"owner": "SAV",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.savoia.savoia",
+			"notes": "Torino comprende il marchesato di Saluzzo.",
+			"sources": [
+				"Wikipedia (en): Duchy of Savoy (rev. 1388972978)"
+			]
+		},
+		"nizza": {
+			"owner": "SAV",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.savoia.savoia",
+			"notes": "Torino comprende il marchesato di Saluzzo.",
+			"sources": [
+				"Wikipedia (en): Duchy of Savoy (rev. 1388972978)"
+			]
+		},
+		"monferrato": {
+			"owner": "MON",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.monferrato.monferrato",
+			"sources": [
+				"Wikipedia (en): March of Montferrat (rev. 1359218701)"
+			]
+		},
+		"como": {
+			"owner": "MIL",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.milano.como",
+			"sources": [
+				"Wikipedia (en): Duchy of Milan (rev. 1389425965)"
+			]
+		},
+		"milano": {
+			"owner": "MIL",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.milano.como",
+			"sources": [
+				"Wikipedia (en): Duchy of Milan (rev. 1389425965)"
+			]
+		},
+		"cremona": {
+			"owner": "MIL",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.milano.como",
+			"sources": [
+				"Wikipedia (en): Duchy of Milan (rev. 1389425965)"
+			]
+		},
+		"parma": {
+			"owner": "MIL",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.milano.como",
+			"sources": [
+				"Wikipedia (en): Duchy of Milan (rev. 1389425965)"
+			]
+		},
+		"mantova": {
+			"owner": "MAN",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.mantova.mantova",
+			"sources": [
+				"Wikipedia (en): Marquisate of Mantua (rev. 1330615303)"
+			]
+		},
+		"bergamo": {
+			"owner": "VEN",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.venezia.bergamo",
+			"sources": [
+				"Wikipedia (en): Republic of Venice (rev. 1386599561)"
+			]
+		},
+		"verona": {
+			"owner": "VEN",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.venezia.bergamo",
+			"sources": [
+				"Wikipedia (en): Republic of Venice (rev. 1386599561)"
+			]
+		},
+		"padova": {
+			"owner": "VEN",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.venezia.bergamo",
+			"sources": [
+				"Wikipedia (en): Republic of Venice (rev. 1386599561)"
+			]
+		},
+		"venezia": {
+			"owner": "VEN",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.venezia.bergamo",
+			"sources": [
+				"Wikipedia (en): Republic of Venice (rev. 1386599561)"
+			]
+		},
+		"friuli": {
+			"owner": "VEN",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.venezia.bergamo",
+			"sources": [
+				"Wikipedia (en): Republic of Venice (rev. 1386599561)"
+			]
+		},
+		"ferrara": {
+			"owner": "FER",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.ferrara.ferrara",
+			"notes": "Il Polesine di Rovigo è veneziano dal 1484 (pace di Bagnolo): a questa granularità resta nella provincia di Ferrara.",
+			"sources": [
+				"Wikipedia (en): Duchy of Ferrara (rev. 1389695546)"
+			]
+		},
+		"modena": {
+			"owner": "FER",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.ferrara.ferrara",
+			"notes": "Il Polesine di Rovigo è veneziano dal 1484 (pace di Bagnolo): a questa granularità resta nella provincia di Ferrara.",
+			"sources": [
+				"Wikipedia (en): Duchy of Ferrara (rev. 1389695546)"
+			]
+		},
+		"genova": {
+			"owner": "GEN",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.genova.genova",
+			"sources": [
+				"Wikipedia (en): Republic of Genoa (rev. 1389972472)"
+			]
+		},
+		"ponente": {
+			"owner": "GEN",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.genova.genova",
+			"sources": [
+				"Wikipedia (en): Republic of Genoa (rev. 1389972472)"
+			]
+		},
+		"corsica": {
+			"owner": "GEN",
+			"attribution": "attributed",
+			"confidence": "medium",
+			"rule": "t.genova.corsica",
+			"notes": "Dal 1453 governata dal Banco di San Giorgio, istituzione genovese.",
+			"sources": [
+				"Wikipedia (en): History of Corsica (rev. 1381001601)"
+			]
+		},
+		"lucca": {
+			"owner": "LUC",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.lucca.lucca",
+			"sources": [
+				"Wikipedia (en): Republic of Lucca (rev. 1387843303)"
+			]
+		},
+		"firenze": {
+			"owner": "FIR",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.firenze.firenze",
+			"sources": [
+				"Wikipedia (en): Republic of Florence (rev. 1387762032)"
+			]
+		},
+		"pisa": {
+			"owner": "FIR",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.firenze.firenze",
+			"sources": [
+				"Wikipedia (en): Republic of Florence (rev. 1387762032)"
+			]
+		},
+		"arezzo": {
+			"owner": "FIR",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.firenze.firenze",
+			"sources": [
+				"Wikipedia (en): Republic of Florence (rev. 1387762032)"
+			]
+		},
+		"siena": {
+			"owner": "SIE",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.siena.siena",
+			"notes": "Comprende la signoria di Piombino (Appiani), non distinta a questa granularità.",
+			"sources": [
+				"Wikipedia (en): Republic of Siena (rev. 1378092360)"
+			]
+		},
+		"bologna": {
+			"owner": "STA",
+			"local_authority": "BOL",
+			"attribution": "attributed",
+			"confidence": "medium",
+			"rule": "t.stato_chiesa.bologna",
+			"sources": [
+				"Wikipedia (en): Giovanni II Bentivoglio (rev. 1364211373)"
+			]
+		},
+		"romagna": {
+			"owner": "STA",
+			"attribution": "attributed",
+			"confidence": "low",
+			"rule": "t.stato_chiesa.romagna",
+			"notes": "Sovranità papale, ma le città sono di vicari e signori (Riario a Forlì e Imola, Manfredi a Faenza, Malatesta a Rimini); Ravenna è veneziana dal 1441 al 1509.",
+			"sources": [
+				"Wikipedia (en): Papal States (rev. 1391175142)"
+			]
+		},
+		"urbino": {
+			"owner": "URB",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.urbino.urbino",
+			"sources": [
+				"Wikipedia (en): Duchy of Urbino (rev. 1371770567)"
+			]
+		},
+		"marche": {
+			"owner": "STA",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.stato_chiesa.marche",
+			"sources": [
+				"Wikipedia (en): Papal States (rev. 1391175142)"
+			]
+		},
+		"perugia": {
+			"owner": "STA",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.stato_chiesa.marche",
+			"sources": [
+				"Wikipedia (en): Papal States (rev. 1391175142)"
+			]
+		},
+		"patrimonio": {
+			"owner": "STA",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.stato_chiesa.marche",
+			"sources": [
+				"Wikipedia (en): Papal States (rev. 1391175142)"
+			]
+		},
+		"roma": {
+			"owner": "STA",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.stato_chiesa.marche",
+			"sources": [
+				"Wikipedia (en): Papal States (rev. 1391175142)"
+			]
+		},
+		"abruzzo": {
+			"owner": "NAP",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.napoli.abruzzo",
+			"sources": [
+				"Wikipedia (en): Kingdom of Naples (rev. 1389999186)"
+			]
+		},
+		"terra_di_lavoro": {
+			"owner": "NAP",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.napoli.abruzzo",
+			"sources": [
+				"Wikipedia (en): Kingdom of Naples (rev. 1389999186)"
+			]
+		},
+		"napoli": {
+			"owner": "NAP",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.napoli.abruzzo",
+			"sources": [
+				"Wikipedia (en): Kingdom of Naples (rev. 1389999186)"
+			]
+		},
+		"capitanata": {
+			"owner": "NAP",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.napoli.abruzzo",
+			"sources": [
+				"Wikipedia (en): Kingdom of Naples (rev. 1389999186)"
+			]
+		},
+		"bari": {
+			"owner": "NAP",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.napoli.abruzzo",
+			"sources": [
+				"Wikipedia (en): Kingdom of Naples (rev. 1389999186)"
+			]
+		},
+		"otranto": {
+			"owner": "NAP",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.napoli.abruzzo",
+			"sources": [
+				"Wikipedia (en): Kingdom of Naples (rev. 1389999186)"
+			]
+		},
+		"basilicata": {
+			"owner": "NAP",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.napoli.abruzzo",
+			"sources": [
+				"Wikipedia (en): Kingdom of Naples (rev. 1389999186)"
+			]
+		},
+		"calabria_citra": {
+			"owner": "NAP",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.napoli.abruzzo",
+			"sources": [
+				"Wikipedia (en): Kingdom of Naples (rev. 1389999186)"
+			]
+		},
+		"calabria_ultra": {
+			"owner": "NAP",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.napoli.abruzzo",
+			"sources": [
+				"Wikipedia (en): Kingdom of Naples (rev. 1389999186)"
+			]
+		},
+		"val_di_mazara": {
+			"owner": "SIC",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.sicilia.val_di_mazara",
+			"notes": "Malta è un feudo del regno di Sicilia.",
+			"sources": [
+				"Wikipedia (en): Kingdom of Sicily (rev. 1390276115)"
+			]
+		},
+		"val_demone": {
+			"owner": "SIC",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.sicilia.val_di_mazara",
+			"notes": "Malta è un feudo del regno di Sicilia.",
+			"sources": [
+				"Wikipedia (en): Kingdom of Sicily (rev. 1390276115)"
+			]
+		},
+		"val_di_noto": {
+			"owner": "SIC",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.sicilia.val_di_mazara",
+			"notes": "Malta è un feudo del regno di Sicilia.",
+			"sources": [
+				"Wikipedia (en): Kingdom of Sicily (rev. 1390276115)"
+			]
+		},
+		"logudoro": {
+			"owner": "SAR",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.sardegna.logudoro",
+			"sources": [
+				"Wikipedia (en): Kingdom of Sardinia (rev. 1388874831)"
+			]
+		},
+		"cagliari": {
+			"owner": "SAR",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.sardegna.logudoro",
+			"sources": [
+				"Wikipedia (en): Kingdom of Sardinia (rev. 1388874831)"
+			]
+		},
+		"monaco": {
+			"owner": "MOA",
+			"attribution": "attributed",
+			"confidence": "medium",
+			"rule": "t.monaco.monaco",
+			"sources": [
+				"Wikipedia (en): Monaco (rev. 1390912526)"
+			]
+		},
+		"malta": {
+			"owner": "SIC",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.sicilia.val_di_mazara",
+			"notes": "Malta è un feudo del regno di Sicilia.",
+			"sources": [
+				"Wikipedia (en): Kingdom of Sicily (rev. 1390276115)"
+			]
+		},
+		"san_marino": {
+			"owner": "SAN",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.san_marino.san_marino",
+			"sources": [
+				"Wikipedia (en): History of San Marino (rev. 1384348949)"
+			]
+		},
+		"vatican": {
+			"owner": "STA",
+			"attribution": "attributed",
+			"confidence": "high",
+			"rule": "t.stato_chiesa.marche",
+			"sources": [
+				"Wikipedia (en): Papal States (rev. 1391175142)"
+			]
+		}
+	}
+}
