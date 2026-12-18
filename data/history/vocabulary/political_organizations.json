@@ -1,0 +1,1083 @@
+{
+  "$comment": "Catalogo dei valori ammessi dal modello delle organizzazioni politiche (Fase 5.3B). Fonte unica: il validatore lo incorpora alla compilazione. Procedura di modifica: docs/history/POLITICAL_ORGANIZATIONS_ENUMERATIONS.md.",
+  "catalog": "political_organizations",
+  "migrations": [],
+  "research_schema": "aeternum-research/1",
+  "schema": "aeternum-vocabulary/1",
+  "version": 1,
+  "vocabularies": {
+    "authority_form": {
+      "description": "Forma di autorità (information_type authority_form): le forme della Fase 5.1, senza people, territory e political_organization.",
+      "values": [
+        {
+          "definition": "Autorità centrale riconoscibile che esercita funzioni sul territorio attraverso organi o funzionari.",
+          "id": "centralized_state",
+          "label": "Stato centralizzato",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità monarchica: una persona o una famiglia regnante occupa il vertice.",
+          "id": "kingdom",
+          "label": "Regno",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Supremazia su più territori e organizzazioni, con gradi diversi di controllo diretto.",
+          "id": "empire",
+          "label": "Impero",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Comunità urbana le cui istituzioni esercitano un'autorità politica autonoma.",
+          "id": "city_state",
+          "label": "Città-Stato",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Unità autonome che partecipano a strutture comuni con competenze limitate.",
+          "id": "confederation",
+          "label": "Confederazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità su una regione non riducibile a uno Stato.",
+          "id": "regional_authority",
+          "label": "Autorità regionale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità di capi su più comunità, con ranghi e legami di parentela o clientela.",
+          "id": "chiefdom",
+          "label": "Chiefdom",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità fondata su norme consuetudinarie applicate da figure o istituti riconosciuti.",
+          "id": "customary_system",
+          "label": "Sistema consuetudinario",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Organizzazione di villaggio, lignaggio, clan o gruppo locale con decisioni proprie.",
+          "id": "community_organization",
+          "label": "Organizzazione comunitaria",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Insieme politico senza autorità centrale permanente, coordinato da istituzioni diffuse.",
+          "id": "decentralized_polity",
+          "label": "Organizzazione decentralizzata",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità esercitata in comune da più soggetti sullo stesso ambito.",
+          "id": "shared_authority",
+          "label": "Autorità condivisa",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Comunità con autorità propria, mobile o senza un centro stabile.",
+          "id": "community_without_permanent_center",
+          "label": "Comunità senza centro permanente",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Istituzione o figura religiosa con poteri politici, giuridici, amministrativi o diplomatici.",
+          "id": "religious_authority",
+          "label": "Autorità religiosa",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Forma documentata che non rientra nelle precedenti; le note la descrivono.",
+          "id": "other",
+          "label": "Altro",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "competence": {
+      "description": "Ambiti di competenza (anche per relazioni, giurisdizioni e istituzioni).",
+      "values": [
+        {
+          "definition": "Gestione amministrativa.",
+          "id": "administration",
+          "label": "Amministrazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Amministrazione della giustizia.",
+          "id": "justice",
+          "label": "Giustizia",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Difesa e funzioni militari.",
+          "id": "defense",
+          "label": "Difesa",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Imposte, tributi e prelievi.",
+          "id": "taxation",
+          "label": "Fiscalità",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Regolazione o gestione dei traffici.",
+          "id": "trade",
+          "label": "Commercio",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Culto e giurisdizione religiosa.",
+          "id": "religion",
+          "label": "Religione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Terra, acqua, pascoli e altre risorse.",
+          "id": "resource_management",
+          "label": "Gestione delle risorse",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Rapporti con altre organizzazioni.",
+          "id": "external_relations",
+          "label": "Relazioni esterne",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Competenza documentata non prevista.",
+          "id": "other",
+          "label": "Altra",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "continuity": {
+      "description": "Relazioni di continuità (information_type continuity).",
+      "values": [
+        {
+          "definition": "L'oggetto succede al soggetto.",
+          "id": "succeeded_by",
+          "label": "Succeduta da",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto si divide; l'oggetto è una delle parti.",
+          "id": "split_into",
+          "label": "Divisa in",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto confluisce nell'oggetto.",
+          "id": "merged_into",
+          "label": "Confluita in",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto si separa dall'oggetto.",
+          "id": "separated_from",
+          "label": "Separata da",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto si dissolve (senza oggetto).",
+          "id": "dissolved",
+          "label": "Dissolta",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto è inattivo nel periodo (senza oggetto).",
+          "id": "inactive",
+          "label": "Inattiva",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "decision_making": {
+      "description": "Modalità decisionali.",
+      "values": [
+        {
+          "definition": "Decide una persona.",
+          "id": "individual",
+          "label": "Autorità individuale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Decide un organo ristretto.",
+          "id": "council",
+          "label": "Consiglio",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Decide un'assemblea ampia.",
+          "id": "assembly",
+          "label": "Assemblea",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Decide la comunità per consenso.",
+          "id": "community_consensus",
+          "label": "Consenso comunitario",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Decidono rappresentanti delle parti.",
+          "id": "representation",
+          "label": "Rappresentanza",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Decide un collegio o un gruppo.",
+          "id": "collective",
+          "label": "Decisione collettiva",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Più modalità combinate.",
+          "id": "mixed",
+          "label": "Combinazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Le fonti non la indicano.",
+          "id": "unknown",
+          "label": "Sconosciuta",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "entity_kind": {
+      "description": "Tipo di un'entità storica (campo kind). Le prime 15 voci sono le forme di autorità della Fase 5.1.",
+      "values": [
+        {
+          "definition": "Autorità centrale riconoscibile che esercita funzioni sul territorio attraverso organi o funzionari.",
+          "id": "centralized_state",
+          "label": "Stato centralizzato",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità monarchica: una persona o una famiglia regnante occupa il vertice.",
+          "id": "kingdom",
+          "label": "Regno",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Supremazia su più territori e organizzazioni, con gradi diversi di controllo diretto.",
+          "id": "empire",
+          "label": "Impero",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Comunità urbana le cui istituzioni esercitano un'autorità politica autonoma.",
+          "id": "city_state",
+          "label": "Città-Stato",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Unità autonome che partecipano a strutture comuni con competenze limitate.",
+          "id": "confederation",
+          "label": "Confederazione",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità su una regione non riducibile a uno Stato.",
+          "id": "regional_authority",
+          "label": "Autorità regionale",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità di capi su più comunità, con ranghi e legami di parentela o clientela.",
+          "id": "chiefdom",
+          "label": "Chiefdom",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità fondata su norme consuetudinarie applicate da figure o istituti riconosciuti.",
+          "id": "customary_system",
+          "label": "Sistema consuetudinario",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Organizzazione di villaggio, lignaggio, clan o gruppo locale con decisioni proprie.",
+          "id": "community_organization",
+          "label": "Organizzazione comunitaria",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Insieme politico senza autorità centrale permanente, coordinato da istituzioni diffuse.",
+          "id": "decentralized_polity",
+          "label": "Organizzazione decentralizzata",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità esercitata in comune da più soggetti sullo stesso ambito.",
+          "id": "shared_authority",
+          "label": "Autorità condivisa",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Comunità con autorità propria, mobile o senza un centro stabile.",
+          "id": "community_without_permanent_center",
+          "label": "Comunità senza centro permanente",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Comunità culturale, linguistica, religiosa o sociale: non è un'organizzazione politica.",
+          "id": "people",
+          "label": "Popolo o comunità culturale",
+          "notes": "Dalla 5.3 non è una forma di autorità.",
+          "political": false,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Istituzione o figura religiosa con poteri politici, giuridici, amministrativi o diplomatici.",
+          "id": "religious_authority",
+          "label": "Autorità religiosa",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Forma documentata che non rientra nelle precedenti; le note la descrivono.",
+          "id": "other",
+          "label": "Altro",
+          "political": true,
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Un luogo di cui si afferma la presenza o l'assenza di abitanti.",
+          "id": "territory",
+          "label": "Luogo",
+          "political": false,
+          "since": "5.2",
+          "status": "active"
+        },
+        {
+          "definition": "Organizzazione di cui si conosce l'esistenza ma non la forma.",
+          "id": "political_organization",
+          "label": "Organizzazione politica di forma non documentata",
+          "political": true,
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "institution": {
+      "description": "Istituzione (information_type institution): label obbligatorio, i valori sono competenze.",
+      "values": [],
+      "values_from": "competence"
+    },
+    "legitimacy": {
+      "description": "Fonte della legittimità.",
+      "values": [
+        {
+          "definition": "Deriva dall'appartenenza a una dinastia.",
+          "id": "dynastic",
+          "label": "Dinastica",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Deriva da un'elezione.",
+          "id": "elective",
+          "label": "Elettiva",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Si trasmette per eredità, non necessariamente dinastica.",
+          "id": "hereditary",
+          "label": "Ereditaria",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Deriva da un'autorità o da un riconoscimento religioso.",
+          "id": "religious",
+          "label": "Religiosa",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Deriva dalla consuetudine.",
+          "id": "customary",
+          "label": "Consuetudinaria",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Deriva dal consenso o dall'appartenenza alla comunità.",
+          "id": "communal",
+          "label": "Comunitaria",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Deriva dalla forza o dal comando militare.",
+          "id": "military",
+          "label": "Militare",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Deriva da un'istituzione o da una carica.",
+          "id": "institutional",
+          "label": "Istituzionale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Deriva da accordi o trattati.",
+          "id": "treaty",
+          "label": "Pattizia",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Forma documentata non prevista.",
+          "id": "other",
+          "label": "Altra",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Le fonti non la indicano.",
+          "id": "unknown",
+          "label": "Sconosciuta",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "mobilization": {
+      "description": "Capacità di mobilitazione.",
+      "values": [
+        {
+          "definition": "Mobilita ricchezza o beni.",
+          "id": "economic_resources",
+          "label": "Risorse economiche",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Mobilita lavoro.",
+          "id": "labour",
+          "label": "Lavoro",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Mobilita armati.",
+          "id": "military_forces",
+          "label": "Forze militari",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Riceve tributi.",
+          "id": "tribute",
+          "label": "Tributi",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Mobilita risorse comuni del gruppo.",
+          "id": "community_resources",
+          "label": "Risorse comunitarie",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Mobilita reti di scambio.",
+          "id": "trade_networks",
+          "label": "Reti commerciali",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Forma documentata non prevista.",
+          "id": "other",
+          "label": "Altra",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "organization_type": {
+      "description": "Tipologia organizzativa (information_type organization_type).",
+      "values": [
+        {
+          "definition": "Organizzazione territoriale centralizzata.",
+          "id": "state",
+          "label": "Stato",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Organizzazione in cui la dinastia o la famiglia regnante è centrale.",
+          "id": "dynastic_realm",
+          "label": "Regno o dominio dinastico",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Supremazia o coordinamento su più territori e organizzazioni.",
+          "id": "empire_or_supraregional",
+          "label": "Impero o sistema sovraregionale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Unità autonome con strutture comuni.",
+          "id": "confederation",
+          "label": "Confederazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Unità con divisione formalizzata delle competenze.",
+          "id": "federation_or_union",
+          "label": "Federazione o unione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Comunità urbana con autorità propria.",
+          "id": "autonomous_city",
+          "label": "Città autonoma",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Comunità, villaggi, clan o lignaggi senza gerarchia territoriale centrale.",
+          "id": "local_or_community",
+          "label": "Organizzazione locale o comunitaria",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Istituzioni religiose con poteri politici, giuridici o amministrativi.",
+          "id": "religious",
+          "label": "Organizzazione religiosa",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Rete o istituzione economica con una funzione di autorità documentata.",
+          "id": "commercial",
+          "label": "Organizzazione commerciale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Configurazione non prevista; le note la descrivono.",
+          "id": "other",
+          "label": "Altro",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "political_relation": {
+      "description": "Relazioni tra organizzazioni (information_type political_relation).",
+      "values": [
+        {
+          "definition": "Accordo tra parti autonome.",
+          "id": "alliance",
+          "label": "Alleanza",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto è subordinato all'oggetto.",
+          "id": "subordination",
+          "label": "Subordinazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto dipende dall'oggetto.",
+          "id": "dependency",
+          "label": "Dipendenza",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Legame vassallatico del soggetto verso l'oggetto.",
+          "id": "vassalage",
+          "label": "Vassallaggio",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto paga tributo all'oggetto.",
+          "id": "tributary",
+          "label": "Tributo",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "L'oggetto protegge il soggetto.",
+          "id": "protection",
+          "label": "Protezione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto fa parte della confederazione oggetto.",
+          "id": "confederation_member",
+          "label": "Membro di confederazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto fa parte della federazione oggetto.",
+          "id": "federation_member",
+          "label": "Membro di federazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto appartiene a una struttura o rete.",
+          "id": "membership",
+          "label": "Appartenenza",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Legame non gerarchico.",
+          "id": "association",
+          "label": "Associazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Competizione dichiarata.",
+          "id": "rivalry",
+          "label": "Rivalità",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Conflitto aperto.",
+          "id": "conflict",
+          "label": "Conflitto",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto riconosce l'oggetto.",
+          "id": "recognition",
+          "label": "Riconoscimento",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Azione coordinata senza subordinazione.",
+          "id": "coordination",
+          "label": "Coordinamento",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto esercita un'autorità delegata dall'oggetto.",
+          "id": "delegated_authority",
+          "label": "Autorità delegata",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto conserva autonomia rispetto all'oggetto.",
+          "id": "autonomy",
+          "label": "Autonomia",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Stesso titolare per entrambe.",
+          "id": "personal_union",
+          "label": "Unione personale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il soggetto esercita autorità sull'oggetto (anche una comunità).",
+          "id": "authority_over",
+          "label": "Autorità su",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "power_distribution": {
+      "description": "Distribuzione del potere.",
+      "values": [
+        {
+          "definition": "Quasi tutte le decisioni dipendono dal centro.",
+          "id": "highly_centralized",
+          "label": "Fortemente centralizzata",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il centro prevale sulle parti.",
+          "id": "centralized",
+          "label": "Centralizzata",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il potere è ripartito tra più centri o livelli.",
+          "id": "distributed",
+          "label": "Distribuita",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Le parti autonome delegano competenze limitate.",
+          "id": "confederal",
+          "label": "Confederale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Competenze ripartite in modo formalizzato.",
+          "id": "federal",
+          "label": "Federale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Più centri con autorità propria, senza gerarchia unica.",
+          "id": "polycentric",
+          "label": "Policentrica",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Nessuna autorità centrale permanente.",
+          "id": "decentralized",
+          "label": "Decentralizzata",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Le fonti non permettono di stabilirla.",
+          "id": "undetermined",
+          "label": "Non determinabile",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "relation_degree": {
+      "description": "Grado di una relazione di subordinazione.",
+      "values": [
+        {
+          "definition": "Su tutte le competenze.",
+          "id": "full",
+          "label": "Pieno",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Su alcune competenze.",
+          "id": "partial",
+          "label": "Parziale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Senza effetti pratici documentati.",
+          "id": "nominal",
+          "label": "Nominale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Le fonti non lo indicano.",
+          "id": "unknown",
+          "label": "Sconosciuto",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "relation_nature": {
+      "description": "Natura di una relazione politica.",
+      "values": [
+        {
+          "definition": "Stabilita formalmente.",
+          "id": "formal",
+          "label": "Formale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Esercitata di fatto.",
+          "id": "effective",
+          "label": "Effettiva",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Affermata da una parte, non esercitata.",
+          "id": "claimed",
+          "label": "Rivendicata",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Riconosciuta solo nominalmente.",
+          "id": "nominal",
+          "label": "Nominale",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Le fonti non la indicano.",
+          "id": "unknown",
+          "label": "Sconosciuta",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "succession": {
+      "description": "Modalità di successione o selezione.",
+      "values": [
+        {
+          "definition": "Per eredità.",
+          "id": "hereditary",
+          "label": "Ereditaria",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Per elezione.",
+          "id": "elective",
+          "label": "Elettiva",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Il titolare designa il successore.",
+          "id": "designation",
+          "label": "Designazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Un'autorità esterna nomina.",
+          "id": "appointment",
+          "label": "Nomina",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Per accordo tra le parti.",
+          "id": "consensus",
+          "label": "Consenso",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "A turno tra gruppi o persone.",
+          "id": "rotation",
+          "label": "Rotazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "I titolari scelgono nuovi membri.",
+          "id": "cooptation",
+          "label": "Cooptazione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Modalità documentata non prevista.",
+          "id": "other",
+          "label": "Altra",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Le fonti non la indicano.",
+          "id": "unknown",
+          "label": "Sconosciuta",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    },
+    "territorial_relation": {
+      "description": "Relazione con un territorio (territory.relation). Gli id coincidono con l'enum TerritorialRelation del codice.",
+      "values": [
+        {
+          "definition": "Territorio attribuito a un'autorità.",
+          "id": "sovereignty",
+          "label": "Sovranità",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Effettivamente controllato.",
+          "id": "control",
+          "label": "Controllo",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Influenza politica, religiosa o commerciale.",
+          "id": "influence",
+          "label": "Influenza",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Dipendente da un'autorità.",
+          "id": "dependency",
+          "label": "Dipendenza",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Rapporto tributario.",
+          "id": "tributary",
+          "label": "Rapporto tributario",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Presenza di comunità.",
+          "id": "inhabited",
+          "label": "Abitato",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Utilizzato o frequentato.",
+          "id": "frequented",
+          "label": "Frequentato",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Uso stagionale.",
+          "id": "seasonal_use",
+          "label": "Uso stagionale",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità locale sotto o accanto a un'altra.",
+          "id": "local_authority",
+          "label": "Autorità locale",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Condiviso.",
+          "id": "shared",
+          "label": "Condiviso",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Conteso.",
+          "id": "contested",
+          "label": "Conteso",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Non documentato.",
+          "id": "undocumented",
+          "label": "Non documentato",
+          "since": "5.1",
+          "status": "active"
+        },
+        {
+          "definition": "Autorità limitata a competenze dichiarate.",
+          "id": "jurisdiction",
+          "label": "Giurisdizione",
+          "since": "5.3",
+          "status": "active"
+        },
+        {
+          "definition": "Sovranità o autorità rivendicata, non esercitata.",
+          "id": "claimed",
+          "label": "Rivendicato",
+          "since": "5.3",
+          "status": "active"
+        }
+      ]
+    }
+  }
+}

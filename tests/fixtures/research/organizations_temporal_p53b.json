@@ -1,0 +1,3176 @@
+{
+  "$comment": "SYNTHETIC TEST FIXTURE of phase 5.3B (tests/test_stabilization_p53b.cpp): temporal cases T01-T24. Not history. \"$expect\" lists the diagnostics each claim must receive.",
+  "claims": [
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t01.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "1"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t01",
+      "summary": "SYNTHETIC TEST CLAIM (t01.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t01.form",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1420",
+        "precision": "year",
+        "to": "1480"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "2"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t01",
+      "summary": "SYNTHETIC TEST CLAIM (t01.form), not a historical statement"
+    },
+    {
+      "$expect": [
+        "error:research.bad_period"
+      ],
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t02.form",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1480",
+        "precision": "year",
+        "to": "1420"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "3"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t02",
+      "summary": "SYNTHETIC TEST CLAIM (t02.form), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t03.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "4"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t03",
+      "summary": "SYNTHETIC TEST CLAIM (t03.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "error:temporal.outside_existence"
+      ],
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t03.form",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1460",
+        "precision": "year",
+        "to": "1490"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "5"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t03",
+      "summary": "SYNTHETIC TEST CLAIM (t03.form), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t04.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "6"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t04",
+      "summary": "SYNTHETIC TEST CLAIM (t04.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "warning:temporal.outside_existence"
+      ],
+      "alternatives": [
+        {
+          "id": "alt1",
+          "sources": [
+            {
+              "locator": {
+                "page": "99"
+              },
+              "source": "test_src"
+            }
+          ],
+          "summary": "SYNTHETIC: another dating"
+        }
+      ],
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "controversy": {
+        "reasons": "SYNTHETIC: the sources disagree on the dates",
+        "status": "open"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t04.form",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1460",
+        "precision": "year",
+        "to": "1490"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "7"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t04",
+      "summary": "SYNTHETIC TEST CLAIM (t04.form), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t05.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "latest": "1470",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "8"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t05",
+      "summary": "SYNTHETIC TEST CLAIM (t05.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "info:temporal.outside_existence"
+      ],
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t05.form",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1460",
+        "precision": "year",
+        "to": "1490"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "9"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t05",
+      "summary": "SYNTHETIC TEST CLAIM (t05.form), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t06.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "10"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t06",
+      "summary": "SYNTHETIC TEST CLAIM (t06.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "warning:temporal.outside_existence"
+      ],
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t06.form",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1440",
+        "precision": "year",
+        "to": "1470"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "11"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t06",
+      "summary": "SYNTHETIC TEST CLAIM (t06.form), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t07.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "latest": "1480",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "12"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t07",
+      "summary": "SYNTHETIC TEST CLAIM (t07.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "info:temporal.outside_existence"
+      ],
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t07.form",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1440",
+        "precision": "year",
+        "to": "1470"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "13"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t07",
+      "summary": "SYNTHETIC TEST CLAIM (t07.form), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t08.dissolution",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1450",
+        "from": "1450",
+        "precision": "year",
+        "to": "1450"
+      },
+      "relation": {
+        "type": "dissolved"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "15"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t08",
+      "summary": "SYNTHETIC TEST CLAIM (t08.dissolution), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t08.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "14"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t08",
+      "summary": "SYNTHETIC TEST CLAIM (t08.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "error:temporal.after_dissolution"
+      ],
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t08.form",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1460",
+        "precision": "year",
+        "to": "1470"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "16"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t08",
+      "summary": "SYNTHETIC TEST CLAIM (t08.form), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t09.dissolution",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1450",
+        "from": "1450",
+        "precision": "year",
+        "to": "1450"
+      },
+      "relation": {
+        "type": "dissolved"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "18"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t09",
+      "summary": "SYNTHETIC TEST CLAIM (t09.dissolution), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t09.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "17"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t09",
+      "summary": "SYNTHETIC TEST CLAIM (t09.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "info:temporal.after_dissolution"
+      ],
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t09.form",
+      "information_type": "power_distribution",
+      "notes": "SYNTHETIC: the title survives as a claim of exiles",
+      "period": {
+        "from": "1460",
+        "precision": "year",
+        "to": "1470"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "19"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t09",
+      "summary": "SYNTHETIC TEST CLAIM (t09.form), not a historical statement"
+    },
+    {
+      "$expect": [
+        "warning:temporal.continuity_undated"
+      ],
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t10.dissolution",
+      "information_type": "continuity",
+      "period": {
+        "earliest": "1400",
+        "latest": "1500",
+        "note": "synthetic: the event is known, its date is not",
+        "precision": "unknown"
+      },
+      "relation": {
+        "type": "dissolved"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "21"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t10",
+      "summary": "SYNTHETIC TEST CLAIM (t10.dissolution), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t10.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "20"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t10",
+      "summary": "SYNTHETIC TEST CLAIM (t10.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "error:temporal.continuity_outside_existence"
+      ],
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t11.dissolution",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1470",
+        "from": "1470",
+        "precision": "year",
+        "to": "1470"
+      },
+      "relation": {
+        "type": "dissolved"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "23"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t11",
+      "summary": "SYNTHETIC TEST CLAIM (t11.dissolution), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t11.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "22"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t11",
+      "summary": "SYNTHETIC TEST CLAIM (t11.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "error:temporal.continues_after_end"
+      ],
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t12.dissolution",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1450",
+        "from": "1450",
+        "precision": "year",
+        "to": "1450"
+      },
+      "relation": {
+        "type": "dissolved"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "25"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t12",
+      "summary": "SYNTHETIC TEST CLAIM (t12.dissolution), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t12.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1480"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "24"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t12",
+      "summary": "SYNTHETIC TEST CLAIM (t12.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t13.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "26"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t13",
+      "summary": "SYNTHETIC TEST CLAIM (t13.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "error:temporal.continuity_object_gone"
+      ],
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t13.succession",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1450",
+        "from": "1450",
+        "precision": "year",
+        "to": "1450"
+      },
+      "relation": {
+        "object": "synthetic.t13s",
+        "type": "succeeded_by"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "28"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t13",
+      "summary": "SYNTHETIC TEST CLAIM (t13.succession), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t13s.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1380",
+        "precision": "year",
+        "to": "1420"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "27"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t13s",
+      "summary": "SYNTHETIC TEST CLAIM (t13s.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t14.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "29"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t14",
+      "summary": "SYNTHETIC TEST CLAIM (t14.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t14.succession",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1450",
+        "from": "1450",
+        "precision": "year",
+        "to": "1450"
+      },
+      "relation": {
+        "object": "synthetic.t14s",
+        "type": "succeeded_by"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "31"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t14",
+      "summary": "SYNTHETIC TEST CLAIM (t14.succession), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t14s.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1450",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "30"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t14s",
+      "summary": "SYNTHETIC TEST CLAIM (t14s.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t15.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "32"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t15",
+      "summary": "SYNTHETIC TEST CLAIM (t15.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "warning:temporal.continuity_gap"
+      ],
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t15.succession",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1450",
+        "from": "1450",
+        "precision": "year",
+        "to": "1450"
+      },
+      "relation": {
+        "object": "synthetic.t15s",
+        "type": "succeeded_by"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "34"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t15",
+      "summary": "SYNTHETIC TEST CLAIM (t15.succession), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t15s.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1460",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "33"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t15s",
+      "summary": "SYNTHETIC TEST CLAIM (t15s.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t16.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1460"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "35"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t16",
+      "summary": "SYNTHETIC TEST CLAIM (t16.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "error:temporal.continuity_object_gone"
+      ],
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t16.merger",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1460",
+        "from": "1460",
+        "precision": "year",
+        "to": "1460"
+      },
+      "relation": {
+        "object": "synthetic.t16m",
+        "type": "merged_into"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "37"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t16",
+      "summary": "SYNTHETIC TEST CLAIM (t16.merger), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t16m.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1470",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "36"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t16m",
+      "summary": "SYNTHETIC TEST CLAIM (t16m.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t17.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "38"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t17",
+      "summary": "SYNTHETIC TEST CLAIM (t17.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t17.split_a",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1450",
+        "from": "1450",
+        "precision": "year",
+        "to": "1450"
+      },
+      "relation": {
+        "object": "synthetic.t17a",
+        "type": "split_into"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "41"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t17",
+      "summary": "SYNTHETIC TEST CLAIM (t17.split_a), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t17.split_b",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1450",
+        "from": "1450",
+        "precision": "year",
+        "to": "1450"
+      },
+      "relation": {
+        "object": "synthetic.t17b",
+        "type": "split_into"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "42"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t17",
+      "summary": "SYNTHETIC TEST CLAIM (t17.split_b), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t17a.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1450",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "39"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t17a",
+      "summary": "SYNTHETIC TEST CLAIM (t17a.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t17b.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1450",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "40"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t17b",
+      "summary": "SYNTHETIC TEST CLAIM (t17b.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t18.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1450",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "43"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t18",
+      "summary": "SYNTHETIC TEST CLAIM (t18.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "error:temporal.continuity_object_gone"
+      ],
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t18.separation",
+      "information_type": "continuity",
+      "period": {
+        "event_date": "1450",
+        "from": "1450",
+        "precision": "year",
+        "to": "1450"
+      },
+      "relation": {
+        "object": "synthetic.t18p",
+        "type": "separated_from"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "45"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t18",
+      "summary": "SYNTHETIC TEST CLAIM (t18.separation), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t18p.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1300",
+        "precision": "year",
+        "to": "1400"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "44"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t18p",
+      "summary": "SYNTHETIC TEST CLAIM (t18p.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "error:temporal.relation_outside_existence"
+      ],
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t19.alliance",
+      "information_type": "political_relation",
+      "period": {
+        "from": "1460",
+        "precision": "year",
+        "to": "1480"
+      },
+      "relation": {
+        "nature": "formal",
+        "object": "synthetic.t19o",
+        "type": "alliance"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "48"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t19",
+      "summary": "SYNTHETIC TEST CLAIM (t19.alliance), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t19.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "46"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t19",
+      "summary": "SYNTHETIC TEST CLAIM (t19.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t19o.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "47"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t19o",
+      "summary": "SYNTHETIC TEST CLAIM (t19o.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t20.alliance",
+      "information_type": "political_relation",
+      "period": {
+        "from": "1440",
+        "precision": "year",
+        "to": "1450"
+      },
+      "relation": {
+        "nature": "formal",
+        "object": "synthetic.t20o",
+        "type": "alliance"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "51"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t20",
+      "summary": "SYNTHETIC TEST CLAIM (t20.alliance), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t20.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "49"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t20",
+      "summary": "SYNTHETIC TEST CLAIM (t20.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t20o.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "50"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t20o",
+      "summary": "SYNTHETIC TEST CLAIM (t20o.existence), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "highly_centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t21.a",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1460"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "52"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t21",
+      "summary": "SYNTHETIC TEST CLAIM (t21.a), not a historical statement"
+    },
+    {
+      "$expect": [
+        "error:temporal.conflicting_characteristic"
+      ],
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "decentralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t21.b",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1440",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "53"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t21",
+      "summary": "SYNTHETIC TEST CLAIM (t21.b), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "highly_centralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t22.a",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1460"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "54"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t22",
+      "summary": "SYNTHETIC TEST CLAIM (t22.a), not a historical statement"
+    },
+    {
+      "$expect": [
+        "info:temporal.conflicting_characteristic"
+      ],
+      "alternatives": [
+        {
+          "id": "alt1",
+          "sources": [
+            {
+              "locator": {
+                "page": "99"
+              },
+              "source": "test_src"
+            }
+          ],
+          "summary": "SYNTHETIC: another dating"
+        }
+      ],
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "decentralized"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "controversy": {
+        "reasons": "SYNTHETIC: the sources disagree on the dates",
+        "status": "open"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t22.b",
+      "information_type": "power_distribution",
+      "period": {
+        "from": "1440",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "55"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t22",
+      "summary": "SYNTHETIC TEST CLAIM (t22.b), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "hereditary"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t23.a",
+      "information_type": "succession",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1430"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "56"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t23",
+      "summary": "SYNTHETIC TEST CLAIM (t23.a), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "characteristic": {
+        "values": [
+          "elective"
+        ]
+      },
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t23.b",
+      "information_type": "succession",
+      "period": {
+        "from": "1431",
+        "precision": "year",
+        "to": "1500"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "57"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t23",
+      "summary": "SYNTHETIC TEST CLAIM (t23.b), not a historical statement"
+    },
+    {
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t24.existence",
+      "information_type": "existence",
+      "period": {
+        "from": "1400",
+        "precision": "year",
+        "to": "1450"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "58"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t24",
+      "summary": "SYNTHETIC TEST CLAIM (t24.existence), not a historical statement"
+    },
+    {
+      "$expect": [
+        "info:temporal.multiple_existence"
+      ],
+      "category": "reconstruction",
+      "confidence": {
+        "overall": "medium"
+      },
+      "history": [
+        {
+          "at": "2026-12-01",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture created",
+          "revision": 1,
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-02",
+          "by": "github:fixture-author",
+          "from": "draft",
+          "note": "synthetic fixture under research",
+          "revision": 2,
+          "to": "researching"
+        }
+      ],
+      "id": "synthetic.t24.existence_alt",
+      "information_type": "existence",
+      "period": {
+        "from": "1410",
+        "precision": "year",
+        "to": "1460"
+      },
+      "revision": 2,
+      "sources": [
+        {
+          "locator": {
+            "page": "59"
+          },
+          "source": "test_src"
+        }
+      ],
+      "status": "researching",
+      "subject": "synthetic.t24",
+      "summary": "SYNTHETIC TEST CLAIM (t24.existence_alt), not a historical statement"
+    }
+  ],
+  "entities": [
+    {
+      "description": "Temporal case 01: a characteristic inside the existence (success).",
+      "id": "synthetic.t01",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t01",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 02: a period that ends before it starts.",
+      "id": "synthetic.t02",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t02",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 03: a characteristic outside a firm existence.",
+      "id": "synthetic.t03",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t03",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 04: outside the existence, but the claim declares a controversy.",
+      "id": "synthetic.t04",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t04",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 05: outside from/to, inside earliest/latest.",
+      "id": "synthetic.t05",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t05",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 06: a characteristic that extends beyond the existence.",
+      "id": "synthetic.t06",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t06",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 07: beyond from/to, within latest.",
+      "id": "synthetic.t07",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t07",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 08: a characteristic after the dissolution, unexplained.",
+      "id": "synthetic.t08",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t08",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 09: a characteristic after the dissolution, explained.",
+      "id": "synthetic.t09",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t09",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 10: an undated continuity event.",
+      "id": "synthetic.t10",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t10",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 11: a dissolution after the end of the existence.",
+      "id": "synthetic.t11",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t11",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 12: an existence that goes on after the dissolution.",
+      "id": "synthetic.t12",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t12",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 13: succeeded by an organisation that had already ended.",
+      "id": "synthetic.t13",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t13",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 13s: the successor of case 13.",
+      "id": "synthetic.t13s",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t13s",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 14: a succession at the boundary (success).",
+      "id": "synthetic.t14",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t14",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 14s: the successor of case 14.",
+      "id": "synthetic.t14s",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t14s",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 15: a successor that appears only after a gap.",
+      "id": "synthetic.t15",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t15",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 15s: the successor of case 15.",
+      "id": "synthetic.t15s",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t15s",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 16: merged into an organisation that does not exist yet.",
+      "id": "synthetic.t16",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t16",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 16m: the result of the merger of case 16.",
+      "id": "synthetic.t16m",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t16m",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 17: a split at the boundary into two successors (success).",
+      "id": "synthetic.t17",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t17",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 17a: successor of case 17.",
+      "id": "synthetic.t17a",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t17a",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 17b: successor of case 17.",
+      "id": "synthetic.t17b",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t17b",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 18: separated from a parent that no longer existed.",
+      "id": "synthetic.t18",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t18",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 18p: the parent of case 18.",
+      "id": "synthetic.t18p",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t18p",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 19: an alliance with an organisation that had ended.",
+      "id": "synthetic.t19",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t19",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 19o: the ally of case 19.",
+      "id": "synthetic.t19o",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t19o",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 20: an alliance that ends with the ally (success).",
+      "id": "synthetic.t20",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t20",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 20o: the ally of case 20.",
+      "id": "synthetic.t20o",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t20o",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 21: two firm, contradictory distributions of power.",
+      "id": "synthetic.t21",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t21",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 22: contradictory distributions, one disputed.",
+      "id": "synthetic.t22",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t22",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 23: a change of succession rule over time (success).",
+      "id": "synthetic.t23",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t23",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    },
+    {
+      "description": "Temporal case 24: two existence datings kept side by side.",
+      "id": "synthetic.t24",
+      "kind": "political_organization",
+      "names": [
+        {
+          "form": "Synthetic t24",
+          "rationale": "synthetic test fixture, not a historical name",
+          "type": "game_convention"
+        }
+      ]
+    }
+  ],
+  "region": "synthetic temporal fixture",
+  "schema": "aeternum-research/1"
+}
