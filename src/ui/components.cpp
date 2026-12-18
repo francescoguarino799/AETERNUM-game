@@ -563,14 +563,16 @@ void list(Context& ctx, const std::string& id, const Rect& r, int count, float r
 // ---------------------------------------------------------------- modal
 
 ConfirmResult confirm(Context& ctx, const std::string& id, const std::string& title, const std::string& body, const std::string& confirm_label,
-                      const std::string& cancel_label, bool danger) {
+                      const std::string& cancel_label, bool danger, const std::string& extra_label) {
     const Rect vp = ctx.viewport();
     const float pad = tok(ctx, "space.6"), gap = tok(ctx, "space.4");
     const float tsz = tok(ctx, "font.xl"), bsz = tok(ctx, "font.md"), ch = tok(ctx, "control.standard");
     // As wide as the text wants, between a minimum and a maximum; the buttons always fit side by side.
-    const float min_w = 360.0f, max_w = std::min(600.0f, vp.w - tok(ctx, "space.8") * 2);
-    const float buttons_w = std::max(ctx.text_width(Face::UiBold, bsz, confirm_label), ctx.text_width(Face::UiBold, bsz, cancel_label)) * 2 +
-                            tok(ctx, "space.3") * 4 + gap;
+    const int count = extra_label.empty() ? 2 : 3;
+    const float widest = std::max({ctx.text_width(Face::UiBold, bsz, confirm_label), ctx.text_width(Face::UiBold, bsz, cancel_label), ctx.text_width(Face::UiBold, bsz, extra_label)});
+    const float buttons_w = (widest + tok(ctx, "space.3") * 2) * static_cast<float>(count) + gap * static_cast<float>(count - 1);
+    // Phase 4.9B: three long answers widen the window past 600 (within the screen) instead of being cut.
+    const float min_w = 360.0f, max_w = std::min(std::max(600.0f, buttons_w + pad * 2), vp.w - tok(ctx, "space.8") * 2);
     const float natural = std::max({ctx.text_width(Face::Historic, tsz, title), ctx.text_width(Face::Ui, bsz, body) * 0.55f, buttons_w});
     const float w = std::clamp(natural + pad * 2, std::min(min_w, max_w), max_w);
     const TextStyle body_style = text_style(ctx, Face::Ui, "font.md", "text.primary");
@@ -592,12 +594,14 @@ ConfirmResult confirm(Context& ctx, const std::string& id, const std::string& ti
     } else {
         (void)paragraph(ctx, inner, body, body_style);
     }
-    const float bw = (actions.w - gap) * 0.5f;
+    const float bw = (actions.w - gap * static_cast<float>(count - 1)) / static_cast<float>(count);
     ConfirmResult result = ConfirmResult::None;
     if (button(ctx, cancel_id, cancel_label, Rect{actions.x, actions.y, bw, ch}, ButtonOptions::of(ButtonStyle::Secondary))) result = ConfirmResult::Cancel;
+    if (count == 3 && button(ctx, id + ".extra", extra_label, Rect{actions.x + bw + gap, actions.y, bw, ch}, ButtonOptions::of(ButtonStyle::Secondary)))
+        result = ConfirmResult::Extra;
     ButtonOptions yes = ButtonOptions::of(danger ? ButtonStyle::Danger : ButtonStyle::Primary);
     yes.cue = nullptr;  // phase 2.14: the confirmation has its own sound
-    if (button(ctx, confirm_id, confirm_label, Rect{actions.x + bw + gap, actions.y, bw, ch}, yes)) {
+    if (button(ctx, confirm_id, confirm_label, Rect{actions.x + (bw + gap) * static_cast<float>(count - 1), actions.y, bw, ch}, yes)) {
         result = ConfirmResult::Confirm;
         ctx.cue("ui.confirm");
     }

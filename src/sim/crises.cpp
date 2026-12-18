@@ -1,4 +1,5 @@
 #include "sim/crises.hpp"
+#include "sim/chronicle.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -44,7 +45,9 @@ Crisis& open(GameState& s, const std::string& kind, const std::string& subject, 
     c.started = s.today;
     c.measure = measure;
     s.log.push_back({s.today, "crisis", subject.rfind("state:", 0) == 0 ? subject.substr(6) : std::string{}, "crisi (" + kind + "): " + cause});
-    return s.crises[c.id] = std::move(c);
+    Crisis& opened = s.crises[c.id] = std::move(c);
+    chronicle_crisis(s, opened, false);  // ED-3.7
+    return opened;
 }
 
 // Follows an active crisis: a month more, its measure, and the end after enough calm months.
@@ -55,6 +58,7 @@ void follow(GameState& s, Crisis& c, bool calm, std::int64_t measure, int recove
     if (c.calm >= recovery) {
         c.status = "recovered";
         c.ended = s.today;
+        chronicle_crisis(s, c, true);  // ED-3.7
     }
 }
 

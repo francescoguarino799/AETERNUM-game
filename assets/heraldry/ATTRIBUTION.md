@@ -1443,7 +1443,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/andorra/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (verde, #8eb497), rafforzato in #358347 e argento. Figura: partito, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/canari_gran_canaria/original.png
 
@@ -1452,7 +1452,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/canari_gran_canaria/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (rosso, #b49394), rafforzato in #7f383a e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/menceyatos_tenerife/original.png
 
@@ -1461,7 +1461,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/menceyatos_tenerife/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (porpora, #b893a0), rafforzato in #833450 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/provenza/original.png
 
@@ -1470,7 +1470,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/provenza/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (porpora, #ae6ba0), rafforzato in #91277b e oro. Figura: alla bordura, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/angio/original.png
 
@@ -1479,7 +1479,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/angio/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (porpora, #aa6e9b), rafforzato in #8c2c74 e oro. Figura: interzato in scaglione, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/nevers/original.png
 
@@ -1488,7 +1488,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/nevers/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9f7e7a), rafforzato in #7f4039 e argento. Figura: al palo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/thomond/original.png
 
@@ -1497,7 +1497,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/thomond/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (azzurro, #7a8dae), rafforzato in #2f5089 e oro. Figura: trinciato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/signorie_gaeliche_midlands/original.png
 
@@ -1506,7 +1506,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/signorie_gaeliche_midlands/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (verde acqua, #88abaf), rafforzato in #367a82 e argento. Figura: alla banda, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/frisia/original.png
 
@@ -1515,7 +1515,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/frisia/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #96a37b), rafforzato in #687f39 e argento. Figura: al capo, con un triangolo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/groninga/original.png
 
@@ -1524,7 +1524,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/groninga/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9c97b4), rafforzato in #45397f e argento. Figura: partito, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/confederazione_svizzera/original.png
 
@@ -1533,7 +1533,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/confederazione_svizzera/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #ada38a), rafforzato in #8d773f e argento. Figura: alla bordura, con un anello con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tre_leghe/original.png
 
@@ -1542,7 +1542,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tre_leghe/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (arancio, #9c7e6d), rafforzato in #815137 e argento. Figura: tagliato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/friburgo/original.png
 
@@ -1551,7 +1551,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/friburgo/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #998cab), rafforzato in #56397f e oro. Figura: inquartato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/unione_kalmar/original.png
 
@@ -1560,7 +1560,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/unione_kalmar/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (porpora, #b785a6), rafforzato in #8b2c6b e argento. Figura: al palo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/jiskra/original.png
 
@@ -1569,7 +1569,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/jiskra/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (verde, #9eb77b), rafforzato in #659127 e oro. Figura: al palo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/confederazione_livonia/original.png
 
@@ -1578,7 +1578,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/confederazione_livonia/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (grigio-bruno, #a49e7f), rafforzato in #8d803f e oro. Figura: al capo, con un triangolo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/ordine_livoniano/original.png
 
@@ -1587,7 +1587,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/ordine_livoniano/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (ocra, #a2a664), rafforzato in #969d2f e oro. Figura: fasciato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/zeta/original.png
 
@@ -1596,7 +1596,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/zeta/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (viola, #978ebe), rafforzato in #3d2a8d e argento. Figura: al palo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/gattilusi/original.png
 
@@ -1605,7 +1605,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/gattilusi/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (ocra, #b8b77f), rafforzato in #a09e2c e argento. Figura: interzato in scaglione, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/vjatka/original.png
 
@@ -1614,7 +1614,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/vjatka/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo rotondo, perché le repubbliche e i principati della Rus' si rappresentavano con sigilli (bolle) rotondi. Colori: il colore dello Stato sulla mappa (arancio, #c1b090), rafforzato in #624e28, come inchiostro sulla piastrina di pergamena. Figura: un quadrato entro un anello di 8 punti, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/orda_grande/original.png
 
@@ -1623,7 +1623,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/orda_grande/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (verde, #b1ba87), rafforzato in #576129, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, una traversa in alto, un ramo obliquo, un tratto a destra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/gazaria/original.png
 
@@ -1632,7 +1632,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/gazaria/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: scudo araldico, perché l'araldica (scudi con partizioni, pezze e figure) è la tradizione documentata dei signori, delle città e delle comunità dell'Europa latina e del Mediterraneo cristiano nel Quattrocento. Colori: il colore dello Stato sulla mappa (ocra, #a69768), rafforzato in #9b8131 e argento. Figura: campo pieno, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/nogai/original.png
 
@@ -1641,7 +1641,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/nogai/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (azzurro, #6c85a7), rafforzato in #2b415f, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un anello in alto, un uncino, un tratto a destra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/circassi/original.png
 
@@ -1650,7 +1650,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/circassi/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (ocra, #b4b28d), rafforzato in #928d3a e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/shamkhalato/original.png
 
@@ -1659,7 +1659,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/shamkhalato/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (arancio, #b8a093), rafforzato in #835034 e argento. Figura: banda all'asta, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/dotawo/original.png
 
@@ -1668,7 +1668,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/dotawo/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché le carte nautiche e i libri di viaggio del XIV–XV secolo danno vessilli, non stemmi, ai regni cristiani del Caucaso e della Nubia. Colori: il colore dello Stato sulla mappa (azzurro, #918bb6), rafforzato in #3d3187 e argento. Figura: campo pieno, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tunjur/original.png
 
@@ -1677,7 +1677,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tunjur/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #a490bb), rafforzato in #592f89 e oro. Figura: tre fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/etiopia/original.png
 
@@ -1686,7 +1686,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/etiopia/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #626da7), rafforzato in #29398f e argento. Figura: disco di metallo con anello interno entro un orlo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/adal/original.png
 
@@ -1695,7 +1695,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/adal/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (arancio, #bbab95), rafforzato in #856232 e argento. Figura: cantone, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/medri_bahri/original.png
 
@@ -1704,7 +1704,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/medri_bahri/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (rosso, #b68692), rafforzato in #8a2e45 e oro. Figura: disco di metallo entro un orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/hadiya/original.png
 
@@ -1713,7 +1713,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/hadiya/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #b0bb8b), rafforzato in #839b31 e oro. Figura: banda all'asta, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/ajuran/original.png
 
@@ -1722,7 +1722,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/ajuran/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #909c73), rafforzato in #6a7f39 e oro. Figura: due fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/mogadiscio/original.png
 
@@ -1731,7 +1731,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/mogadiscio/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #a4af88), rafforzato in #6c8236 e oro. Figura: campo pieno, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/mali/original.png
 
@@ -1740,7 +1740,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/mali/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #838baf), rafforzato in #334285 e argento. Figura: banda all'asta, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/songhai/original.png
 
@@ -1749,7 +1749,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/songhai/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #a17881), rafforzato in #7f3948 e oro. Figura: cantone, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/timbuctu_tuareg/original.png
 
@@ -1758,7 +1758,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/timbuctu_tuareg/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (porpora, #ae82b0), rafforzato in #833186 e argento. Figura: bordo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/air/original.png
 
@@ -1767,7 +1767,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/air/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #879d6c), rafforzato in #608235 e argento. Figura: bordo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/bornu/original.png
 
@@ -1776,7 +1776,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/bornu/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #6895ac), rafforzato in #276d90 e oro. Figura: tre fasce, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/bulala/original.png
 
@@ -1785,7 +1785,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/bulala/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #9386ac), rafforzato in #503780 e oro. Figura: banda all'asta, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kano/original.png
 
@@ -1794,7 +1794,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kano/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #8470a9), rafforzato in #4e2e8a e oro. Figura: tre fasce, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/katsina/original.png
 
@@ -1803,7 +1803,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/katsina/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #9c78a5), rafforzato in #733582 e argento. Figura: palo al battente, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/zazzau/original.png
 
@@ -1812,7 +1812,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/zazzau/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #acb68b), rafforzato in #7f9636 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/gobir/original.png
 
@@ -1821,7 +1821,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/gobir/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #81a5b1), rafforzato in #307288 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/nupe/original.png
 
@@ -1830,7 +1830,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/nupe/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde acqua, #89beb7), rafforzato in #279082 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kwararafa/original.png
 
@@ -1839,7 +1839,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kwararafa/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9a7f74), rafforzato in #7f4d39 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/mossi/original.png
 
@@ -1848,7 +1848,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/mossi/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (ocra, #9aa267), rafforzato in #8a9834 e argento. Figura: disco di metallo con anello interno entro un orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/jolof/original.png
 
@@ -1857,7 +1857,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/jolof/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (viola, #9b90c1), rafforzato in #3f288f e argento. Figura: disco del colore dello Stato entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kaabu/original.png
 
@@ -1866,7 +1866,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kaabu/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #85a073), rafforzato in #548137 e argento. Figura: disco del colore dello Stato entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/bono/original.png
 
@@ -1875,7 +1875,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/bono/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #72a175), rafforzato in #35823a e argento. Figura: disco di metallo con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/dagbon/original.png
 
@@ -1884,7 +1884,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/dagbon/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #6686a9), rafforzato in #295a8f e argento. Figura: disco di metallo con anello interno entro un orlo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/benin/original.png
 
@@ -1893,7 +1893,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/benin/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #829c73), rafforzato in #527f39 e oro. Figura: disco del colore dello Stato con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/oyo/original.png
 
@@ -1902,7 +1902,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/oyo/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (viola, #806da2), rafforzato in #503286 e oro. Figura: disco del colore dello Stato con anello interno entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/ife/original.png
 
@@ -1911,7 +1911,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/ife/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (viola, #a67db0), rafforzato in #772e89 e oro. Figura: disco di metallo entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/igala/original.png
 
@@ -1920,7 +1920,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/igala/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #a1b998), rafforzato in #4b8137 e oro. Figura: disco di metallo entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/nri/original.png
 
@@ -1929,7 +1929,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/nri/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #a0a880), rafforzato in #7e8f3d e argento. Figura: disco di metallo entro un orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kongo/original.png
 
@@ -1938,7 +1938,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kongo/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #8ea2af), rafforzato in #39637f e argento. Figura: disco del colore dello Stato entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/loango/original.png
 
@@ -1947,7 +1947,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/loango/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (ocra, #bdaf93), rafforzato in #896b2f e oro. Figura: disco di metallo con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tio/original.png
 
@@ -1956,7 +1956,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tio/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #8aa1b2), rafforzato in #346283 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kitara/original.png
 
@@ -1965,7 +1965,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kitara/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #747caa), rafforzato in #2f3c89 e argento. Figura: disco di metallo entro un orlo, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/buganda/original.png
 
@@ -1974,7 +1974,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/buganda/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #a8b597), rafforzato in #607f39 e oro. Figura: disco del colore dello Stato entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/ruanda/original.png
 
@@ -1983,7 +1983,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/ruanda/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #8ebeaa), rafforzato in #2a8d64 e argento. Figura: disco di metallo con anello interno entro un orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kilwa/original.png
 
@@ -1992,7 +1992,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kilwa/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #818eb1), rafforzato in #304888 e argento. Figura: tre fasce, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/mombasa/original.png
 
@@ -2001,7 +2001,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/mombasa/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #adb394), rafforzato in #7e8d3f e argento. Figura: tre fasce, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/zanzibar_citta/original.png
 
@@ -2010,7 +2010,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/zanzibar_citta/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #83aa64), rafforzato in #569127 e oro. Figura: cantone, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/mutapa/original.png
 
@@ -2019,7 +2019,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/mutapa/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #b1ba91), rafforzato in #819636 e oro. Figura: disco del colore dello Stato entro un orlo, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/candar/original.png
 
@@ -2028,7 +2028,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/candar/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (rosso, #a7626d), rafforzato in #8f2939 e oro. Figura: banda all'asta, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/dulkadir/original.png
 
@@ -2037,7 +2037,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/dulkadir/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #698fa5), rafforzato in #2d688a e argento. Figura: tre fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/emirati_curdi/original.png
 
@@ -2046,7 +2046,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/emirati_curdi/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (porpora, #ad85a4), rafforzato in #823671 e oro. Figura: due fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/sharifato_mecca/original.png
 
@@ -2055,7 +2055,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/sharifato_mecca/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #8997b3), rafforzato in #334e85 e oro. Figura: banda all'asta, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/jabridi/original.png
 
@@ -2064,7 +2064,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/jabridi/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #92b47e), rafforzato in #4f8c2b e argento. Figura: banda diagonale, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/imamato_zaydita/original.png
 
@@ -2073,7 +2073,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/imamato_zaydita/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #84a3a9), rafforzato in #39737f e oro. Figura: banda diagonale, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kathiri/original.png
 
@@ -2082,7 +2082,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kathiri/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #a690c1), rafforzato in #57288f e argento. Figura: tre fasce, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/mahra/original.png
 
@@ -2091,7 +2091,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/mahra/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #757cb3), rafforzato in #273390 e argento. Figura: banda diagonale, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/imamato_oman/original.png
 
@@ -2100,7 +2100,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/imamato_oman/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde acqua, #76a0ad), rafforzato in #2d748a e oro. Figura: tre fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/hormuz/original.png
 
@@ -2109,7 +2109,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/hormuz/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (ocra, #9d986c), rafforzato in #91883b e oro. Figura: bordo, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/samtskhe/original.png
 
@@ -2118,7 +2118,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/samtskhe/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché le carte nautiche e i libri di viaggio del XIV–XV secolo danno vessilli, non stemmi, ai regni cristiani del Caucaso e della Nubia. Colori: il colore dello Stato sulla mappa (verde, #8eb490), rafforzato in #358339 e oro. Figura: banda all'asta, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/shirvan/original.png
 
@@ -2127,7 +2127,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/shirvan/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (arancio, #b09b87), rafforzato in #835b34 e oro. Figura: due fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/abkhazia_principato/original.png
 
@@ -2136,7 +2136,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/abkhazia_principato/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché le carte nautiche e i libri di viaggio del XIV–XV secolo danno vessilli, non stemmi, ai regni cristiani del Caucaso e della Nubia. Colori: il colore dello Stato sulla mappa (grigio-bruno, #79a080), rafforzato in #397f45 e oro. Figura: palo al battente, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/mushasha/original.png
 
@@ -2145,7 +2145,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/mushasha/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #8881a7), rafforzato in #46397f e argento. Figura: campo pieno, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/mazandaran_signorie/original.png
 
@@ -2154,7 +2154,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/mazandaran_signorie/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #958cba), rafforzato in #402d8a e oro. Figura: tre fasce, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/khanato_uzbeko/original.png
 
@@ -2163,7 +2163,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/khanato_uzbeko/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (azzurro, #939fb8), rafforzato in #303d5a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un ferro di cavallo in alto, un piede, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/moghulistan/original.png
 
@@ -2172,7 +2172,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/moghulistan/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (azzurro, #8a86ac), rafforzato in #35305a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un braccio piegato in alto, una traversa, un tratto a sinistra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/badakhshan_signoria/original.png
 
@@ -2181,7 +2181,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/badakhshan_signoria/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #a5b18b), rafforzato in #6a8236 e oro. Figura: bordo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/lodi_punjab/original.png
 
@@ -2190,7 +2190,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/lodi_punjab/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #7683a7), rafforzato in #324885 e argento. Figura: palo al battente, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/jaunpur/original.png
 
@@ -2199,7 +2199,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/jaunpur/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (porpora, #aa78ab), rafforzato in #863087 e oro. Figura: tre fasce, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/gujarat/original.png
 
@@ -2208,7 +2208,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/gujarat/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #776fa5), rafforzato in #3d3087 e oro. Figura: cantone, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/malwa/original.png
 
@@ -2217,7 +2217,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/malwa/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (ocra, #b5b587), rafforzato in #979735 e oro. Figura: banda all'asta, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/bahmanidi/original.png
 
@@ -2226,7 +2226,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/bahmanidi/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde, #9fb57d), rafforzato in #678e2a e oro. Figura: banda diagonale, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/khandesh/original.png
 
@@ -2235,7 +2235,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/khandesh/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (arancio, #b39e75), rafforzato in #906d27 e argento. Figura: palo al battente, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/gajapati/original.png
 
@@ -2244,7 +2244,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/gajapati/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (ocra, #b3b47e), rafforzato in #9a9c30 e argento. Figura: pennone triangolare, orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/reddi_rajahmundry/original.png
 
@@ -2253,7 +2253,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/reddi_rajahmundry/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (viola, #9989b8), rafforzato in #4d2e8a e oro. Figura: pennone triangolare, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/mewar/original.png
 
@@ -2262,7 +2262,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/mewar/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #81b69d), rafforzato in #2b8d5f e argento. Figura: pennone a coda di rondine, banda all'asta, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/gondwana/original.png
 
@@ -2271,7 +2271,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/gondwana/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (grigio-bruno, #829ba6), rafforzato in #39697f e argento. Figura: pennone triangolare, orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kamata/original.png
 
@@ -2280,7 +2280,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kamata/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #66a372), rafforzato in #2e8a40 e argento. Figura: pennone triangolare, banda all'asta, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/ahom/original.png
 
@@ -2289,7 +2289,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/ahom/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #9eb07d), rafforzato in #69892e e argento. Figura: disco del colore dello Stato entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/manipur/original.png
 
@@ -2298,7 +2298,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/manipur/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (ocra, #b8b593), rafforzato in #928b3a e argento. Figura: pennone triangolare, orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tripura/original.png
 
@@ -2307,7 +2307,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tripura/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (grigio-bruno, #7f94a4), rafforzato in #39617f e oro. Figura: pennone triangolare, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/malla_nepal/original.png
 
@@ -2316,7 +2316,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/malla_nepal/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (ocra, #a29771), rafforzato in #927e3a e oro. Figura: pennone triangolare, orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kotte/original.png
 
@@ -2325,7 +2325,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kotte/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (azzurro, #8097ac), rafforzato in #345e84 e argento. Figura: pennone a coda di rondine, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/jaffna/original.png
 
@@ -2334,7 +2334,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/jaffna/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (grigio-bruno, #8ca781), rafforzato in #4d7f39 e oro. Figura: pennone triangolare, banda all'asta, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/zamorin/original.png
 
@@ -2343,7 +2343,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/zamorin/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (viola, #9c85ad), rafforzato in #613682 e argento. Figura: pennone triangolare, orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/samma/original.png
 
@@ -2352,7 +2352,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/samma/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde acqua, #91bab8), rafforzato in #318783 e oro. Figura: campo pieno, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/maldive/original.png
 
@@ -2361,7 +2361,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/maldive/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (azzurro, #7677a2), rafforzato in #373881 e argento. Figura: cantone, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/ming/original.png
 
@@ -2370,7 +2370,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/ming/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo quadrato, perché nella Cina Ming, in Corea, in Vietnam e nel Tibet lo Stato si rappresentava con sigilli d'ufficio, non con stemmi né con bandiere nazionali; il disegno è un motivo geometrico, non una scrittura. Colori: il colore dello Stato sulla mappa (verde, #8ab795), rafforzato in #2c5d38, come inchiostro sulla piastrina di pergamena. Figura: tre quadrati concentrici entro una doppia cornice, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/oirati/original.png
 
@@ -2379,7 +2379,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/oirati/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (viola, #ae86bb), rafforzato in #542862, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, una traversa in alto, un uncino, un tratto a sinistra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/yuan_settentrionali/original.png
 
@@ -2388,7 +2388,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/yuan_settentrionali/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9b85a8), rafforzato in #4a305a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un braccio piegato in alto, un ramo obliquo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/phagmodrupa/original.png
 
@@ -2397,7 +2397,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/phagmodrupa/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo quadrato, perché nella Cina Ming, in Corea, in Vietnam e nel Tibet lo Stato si rappresentava con sigilli d'ufficio, non con stemmi né con bandiere nazionali; il disegno è un motivo geometrico, non una scrittura. Colori: il colore dello Stato sulla mappa (ocra, #979e6b), rafforzato in #545a2f, come inchiostro sulla piastrina di pergamena. Figura: due losanghe concentriche entro una doppia cornice, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/guge/original.png
 
@@ -2406,7 +2406,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/guge/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo quadrato, perché nella Cina Ming, in Corea, in Vietnam e nel Tibet lo Stato si rappresentava con sigilli d'ufficio, non con stemmi né con bandiere nazionali; il disegno è un motivo geometrico, non una scrittura. Colori: il colore dello Stato sulla mappa (ocra, #a09e6a), rafforzato in #5c5a2e, come inchiostro sulla piastrina di pergamena. Figura: un reticolo di losanghe entro una doppia cornice, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/jurchen_tribu/original.png
 
@@ -2415,7 +2415,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/jurchen_tribu/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (grigio-bruno, #8b95ac), rafforzato in #303d5a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, una forca in alto, un uncino, un tratto a sinistra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/turfan/original.png
 
@@ -2424,7 +2424,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/turfan/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (grigio-bruno, #807099), rafforzato in #40305a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un ferro di cavallo in alto, un uncino, un tratto a sinistra, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/hami/original.png
 
@@ -2433,7 +2433,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/hami/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (azzurro, #8a87b0), rafforzato in #33305a, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un braccio piegato in alto, una forca rovesciata in basso, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/joseon/original.png
 
@@ -2442,7 +2442,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/joseon/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo quadrato, perché nella Cina Ming, in Corea, in Vietnam e nel Tibet lo Stato si rappresentava con sigilli d'ufficio, non con stemmi né con bandiere nazionali; il disegno è un motivo geometrico, non una scrittura. Colori: il colore dello Stato sulla mappa (verde, #9db889), rafforzato in #415f2b, come inchiostro sulla piastrina di pergamena. Figura: cinque quadrati a quinconce entro una doppia cornice, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kamakura_kubo/original.png
 
@@ -2451,7 +2451,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kamakura_kubo/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: mon, perché il mon, emblema di casata a un solo colore entro un cerchio, è la forma propria dell'araldica giapponese. Colori: il colore dello Stato sulla mappa (verde, #9aae7e), rafforzato in #495c2d, come inchiostro sulla piastrina di pergamena. Figura: 3 losanghe disposti in cerchio, entro un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/ezo_ainu/original.png
 
@@ -2460,7 +2460,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/ezo_ainu/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #94a0b8), rafforzato in #354f83 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/dai_viet/original.png
 
@@ -2469,7 +2469,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/dai_viet/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: sigillo quadrato, perché nella Cina Ming, in Corea, in Vietnam e nel Tibet lo Stato si rappresentava con sigilli d'ufficio, non con stemmi né con bandiere nazionali; il disegno è un motivo geometrico, non una scrittura. Colori: il colore dello Stato sulla mappa (azzurro, #80a4b3), rafforzato in #2b505f, come inchiostro sulla piastrina di pergamena. Figura: una losanga entro un quadrato entro una doppia cornice, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/champa/original.png
 
@@ -2478,7 +2478,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/champa/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #99a677), rafforzato in #6e8434 e oro. Figura: pennone a coda di rondine, banda all'asta, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/khmer/original.png
 
@@ -2487,7 +2487,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/khmer/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (azzurro, #627da7), rafforzato in #29518f e oro. Figura: pennone triangolare, banda all'asta, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/lan_na/original.png
 
@@ -2496,7 +2496,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/lan_na/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #82b085), rafforzato in #318637 e argento. Figura: pennone triangolare, orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/lan_xang/original.png
 
@@ -2505,7 +2505,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/lan_xang/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (porpora, #ab6d8c), rafforzato in #8d2a5c e oro. Figura: pennone triangolare, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/ava/original.png
 
@@ -2514,7 +2514,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/ava/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (grigio-bruno, #b696ad), rafforzato in #7f386b e argento. Figura: pennone a coda di rondine, orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/mrauk_u/original.png
 
@@ -2523,7 +2523,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/mrauk_u/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #93aa74), rafforzato in #62892f e argento. Figura: pennone triangolare, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/stati_shan/original.png
 
@@ -2532,7 +2532,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/stati_shan/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (rosso, #9e7075), rafforzato in #81373f e argento. Figura: pennone a coda di rondine, banda all'asta, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/pattani/original.png
 
@@ -2541,7 +2541,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/pattani/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #69ab74), rafforzato in #288f3a e argento. Figura: pennone a coda di rondine, orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/malacca/original.png
 
@@ -2550,7 +2550,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/malacca/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9c9373), rafforzato in #8d7c3f e oro. Figura: bordo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/sunda/original.png
 
@@ -2559,7 +2559,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/sunda/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde acqua, #64a0a6), rafforzato in #2a848d e argento. Figura: pennone a coda di rondine, orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/pasai/original.png
 
@@ -2568,7 +2568,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/pasai/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (porpora, #b27ba4), rafforzato in #8c2b74 e oro. Figura: tre fasce, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/brunei/original.png
 
@@ -2577,7 +2577,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/brunei/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (viola, #a38cb5), rafforzato in #613385 e oro. Figura: campo pieno, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/sulu/original.png
 
@@ -2586,7 +2586,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/sulu/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (verde acqua, #94b8bc), rafforzato in #317e87 e argento. Figura: banda diagonale, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/ternate/original.png
 
@@ -2595,7 +2595,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/ternate/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde acqua, #87b5a6), rafforzato in #2f886b e argento. Figura: disco del colore dello Stato entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tidore/original.png
 
@@ -2604,7 +2604,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tidore/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #7aae6f), rafforzato in #3b8f29 e argento. Figura: disco di metallo con anello interno entro un orlo, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/pagaruyung/original.png
 
@@ -2613,7 +2613,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/pagaruyung/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9d7289), rafforzato in #7f385e e argento. Figura: pennone a coda di rondine, banda all'asta, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/bali_gelgel/original.png
 
@@ -2622,7 +2622,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/bali_gelgel/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: pennone, perché lo stendardo a punta richiama gli stendardi (dhvaja) delle tradizioni indiane e dei regni indù e buddhisti del Sud-est asiatico, senza riprenderne alcuno. Colori: il colore dello Stato sulla mappa (verde, #93a77b), rafforzato in #5f8235 e argento. Figura: pennone a coda di rondine, banda all'asta, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tondo/original.png
 
@@ -2631,7 +2631,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tondo/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #6779a2), rafforzato in #2f4a89 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/cebu_rajahnate/original.png
 
@@ -2640,7 +2640,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/cebu_rajahnate/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #9d7290), rafforzato in #7f386a e oro. Figura: disco del colore dello Stato con anello interno entro un orlo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kedah/original.png
 
@@ -2649,7 +2649,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kedah/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: vessillo, perché nel mondo islamico del Quattrocento i sovrani erano rappresentati da stendardi e vessilli, non da stemmi. Colori: il colore dello Stato sulla mappa (arancio, #b3a289), rafforzato in #856433 e argento. Figura: banda all'asta, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tjumen/original.png
 
@@ -2658,7 +2658,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tjumen/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: tamga, perché la tamga, segno lineare di clan e di sovranità, è la tradizione delle popolazioni turco-mongole delle steppe, attestata su monete e sigilli. Colori: il colore dello Stato sulla mappa (verde, #8cae6b), rafforzato in #446327, come inchiostro sulla piastrina di pergamena. Figura: un tratto verticale, un anello in alto, un piede, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/haudenosaunee/original.png
 
@@ -2667,7 +2667,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/haudenosaunee/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #9294b9), rafforzato in #323785 e oro. Figura: disco di metallo entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/huexotzinco/original.png
 
@@ -2676,7 +2676,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/huexotzinco/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (rosso, #b88c84), rafforzato in #8d3a2b e oro. Figura: pannello quadrato su asta, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tarasco/original.png
 
@@ -2685,7 +2685,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tarasco/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (rosso, #b28e85), rafforzato in #864231 e argento. Figura: pannello quadrato su asta con bordo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tututepec/original.png
 
@@ -2694,7 +2694,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tututepec/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (viola, #7f6cac), rafforzato in #47298f e oro. Figura: pannello quadrato su asta, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/zaachila/original.png
 
@@ -2703,7 +2703,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/zaachila/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (viola, #9d77b1), rafforzato in #6b2a8d e argento. Figura: pannello quadrato su asta, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/kiche/original.png
 
@@ -2712,7 +2712,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/kiche/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (arancio, #aa946e), rafforzato in #8c692c e argento. Figura: pannello quadrato su asta con bordo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/itza/original.png
 
@@ -2721,7 +2721,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/itza/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (viola, #a68eb4), rafforzato in #663583 e argento. Figura: pannello quadrato su asta, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/cuzcatlan/original.png
 
@@ -2730,7 +2730,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/cuzcatlan/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna su asta, perché i popoli mesoamericani portavano in battaglia insegne su aste; qui un pannello geometrico, senza glifi né motivi ripresi. Colori: il colore dello Stato sulla mappa (verde, #81b6a2), rafforzato in #2b8d68 e argento. Figura: pannello quadrato su asta con bordo, con un anello, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/inca/original.png
 
@@ -2739,7 +2739,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/inca/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (rosso, #b8938e), rafforzato in #873b31 e argento. Figura: disco del colore dello Stato entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/chimor/original.png
 
@@ -2748,7 +2748,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/chimor/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #899d6c), rafforzato in #638235 e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con un tondo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/chincha/original.png
 
@@ -2757,7 +2757,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/chincha/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (viola, #916eaf), rafforzato in #602790 e oro. Figura: disco di metallo con anello interno entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/ychsma/original.png
 
@@ -2766,7 +2766,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/ychsma/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #a47f8e), rafforzato in #7f3955 e oro. Figura: disco del colore dello Stato entro un orlo, con una stella a cinque punte, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/chachapoya/original.png
 
@@ -2775,7 +2775,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/chachapoya/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #93a079), rafforzato in #677f39 e oro. Figura: disco di metallo entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/regni_aymara/original.png
 
@@ -2784,7 +2784,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/regni_aymara/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #9dac77), rafforzato in #6f892f e argento. Figura: disco di metallo con anello interno entro un orlo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/canari/original.png
 
@@ -2793,7 +2793,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/canari/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde acqua, #74afab), rafforzato in #2a8d86 e argento. Figura: disco di metallo con anello interno entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/quitu_cara/original.png
 
@@ -2802,7 +2802,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/quitu_cara/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #8392a5), rafforzato in #39587f e argento. Figura: disco del colore dello Stato con anello interno entro un orlo, con un quadrato, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/muisca/original.png
 
@@ -2811,7 +2811,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/muisca/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #7884ab), rafforzato in #304587 e oro. Figura: disco del colore dello Stato con anello interno entro un orlo, con una losanga, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tairona/original.png
 
@@ -2820,7 +2820,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tairona/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (azzurro, #96b0bb), rafforzato in #336c85 e argento. Figura: disco del colore dello Stato entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/zenu/original.png
 
@@ -2829,7 +2829,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/zenu/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (grigio-bruno, #7b7a9f), rafforzato in #3b397f e oro. Figura: disco di metallo entro un orlo, con tre tondi, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/tui_tonga/original.png
 
@@ -2838,7 +2838,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/tui_tonga/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #92b172), rafforzato in #5d9028 e oro. Figura: disco del colore dello Stato entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/saudeleur/original.png
 
@@ -2847,7 +2847,7 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/saudeleur/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (verde, #82ab8a), rafforzato in #368245 e argento. Figura: disco di metallo entro un orlo, con quattro losanghe in rombo, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
 
 ## assets/heraldry/leluh/original.png
 
@@ -2856,4 +2856,4 @@ Dalla Priorità 2 (2 dicembre 2026) le nazioni senza un simbolo storico document
 - Sorgente del disegno: assets/heraldry/leluh/original.svg
 - Concetto: Emblema originale AETERNUM, non storico. Forma: insegna rotonda, perché per questo Stato nel 1444 le fonti consultate dal progetto non documentano un simbolo né una tradizione di stemmi o di bandiere: il gioco usa una forma neutra e non inventa uno stile «tipico» della regione. Colori: il colore dello Stato sulla mappa (viola, #8961a8), rafforzato in #622790 e argento. Figura: disco di metallo con anello interno entro un orlo, con due losanghe, scelta solo per riconoscere lo Stato e distinguerlo dagli altri. Nessun elemento è ripreso da un simbolo storico.
 - Strumento: scripts/heraldry/originals.js (regole scritte dall'assistente, le stesse per ogni nazione); modello di immagini: nessuno: nessun modello di immagini; data: 2026-12-02
-- Condizioni: opera originale del progetto, nessun materiale di terzi; nessuna licenza propria (CC0, pubblico dominio) assegnata d'ufficio: segue le condizioni del repository; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento
+- Condizioni: pending_owner_decision: licenza propria non ancora decisa dal proprietario del progetto (nessuna CC0 né pubblico dominio assegnati); opera originale del progetto, nessun materiale di terzi; l'autore materiale è un assistente AI, e la tutela d'autore di un'opera così prodotta non è certa in ogni ordinamento

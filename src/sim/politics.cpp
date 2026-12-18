@@ -11,6 +11,7 @@
 
 #include "sim/currency.hpp"
 #include "sim/electoral.hpp"
+#include "sim/political_events.hpp"
 #include "sim/random.hpp"
 
 namespace aeternum::sim {
@@ -1028,6 +1029,7 @@ std::optional<PoliticsRules> load_politics_rules(const std::filesystem::path& po
         }
         for (const json& m : j.at("mortality")) r.mortality.emplace_back(m.at(0).get<int>(), m.at(1).get<int>());
         for (const auto& [id, rj] : j.at("regimes").items()) {
+            if (id.starts_with("$") || rj.contains("like")) continue;  // phase 3.1: "like" below, once its base is read
             RegimeRule g;
             g.id = id;
             g.name = rj.at("name");
@@ -1079,6 +1081,24 @@ std::optional<PoliticsRules> load_politics_rules(const std::filesystem::path& po
                 g.bodies.push_back(b);
             }
             if (g.factions.empty() || g.bodies.empty()) throw std::runtime_error("regime " + id + " senza fazioni o senza istituzioni");
+            r.regimes[id] = g;
+        }
+        // Phase 3.1: a regime with "like" has the factions and institutions of another one (no invented councils) and its
+        // own name and passages.
+        for (const auto& [id, rj] : j.at("regimes").items()) {
+            if (id.starts_with("$") || !rj.contains("like")) continue;
+            const std::string base = rj.at("like");
+            const auto b = r.regimes.find(base);
+            if (b == r.regimes.end()) throw std::runtime_error("regime " + id + ": come " + base + ", inesistente o a sua volta derivato");
+            RegimeRule g = b->second;
+            g.id = id;
+            g.name = rj.at("name");
+            g.elections = rj.value("elections", g.elections);
+            g.coalitions = rj.value("coalitions", g.coalitions);
+            g.election_years = rj.value("election_years", g.election_years);
+            g.reform_to = rj.value("reform_to", "");
+            g.centralize_to = rj.value("centralize_to", "");
+            g.overthrow_to = rj.value("overthrow_to", "");
             r.regimes[id] = g;
         }
         for (const auto& [id, g] : r.regimes)
@@ -1426,6 +1446,17 @@ void change_regime(GameState& s, const PoliticsRules& r, const DynastyRules& d, 
     form_government(x, rng);
     p.legitimacy = 450;
     note(s, p, "regime_change", nation_name(s, tag) + ": da " + r.regime(before)->name + " a " + reg->name + " (" + why + ")");
+    // Phase 3.1: the same state under a new government; recorded once, structured.
+    PoliticalEvent e;
+    e.state = tag;
+    e.kind = "regime";
+    e.government_before = s.identities[tag].government;
+    e.government_after = open_government(s, tag, why);
+    e.regime_before = before;
+    e.regime_after = regime;
+    e.cause = why;
+    e.consequences = {"istituzioni rifatte: " + reg->name, "legittimità del regime a 450 millesimi"};
+    record_political_event(s, std::move(e));
 }
 
 namespace {
@@ -1434,6 +1465,9 @@ namespace {
 // (generated, never historical); in a republic no ruler at all.
 void set_head(GameState& s, const std::string& tag, std::uint64_t who, const std::string& title, bool republic) {
     Court& court = s.courts[tag];
+    // Phase 3.1: who held power and of which house, for the record below.
+    const std::uint64_t ruler_before = court.ruler;
+    const std::string dynasty_before = s.characters.count(court.ruler) ? s.characters.at(court.ruler).dynasty : std::string();
     if (auto old = s.characters.find(court.ruler); old != s.characters.end() && old->second.alive() && old->first != who) {
         if (auto pp = s.political.find(old->first); pp != s.political.end()) pp->second.exiled = true;
         old->second.note += "; deposto il " + format_it(s.date());
@@ -1466,7 +1500,30 @@ void set_head(GameState& s, const std::string& tag, std::uint64_t who, const std
         }
         s.changes.heads = true;
     }
+    // Phase 3.1: a new head is a new government of the same state; the house's claim is set again by the rules
+    // (statehood: "usurper") the next time it is read. Recorded once, structured.
+    court.dynastic_legitimacy = -1;
+    PoliticalEvent e;
+    e.state = tag;
+    e.kind = "government";
+    e.government_before = s.identities[tag].government;
+    e.government_after = open_government(s, tag, republic || who == 0 ? "governo collettivo dopo la deposizione" : "nuovo capo: " + title);
+    e.ruler_before = ruler_before;
+    e.ruler_after = court.ruler;
+    e.dynasty_before = dynasty_before;
+    e.dynasty_after = s.characters.count(court.ruler) ? s.characters.at(court.ruler).dynasty : std::string();
+    e.cause = republic || who == 0 ? "deposizione del sovrano, governo collettivo" : "deposizione del sovrano";
+    if (ruler_before != 0) e.consequences.push_back("il sovrano precedente perde il trono");
+    if (e.dynasty_before != e.dynasty_after) e.consequences.push_back("cambia la casa al potere");
+    record_political_event(s, std::move(e));
 }
+
+}  // namespace
+
+// Phase 3.1: the same, for the changes of regime of sim/statehood.cpp.
+void install_head(GameState& s, const std::string& tag, std::uint64_t who, const std::string& title, bool republic) { set_head(s, tag, who, title, republic); }
+
+namespace {
 
 // What happens to each person when an uprising ends: by side, conduct and temper.
 void judge_people(GameState& s, Polity& p, const std::vector<std::string>& rebels, bool rebels_won, Rng& rng) {
@@ -1584,6 +1641,42 @@ void resolve_uprising(GameState& s, const PoliticsRules& r, const DynastyRules& 
     q.government.formed = 0;
     form_government(x, rr, outcome == "cambio di governo" ? std::vector<std::string>{} : std::vector<std::string>{});
     note(s, q, "revolution", nation_name(s, tag) + ": fine della crisi — " + outcome);
+    // Phase 3.1: a change of government that is not a change of regime or of head (those record their own) is a new
+    // government of the same state.
+    if (outcome == "cambio di governo") {
+        PoliticalEvent e;
+        e.state = tag;
+        e.kind = "government";
+        e.government_before = s.identities[tag].government;
+        e.government_after = open_government(s, tag, "cambio di governo dopo la rivolta");
+        e.regime_before = e.regime_after = q.regime;
+        e.cause = "rivolta conclusa con un cambio di governo";
+        e.consequences = {"nuova coalizione di governo"};
+        record_political_event(s, std::move(e));
+    }
+}
+
+void replace_government(GameState& s, const PoliticsRules& r, const DynastyRules& d, const std::string& tag, const std::string& why) {
+    auto it = s.polities.find(tag);
+    if (it == s.polities.end()) return;
+    Polity& p = it->second;
+    const RegimeRule* reg = r.regime(p.regime);
+    if (!reg) return;
+    Ctx x(s, r, d, p, *reg);
+    Rng rng = stream(s, tag, "government");
+    pick_leaders(x);
+    p.government.formed = 0;
+    form_government(x, rng);
+    note(s, p, "government", nation_name(s, tag) + ": nuovo governo (" + why + ")");
+    PoliticalEvent e;
+    e.state = tag;
+    e.kind = "government";
+    e.government_before = s.identities[tag].government;
+    e.government_after = open_government(s, tag, why);
+    e.regime_before = e.regime_after = p.regime;
+    e.cause = why;
+    e.consequences = {"nuova coalizione di governo; regime, sovrano e territorio invariati"};
+    record_political_event(s, std::move(e));
 }
 
 // --- monthly ---------------------------------------------------------------------------------------
@@ -2182,7 +2275,7 @@ void install_politics(Simulation& simulation, const PoliticsRules& rules, const 
         const auto index = index_all(st);
         static const PolityIndex empty;
         for (const std::string& tag : tags)
-            if (st.countries.empty() || st.countries.count(tag)) {
+            if ((st.countries.empty() || st.countries.count(tag)) && !is_dissolved(st, tag)) {  // ED-3.3: a dissolved state has no politics
                 const auto i = index.find(tag);
                 month_of(st, rules, dynasty, tag, i == index.end() ? &empty : &i->second);
             }
@@ -2193,6 +2286,7 @@ void install_politics(Simulation& simulation, const PoliticsRules& rules, const 
         const auto index = index_all(st);
         static const PolityIndex empty;
         for (const std::string& tag : tags) {
+            if (is_dissolved(st, tag)) continue;  // ED-3.3
             const auto i = index.find(tag);
             year_of_state(st, rules, dynasty, tag, i == index.end() ? &empty : &i->second);
         }

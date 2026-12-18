@@ -57,6 +57,7 @@ const std::map<std::string, IconSpec, std::less<>>& Icons::semantic() {
         {"nav.war", {"swords", "icon.md", "accent.gold", "Guerra"}},
         {"nav.diplomacy", {"handshake", "icon.md", "accent.gold", "Diplomazia"}},
         {"nav.journal", {"scroll-text", "icon.md", "accent.gold", "Registro"}},
+        {"nav.chronicle", {"book-open", "icon.md", "accent.gold", "Cronologia del mondo"}},  // ED-3.7
         {"nav.overflow", {"chevrons-right", "icon.md", "text.secondary", "Altre voci"}},
         {"minimap.emblems", {"shield", "icon.sm", "accent.gold", "Stemmi sulla mappa"}},
         {"minimap.legend", {"layers", "icon.sm", "accent.gold", "Legenda"}},

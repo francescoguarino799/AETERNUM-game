@@ -33,7 +33,7 @@ const INSIGNIA_IT = {
   ecclesiastical_banner: 'insegna ecclesiastica', pennant: 'pennone', trade_flag: 'bandiera commerciale', reconstructed_flag: 'bandiera ricostruita',
 };
 const ROLE_IT = { state: 'Stato', dynastic: 'dinastia', ruler: 'sovrano', military: 'esercito', city: 'città' };
-const DESIGN_IT = { historical: 'documento d\'epoca', historical_reconstruction: 'disegno moderno da fonti', ai_original: 'disegno originale (non storico)', provisional: 'provvisorio' };
+const DESIGN_IT = { historical: 'documento d\'epoca', historical_reconstruction: 'disegno moderno da fonti', ai_original: 'disegno originale (non storico)', ai_reconstruction: 'immagine generata con AI da una blasonatura documentata', provisional: 'provvisorio' };
 const COHERENCE = { A: 'alta', B: 'alta', C: 'media', D: 'bassa' };
 const DECISION_IT = { keep: 'conservare', correct: 'correggere', redraw: 'ridisegnare', replace: 'sostituire', research: 'da ricercare' };
 

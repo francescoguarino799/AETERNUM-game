@@ -24,7 +24,8 @@ const root = (() => {
   return i > 0 ? process.argv[i + 1] : path.resolve(__dirname, '..', '..');
 })();
 const { data } = require('./common');
-for (const m of ['catalogs', 'europe', 'africa', 'asia', 'americas', 'oceania', 'heads']) require('./' + m);
+const DS = require('./datasets').dataset((() => { const i = process.argv.indexOf('--dataset'); return i > 0 ? process.argv[i + 1] : undefined; })());
+for (const m of DS.modules) require('./' + m);
 
 const WD = 'https://www.wikidata.org/w/api.php';
 const time = c => {
@@ -126,7 +127,7 @@ async function entities(ids, props) {
   snapshot.polities = sorted(snapshot.polities);
   snapshot.people = sorted(snapshot.people);
   snapshot.items = sorted(snapshot.items);
-  const file = path.join(root, 'data/history/1444/wikidata.json');
+  const file = path.join(root, DS.dir, 'wikidata.json');
   fs.writeFileSync(file, JSON.stringify(snapshot, null, 1) + '\n');
   console.log(`${Object.keys(snapshot.people).length} people, ${Object.keys(snapshot.polities).length} polities, ${Object.keys(snapshot.items).length} items -> ${file}`);
 })().catch(e => { console.error(e); process.exit(1); });

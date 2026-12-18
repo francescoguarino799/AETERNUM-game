@@ -1,10 +1,14 @@
 #include "sim/invariants.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <set>
 
 #include "sim/military.hpp"
+#include "sim/rebels.hpp"
+#include "sim/territory.hpp"
+#include "sim/treaties.hpp"
 
 namespace aeternum::sim {
 namespace {
@@ -96,11 +100,83 @@ std::vector<std::string> check_invariants(const GameState& s, std::size_t limit)
     }
     // Armies: men within the regiment, marching speeds finite and positive (the only doubles).
     // P1.1: a valid owner and place, supply 0-1000, no regiment in two armies, references that exist.
+    // ED-3.2: discontent within its scale; movements of states that exist, with known provinces; civil wars of movements.
+    for (const auto& [province, d] : s.discontent)
+        if (d.value < 0 || d.value > 1000 || !s.campaign.provinces.count(province)) out.add("malcontento non valido in " + province);
+    for (const auto& [id, m] : s.movements) {
+        const std::string w = "movimento " + std::to_string(id);
+        if (!s.campaign.nation(m.state)) out.add(w + ": Stato inesistente " + m.state);
+        if (m.organization < 0 || m.organization > 1000 || m.support < 0 || m.support > 1000) out.add(w + ": organizzazione o sostegno fuori da 0-1000");
+        for (const std::string& p : m.provinces)
+            if (!s.campaign.provinces.count(p)) out.add(w + ": provincia inesistente " + p);
+        if (m.civil_war != 0 && !s.civil_wars.count(m.civil_war)) out.add(w + ": guerra civile inesistente");
+    }
+    for (const auto& [id, c] : s.civil_wars)
+        for (const std::uint64_t m : c.movements)
+            if (!s.movements.count(m)) out.add("guerra civile " + std::to_string(id) + ": movimento inesistente");
+    // ED-3.3: the registry of states. One entry per tag; owners and controllers are states that exist (or a side in arms);
+    // a dissolved state holds nothing, fights no one and has no army; predecessors and successors point at each other;
+    // a state founded in play has its identity, its institutions, a capital of its own and a recorded history of each province.
+    {
+        std::set<std::string> tags;
+        for (const world::Nation& n : s.campaign.nations)
+            if (!tags.insert(n.tag).second) out.add("Stato " + n.tag + " registrato due volte");
+        auto dead = [&](const std::string& t) { return is_dissolved(s, t); };
+        for (const auto& [id, p] : s.campaign.provinces) {
+            if (!p.owner.empty() && (!s.campaign.nation(p.owner) || dead(p.owner))) out.add("provincia " + id + ": proprietario inesistente o dissolto " + p.owner);
+            if (!p.controller.empty() && !movement_of_side(s, p.controller) && (!s.campaign.nation(p.controller) || dead(p.controller)))
+                out.add("provincia " + id + ": controllore inesistente o dissolto " + p.controller);
+        }
+        for (const world::Relation& r : s.campaign.relations)
+            if ((r.type == "war" || r.type == "alliance") && (dead(r.a) || dead(r.b))) out.add("relazione " + r.type + " con uno Stato dissolto: " + r.a + "-" + r.b);
+        for (const WarRecord& w : s.war_records)
+            if (dead(w.a) || dead(w.b) || !s.campaign.nation(w.a) || !s.campaign.nation(w.b)) out.add("guerra registrata con uno Stato inesistente o dissolto: " + w.a + "-" + w.b);
+        for (const auto& [id, a] : s.armies)
+            if (dead(a.owner)) out.add("esercito " + std::to_string(id) + " di uno Stato dissolto " + a.owner);
+        std::uint64_t highest = 0;
+        for (const auto& [tag, x] : s.identities) {
+            for (const std::string& t : x.successors) {
+                const auto o = s.identities.find(t);
+                if (!s.campaign.nation(t) || o == s.identities.end()) out.add("Stato " + tag + ": successore inesistente " + t);
+                else if (std::find(o->second.predecessors.begin(), o->second.predecessors.end(), tag) == o->second.predecessors.end())
+                    out.add("Stato " + t + " successore di " + tag + " senza il predecessore");
+            }
+            if (x.dissolved != 0 && !x.dynamic && x.continuity == "continuing") out.add("Stato " + tag + " dissolto e insieme continuatore");
+            if (!x.dynamic) continue;
+            if (!s.campaign.nation(tag)) out.add("Stato dinamico " + tag + " senza voce nel registro");
+            if (tag.size() > 1 && tag[0] == 'N' && std::all_of(tag.begin() + 1, tag.end(), [](char c) { return c >= '0' && c <= '9'; }))
+                highest = std::max<std::uint64_t>(highest, std::stoull(tag.substr(1)));
+            if (x.founded == 0) out.add("Stato dinamico " + tag + " senza data di fondazione");
+            if (x.dissolved != 0) continue;
+            if (!s.courts.count(tag) || (!s.polities.empty() && !s.polities.count(tag))) out.add("Stato dinamico " + tag + " senza governo");
+            const world::Nation* n = s.campaign.nation(tag);
+            bool held = false;
+            for (const auto& [id, p] : s.campaign.provinces) {
+                if (p.owner != tag) continue;
+                held = true;
+                const auto h = s.province_history.find(id);
+                const bool recorded = h != s.province_history.end() &&
+                                      (h->second.changes.size() >= kProvinceHistoryMax ||
+                                       std::any_of(h->second.changes.begin(), h->second.changes.end(), [&](const ProvinceChange& c) { return c.kind == "owner" && c.to == tag; }));
+                if (!recorded) out.add("provincia " + id + " di " + tag + " senza il trasferimento nella sua storia");
+            }
+            if (held && n) {
+                const world::ProvinceState* cap = n->capital.empty() ? nullptr : s.campaign.state(n->capital);
+                if (!cap || cap->owner != tag) out.add("Stato dinamico " + tag + ": capitale non sua " + n->capital);
+            }
+        }
+        if (highest >= s.next_state_number) out.add("contatore degli Stati nuovi indietro rispetto ai tag usati");
+    }
     std::set<std::uint64_t> regiments;
     for (const auto& [id, a] : s.armies) {
         const std::string w = "esercito " + std::to_string(id);
         if (!std::isfinite(a.km_per_day) || a.km_per_day <= 0) out.add(w + ": velocità non valida");
-        if (a.owner.empty() || !s.campaign.nation(a.owner)) out.add(w + ": proprietario inesistente " + a.owner);
+        // ED-3.2: or the side of a movement in arms.
+        if (const RebelMovement* m = movement_of_side(s, a.owner)) {
+            if (!m->armed()) out.add(w + ": esercito di un movimento non in armi " + a.owner);
+        } else if (a.owner.empty() || !s.campaign.nation(a.owner)) {
+            out.add(w + ": proprietario inesistente " + a.owner);
+        }
         if (!s.campaign.provinces.count(a.province)) out.add(w + ": provincia inesistente " + a.province);
         if (a.supply_permille < 0 || a.supply_permille > 1000) out.add(w + ": rifornimento fuori da 0-1000");
         if (a.fatigue.level < 0 || a.fatigue.level > kFatigueMax) out.add(w + ": fatica fuori dalla scala");
@@ -119,7 +195,8 @@ std::vector<std::string> check_invariants(const GameState& s, std::size_t limit)
                 if (!s.armies.count(army)) out.add("battaglia " + std::to_string(id) + ": esercito inesistente " + std::to_string(army));
     for (const auto& [p, o] : s.occupations) {
         if (!s.campaign.provinces.count(p)) out.add("occupazione di una provincia inesistente " + p);
-        if (o.tag.empty() || !s.campaign.nation(o.tag)) out.add("occupazione di " + p + ": Stato inesistente " + o.tag);
+        const RebelMovement* side = movement_of_side(s, o.tag);  // ED-3.2: a movement in arms besieges like a state
+        if (o.tag.empty() || (!s.campaign.nation(o.tag) && !(side && side->armed()))) out.add("occupazione di " + p + ": Stato inesistente " + o.tag);
         if (o.days < 0 || o.progress < 0 || o.progress > 1000) out.add("occupazione di " + p + ": avanzamento fuori intervallo");
         if (o.progress_rest < 0 || o.progress_rest > 999 || o.garrison_losses < 0 || o.blockade_days < 0 || o.blockade_days > o.days ||
             (!o.fortified && (o.progress_rest != 0 || o.garrison_losses != 0 || o.blockade_days != 0)))
@@ -140,6 +217,18 @@ std::vector<std::string> check_invariants(const GameState& s, std::size_t limit)
             out.add("controllo di " + p + ": provenienza registrata senza un controllore diverso dal proprietario");
         else if (!at_war(s, ps->controller, ps->owner) && !at_war(s, ps->controller, from))
             out.add("controllo di " + p + " da parte di " + ps->controller + " senza guerra con il proprietario " + ps->owner + " né con " + from);
+    }
+    // ED-3.5: the territorial chronology and the registry of claims agree with the provinces.
+    {
+        std::vector<std::string> territory;
+        check_territory(s, territory);
+        for (std::string& line : territory) out.add(std::move(line));
+    }
+    // ED-3.6: the diplomatic records agree with the campaign (alliances, truces, recognitions, claims of the treaties).
+    {
+        std::vector<std::string> diplomacy;
+        check_diplomacy(s, diplomacy);
+        for (std::string& line : diplomacy) out.add(std::move(line));
     }
     return out.lines;
 }

@@ -38,7 +38,10 @@ const readOr = (rel, fallback) => (fs.existsSync(path.join(root, rel)) ? read(re
 const registry = read('data/heraldry/heraldry.json').records;
 const campaign = read('data/campaigns/world_1444/campaign.json');
 const candidates = readOr('build/heraldry/candidates.json', { candidates: {}, searched: {} });
-const human = readOr('data/heraldry/human_review.json', { decisions: [] });
+const humanFile = readOr('data/heraldry/human_review.json', { decisions: [] });
+// P2-R: the owner's acceptances for use in the game (scope in_game_use) are kept apart from the historical review.
+const human = { decisions: (humanFile.decisions || []).filter(d => d.scope !== 'in_game_use') };
+const usageDecisions = (humanFile.decisions || []).filter(d => d.scope === 'in_game_use');
 const uploaders = readOr('data/heraldry/uploaders.json', { files: {} }).files || {};
 // Phase 2.12: the assistant's proposals (never decisions, never counted as approvals).
 const proposals = readOr('data/heraldry/review_proposals.json', { proposals: [] });
@@ -136,6 +139,8 @@ for (const n of campaign.nations) {
         transformation: s.source.conversion || 'miniatura di Commons (' + s.width + '×' + s.height + ' px); i file SVG rasterizzati da Wikimedia; forma invariata',
         same_image_as: twins, author_missing: !(s.source.author || '').trim(), problems,
         reviewed_by_assistant: s.reviewed_by, assistant_review_date: s.reviewed_on,
+        // P2-R: accepted for use in the game (registry's usage_approval), apart from the historical review below.
+        usage_approval: s.usage_approval ? { status: s.usage_approval.status, authority: s.usage_approval.authority, date: s.usage_approval.date } : { status: 'pending', authority: '', date: '' },
         human_review: d ? { status: d.decision, reviewer: d.reviewer, date: d.date || '', note: d.note || '' } : { status: 'pending_review', reviewer: '', date: '', note: '' },
         // Phase 2.12: the assistant's proposal, beside (never instead of) the human review.
         proposed_decision: prop ? prop.proposed_decision : '', review_notes: prop ? prop.review_notes : '', evidence: prop ? prop.evidence : [],
@@ -194,6 +199,13 @@ const summary = {
     // A rejected symbol leaves the registry (build.js): the decisions are counted from the file.
     rejected: human.decisions.filter(d => byPerson(d) && d.decision === 'rejected').length,
     decisions_in_file: human.decisions.length, ignored_not_by_a_person: human.decisions.filter(d => !byPerson(d)).length,
+    note: "revisione storica; le accettazioni per l'uso nel gioco sono in usage_approval",
+  },
+  usage_approval: {
+    approved: shown.reduce((k, n) => k + n.symbols.filter(s => s.usage_approval.status === 'approved').length, 0),
+    by_owner: shown.reduce((k, n) => k + n.symbols.filter(s => s.usage_approval.authority === 'project_owner').length, 0),
+    decisions_in_file: usageDecisions.length,
+    note: "accettazione per l'uso nel gioco: non è una verifica storica",
   },
   groups: Object.fromEntries(GROUPS.map(([key, , test]) => [key, shown.reduce((k, n) => k + n.symbols.filter(s => test(n, s)).length, 0)])),
   same_image_pairs: [...bySha.values()].filter(v => v.length > 1),

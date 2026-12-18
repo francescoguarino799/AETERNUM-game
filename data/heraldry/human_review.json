@@ -1,5 +1,3286 @@
 {
- "$comment": "Decisions of a person on the heraldic symbols (scripts/heraldry/review_inventory.js, docs/heraldry.md). Only a maintainer adds entries here, after looking at the image and its sources: {entity, file (Commons title or registry path), decision: approved|rejected, reviewer: person:<name> or github:<login>, date: ISO, note}. An assistant never writes a decision.",
+ "$comment": "Decisions on the heraldic symbols (docs/heraldry.md). Two kinds. Historical review, without \"scope\": {entity, file (Commons title or registry path), decision: approved|rejected|needs_research, reviewer: person:<name> or github:<login>, date, note}; only a person, and approved means verified historically. Acceptance for use in the game, scope \"in_game_use\": {entity, file (registry path), decision: approved, scope, authority: project_owner, reviewer: project_owner, date, note}; it says nothing of authenticity (build.js records it in symbol.usage_approval). An assistant never writes a decision of its own: the in-game-use ones were written on the owner's explicit instruction (P2-R, scripts/heraldry/owner_acceptance.js).",
  "format": 1,
- "decisions": []
+ "decisions": [
+  {
+   "entity": "savoia",
+   "file": "assets/heraldry/savoia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "saluzzo",
+   "file": "assets/heraldry/saluzzo/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "saluzzo",
+   "file": "assets/heraldry/saluzzo/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "monferrato",
+   "file": "assets/heraldry/monferrato/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "milano",
+   "file": "assets/heraldry/milano/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "milano",
+   "file": "assets/heraldry/milano/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mantova",
+   "file": "assets/heraldry/mantova/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mantova",
+   "file": "assets/heraldry/mantova/coat_of_arms-ruler.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "venezia",
+   "file": "assets/heraldry/venezia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ferrara",
+   "file": "assets/heraldry/ferrara/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "genova",
+   "file": "assets/heraldry/genova/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "lucca",
+   "file": "assets/heraldry/lucca/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "lucca",
+   "file": "assets/heraldry/lucca/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "firenze",
+   "file": "assets/heraldry/firenze/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "firenze",
+   "file": "assets/heraldry/firenze/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "siena",
+   "file": "assets/heraldry/siena/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "siena",
+   "file": "assets/heraldry/siena/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "stato_chiesa",
+   "file": "assets/heraldry/stato_chiesa/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "urbino",
+   "file": "assets/heraldry/urbino/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "sforza_marca",
+   "file": "assets/heraldry/sforza_marca/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "rimini",
+   "file": "assets/heraldry/rimini/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bologna",
+   "file": "assets/heraldry/bologna/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "napoli",
+   "file": "assets/heraldry/napoli/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "san_marino",
+   "file": "assets/heraldry/san_marino/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "monaco",
+   "file": "assets/heraldry/monaco/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "trento",
+   "file": "assets/heraldry/trento/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "piombino",
+   "file": "assets/heraldry/piombino/flag-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "piombino",
+   "file": "assets/heraldry/piombino/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "castiglia",
+   "file": "assets/heraldry/castiglia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "castiglia",
+   "file": "assets/heraldry/castiglia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "corona_aragona",
+   "file": "assets/heraldry/corona_aragona/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "corona_aragona",
+   "file": "assets/heraldry/corona_aragona/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "navarra",
+   "file": "assets/heraldry/navarra/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "navarra",
+   "file": "assets/heraldry/navarra/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "portogallo",
+   "file": "assets/heraldry/portogallo/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "portogallo",
+   "file": "assets/heraldry/portogallo/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "granada",
+   "file": "assets/heraldry/granada/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "granada",
+   "file": "assets/heraldry/granada/emblem-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "andorra",
+   "file": "assets/heraldry/andorra/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "canari_gran_canaria",
+   "file": "assets/heraldry/canari_gran_canaria/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "menceyatos_tenerife",
+   "file": "assets/heraldry/menceyatos_tenerife/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "francia",
+   "file": "assets/heraldry/francia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "inghilterra",
+   "file": "assets/heraldry/inghilterra/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "borgogna",
+   "file": "assets/heraldry/borgogna/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "borgogna",
+   "file": "assets/heraldry/borgogna/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bretagna",
+   "file": "assets/heraldry/bretagna/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bretagna",
+   "file": "assets/heraldry/bretagna/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "provenza",
+   "file": "assets/heraldry/provenza/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "lorena",
+   "file": "assets/heraldry/lorena/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "borbone",
+   "file": "assets/heraldry/borbone/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "orleans",
+   "file": "assets/heraldry/orleans/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "armagnac",
+   "file": "assets/heraldry/armagnac/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "foix_bearn",
+   "file": "assets/heraldry/foix_bearn/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "angio",
+   "file": "assets/heraldry/angio/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "nevers",
+   "file": "assets/heraldry/nevers/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "avignone",
+   "file": "assets/heraldry/avignone/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "scozia",
+   "file": "assets/heraldry/scozia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "signoria_isole",
+   "file": "assets/heraldry/signoria_isole/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "signoria_irlanda",
+   "file": "assets/heraldry/signoria_irlanda/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "signoria_irlanda",
+   "file": "assets/heraldry/signoria_irlanda/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "desmond",
+   "file": "assets/heraldry/desmond/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ormond",
+   "file": "assets/heraldry/ormond/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tir_eoghain",
+   "file": "assets/heraldry/tir_eoghain/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tir_chonaill",
+   "file": "assets/heraldry/tir_chonaill/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "thomond",
+   "file": "assets/heraldry/thomond/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "clanricarde",
+   "file": "assets/heraldry/clanricarde/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "signorie_gaeliche_midlands",
+   "file": "assets/heraldry/signorie_gaeliche_midlands/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mann",
+   "file": "assets/heraldry/mann/coat_of_arms.jpg",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "liegi",
+   "file": "assets/heraldry/liegi/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "utrecht",
+   "file": "assets/heraldry/utrecht/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "utrecht",
+   "file": "assets/heraldry/utrecht/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "gheldria",
+   "file": "assets/heraldry/gheldria/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "frisia",
+   "file": "assets/heraldry/frisia/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "groninga",
+   "file": "assets/heraldry/groninga/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "sacro_romano_impero",
+   "file": "assets/heraldry/sacro_romano_impero/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "sacro_romano_impero",
+   "file": "assets/heraldry/sacro_romano_impero/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "austria",
+   "file": "assets/heraldry/austria/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "austria_interna",
+   "file": "assets/heraldry/austria_interna/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tirolo",
+   "file": "assets/heraldry/tirolo/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "austria_anteriore",
+   "file": "assets/heraldry/austria_anteriore/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "salisburgo",
+   "file": "assets/heraldry/salisburgo/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "cilli",
+   "file": "assets/heraldry/cilli/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "gorizia",
+   "file": "assets/heraldry/gorizia/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "baviera_monaco",
+   "file": "assets/heraldry/baviera_monaco/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "baviera_landshut",
+   "file": "assets/heraldry/baviera_landshut/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "sassonia",
+   "file": "assets/heraldry/sassonia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "sassonia",
+   "file": "assets/heraldry/sassonia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "brandeburgo",
+   "file": "assets/heraldry/brandeburgo/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "palatinato",
+   "file": "assets/heraldry/palatinato/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "palatinato",
+   "file": "assets/heraldry/palatinato/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "treviri",
+   "file": "assets/heraldry/treviri/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "treviri",
+   "file": "assets/heraldry/treviri/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "colonia",
+   "file": "assets/heraldry/colonia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "magonza",
+   "file": "assets/heraldry/magonza/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "magonza",
+   "file": "assets/heraldry/magonza/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "assia",
+   "file": "assets/heraldry/assia/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "wurttemberg",
+   "file": "assets/heraldry/wurttemberg/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "brunswick",
+   "file": "assets/heraldry/brunswick/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "holstein",
+   "file": "assets/heraldry/holstein/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "meclemburgo",
+   "file": "assets/heraldry/meclemburgo/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "pomerania",
+   "file": "assets/heraldry/pomerania/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "magdeburgo",
+   "file": "assets/heraldry/magdeburgo/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "saarbruecken",
+   "file": "assets/heraldry/saarbruecken/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "strasburgo",
+   "file": "assets/heraldry/strasburgo/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "lega_anseatica",
+   "file": "assets/heraldry/lega_anseatica/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "confederazione_svizzera",
+   "file": "assets/heraldry/confederazione_svizzera/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "zurigo",
+   "file": "assets/heraldry/zurigo/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "vallese",
+   "file": "assets/heraldry/vallese/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tre_leghe",
+   "file": "assets/heraldry/tre_leghe/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "san_gallo",
+   "file": "assets/heraldry/san_gallo/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "friburgo",
+   "file": "assets/heraldry/friburgo/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "unione_kalmar",
+   "file": "assets/heraldry/unione_kalmar/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "danimarca",
+   "file": "assets/heraldry/danimarca/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "svezia",
+   "file": "assets/heraldry/svezia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "norvegia",
+   "file": "assets/heraldry/norvegia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "polonia",
+   "file": "assets/heraldry/polonia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "masovia",
+   "file": "assets/heraldry/masovia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ungheria",
+   "file": "assets/heraldry/ungheria/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "jiskra",
+   "file": "assets/heraldry/jiskra/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "boemia",
+   "file": "assets/heraldry/boemia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "moravia",
+   "file": "assets/heraldry/moravia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "slesia",
+   "file": "assets/heraldry/slesia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ordine_teutonico",
+   "file": "assets/heraldry/ordine_teutonico/emblem.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "varmia",
+   "file": "assets/heraldry/varmia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "varmia",
+   "file": "assets/heraldry/varmia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "lituania",
+   "file": "assets/heraldry/lituania/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "confederazione_livonia",
+   "file": "assets/heraldry/confederazione_livonia/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ordine_livoniano",
+   "file": "assets/heraldry/ordine_livoniano/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "riga_arcivescovato",
+   "file": "assets/heraldry/riga_arcivescovato/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "dorpat",
+   "file": "assets/heraldry/dorpat/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "osel_wiek",
+   "file": "assets/heraldry/osel_wiek/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bizantino",
+   "file": "assets/heraldry/bizantino/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bizantino",
+   "file": "assets/heraldry/bizantino/emblem-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "morea",
+   "file": "assets/heraldry/morea/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ottomano",
+   "file": "assets/heraldry/ottomano/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "serbia",
+   "file": "assets/heraldry/serbia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bosnia",
+   "file": "assets/heraldry/bosnia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bosnia",
+   "file": "assets/heraldry/bosnia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kosaca",
+   "file": "assets/heraldry/kosaca/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ragusa",
+   "file": "assets/heraldry/ragusa/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ragusa",
+   "file": "assets/heraldry/ragusa/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "zeta",
+   "file": "assets/heraldry/zeta/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kastrioti",
+   "file": "assets/heraldry/kastrioti/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kastrioti",
+   "file": "assets/heraldry/kastrioti/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "dukagjini",
+   "file": "assets/heraldry/dukagjini/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "valacchia",
+   "file": "assets/heraldry/valacchia/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "moldavia",
+   "file": "assets/heraldry/moldavia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "atene",
+   "file": "assets/heraldry/atene/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "epiro",
+   "file": "assets/heraldry/epiro/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "nasso",
+   "file": "assets/heraldry/nasso/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "cavalieri_rodi",
+   "file": "assets/heraldry/cavalieri_rodi/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "gattilusi",
+   "file": "assets/heraldry/gattilusi/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "maona_chio",
+   "file": "assets/heraldry/maona_chio/coat_of_arms-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "cipro",
+   "file": "assets/heraldry/cipro/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "moscovia",
+   "file": "assets/heraldry/moscovia/seal.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "novgorod",
+   "file": "assets/heraldry/novgorod/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "pskov",
+   "file": "assets/heraldry/pskov/seal.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tver",
+   "file": "assets/heraldry/tver/seal.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ryazan",
+   "file": "assets/heraldry/ryazan/emblem.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "vjatka",
+   "file": "assets/heraldry/vjatka/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "orda_grande",
+   "file": "assets/heraldry/orda_grande/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kazan",
+   "file": "assets/heraldry/kazan/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "crimea_khanato",
+   "file": "assets/heraldry/crimea_khanato/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "teodoro",
+   "file": "assets/heraldry/teodoro/coat_of_arms.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "gazaria",
+   "file": "assets/heraldry/gazaria/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "nogai",
+   "file": "assets/heraldry/nogai/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "circassi",
+   "file": "assets/heraldry/circassi/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "shamkhalato",
+   "file": "assets/heraldry/shamkhalato/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "marinidi",
+   "file": "assets/heraldry/marinidi/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "zayyanidi",
+   "file": "assets/heraldry/zayyanidi/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "zayyanidi",
+   "file": "assets/heraldry/zayyanidi/flag-2.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "hafsidi",
+   "file": "assets/heraldry/hafsidi/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mamelucchi",
+   "file": "assets/heraldry/mamelucchi/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "dotawo",
+   "file": "assets/heraldry/dotawo/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "alodia",
+   "file": "assets/heraldry/alodia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tunjur",
+   "file": "assets/heraldry/tunjur/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "etiopia",
+   "file": "assets/heraldry/etiopia/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "adal",
+   "file": "assets/heraldry/adal/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "medri_bahri",
+   "file": "assets/heraldry/medri_bahri/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "hadiya",
+   "file": "assets/heraldry/hadiya/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ajuran",
+   "file": "assets/heraldry/ajuran/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mogadiscio",
+   "file": "assets/heraldry/mogadiscio/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mali",
+   "file": "assets/heraldry/mali/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "songhai",
+   "file": "assets/heraldry/songhai/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "timbuctu_tuareg",
+   "file": "assets/heraldry/timbuctu_tuareg/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "air",
+   "file": "assets/heraldry/air/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bornu",
+   "file": "assets/heraldry/bornu/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bulala",
+   "file": "assets/heraldry/bulala/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kano",
+   "file": "assets/heraldry/kano/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "katsina",
+   "file": "assets/heraldry/katsina/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "zazzau",
+   "file": "assets/heraldry/zazzau/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "gobir",
+   "file": "assets/heraldry/gobir/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "nupe",
+   "file": "assets/heraldry/nupe/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kwararafa",
+   "file": "assets/heraldry/kwararafa/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mossi",
+   "file": "assets/heraldry/mossi/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "jolof",
+   "file": "assets/heraldry/jolof/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kaabu",
+   "file": "assets/heraldry/kaabu/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bono",
+   "file": "assets/heraldry/bono/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "dagbon",
+   "file": "assets/heraldry/dagbon/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "benin",
+   "file": "assets/heraldry/benin/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "oyo",
+   "file": "assets/heraldry/oyo/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ife",
+   "file": "assets/heraldry/ife/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "igala",
+   "file": "assets/heraldry/igala/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "nri",
+   "file": "assets/heraldry/nri/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kongo",
+   "file": "assets/heraldry/kongo/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "loango",
+   "file": "assets/heraldry/loango/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tio",
+   "file": "assets/heraldry/tio/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kitara",
+   "file": "assets/heraldry/kitara/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "buganda",
+   "file": "assets/heraldry/buganda/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ruanda",
+   "file": "assets/heraldry/ruanda/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kilwa",
+   "file": "assets/heraldry/kilwa/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mombasa",
+   "file": "assets/heraldry/mombasa/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "zanzibar_citta",
+   "file": "assets/heraldry/zanzibar_citta/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mutapa",
+   "file": "assets/heraldry/mutapa/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "karaman",
+   "file": "assets/heraldry/karaman/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "candar",
+   "file": "assets/heraldry/candar/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "dulkadir",
+   "file": "assets/heraldry/dulkadir/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ramadanidi",
+   "file": "assets/heraldry/ramadanidi/emblem.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "trebisonda",
+   "file": "assets/heraldry/trebisonda/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "aq_qoyunlu",
+   "file": "assets/heraldry/aq_qoyunlu/emblem.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "qara_qoyunlu",
+   "file": "assets/heraldry/qara_qoyunlu/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "emirati_curdi",
+   "file": "assets/heraldry/emirati_curdi/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "sharifato_mecca",
+   "file": "assets/heraldry/sharifato_mecca/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "jabridi",
+   "file": "assets/heraldry/jabridi/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "rasulidi",
+   "file": "assets/heraldry/rasulidi/emblem.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "imamato_zaydita",
+   "file": "assets/heraldry/imamato_zaydita/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kathiri",
+   "file": "assets/heraldry/kathiri/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mahra",
+   "file": "assets/heraldry/mahra/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "imamato_oman",
+   "file": "assets/heraldry/imamato_oman/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "hormuz",
+   "file": "assets/heraldry/hormuz/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "georgia",
+   "file": "assets/heraldry/georgia/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "samtskhe",
+   "file": "assets/heraldry/samtskhe/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "shirvan",
+   "file": "assets/heraldry/shirvan/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "abkhazia_principato",
+   "file": "assets/heraldry/abkhazia_principato/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "timuridi",
+   "file": "assets/heraldry/timuridi/emblem.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mushasha",
+   "file": "assets/heraldry/mushasha/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mazandaran_signorie",
+   "file": "assets/heraldry/mazandaran_signorie/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "khanato_uzbeko",
+   "file": "assets/heraldry/khanato_uzbeko/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "moghulistan",
+   "file": "assets/heraldry/moghulistan/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "badakhshan_signoria",
+   "file": "assets/heraldry/badakhshan_signoria/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kashmir",
+   "file": "assets/heraldry/kashmir/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "delhi",
+   "file": "assets/heraldry/delhi/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "lodi_punjab",
+   "file": "assets/heraldry/lodi_punjab/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "jaunpur",
+   "file": "assets/heraldry/jaunpur/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bengala",
+   "file": "assets/heraldry/bengala/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "gujarat",
+   "file": "assets/heraldry/gujarat/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "malwa",
+   "file": "assets/heraldry/malwa/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bahmanidi",
+   "file": "assets/heraldry/bahmanidi/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "khandesh",
+   "file": "assets/heraldry/khandesh/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "vijayanagara",
+   "file": "assets/heraldry/vijayanagara/emblem.jpg",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "gajapati",
+   "file": "assets/heraldry/gajapati/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "reddi_rajahmundry",
+   "file": "assets/heraldry/reddi_rajahmundry/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mewar",
+   "file": "assets/heraldry/mewar/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "gondwana",
+   "file": "assets/heraldry/gondwana/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kamata",
+   "file": "assets/heraldry/kamata/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ahom",
+   "file": "assets/heraldry/ahom/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "manipur",
+   "file": "assets/heraldry/manipur/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tripura",
+   "file": "assets/heraldry/tripura/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "malla_nepal",
+   "file": "assets/heraldry/malla_nepal/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kotte",
+   "file": "assets/heraldry/kotte/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "jaffna",
+   "file": "assets/heraldry/jaffna/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "zamorin",
+   "file": "assets/heraldry/zamorin/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "samma",
+   "file": "assets/heraldry/samma/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "maldive",
+   "file": "assets/heraldry/maldive/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ming",
+   "file": "assets/heraldry/ming/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "oirati",
+   "file": "assets/heraldry/oirati/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "yuan_settentrionali",
+   "file": "assets/heraldry/yuan_settentrionali/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "phagmodrupa",
+   "file": "assets/heraldry/phagmodrupa/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "guge",
+   "file": "assets/heraldry/guge/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "jurchen_tribu",
+   "file": "assets/heraldry/jurchen_tribu/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "turfan",
+   "file": "assets/heraldry/turfan/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "hami",
+   "file": "assets/heraldry/hami/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "joseon",
+   "file": "assets/heraldry/joseon/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ashikaga",
+   "file": "assets/heraldry/ashikaga/emblem-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kamakura_kubo",
+   "file": "assets/heraldry/kamakura_kubo/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ryukyu",
+   "file": "assets/heraldry/ryukyu/emblem-dynastic.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ezo_ainu",
+   "file": "assets/heraldry/ezo_ainu/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "dai_viet",
+   "file": "assets/heraldry/dai_viet/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "champa",
+   "file": "assets/heraldry/champa/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "khmer",
+   "file": "assets/heraldry/khmer/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ayutthaya",
+   "file": "assets/heraldry/ayutthaya/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "lan_na",
+   "file": "assets/heraldry/lan_na/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "lan_xang",
+   "file": "assets/heraldry/lan_xang/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ava",
+   "file": "assets/heraldry/ava/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "hanthawaddy",
+   "file": "assets/heraldry/hanthawaddy/flag.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "mrauk_u",
+   "file": "assets/heraldry/mrauk_u/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "stati_shan",
+   "file": "assets/heraldry/stati_shan/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "pattani",
+   "file": "assets/heraldry/pattani/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "malacca",
+   "file": "assets/heraldry/malacca/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "majapahit",
+   "file": "assets/heraldry/majapahit/emblem.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "sunda",
+   "file": "assets/heraldry/sunda/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "pasai",
+   "file": "assets/heraldry/pasai/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "brunei",
+   "file": "assets/heraldry/brunei/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "sulu",
+   "file": "assets/heraldry/sulu/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ternate",
+   "file": "assets/heraldry/ternate/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tidore",
+   "file": "assets/heraldry/tidore/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "pagaruyung",
+   "file": "assets/heraldry/pagaruyung/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "bali_gelgel",
+   "file": "assets/heraldry/bali_gelgel/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tondo",
+   "file": "assets/heraldry/tondo/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "cebu_rajahnate",
+   "file": "assets/heraldry/cebu_rajahnate/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "makassar_stati",
+   "file": "assets/heraldry/makassar_stati/flag.jpg",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kedah",
+   "file": "assets/heraldry/kedah/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tjumen",
+   "file": "assets/heraldry/tjumen/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "haudenosaunee",
+   "file": "assets/heraldry/haudenosaunee/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "triplice_alleanza",
+   "file": "assets/heraldry/triplice_alleanza/emblem.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tlaxcala",
+   "file": "assets/heraldry/tlaxcala/emblem.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tlaxcala",
+   "file": "assets/heraldry/tlaxcala/emblem-2.jpg",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "huexotzinco",
+   "file": "assets/heraldry/huexotzinco/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tarasco",
+   "file": "assets/heraldry/tarasco/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tututepec",
+   "file": "assets/heraldry/tututepec/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "zaachila",
+   "file": "assets/heraldry/zaachila/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "kiche",
+   "file": "assets/heraldry/kiche/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "itza",
+   "file": "assets/heraldry/itza/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "cuzcatlan",
+   "file": "assets/heraldry/cuzcatlan/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "inca",
+   "file": "assets/heraldry/inca/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "chimor",
+   "file": "assets/heraldry/chimor/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "chincha",
+   "file": "assets/heraldry/chincha/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "ychsma",
+   "file": "assets/heraldry/ychsma/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "chachapoya",
+   "file": "assets/heraldry/chachapoya/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "regni_aymara",
+   "file": "assets/heraldry/regni_aymara/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "canari",
+   "file": "assets/heraldry/canari/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "quitu_cara",
+   "file": "assets/heraldry/quitu_cara/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "muisca",
+   "file": "assets/heraldry/muisca/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tairona",
+   "file": "assets/heraldry/tairona/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "zenu",
+   "file": "assets/heraldry/zenu/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "tui_tonga",
+   "file": "assets/heraldry/tui_tonga/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "saudeleur",
+   "file": "assets/heraldry/saudeleur/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  },
+  {
+   "entity": "leluh",
+   "file": "assets/heraldry/leluh/original.png",
+   "decision": "approved",
+   "scope": "in_game_use",
+   "authority": "project_owner",
+   "reviewer": "project_owner",
+   "date": "2026-12-02",
+   "note": "Accettato dal proprietario per l'utilizzo in AETERNUM nell'ambito della revisione complessiva della Priorità 2"
+  }
+ ]
 }

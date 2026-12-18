@@ -1,0 +1,2008 @@
+{
+ "schema": "aeternum-wikidata-rulers/1",
+ "retrieved_at": "2026-12-14",
+ "source": "wikidata",
+ "license": "CC0-1.0",
+ "api": "https://www.wikidata.org/w/api.php",
+ "polities": {
+  "bologna": {
+   "item": "Q194996",
+   "lastrevid": 2579085993,
+   "office": [],
+   "heads": []
+  },
+  "ferrara": {
+   "item": "Q693570",
+   "lastrevid": 2576098660,
+   "office": [],
+   "heads": []
+  },
+  "firenze": {
+   "item": "Q148540",
+   "lastrevid": 2576107754,
+   "office": [],
+   "heads": []
+  },
+  "genova": {
+   "item": "Q174306",
+   "lastrevid": 2576104028,
+   "office": [],
+   "heads": []
+  },
+  "lucca": {
+   "item": "Q1235720",
+   "lastrevid": 2576110054,
+   "office": [],
+   "heads": []
+  },
+  "mantova": {
+   "item": "Q3845763",
+   "lastrevid": 2576102561,
+   "office": [],
+   "heads": []
+  },
+  "milano": {
+   "item": "Q153529",
+   "lastrevid": 2576104961,
+   "office": [
+    "Q58796672"
+   ],
+   "heads": [
+    {
+     "item": "Q310536",
+     "start": {
+      "time": "+1450-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1466-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     }
+    },
+    {
+     "item": "Q317894",
+     "start": {
+      "time": "+1466-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1476-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     }
+    },
+    {
+     "item": "Q314514",
+     "start": {
+      "time": "+1476-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1479-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     }
+    },
+    {
+     "item": "Q236853",
+     "start": {
+      "time": "+1479-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1500-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     }
+    },
+    {
+     "item": "Q357539",
+     "start": {
+      "time": "+1395-05-11T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1402-09-03T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     }
+    },
+    {
+     "item": "Q456902",
+     "start": {
+      "time": "+1402-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1412-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     }
+    },
+    {
+     "item": "Q289285",
+     "start": {
+      "time": "+1412-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1447-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     }
+    }
+   ]
+  },
+  "monaco": {
+   "item": "Q235",
+   "lastrevid": 2582452379,
+   "office": [
+    "Q2457774"
+   ],
+   "heads": [
+    {
+     "item": "Q316543",
+     "start": {
+      "time": "+1922-06-26T00:00:00Z",
+      "precision": 11,
+      "calendar": "gregorian"
+     },
+     "end": {
+      "time": "+1949-05-09T00:00:00Z",
+      "precision": 11,
+      "calendar": "gregorian"
+     }
+    },
+    {
+     "item": "Q185025",
+     "start": {
+      "time": "+1949-05-09T00:00:00Z",
+      "precision": 11,
+      "calendar": "gregorian"
+     },
+     "end": {
+      "time": "+2005-04-06T00:00:00Z",
+      "precision": 11,
+      "calendar": "gregorian"
+     }
+    },
+    {
+     "item": "Q3910",
+     "start": {
+      "time": "+2005-04-06T00:00:00Z",
+      "precision": 11,
+      "calendar": "gregorian"
+     },
+     "end": null
+    }
+   ]
+  },
+  "monferrato": {
+   "item": "Q10985042",
+   "lastrevid": 2569189569,
+   "office": [],
+   "heads": []
+  },
+  "napoli": {
+   "item": "Q173065",
+   "lastrevid": 2576105066,
+   "office": [
+    "Q21096118"
+   ],
+   "heads": []
+  },
+  "saluzzo": {
+   "item": "Q681348",
+   "lastrevid": 2576098639,
+   "office": [],
+   "heads": []
+  },
+  "san_marino": {
+   "item": "Q1444167",
+   "lastrevid": 2568645435,
+   "office": [],
+   "heads": []
+  },
+  "sardegna": {
+   "item": "Q165154",
+   "lastrevid": 2576107216,
+   "office": [
+    "Q58006791"
+   ],
+   "heads": []
+  },
+  "savoia": {
+   "item": "Q426025",
+   "lastrevid": 2576107104,
+   "office": [],
+   "heads": []
+  },
+  "sicilia": {
+   "item": "Q188586",
+   "lastrevid": 2576109794,
+   "office": [
+    "Q3930923"
+   ],
+   "heads": []
+  },
+  "siena": {
+   "item": "Q736727",
+   "lastrevid": 2576109995,
+   "office": [],
+   "heads": []
+  },
+  "stato_chiesa": {
+   "item": "Q170174",
+   "lastrevid": 2576107226,
+   "office": [],
+   "heads": []
+  },
+  "urbino": {
+   "item": "Q649202",
+   "lastrevid": 2576830372,
+   "office": [],
+   "heads": []
+  },
+  "venezia": {
+   "item": "Q4948",
+   "lastrevid": 2582172806,
+   "office": [],
+   "heads": [
+    {
+     "item": "Q858316",
+     "start": null,
+     "end": null
+    }
+   ]
+  }
+ },
+ "people": {
+  "Q1063295": {
+   "lastrevid": 2571628861,
+   "label": {
+    "it": "Ludovico II di Saluzzo",
+    "en": "Ludovico II, Marquess of Saluzzo"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1438-03-23T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1504-01-27T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [],
+   "ethnic": [],
+   "positions": [
+    {
+     "item": "Q33134467",
+     "start": {
+      "time": "+1503-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1504-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q105744394",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ],
+   "titles": [
+    {
+     "item": "Q51037497",
+     "start": {
+      "time": "+1475-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1504-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    }
+   ]
+  },
+  "Q1072294": {
+   "lastrevid": 2520658393,
+   "label": {
+    "it": "Bonifacio III del Monferrato",
+    "en": "Boniface III"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1424-08-10T00:00:00Z",
+     "precision": 11,
+     "calendar": "gregorian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1494-01-01T00:00:00Z",
+     "precision": 9,
+     "calendar": "gregorian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [],
+   "ethnic": [],
+   "positions": [
+    {
+     "item": "Q54912714",
+     "start": {
+      "time": "+1483-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "gregorian"
+     },
+     "end": {
+      "time": "+1494-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "gregorian"
+     },
+     "of": [],
+     "rank": "normal"
+    }
+   ],
+   "titles": [
+    {
+     "item": "Q157802",
+     "start": {
+      "time": "+1483-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1494-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    }
+   ]
+  },
+  "Q12860": {
+   "lastrevid": 2575249872,
+   "label": {
+    "it": "Ferdinando II d'Aragona",
+    "en": "Ferdinand II of Aragon"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1452-03-10T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1516-01-23T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [
+    {
+     "item": "Q1841",
+     "start": null,
+     "end": null,
+     "rank": "normal"
+    }
+   ],
+   "ethnic": [],
+   "positions": [
+    {
+     "item": "Q58631963",
+     "start": {
+      "time": "+1479-01-20T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1516-01-23T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "of": [
+      "Q204920"
+     ],
+     "rank": "normal"
+    },
+    {
+     "item": "Q477406",
+     "start": {
+      "time": "+1504-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1516-01-23T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "of": [
+      "Q217196"
+     ],
+     "rank": "normal"
+    },
+    {
+     "item": "Q67220948",
+     "start": {
+      "time": "+1476-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1477-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q58806386",
+     "start": {
+      "time": "+1476-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1504-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "of": [
+      "Q217196"
+     ],
+     "rank": "normal"
+    },
+    {
+     "item": "Q58002672",
+     "start": {
+      "time": "+1458-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1469-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q58006791",
+     "start": {
+      "time": "+1479-01-20T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1516-01-23T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q112061791",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ],
+   "titles": [
+    {
+     "item": "Q111671302",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q58006132",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q26425683",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q21096118",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q3930923",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q38673587",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q502443",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q58002672",
+     "start": {
+      "time": "+1458-01-01T00:00:00Z",
+      "precision": 9,
+      "calendar": "gregorian"
+     },
+     "end": {
+      "time": "+1469-01-01T00:00:00Z",
+      "precision": 9,
+      "calendar": "gregorian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q83735546",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q58006791",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q12370914",
+     "start": {
+      "time": "+1512-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1516-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q111534159",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q58622349",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q111671728",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q61793480",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q58777578",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q111673095",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q61802360",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q111670904",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q61803243",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q61803974",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q17077113",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q60181981",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q111678014",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q693614",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q112061791",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ]
+  },
+  "Q1348708": {
+   "lastrevid": 2578906791,
+   "label": {
+    "it": "Ercole I d'Este",
+    "en": "Ercole I d'Este"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1431-10-26T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1505-01-25T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [],
+   "ethnic": [],
+   "positions": [],
+   "titles": [
+    {
+     "item": "Q166886",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ]
+  },
+  "Q161351": {
+   "lastrevid": 2576570284,
+   "label": {
+    "it": "papa Innocenzo VIII",
+    "en": "Innocent VIII"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1432-11-30T00:00:00Z",
+     "precision": 9,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1492-07-25T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "preferred"
+    },
+    {
+     "time": "+1492-01-01T00:00:00Z",
+     "precision": 9,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [
+    {
+     "item": "Q9592",
+     "start": null,
+     "end": null,
+     "rank": "normal"
+    }
+   ],
+   "ethnic": [],
+   "positions": [
+    {
+     "item": "Q19546",
+     "start": {
+      "time": "+1484-09-07T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1492-07-25T00:00:00Z",
+      "precision": 11,
+      "calendar": "gregorian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q1813197",
+     "start": {
+      "time": "+1484-01-19T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1484-08-29T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q111659433",
+     "start": {
+      "time": "+1472-09-16T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1484-08-29T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q111659358",
+     "start": {
+      "time": "+1466-11-05T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1472-09-16T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q45722",
+     "start": {
+      "time": "+1473-05-07T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q2033341",
+     "start": {
+      "time": "+1473-05-17T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1474-01-00T00:00:00Z",
+      "precision": 10,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q2033341",
+     "start": {
+      "time": "+1474-01-00T00:00:00Z",
+      "precision": 10,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1484-08-29T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    }
+   ],
+   "titles": []
+  },
+  "Q177854": {
+   "lastrevid": 2582208013,
+   "label": {
+    "it": "Lorenzo de' Medici",
+    "en": "Lorenzo de' Medici"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1449-01-01T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1492-04-08T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [
+    {
+     "item": "Q9592",
+     "start": null,
+     "end": null,
+     "rank": "normal"
+    }
+   ],
+   "ethnic": [],
+   "positions": [],
+   "titles": []
+  },
+  "Q1801360": {
+   "lastrevid": 2523170570,
+   "label": {
+    "it": "Lamberto Grimaldi",
+    "en": "Lamberto, Lord of Monaco"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1420-01-01T00:00:00Z",
+     "precision": 9,
+     "calendar": "gregorian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1494-03-01T00:00:00Z",
+     "precision": 10,
+     "calendar": "gregorian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [
+    {
+     "item": "Q9592",
+     "start": null,
+     "end": null,
+     "rank": "normal"
+    }
+   ],
+   "ethnic": [],
+   "positions": [
+    {
+     "item": "Q2457774",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ],
+   "titles": []
+  },
+  "Q194996": {
+   "lastrevid": 2579085993,
+   "label": {
+    "it": "Giovanni II Bentivoglio",
+    "en": "Giovanni II Bentivoglio"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1443-02-12T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1508-02-15T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [],
+   "ethnic": [],
+   "positions": [
+    {
+     "item": "Q271148",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ],
+   "titles": []
+  },
+  "Q314514": {
+   "lastrevid": 2574379846,
+   "label": {
+    "it": "Gian Galeazzo Maria Sforza",
+    "en": "Gian Galeazzo Sforza"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1469-06-20T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1494-10-21T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [],
+   "ethnic": [],
+   "positions": [
+    {
+     "item": "Q58796672",
+     "start": {
+      "time": "+1476-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1494-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    }
+   ],
+   "titles": [
+    {
+     "item": "Q166886",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ]
+  },
+  "Q395582": {
+   "lastrevid": 2567382304,
+   "label": {
+    "it": "Agostino Barbarigo",
+    "en": "Agostino Barbarigo"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1419-06-03T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1501-08-20T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [
+    {
+     "item": "Q1841",
+     "start": null,
+     "end": null,
+     "rank": "normal"
+    }
+   ],
+   "ethnic": [],
+   "positions": [
+    {
+     "item": "Q858316",
+     "start": {
+      "time": "+1486-08-30T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1501-09-20T00:00:00Z",
+      "precision": 11,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q694019",
+     "start": null,
+     "end": null,
+     "of": [
+      "Q617"
+     ],
+     "rank": "normal"
+    },
+    {
+     "item": "Q325380",
+     "start": null,
+     "end": null,
+     "of": [
+      "Q1242205"
+     ],
+     "rank": "normal"
+    },
+    {
+     "item": "Q50673094",
+     "start": {
+      "time": "+1478-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ],
+   "titles": []
+  },
+  "Q437838": {
+   "lastrevid": 2578603726,
+   "label": {
+    "it": "Ferdinando I di Napoli",
+    "en": "Ferdinand I of Naples"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1423-06-02T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1494-01-28T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [],
+   "ethnic": [],
+   "positions": [
+    {
+     "item": "Q12097",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ],
+   "titles": []
+  },
+  "Q520508": {
+   "lastrevid": 2553976229,
+   "label": {
+    "it": "Carlo Giovanni Amedeo di Savoia",
+    "en": "Charles II, Duke of Savoy"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1489-06-23T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1496-04-16T00:00:00Z",
+     "precision": 11,
+     "calendar": "gregorian",
+     "rank": "preferred"
+    },
+    {
+     "time": "+1496-00-00T00:00:00Z",
+     "precision": 9,
+     "calendar": "gregorian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [],
+   "ethnic": [],
+   "positions": [
+    {
+     "item": "Q3715903",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ],
+   "titles": [
+    {
+     "item": "Q24238649",
+     "start": {
+      "time": "+1491-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1496-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q3715903",
+     "start": {
+      "time": "+1490-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "end": {
+      "time": "+1496-00-00T00:00:00Z",
+      "precision": 9,
+      "calendar": "julian"
+     },
+     "of": [],
+     "rank": "normal"
+    },
+    {
+     "item": "Q114698418",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ]
+  },
+  "Q715191": {
+   "lastrevid": 2580914611,
+   "label": {
+    "it": "Francesco II Gonzaga",
+    "en": "Francesco II Gonzaga, Marquess of Mantua"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1466-08-10T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1519-03-29T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [],
+   "ethnic": [],
+   "positions": [],
+   "titles": [
+    {
+     "item": "Q157802",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ]
+  },
+  "Q969797": {
+   "lastrevid": 2567058868,
+   "label": {
+    "it": "Guidobaldo da Montefeltro",
+    "en": "Guidobaldo da Montefeltro"
+   },
+   "human": true,
+   "sex": [
+    "Q6581097"
+   ],
+   "birth": [
+    {
+     "time": "+1472-01-17T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "death": [
+    {
+     "time": "+1508-04-10T00:00:00Z",
+     "precision": 11,
+     "calendar": "julian",
+     "rank": "normal"
+    }
+   ],
+   "religion": [],
+   "ethnic": [],
+   "positions": [],
+   "titles": [
+    {
+     "item": "Q166886",
+     "start": null,
+     "end": null,
+     "of": [],
+     "rank": "normal"
+    }
+   ]
+  }
+ },
+ "items": {
+  "Q105744394": {
+   "label": {
+    "it": null,
+    "en": null
+   },
+   "jurisdiction": [
+    "Q101081"
+   ],
+   "religion": []
+  },
+  "Q111534159": {
+   "label": {
+    "it": null,
+    "en": "Rey de las Españas"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q111659358": {
+   "label": {
+    "it": "vescovo di Savona",
+    "en": "Roman Catholic Bishop of Savona"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q111659433": {
+   "label": {
+    "it": null,
+    "en": "Roman Catholic Bishop of Molfetta"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q111670904": {
+   "label": {
+    "it": null,
+    "en": "King of Murcia"
+   },
+   "jurisdiction": [
+    "Q1164500"
+   ],
+   "religion": []
+  },
+  "Q111671302": {
+   "label": {
+    "it": null,
+    "en": "King of Aragon"
+   },
+   "jurisdiction": [
+    "Q199442",
+    "Q4040",
+    "Q204920",
+    "Q3446210"
+   ],
+   "religion": []
+  },
+  "Q111671728": {
+   "label": {
+    "it": null,
+    "en": "King of León"
+   },
+   "jurisdiction": [
+    "Q175276"
+   ],
+   "religion": []
+  },
+  "Q111673095": {
+   "label": {
+    "it": null,
+    "en": "King of Galicia"
+   },
+   "jurisdiction": [
+    "Q303421"
+   ],
+   "religion": []
+  },
+  "Q111678014": {
+   "label": {
+    "it": null,
+    "en": "King of Cordoba"
+   },
+   "jurisdiction": [
+    "Q1796198"
+   ],
+   "religion": []
+  },
+  "Q112061791": {
+   "label": {
+    "it": "Duca di Gandia",
+    "en": "Duke of Gandía"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q114698418": {
+   "label": {
+    "it": "Principe di Piemonte",
+    "en": "Prince of Piedmont"
+   },
+   "jurisdiction": [
+    "Q15883600"
+   ],
+   "religion": []
+  },
+  "Q12097": {
+   "label": {
+    "it": "re",
+    "en": "king"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q12370914": {
+   "label": {
+    "it": null,
+    "en": "King of Navarre"
+   },
+   "jurisdiction": [
+    "Q4018",
+    "Q638503",
+    "Q3128518",
+    "Q200262",
+    "Q63021609"
+   ],
+   "religion": []
+  },
+  "Q1242205": {
+   "label": {
+    "it": "Polesine",
+    "en": "Polesine"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q157802": {
+   "label": {
+    "it": "margravio",
+    "en": "margrave"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q166886": {
+   "label": {
+    "it": "duca",
+    "en": "duke"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q17077113": {
+   "label": {
+    "it": "signore di Biscaglia",
+    "en": "Lord of Biscay"
+   },
+   "jurisdiction": [
+    "Q3045810"
+   ],
+   "religion": []
+  },
+  "Q1813197": {
+   "label": {
+    "it": "camerlengo del Collegio cardinalizio",
+    "en": "Camerlengo of the Sacred College of Cardinals"
+   },
+   "jurisdiction": [
+    "Q237"
+   ],
+   "religion": []
+  },
+  "Q1841": {
+   "label": {
+    "it": "cattolicesimo",
+    "en": "Catholicism"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q19546": {
+   "label": {
+    "it": "papa",
+    "en": "Pope"
+   },
+   "jurisdiction": [
+    "Q237",
+    "Q170174",
+    "Q9592"
+   ],
+   "religion": [
+    "Q1841",
+    "Q9592",
+    "Q842798"
+   ]
+  },
+  "Q2033341": {
+   "label": {
+    "it": "cardinale presbitero",
+    "en": "cardinal priest"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q204920": {
+   "label": {
+    "it": "Corona d'Aragona",
+    "en": "Crown of Aragon"
+   },
+   "jurisdiction": [],
+   "religion": [
+    "Q9592",
+    "Q483654",
+    "Q9268",
+    "Q7970362"
+   ]
+  },
+  "Q21096118": {
+   "label": {
+    "it": "re di Napoli",
+    "en": "King of Naples"
+   },
+   "jurisdiction": [
+    "Q173065"
+   ],
+   "religion": []
+  },
+  "Q217196": {
+   "label": {
+    "it": "Regno di Castiglia e León",
+    "en": "Crown of Castile"
+   },
+   "jurisdiction": [],
+   "religion": [
+    "Q9592"
+   ]
+  },
+  "Q24238649": {
+   "label": {
+    "it": null,
+    "en": "count of Geneva"
+   },
+   "jurisdiction": [
+    "Q675363"
+   ],
+   "religion": []
+  },
+  "Q2457774": {
+   "label": {
+    "it": "principe di Monaco",
+    "en": "Prince of Monaco"
+   },
+   "jurisdiction": [
+    "Q235"
+   ],
+   "religion": []
+  },
+  "Q26425683": {
+   "label": {
+    "it": null,
+    "en": "king of Majorca"
+   },
+   "jurisdiction": [
+    "Q836676"
+   ],
+   "religion": []
+  },
+  "Q271148": {
+   "label": {
+    "it": "sovrano d'Italia",
+    "en": "Monarch of Italy"
+   },
+   "jurisdiction": [
+    "Q5343710"
+   ],
+   "religion": []
+  },
+  "Q325380": {
+   "label": {
+    "it": "statolder",
+    "en": "stadtholder"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q33134467": {
+   "label": {
+    "it": "viceré di Napoli",
+    "en": "viceroy of Naples"
+   },
+   "jurisdiction": [
+    "Q173065"
+   ],
+   "religion": []
+  },
+  "Q3715903": {
+   "label": {
+    "it": "Duca di Savoia",
+    "en": "Duke of Savoy"
+   },
+   "jurisdiction": [
+    "Q426025"
+   ],
+   "religion": []
+  },
+  "Q38673587": {
+   "label": {
+    "it": null,
+    "en": "Count of Barcelona"
+   },
+   "jurisdiction": [
+    "Q1233672",
+    "Q15581"
+   ],
+   "religion": []
+  },
+  "Q3930923": {
+   "label": {
+    "it": "Re di Sicilia",
+    "en": "King of Sicily"
+   },
+   "jurisdiction": [
+    "Q188586"
+   ],
+   "religion": []
+  },
+  "Q45722": {
+   "label": {
+    "it": "cardinale",
+    "en": "cardinal"
+   },
+   "jurisdiction": [
+    "Q1092939"
+   ],
+   "religion": [
+    "Q1841",
+    "Q9592"
+   ]
+  },
+  "Q477406": {
+   "label": {
+    "it": "reggente",
+    "en": "regent"
+   },
+   "jurisdiction": [
+    "Q173843"
+   ],
+   "religion": []
+  },
+  "Q483654": {
+   "label": {
+    "it": "sunnismo",
+    "en": "Sunni Islam"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q502443": {
+   "label": {
+    "it": "ducato di Montblanc",
+    "en": "Duchy of Montblanc"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q5043": {
+   "label": {
+    "it": "cristianesimo",
+    "en": "Christianity"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q50673094": {
+   "label": {
+    "it": null,
+    "en": "Podestà of Verona"
+   },
+   "jurisdiction": [
+    "Q2028"
+   ],
+   "religion": []
+  },
+  "Q51037497": {
+   "label": {
+    "it": null,
+    "en": "marquess of Saluzzo"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q54912714": {
+   "label": {
+    "it": "marchese di Montferrato",
+    "en": "marquis of Montferrat"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q58002672": {
+   "label": {
+    "it": null,
+    "en": "Count of Ribagorza"
+   },
+   "jurisdiction": [
+    "Q1297894"
+   ],
+   "religion": []
+  },
+  "Q58006132": {
+   "label": {
+    "it": null,
+    "en": "King of Valencia"
+   },
+   "jurisdiction": [
+    "Q142417"
+   ],
+   "religion": []
+  },
+  "Q58006791": {
+   "label": {
+    "it": "re di Sardegna",
+    "en": "King of Sardinia"
+   },
+   "jurisdiction": [
+    "Q55599391"
+   ],
+   "religion": []
+  },
+  "Q58622349": {
+   "label": {
+    "it": null,
+    "en": "King of Castile"
+   },
+   "jurisdiction": [
+    "Q179293",
+    "Q217196"
+   ],
+   "religion": []
+  },
+  "Q58631963": {
+   "label": {
+    "it": "Monarca d'Aragona",
+    "en": "monarch of the Crown of Aragon"
+   },
+   "jurisdiction": [
+    "Q204920"
+   ],
+   "religion": []
+  },
+  "Q58777578": {
+   "label": {
+    "it": "Re di Toledo",
+    "en": "King of Toledo"
+   },
+   "jurisdiction": [
+    "Q217196"
+   ],
+   "religion": []
+  },
+  "Q58796672": {
+   "label": {
+    "it": "duca di Milano",
+    "en": "Duke of Milan"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q58806386": {
+   "label": {
+    "it": null,
+    "en": "King of Castile and León (Iure uxoris)"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q60181981": {
+   "label": {
+    "it": "Signore di Molina",
+    "en": "Lord of Molina"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q617": {
+   "label": {
+    "it": "Padova",
+    "en": "Padua"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q61793480": {
+   "label": {
+    "it": null,
+    "en": "King of Granada"
+   },
+   "jurisdiction": [
+    "Q1796202"
+   ],
+   "religion": []
+  },
+  "Q61802360": {
+   "label": {
+    "it": null,
+    "en": "King of Seville"
+   },
+   "jurisdiction": [
+    "Q1796239"
+   ],
+   "religion": []
+  },
+  "Q61803243": {
+   "label": {
+    "it": null,
+    "en": "King of Jaen"
+   },
+   "jurisdiction": [
+    "Q1617495"
+   ],
+   "religion": []
+  },
+  "Q61803974": {
+   "label": {
+    "it": null,
+    "en": "King of Gibraltar"
+   },
+   "jurisdiction": [
+    "Q104191507"
+   ],
+   "religion": []
+  },
+  "Q6581097": {
+   "label": {
+    "it": "maschio",
+    "en": "male"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q67220948": {
+   "label": {
+    "it": "gran maestro dell'Ordine di Santiago",
+    "en": "Grand Master of the Order of Santiago"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q693614": {
+   "label": {
+    "it": "re di Gerusalemme",
+    "en": "King of Jerusalem"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q694019": {
+   "label": {
+    "it": "podestà",
+    "en": "podestà"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q7970362": {
+   "label": {
+    "it": "Chiesa greco-ortodossa",
+    "en": "Greek Orthodoxy"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q83735546": {
+   "label": {
+    "it": null,
+    "en": "Count of Roussillon"
+   },
+   "jurisdiction": [
+    "Q1541813"
+   ],
+   "religion": []
+  },
+  "Q842798": {
+   "label": {
+    "it": "Cristianesimo occidentale",
+    "en": "Western Christianity"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q858316": {
+   "label": {
+    "it": "Doge della Repubblica di Venezia",
+    "en": "Doge of Venice"
+   },
+   "jurisdiction": [
+    "Q4948"
+   ],
+   "religion": []
+  },
+  "Q9268": {
+   "label": {
+    "it": "ebraismo",
+    "en": "Judaism"
+   },
+   "jurisdiction": [],
+   "religion": []
+  },
+  "Q9592": {
+   "label": {
+    "it": "Chiesa cattolica",
+    "en": "Catholic Church"
+   },
+   "jurisdiction": [],
+   "religion": [
+    "Q5043"
+   ]
+  }
+ }
+}

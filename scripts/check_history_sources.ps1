@@ -3,8 +3,8 @@
 # latest revision id, check time) in data/history/1444/citations.json.
 # Titles the API reports as missing are listed and make the script fail: a
 # citation is kept only if the article really exists.
-#   powershell -ExecutionPolicy Bypass -File scripts\check_history_sources.ps1 [-Titles build\history_titles.txt]
-param([string]$Titles = "build\history_titles.txt")
+#   powershell -ExecutionPolicy Bypass -File scripts\check_history_sources.ps1 [-Titles build\history_titles.txt] [-Dataset data\history\1444]
+param([string]$Titles = "build\history_titles.txt", [string]$Dataset = "data\history\1444")
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 
@@ -66,7 +66,7 @@ $doc = [ordered]@{
     missing = @($missing)
     articles = $results
 }
-$out = Join-Path $root "data\history\1444\citations.json"
+$out = Join-Path (Join-Path $root $Dataset) "citations.json"
 [System.IO.File]::WriteAllText($out, ($doc | ConvertTo-Json -Depth 6), (New-Object System.Text.UTF8Encoding($false)))
 Write-Output "checked $($wanted.Count) titles: $($results.Count) found, $($missing.Count) missing"
 if ($missing.Count -gt 0) {

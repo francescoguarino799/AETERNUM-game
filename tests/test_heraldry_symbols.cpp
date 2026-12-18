@@ -525,13 +525,20 @@ TEST(HeraldrySymbols, NoApprovalIsSimulated) {
     const json human = json::parse(in, nullptr, false);
     ASSERT_FALSE(human.is_discarded());
     std::set<std::string> approved;
-    for (const json& d : human.value("decisions", json::array()))
+    for (const json& d : human.value("decisions", json::array())) {
+        // P2-R: an acceptance for use in the game is the owner's (never a made-up person) and certifies nothing historical.
+        if (d.value("scope", std::string{}) == "in_game_use") {
+            EXPECT_EQ(d.value("authority", std::string{}), "project_owner");
+            EXPECT_EQ(d.value("reviewer", std::string{}), "project_owner");
+            continue;
+        }
         if (d.value("decision", std::string{}) == "approved") {
             const std::string who = d.value("reviewer", std::string{});
             EXPECT_TRUE(who.rfind("person:", 0) == 0 || who.rfind("github:", 0) == 0) << who;
             EXPECT_GT(who.size(), 7u) << "a reviewer with a name";
             approved.insert(d.value("entity", std::string{}));
         }
+    }
     const heraldry::Registry r = real_registry();
     for (const auto& [id, rec] : r.records)
         for (const heraldry::Symbol& s : rec.symbols) {
@@ -567,7 +574,9 @@ TEST(HeraldrySymbols, EverySymbolDeclaresItsDesignType) {
             }
             if (s.source.from_project()) {
                 ++project;
-                EXPECT_EQ(s.design, heraldry::DesignType::HistoricalReconstruction) << id << ": drawn from a blazon a source gives";
+                // ED-3.9: a drawing of the project from a sourced blazon; an image generated with Figma AI says so.
+                EXPECT_EQ(s.design, s.source.from_figma() ? heraldry::DesignType::AiReconstruction : heraldry::DesignType::HistoricalReconstruction)
+                    << id << ": drawn from a blazon a source gives";
                 if (s.source.from_figma()) {  // Figma studio: traced back to the file and node, never documented before a person's review
                     EXPECT_EQ(s.source.figma_file_url.rfind("https://www.figma.com/design/", 0), 0u) << id;
                     EXPECT_FALSE(s.source.figma_node.empty() || s.source.generation_prompt.empty()) << id;
@@ -706,4 +715,55 @@ TEST(HeraldryP2, EveryNationHasAnEmblemAndTheOriginalsSaySoInTheInterface) {
         EXPECT_EQ(c.status.find("verificato"), std::string::npos) << n.entity_id << ": no person has approved it";
     }
     EXPECT_EQ(originals, 158);
+}
+
+// --- P2-R: the project owner's acceptance of every symbol for use in the game -----------------------------------------
+
+TEST(HeraldryP2R, EverySymbolIsAcceptedForUseAndNoneIsCertifiedHistorically) {
+    const heraldry::Registry reg = real_registry();
+    int accepted = 0, originals = 0;
+    for (const world::Nation& n : campaign().nations) {
+        const heraldry::Record* r = reg.find(n.entity_id);
+        ASSERT_NE(r, nullptr) << n.entity_id;
+        for (const heraldry::Symbol& s : r->symbols) {
+            SCOPED_TRACE(s.file);
+            EXPECT_TRUE(s.usage.approved);
+            EXPECT_EQ(s.usage.authority, "project_owner");
+            EXPECT_EQ(s.usage.reviewer, "project_owner") << "no person's name is made up";
+            EXPECT_EQ(s.usage.scope, "in_game_use");
+            EXPECT_FALSE(s.usage.date.empty());
+            // Acceptance for use is not a historical verification: nothing became verified.
+            EXPECT_NE(s.status, heraldry::Status::Verified);
+            EXPECT_NE(s.historical, heraldry::HistoricalStatus::VerifiedHistorically);
+            if (s.source.from_original()) {
+                ++originals;
+                EXPECT_EQ(s.historical, heraldry::HistoricalStatus::Unverified);
+                EXPECT_EQ(s.source.license_status.rfind("pending_owner_decision", 0), 0u) << "the licence is a separate decision";
+            }
+            accepted += s.usage.approved ? 1 : 0;
+        }
+        // The interface says "accepted", and for a historical symbol that its history is still to be verified.
+        const game::CardSymbol c = game::card_symbol(&reg, n.entity_id);
+        const heraldry::Symbol* p = heraldry::primary_symbol(*r);
+        ASSERT_NE(p, nullptr);
+        EXPECT_NE(c.status.find("accettato"), std::string::npos) << n.entity_id << ": " << c.status;
+        if (p->source.from_original()) EXPECT_NE(c.status.find("non storico"), std::string::npos) << n.entity_id;
+        else EXPECT_NE(c.status.find("verifica storica da fare"), std::string::npos) << n.entity_id << ": " << c.status;
+    }
+    EXPECT_EQ(accepted, 328);
+    EXPECT_EQ(originals, 158);
+}
+
+TEST(HeraldryP2R, AnAcceptanceWithoutScopeDateOrAuthorityIsRefused) {
+    Sample s = sample("p2r_usage");
+    s.symbol()["usage_approval"] = {{"status", "approved"}, {"authority", "project_owner"}, {"scope", "in_game_use"}, {"reviewer", "project_owner"}, {"date", "2026-12-02"}};
+    s.write();
+    EXPECT_FALSE(has(s.check(), "heraldry.usage"));
+    s.symbol()["usage_approval"]["reviewer"] = "assistant:claude";  // not the owner, not a person
+    s.write();
+    EXPECT_TRUE(has(s.check(), "heraldry.usage"));
+    s.symbol()["usage_approval"]["reviewer"] = "project_owner";
+    s.symbol()["usage_approval"]["scope"] = "historical";
+    s.write();
+    EXPECT_TRUE(has(s.check(), "heraldry.usage"));
 }

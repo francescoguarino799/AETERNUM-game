@@ -426,14 +426,15 @@ TEST(Military, SavedArmiesResumeTheirMarch) {
     EXPECT_EQ(saved.province, s.state().armies.at(id).province);
     EXPECT_EQ(saved.order.destination, goal);
     EXPECT_EQ(saved.order.days_marched, s.state().armies.at(id).order.days_marched);
-    EXPECT_TRUE(saved.order.path.empty()) << "the route is derived, not saved";
+    // ED-3.7B (format 35): the route taken is saved; found again on another day it could go another way.
+    EXPECT_EQ(saved.order.path, s.state().armies.at(id).order.path) << "the route is saved as it was taken";
     EXPECT_EQ(back->checksum(), s.checksum());
     sim::install_core_rules(*back);
     sim::install_economy(*back, er, &*map);
     sim::install_military(*back, mr, graph);
     s.advance(90);
     back->advance(90);
-    EXPECT_EQ(back->checksum(), s.checksum()) << "the rebuilt route continues the same march";
+    EXPECT_EQ(back->checksum(), s.checksum()) << "the saved route continues the same march";
     EXPECT_EQ(back->state().armies.at(id).province, goal);
 }
 

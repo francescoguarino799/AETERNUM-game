@@ -9,6 +9,13 @@ carica, che ne è un prodotto generato.
 **Tutto è in bozza.** Nessun dato è `verified`: la verifica è un atto umano
 (revisore `github:<utente>` o `person:<nome>`) che il generatore non compie mai.
 
+Dalla Fase 5.1 la ricerca storica nuova segue la metodologia di
+[history/HISTORICAL_METHODOLOGY.md](history/HISTORICAL_METHODOLOGY.md) e si
+registra nel livello di ricerca (`data/history/research/`, schema in
+[history/HISTORICAL_PROVENANCE_SCHEMA.md](history/HISTORICAL_PROVENANCE_SCHEMA.md)).
+Questo dataset del 1444 non è stato convertito: resta il primo strato, con i
+limiti dichiarati qui sotto.
+
 ## File
 
 ```

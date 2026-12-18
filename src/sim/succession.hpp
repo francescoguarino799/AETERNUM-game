@@ -20,7 +20,8 @@ struct MilitaryRules;
 [[nodiscard]] ActionResult can_unite_crowns(const GameState& state, const std::string& junior, const std::string& senior);
 // One person on both thrones. kind: personal (its foreign policy follows) | common_ruler (it keeps its own).
 ActionResult unite_crowns(GameState& state, const std::string& junior, const std::string& senior, const std::string& kind, const std::string& why);
-void dissolve_union(GameState& state, const std::string& junior, const std::string& why);
+// ED-3.6: a crown separated (not incorporated) leaves the former senior a dynastic claim on its capital, with an expiry.
+void dissolve_union(GameState& state, const std::string& junior, const std::string& why, bool leaves_claim = true);
 // The states of a union become one, by a lawful act after long years together; not a conquest.
 [[nodiscard]] ActionResult can_incorporate(const GameState& state, const MilitaryRules& rules, const std::string& senior, const std::string& junior);
 ActionResult incorporate(GameState& state, const MilitaryRules& rules, const std::string& senior, const std::string& junior, bool record = true);

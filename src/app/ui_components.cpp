@@ -213,7 +213,9 @@ void Application::draw_state_card_ui() {
     spec.offset = (1.0f - panel_slide_.eased()) * (spec.max_width + 40.0f);
     game::CardSymbol symbol;
     if (card.is_state) {
-        symbol = game::card_symbol(heraldry_ ? &*heraldry_ : nullptr, card.entity);
+        // ED-3.4: the symbol of the state's current heraldic version (the same as the map and every list).
+        if (const auto known = state_symbols_.find(card.tag); known != state_symbols_.end()) symbol = known->second;
+        else symbol = game::card_symbol(heraldry_ ? &*heraldry_ : nullptr, card.entity);
         // Phase 2.12.1: the documented symbol, or the provisional mark (the caption under the map says which).
         if (const EmblemTexture* image = state_mark(card.tag, true); image != nullptr && image->texture != 0 && (bench_skip_ & kSkipEmblem) == 0) {
             spec.emblem = image->texture;
@@ -517,6 +519,43 @@ void Application::draw_state_card_ui() {
         int row_index = 0;
         for (const game::CardSection& sec : page->sections) {
             if (!sec.title.empty()) heading(sec.title);
+            // ED-3.4: a strip of images (symbols, flags, variants, versions) on the parchment plate, with captions.
+            if (!sec.images.empty()) {
+                const float ih = sec.title == "Identità araldica" ? 104.0f : 64.0f, ig = t.size("space.3");
+                const float cap_h = note_lh * 2;
+                float ix = area.x;
+                for (std::size_t k = 0; k < sec.images.size(); ++k) {
+                    const game::CardImage& im = sec.images[k];
+                    const float iw = std::max(ih * 0.6f, std::min(ih * 1.6f, ih * im.aspect));
+                    // Wide enough for its caption and note: they never run into the next image.
+                    const float cell = std::max({iw, 72.0f, c.text_width(ui::Face::UiBold, note_size, im.caption) + 8.0f,
+                                                 im.note.empty() ? 0.0f : std::min(area.w, c.text_width(ui::Face::Ui, note_size, im.note) + 8.0f)});
+                    if (ix > area.x && ix + cell > area.x + area.w) {
+                        ix = area.x;
+                        y += ih + cap_h + ig;
+                    }
+                    if (draw && visible(y, ih + cap_h)) {
+                        const ui::Rect box{ix, y, std::max(iw, 72.0f), ih};  // the plate fits the image; the caption may be wider
+                        c.fill(box, ui::Rgba{game::kSymbolPlate[0], game::kSymbolPlate[1], game::kSymbolPlate[2], 255});
+                        const EmblemTexture* tex = emblem_texture(im.key, true);
+                        if (tex != nullptr && tex->texture != 0) {
+                            const float a = tex->height > 0 ? static_cast<float>(tex->width) / static_cast<float>(tex->height) : im.aspect;
+                            float dw = ih - 6, dh = ih - 6;
+                            if (a >= (box.w - 6) / (ih - 6)) dh = (box.w - 6) / a, dw = box.w - 6;
+                            else dw = dh * a;
+                            c.image(tex->texture, ui::Rect{ix + (box.w - dw) * 0.5f, y + (ih - dh) * 0.5f, dw, dh});
+                        } else {
+                            c.text(ui::Face::Ui, note_size, "immagine assente", ix + 4, c.centred_baseline(ui::Face::Ui, note_size, y, ih), t.color("status.warning"));
+                        }
+                        c.frame(box, 1, t.color("line.subtle"));
+                        c.text(ui::Face::UiBold, note_size, im.caption, ix, c.centred_baseline(ui::Face::Ui, note_size, y + ih + 2, note_lh), t.color("text.primary"), true);
+                        if (!im.note.empty())
+                            c.text(ui::Face::Ui, note_size, im.note, ix, c.centred_baseline(ui::Face::Ui, note_size, y + ih + 2 + note_lh, note_lh), t.color("text.secondary"), true);
+                    }
+                    ix += cell + ig;
+                }
+                y += ih + cap_h + ig;
+            }
             for (const game::CardChart& chart : card.charts) {
                 if (chart.section != sec.title || chart.points.size() < 2) continue;
                 if (draw && visible(y, chart_h)) {

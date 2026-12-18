@@ -6,11 +6,16 @@
 
 #include <array>
 #include <cstdint>
+#include <filesystem>
+#include <optional>
 #include <string>
 #include <vector>
 
 #include "game/state_card.hpp"
+#include "heraldry/composition.hpp"
 #include "heraldry/heraldry.hpp"
+#include "sim/simulation.hpp"
+#include "sim/statehood.hpp"
 
 namespace aeternum::game {
 
@@ -50,8 +55,28 @@ inline constexpr std::array<std::uint8_t, 3> kProvisionalLight{236, 226, 200}, k
 [[nodiscard]] ProvisionalMark provisional_mark(std::array<std::uint8_t, 3> colour, int width = kProvisionalMarkWidth, int height = kProvisionalMarkHeight);
 
 // Appends the "Simbolo" tab (kind, period, verification, source, author,
-// licence, other symbols); for an entity without symbol, says so.
-void add_symbol_section(StateCard& card, const heraldry::Registry* registry);
+// licence, other symbols); for an entity without symbol, says so. ED-3.4: with the campaign's heraldic record, the
+// current version (an image of the registry, an original composition, a provisional mark), its identity, provenance,
+// adoption, flag and colours, its variants, the chronology of versions and the houses with their arms.
+void add_symbol_section(StateCard& card, const heraldry::Registry* registry, const sim::GameState* state = nullptr, const heraldry::Catalog* catalog = nullptr,
+                        const sim::StatehoodRules* statehood = nullptr);  // statehood: the regimes' names
+
+// --- ED-3.4: the symbol of the campaign --------------------------------------------------------------------------------
+// What stands for the state now, by its heraldic record (sim/heraldry_evolution): the registry's symbol of the entity a
+// version shows (the scenario's, a restored one), an original composition (its "file" is a heraldry: key), or the
+// provisional mark (present = false). Without a record: card_symbol(registry, entity).
+[[nodiscard]] CardSymbol state_symbol(const heraldry::Registry* registry, const sim::GameState* state, const std::string& tag, const std::string& entity);
+// Keys of images the app renders instead of decoding a file: a composition in a variant (with the ornament of its
+// regime), its flag, a variant of an image of the registry (monochrome, or under an ornament).
+[[nodiscard]] std::string composition_key(const std::string& composition, heraldry::Variant variant, const std::string& ornament = "");
+[[nodiscard]] std::string flag_key(const std::string& composition);
+[[nodiscard]] std::string asset_variant_key(const std::string& file, heraldry::Variant variant, const std::string& ornament = "");
+[[nodiscard]] bool is_heraldic_key(const std::string& key);
+// The pixels of a heraldic key (an image of the registry is decoded from `root`); empty and `error` when the key is
+// unreadable or its image is missing: the caller shows the provisional mark, never crashes.
+[[nodiscard]] std::optional<heraldry::Raster> render_heraldic_key(const heraldry::Catalog& catalog, const std::filesystem::path& root, const std::string& key,
+                                                                  std::string& error);
+inline constexpr int kCompositionHeight = 128;
 
 // Map emblems go with the state names and follow their size: none while the
 // name is small (the map stays readable at low zoom), then growing with it up

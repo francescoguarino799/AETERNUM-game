@@ -147,6 +147,8 @@ for (const n of campaign.nations) {
     attested: primary && (primary.attested_from || primary.attested_to) ? `${primary.attested_from}–${primary.attested_to}` : '',
     asset: primary?.file || '', design_type: primary?.design_type || '', source: sourceText, license: src.license || '',
     historical_status: byOriginal ? 'ORIGINALE_AETERNUM' : primary?.historical_status || 'MANCANTE', class: invPrimary?.class || '', class_reason: invPrimary?.class_reason || '',
+    // P2-R: the owner's acceptance for use in the game, apart from the historical review.
+    usage_approval: primary?.usage_approval ? `approved (${primary.usage_approval.authority}, ${primary.usage_approval.date})` : '',
     human_review: primary ? (hr ? hr.decision : 'pending_review') : '', human_reviewer: hr?.reviewer || '',
     assistant_proposal: proposal ? proposal.proposed_decision : '',
     missing_reason: !symbols.length ? (rec?.missing_reason || '') : '',

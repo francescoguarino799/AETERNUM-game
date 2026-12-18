@@ -15,6 +15,7 @@
 #include "game/map_query.hpp"
 #include "game/politics.hpp"
 #include "ui/palette.hpp"
+#include "sim/territory.hpp"
 
 namespace aeternum::app {
 
@@ -235,6 +236,32 @@ void Application::update_state_highlight() {
 bool Application::change_owner(const std::string& province_id, const std::string& tag) {
     ++card_revision_;  // phase 2.9: the national panel's model is built again
     if (!campaign_ || !political_) return false;
+    // ED-3.5: in a running game the owner changes through the simulation (history, capitals, claims), then the map follows.
+    if (sim_ && campaign_ == &sim_->state().campaign && campaign_->state(province_id)) {
+        sim::GameState& gs = sim_->state();
+        if (!tag.empty()) {
+            sim::TransferRequest q;
+            q.provinces = {province_id};
+            q.to = tag;
+            q.kind = "developer";
+            q.category = "administrative";
+            q.cause = "strumento sviluppatore";
+            q.source = "developer";
+            if (const sim::TransferResult r = sim::transfer_provinces(gs, q); !r.ok) {
+                std::cerr << "owner: " << r.error << "\n";
+                return false;
+            }
+        } else if (const std::string before = campaign_->state(province_id)->owner; !before.empty()) {
+            sim::TerritorialEvent header;
+            header.kind = "developer";
+            header.category = "administrative";
+            header.state = before;
+            header.cause = "strumento sviluppatore: provincia senza Stato";
+            header.source = "developer";
+            sim::TerritoryScope scope(gs, header);
+            sim::record_province_change(gs, province_id, {gs.today, "owner", 0, 0, before, {}});
+        }
+    }
     const game::PoliticalMap::Change change = political_->set_owner(*campaign_, province_id, tag);
     if (!change.ok) {
         std::cerr << "owner: " << change.error << "\n";

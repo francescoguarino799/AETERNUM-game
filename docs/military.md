@@ -552,8 +552,7 @@ Europa Universalis IV, ma senza teletrasporto, ora vale questa regola:
     allora la sua via.
 - **Salvataggi:** nessun campo nuovo. Il rientro si ricava dalla posizione,
   dalle relazioni e dalle tregue salvate; l'ordine di rientro è un normale
-  ordine salvato, e il percorso viene ricostruito dopo il caricamento con le
-  stesse regole.
+  ordine salvato, con il suo percorso (dal formato 35, ED-3.7B).
 
 Una pace conclusa senza diplomazia (`make_peace` da sola, senza tregua) non
 concede il diritto di rientro. Nel gioco e in `aeternum_sim` la pace passa
@@ -871,7 +870,7 @@ volutamente i saldi economici rispetto alle misure P0.3.
 | rifornimenti (‰) | sì | formato 17; assente = 1000 |
 | comandante, battaglia, ritirata | sì | |
 | destinazione, provincia successiva, giorni marciati | sì | |
-| percorso | **no** | ricostruito il primo giorno dopo il caricamento con lo stesso algoritmo deterministico |
+| percorso | sì (dal formato 35, ED-3.7B) | prima del 35 era ricostruito dopo il caricamento: con le stagioni (E4.1) il costo dipende dal giorno, e la via ritrovata poteva essere un'altra; un salvataggio del 34 lo ricostruisce ancora così |
 
 Salvati anche addestramenti, comandanti, battaglie, avanzamento delle
 occupazioni e contatori degli id (formato 4, docs/simulation.md); dal formato

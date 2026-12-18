@@ -1,0 +1,384 @@
+{
+ "schema": "aeternum-history-territory/1",
+ "start_date": "1492-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "rules": [
+  {
+   "id": "t.savoia.savoia",
+   "provinces": [
+    "savoia",
+    "aosta",
+    "torino",
+    "nizza"
+   ],
+   "owner": "savoia",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Savoy"
+    }
+   ],
+   "notes": "Torino comprende il marchesato di Saluzzo."
+  },
+  {
+   "id": "t.monferrato.monferrato",
+   "provinces": [
+    "monferrato"
+   ],
+   "owner": "monferrato",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "March of Montferrat"
+    }
+   ]
+  },
+  {
+   "id": "t.milano.como",
+   "provinces": [
+    "como",
+    "milano",
+    "cremona",
+    "parma"
+   ],
+   "owner": "milano",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Milan"
+    }
+   ]
+  },
+  {
+   "id": "t.genova.genova",
+   "provinces": [
+    "genova",
+    "ponente"
+   ],
+   "owner": "genova",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Genoa"
+    }
+   ]
+  },
+  {
+   "id": "t.genova.corsica",
+   "provinces": [
+    "corsica"
+   ],
+   "owner": "genova",
+   "owner_status": "attributed",
+   "confidence": "medium",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "History of Corsica"
+    }
+   ],
+   "notes": "Dal 1453 governata dal Banco di San Giorgio, istituzione genovese."
+  },
+  {
+   "id": "t.mantova.mantova",
+   "provinces": [
+    "mantova"
+   ],
+   "owner": "mantova",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Marquisate of Mantua"
+    }
+   ]
+  },
+  {
+   "id": "t.venezia.bergamo",
+   "provinces": [
+    "bergamo",
+    "verona",
+    "padova",
+    "venezia",
+    "friuli"
+   ],
+   "owner": "venezia",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Venice"
+    }
+   ]
+  },
+  {
+   "id": "t.ferrara.ferrara",
+   "provinces": [
+    "ferrara",
+    "modena"
+   ],
+   "owner": "ferrara",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Ferrara"
+    }
+   ],
+   "notes": "Il Polesine di Rovigo è veneziano dal 1484 (pace di Bagnolo): a questa granularità resta nella provincia di Ferrara."
+  },
+  {
+   "id": "t.lucca.lucca",
+   "provinces": [
+    "lucca"
+   ],
+   "owner": "lucca",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Lucca"
+    }
+   ]
+  },
+  {
+   "id": "t.firenze.firenze",
+   "provinces": [
+    "firenze",
+    "pisa",
+    "arezzo"
+   ],
+   "owner": "firenze",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Florence"
+    }
+   ]
+  },
+  {
+   "id": "t.siena.siena",
+   "provinces": [
+    "siena"
+   ],
+   "owner": "siena",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Republic of Siena"
+    }
+   ],
+   "notes": "Comprende la signoria di Piombino (Appiani), non distinta a questa granularità."
+  },
+  {
+   "id": "t.stato_chiesa.bologna",
+   "provinces": [
+    "bologna"
+   ],
+   "owner": "stato_chiesa",
+   "owner_status": "attributed",
+   "local_authority": "bologna",
+   "confidence": "medium",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Giovanni II Bentivoglio"
+    }
+   ]
+  },
+  {
+   "id": "t.stato_chiesa.romagna",
+   "provinces": [
+    "romagna"
+   ],
+   "owner": "stato_chiesa",
+   "owner_status": "attributed",
+   "confidence": "low",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Papal States"
+    }
+   ],
+   "notes": "Sovranità papale, ma le città sono di vicari e signori (Riario a Forlì e Imola, Manfredi a Faenza, Malatesta a Rimini); Ravenna è veneziana dal 1441 al 1509."
+  },
+  {
+   "id": "t.urbino.urbino",
+   "provinces": [
+    "urbino"
+   ],
+   "owner": "urbino",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Duchy of Urbino"
+    }
+   ]
+  },
+  {
+   "id": "t.stato_chiesa.marche",
+   "provinces": [
+    "marche",
+    "perugia",
+    "patrimonio",
+    "roma",
+    "vatican"
+   ],
+   "owner": "stato_chiesa",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Papal States"
+    }
+   ]
+  },
+  {
+   "id": "t.napoli.abruzzo",
+   "provinces": [
+    "abruzzo",
+    "terra_di_lavoro",
+    "napoli",
+    "capitanata",
+    "bari",
+    "otranto",
+    "basilicata",
+    "calabria_citra",
+    "calabria_ultra"
+   ],
+   "owner": "napoli",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Naples"
+    }
+   ]
+  },
+  {
+   "id": "t.sicilia.val_di_mazara",
+   "provinces": [
+    "val_di_mazara",
+    "val_demone",
+    "val_di_noto",
+    "malta"
+   ],
+   "owner": "sicilia",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Sicily"
+    }
+   ],
+   "notes": "Malta è un feudo del regno di Sicilia."
+  },
+  {
+   "id": "t.sardegna.logudoro",
+   "provinces": [
+    "logudoro",
+    "cagliari"
+   ],
+   "owner": "sardegna",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Kingdom of Sardinia"
+    }
+   ]
+  },
+  {
+   "id": "t.san_marino.san_marino",
+   "provinces": [
+    "san_marino"
+   ],
+   "owner": "san_marino",
+   "owner_status": "attributed",
+   "confidence": "high",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "History of San Marino"
+    }
+   ]
+  },
+  {
+   "id": "t.monaco.monaco",
+   "provinces": [
+    "monaco"
+   ],
+   "owner": "monaco",
+   "owner_status": "attributed",
+   "confidence": "medium",
+   "status": "draft",
+   "basis": "dominant holder of most of this unit on 1492-01-01 (approximation at the granularity of the Italian pilot provinces)",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Monaco"
+    }
+   ]
+  }
+ ]
+}

@@ -38,7 +38,8 @@ ui::Rect rect_of(const game::ScreenBox& b) { return ui::Rect{b.x0, b.y0, b.x1 - 
 // Phase 2.14: 9-16 the audio, 17 «Riduci animazioni» (the inverse of 7, which scripts of earlier phases use).
 const char* const kOptionIds[] = {"display.mode",  "display.size", "display.vsync", "map.names",     "map.emblems",      "map.rivers",
                                   "game.autosave", "ui.animations", "ui.scale",     "audio.master",  "audio.music",      "audio.ui",
-                                  "audio.game",    "audio.ambient", "audio.mute",   "audio.mute_music", "audio.mute_effects", "ui.reduce_motion"};
+                                  "audio.game",    "audio.ambient", "audio.mute",   "audio.mute_music", "audio.mute_effects", "ui.reduce_motion",
+                                  "game.autosave_every", "game.autosave_copies"};  // phase 4.4: 18-19
 
 // Volumes: 0 to 100% in steps of 10, as a choice (arrows, Left and Right with the focus).
 std::vector<std::string> volume_labels() {
@@ -49,7 +50,13 @@ std::vector<std::string> volume_labels() {
 
 std::vector<std::string> autosave_labels() {
     std::vector<std::string> out;
-    for (const int m : autosave_choices()) out.push_back(m == 0 ? "Disattivato" : m == 1 ? "Ogni mese" : m == 12 ? "Ogni anno" : "Ogni " + std::to_string(m) + " mesi");
+    for (const int m : autosave_choices()) out.push_back(m == 1 ? "Ogni mese" : m == 12 ? "Ogni anno" : m % 12 == 0 ? "Ogni " + std::to_string(m / 12) + " anni" : "Ogni " + std::to_string(m) + " mesi");
+    return out;
+}
+
+std::vector<std::string> autosave_copy_labels() {
+    std::vector<std::string> out;
+    for (const int n : autosave_copy_choices()) out.push_back(std::to_string(n) + " copie");
     return out;
 }
 
@@ -154,6 +161,11 @@ void Application::abandon_game() {
     open_menu();
 }
 
+// Phase 4.9: a rename that no file holds yet is said before the game is left (it would be lost with it).
+std::string Application::unsaved_rename_warning() const {
+    return sim_ && campaign_name_unsaved_ ? " Il nuovo nome della campagna, «" + campaign_identity_.name + "», non è ancora in nessun salvataggio e andrà perso." : std::string();
+}
+
 // Phase 2.13: F5 updates the one quick save (quicksave.json; the previous one stays as quicksave.json.bak), F9 loads it.
 bool Application::quick_save(std::string& message) {
     if (busy_saving()) {
@@ -162,12 +174,162 @@ bool Application::quick_save(std::string& message) {
     }
     std::string error;
     // Written on another thread: poll_write_job says when it is in place (a toast), the game goes on meanwhile.
-    if (start_save_job(game::kQuickSaveFile, game::SaveKind::Quick, "", error)) {
+    // Phase 4.9B: F5 replaces only the quick save this session knows (it loaded or wrote it, and its bytes are still
+    // those). Any other one, another session's or one left by an earlier game, is asked about first; the write checks
+    // the file again under the folder's lock, so a change in between is refused too.
+    const std::filesystem::path quick = saves_dir_ / game::kQuickSaveFile;
+    const game::FileVersion now = game::file_version(quick);
+    const auto known = known_versions_.find(quick);
+    if (now.exists && (known == known_versions_.end() || known->second != now || !now.readable)) {
+        if (shell_.top() == Page::QuickLoadConfirm) shell_.back();
+        if (shell_.scene() == Scene::Map && !shell_.is_open(Page::Pause)) open_pause();  // the question over the stopped game
+        refresh_saves();
+        quick_conflict_ = QuickConflict{now, known != known_versions_.end()};
+        std::cout << "quick save: quicksave.json " << (known != known_versions_.end() ? "was changed by another session" : "is not known to this session")
+                  << ": asked first, nothing written" << std::endl;
+        message = "Salvataggio rapido in attesa di una scelta: il file esistente non è quello che questa sessione conosce";
+        return false;
+    }
+    if (start_save_job(quick, game::SaveKind::Quick, "", error, now)) {
         message = "Salvataggio rapido in corso…";
         return true;
     }
     message = "Salvataggio rapido non riuscito: " + error;
     return false;
+}
+
+// --- phase 4.9B: leaving a game with unsaved changes, and the quick save of another session -------------------------
+
+std::string Application::fresh_save_name() const {
+    if (!sim_) return {};
+    const world::Nation* n = campaign_ ? campaign_->nation(sim_->state().player) : nullptr;
+    const std::string base = game::suggest_save_name(n ? n->name : std::string(), sim::format_iso(sim_->state().date()));
+    // Phase 4.3: a suggestion never names a file that exists (a new save stays new); 4.4: only the player's own folder.
+    std::vector<sim::SaveInfo> own;
+    for (const sim::SaveInfo& s : saves_)
+        if (s.path.parent_path() == saves_dir_) own.push_back(s);
+    std::string name = base;
+    std::error_code ec;
+    for (int k = 2; k < 100 && (game::find_save_named(own, name) || std::filesystem::exists(game::save_path(saves_dir_, name), ec)); ++k)
+        name = base + " (" + std::to_string(k) + ")";
+    return name;
+}
+
+std::string Application::unsaved_changes() const {
+    if (!sim_ || !shell_.game_in_progress() || sim_->state().player.empty()) return {};
+    std::string out;
+    if (sim_->checksum() != saved_checksum_)
+        out = saved_date_.empty() ? "La partita è andata avanti e non è ancora in nessun salvataggio."
+                                  : "La partita è andata avanti dall'ultimo salvataggio o caricamento (data di gioco " + saved_date_ + ").";
+    if (campaign_name_unsaved_) out += (out.empty() ? "" : " ") + std::string("Il nuovo nome della campagna, «") + campaign_identity_.name + "», non è stato salvato.";
+    return out;
+}
+
+bool Application::ask_exit(ExitIntent intent) {
+    std::string changes = unsaved_changes();
+    if (changes.empty()) return false;
+    if (shell_.scene() == Scene::Start) open_menu();  // the question is drawn over the menu or over the pause
+    if (shell_.scene() == Scene::Map) {
+        if (shell_.top() == Page::QuickLoadConfirm) shell_.back();
+        if (!shell_.is_open(Page::Pause)) open_pause();  // the calendar stops while the question is open
+    }
+    refresh_saves();
+    exit_question_ = ExitQuestion{intent, std::move(changes), false, fresh_save_name()};
+    std::cout << "exit: " << (intent == ExitIntent::Quit ? "quit" : "abandon") << " asked with unsaved changes: " << exit_question_->changes << std::endl;
+    return true;
+}
+
+void Application::leave(ExitIntent intent) {
+    exit_question_.reset();
+    if (intent == ExitIntent::Quit) {
+        std::cout << "exit: the program closes" << std::endl;
+        running_ = false;
+        return;
+    }
+    while (shell_.top() && shell_.top() != Page::Pause) shell_.back();  // the abandon question belongs over the pause
+    if (shell_.open(Page::AbandonConfirm)) abandon_game();
+}
+
+void Application::draw_exit_question(ui::Context& c) {
+    if (!exit_question_) return;
+    ExitQuestion& q = *exit_question_;
+    if (q.saving) {
+        // The save ended without the program leaving and without poll_write_job's answer (refused before its write began,
+        // e.g. the name taken meanwhile): the question is over and the reason said.
+        if (pending_.kind == PendingKind::None && !write_job_) {
+            exit_question_.reset();
+            if (op_error_.empty()) {
+                op_error_title_ = "Salvataggio non riuscito";
+                op_error_ = (save_result_.empty() ? std::string("il salvataggio non è stato scritto.") : save_result_) +
+                            " Il gioco non è stato chiuso: la partita è aperta com'era, niente è andato perso.";
+            }
+        }
+        return;
+    }
+    if (pending_.kind != PendingKind::None || !op_error_.empty()) return;
+    const bool quit = q.intent == ExitIntent::Quit;
+    const std::string leave_label = quit ? "Esci senza salvare" : "Abbandona senza salvare";
+    const std::string body = q.changes + " «Salva» scrive un nuovo salvataggio, «" + q.save_name + "», e " + (quit ? "chiude il gioco" : "torna al menu principale") +
+                             " solo se la scrittura riesce; se non riesce resti nella partita e ti viene detto perché. «" + leave_label +
+                             "» perde queste modifiche. «Annulla» torna alla partita com'è.";
+    const ui::ConfirmResult r = ui::confirm(c, "exit.unsaved", "Ci sono modifiche non salvate", body, "Salva", "Annulla", false, leave_label);
+    if (r == ui::ConfirmResult::Confirm) {
+        std::cout << "exit: save first, as «" << q.save_name << "»" << std::endl;
+        q.saving = true;
+        request_save(q.save_name, false);
+    } else if (r == ui::ConfirmResult::Extra) {
+        std::cout << "exit: leaving without saving (chosen)" << std::endl;
+        leave(q.intent);
+    } else if (r == ui::ConfirmResult::Cancel) {
+        std::cout << "exit: cancelled, the game stays as it is" << std::endl;
+        exit_question_.reset();
+    }
+}
+
+void Application::draw_quick_conflict(ui::Context& c) {
+    if (!quick_conflict_ || exit_question_ || pending_.kind != PendingKind::None || !op_error_.empty()) return;
+    const QuickConflict q = *quick_conflict_;
+    std::string detail;
+    for (const sim::SaveInfo& s : saves_) {
+        if (s.path.parent_path() != saves_dir_ || game::utf8_path(s.path.filename()) != game::kQuickSaveFile || !s.loadable) continue;
+        const sim::SaveMeta& m = s.meta;
+        const auto d = sim::parse_date(m.game_date);
+        detail = " Contiene: " + (m.campaign.name.empty() ? std::string() : m.campaign.name + ", ") + (m.player_name.empty() ? std::string("Osservatore") : m.player_name) +
+                 ", data di gioco " + (m.game_date.empty() ? std::string("non disponibile") : d ? sim::format_it(*d) : m.game_date) + ", salvato il " +
+                 game::local_time_label(m.saved_at) + (m.campaign.id == campaign_identity_.id ? " (questa campagna)." : " (un'altra campagna).");
+    }
+    const std::string body = std::string(q.known ? "Il salvataggio rapido («quicksave.json») è stato cambiato da un'altra sessione del gioco dopo che questa partita "
+                                                   "l'aveva caricato o salvato."
+                                                 : "Il salvataggio rapido («quicksave.json») non è stato scritto né caricato da questa sessione: può essere di "
+                                                   "un'altra sessione del gioco aperta ora, o di una partita precedente.") +
+                             detail +
+                             " «Sovrascrivi comunque» lo sostituisce solo se nel frattempo non cambia ancora; il file di adesso resta come copia "
+                             "«quicksave.json.bak». «Salva con un nuovo nome» apre la pagina Salva e non lo tocca. «Annulla» lo lascia com'è.";
+    const ui::ConfirmResult r = ui::confirm(c, "quick.conflict", "Sostituire il salvataggio rapido?", body, "Sovrascrivi comunque", "Annulla", true, "Salva con un nuovo nome");
+    if (r == ui::ConfirmResult::None) return;
+    quick_conflict_.reset();
+    pause_notice_.clear();  // "waiting for a choice" is over, whatever the choice
+
+    if (r == ui::ConfirmResult::Confirm) {
+        std::cout << "quick save: overwrite confirmed, checked again when written" << std::endl;
+        if (std::string error; !start_save_job(saves_dir_ / game::kQuickSaveFile, game::SaveKind::Quick, "", error, q.version)) {
+            op_error_title_ = "Salvataggio rapido non riuscito";
+            op_error_ = error + ". Il salvataggio rapido è intatto.";
+        }
+    } else if (r == ui::ConfirmResult::Extra) {
+        std::cout << "quick save: a new name instead (the Save page)" << std::endl;
+        while (shell_.top() && shell_.top() != Page::Pause) shell_.back();
+        if (shell_.open(Page::Save)) {
+            refresh_saves();
+            save_name_.clear();  // the suggestion: a new file
+            save_result_.clear();
+            pause_notice_.clear();
+            c.focus().set("save.name", false);
+        }
+    } else {
+        std::cout << "quick save: cancelled, quicksave.json left as it was" << std::endl;
+        notify("Salvataggio rapido annullato: «quicksave.json» è rimasto com'era");
+    }
 }
 
 void Application::step_simulation(double seconds) {
@@ -201,7 +363,7 @@ void Application::open_menu_page(Page page) {
     while (!shell_.pages().empty()) shell_.back();
     if (!shell_.open(page)) return;
     menu_notice_.clear();
-    if (page == Page::Load) refresh_saves();
+    if (page == Page::Load) refresh_saves(), load_notice_.clear();
     if (ui_) ui_->states().forget("page.");  // a page opens at its top
 }
 
@@ -247,7 +409,6 @@ void Application::load_preferences() {
     if (!options_.emblems_given) options_.emblems = prefs_.emblems;
     show_rivers_ = prefs_.rivers;
     animations_ = prefs_.animations;
-    autosave_months_ = prefs_.autosave_months;
 }
 
 void Application::save_preferences_now() {
@@ -283,7 +444,9 @@ int Application::option_value(const std::string& id) const {
     if (id == "audio.mute") return prefs_.mute ? 1 : 0;
     if (id == "audio.mute_music") return prefs_.mute_music ? 1 : 0;
     if (id == "audio.mute_effects") return prefs_.mute_effects ? 1 : 0;
-    if (id == "game.autosave") return index_of(autosave_choices(), autosave_months_);
+    if (id == "game.autosave") return prefs_.autosave ? 1 : 0;
+    if (id == "game.autosave_every") return index_of(autosave_choices(), prefs_.autosave_months);
+    if (id == "game.autosave_copies") return index_of(autosave_copy_choices(), prefs_.autosave_copies);
     return 0;
 }
 
@@ -337,9 +500,11 @@ void Application::set_option(const std::string& id, int value) {
         apply_audio_prefs();
         if (id != "audio.mute" && id != "audio.mute_music" && on) play_cue(id == "audio.game" ? "game.battle" : "ui.select");  // hear the new level
     } else if (id == "game.autosave") {
-        const auto& months = autosave_choices();
-        if (value < 0 || value >= static_cast<int>(months.size())) return;
-        autosave_months_ = prefs_.autosave_months = months[static_cast<std::size_t>(value)];
+        prefs_.autosave = on;
+    } else if (id == "game.autosave_every" || id == "game.autosave_copies") {  // phase 4.4: only values of the list
+        const auto& values = id == "game.autosave_every" ? autosave_choices() : autosave_copy_choices();
+        if (value < 0 || value >= static_cast<int>(values.size())) return;
+        (id == "game.autosave_every" ? prefs_.autosave_months : prefs_.autosave_copies) = values[static_cast<std::size_t>(value)];
     } else {
         return;
     }
@@ -443,7 +608,8 @@ void Application::draw_menu_ui() {
         std::string reason = enabled ? std::string() : std::string("Un'operazione è in corso.");
         if (e.action == game::MenuAction::Continue && enabled && !game::continue_save(saves_)) {
             enabled = false;
-            reason = saves_.empty() ? "Nessun salvataggio nella cartella." : "Nessun salvataggio valido: i file presenti non si possono caricare (vedi «Carica partita»).";
+            const bool checking = std::any_of(saves_.begin(), saves_.end(), [](const sim::SaveInfo& i) { return i.checking; });  // phase 4.4
+            reason = checking ? "Verifica dei salvataggi in corso…" : saves_.empty() ? "Nessun salvataggio nella cartella." : "Nessun salvataggio valido: i file presenti non si possono caricare (vedi «Carica partita»).";
         }
         if (column_entry(c, std::string(e.id), e.label, e.icon, e.description, r, a * arrive, selected, enabled, reason) && enabled) menu_action(e.action);
     }
@@ -465,10 +631,17 @@ void Application::draw_menu_ui() {
     }
 
     // The page open from the column, or the question before quitting.
-    if (top == Page::QuitConfirm) {
+    // Phase 4.9B: with unsaved changes the quit page becomes the exit question (save, leave without saving, stay).
+    if (top != Page::QuitConfirm && top != Page::AbandonConfirm) exit_page_checked_ = false;
+    if (top == Page::QuitConfirm && !exit_page_checked_) {
+        exit_page_checked_ = true;
+        if (ask_exit(ExitIntent::Quit)) shell_.back();
+    }
+    if (top == Page::QuitConfirm && shell_.top() == Page::QuitConfirm) {
         const ui::ConfirmResult r =
             ui::confirm(c, "menu.quit", "Uscire da AETERNUM?",
-                        shell_.game_in_progress() ? "La partita in corso non viene salvata all'uscita." : "Il gioco si chiude. Le opzioni restano come le hai lasciate.",
+                        shell_.game_in_progress() ? "La partita in corso non viene salvata all'uscita." + unsaved_rename_warning()
+                                                  : "Il gioco si chiude. Le opzioni restano come le hai lasciate.",
                         "Esci", "Annulla");
         if (r == ui::ConfirmResult::Confirm) shell_.confirm_quit();
         else if (r == ui::ConfirmResult::Cancel) shell_.back();
@@ -477,6 +650,9 @@ void Application::draw_menu_ui() {
         draw_page(*top, rect_of(l.page), false);
         c.set_layer(ui::Layer::Hud);
     }
+    if (top == Page::Load) draw_load_confirm(c);  // phase 4.3: the questions of the Load page (deleting) from the menu too
+    draw_exit_question(c);
+    draw_recovery(c);  // phase 4.4: after an interrupted session, once its check is done
     draw_op_error(c);  // phase 2.13: a failed load says its cause; an operation in progress covers everything
     draw_pending(c);
 }
@@ -534,6 +710,7 @@ void Application::draw_pause() {
                 if (shell_.open(Page::Load)) {
                     refresh_saves();
                     pause_notice_.clear();
+                    load_notice_.clear();
                 }
                 break;
             case game::PauseAction::Options: shell_.open(Page::Options); break;
@@ -553,10 +730,12 @@ void Application::draw_pause() {
 
     if (top == Page::Options || top == Page::Save || top == Page::Load) {
         draw_page(*top, rect_of(l.page), true);
+    } else if (top == Page::AbandonConfirm && !exit_page_checked_ && (exit_page_checked_ = true) && ask_exit(ExitIntent::Abandon)) {
+        shell_.back();  // phase 4.9B: unsaved changes: the exit question instead
     } else if (top == Page::AbandonConfirm) {
         const ui::ConfirmResult r = ui::confirm(c, "pause.abandon", "Abbandonare la partita?",
                                                 "Vuoi davvero abbandonare questa partita e tornare al menu principale? Gli eventuali progressi non "
-                                                "salvati andranno persi.",
+                                                "salvati andranno persi." + unsaved_rename_warning(),
                                                 "Abbandona", "Annulla");
         if (r == ui::ConfirmResult::Confirm) abandon_game();
         else if (r == ui::ConfirmResult::Cancel) shell_.back();
@@ -567,24 +746,35 @@ void Application::draw_pause() {
         if (const auto i = game::find_save_named(saves_, save_replace_)) {
             const sim::SaveMeta& m = saves_[*i].meta;
             const auto d = sim::parse_date(m.game_date);
-            detail = " (" + (m.player_name.empty() ? std::string("Osservatore") : m.player_name) + ", " + (d ? sim::format_it(*d) : m.game_date) + ", salvato il " +
+            // Phase 4.3: the file, the date it was saved and the date of its game, as the brief asks.
+            detail = " (" + (m.player_name.empty() ? std::string("Osservatore") : m.player_name) + ", data di gioco " +
+                     (m.game_date.empty() ? std::string("non disponibile") : d ? sim::format_it(*d) : m.game_date) + ", salvato il " +
                      game::local_time_label(m.saved_at) + ")";
         }
-        const ui::ConfirmResult r = ui::confirm(c, "save.replace", "Sostituire «" + save_replace_ + "»?",
-                                                "Il salvataggio «" + save_replace_ + "»" + detail +
-                                                    " viene sostituito dalla partita in corso. Il file precedente resta come copia «" + save_replace_ +
-                                                    ".json.bak» fino al prossimo salvataggio con questo nome.",
-                                                "Sostituisci", "Annulla");
+        // Phase 4.9: a file this session loaded or wrote, changed since by someone else (another session of the game).
+        const auto known = known_versions_.find(game::save_path(saves_dir_, save_replace_));
+        const bool changed = known != known_versions_.end() && known->second != save_replace_version_;
+        const ui::ConfirmResult r = ui::confirm(c, "save.replace", "Sovrascrivere «" + save_replace_ + "»?",
+                                                (changed ? std::string("Attenzione: questo file è stato cambiato da un'altra sessione del gioco dopo che questa "
+                                                                       "partita l'aveva caricato o salvato. ")
+                                                         : std::string()) +
+                                                    "Il file «" + save_replace_ + ".json»" + detail +
+                                                    " verrà sostituito: il suo contenuto diventa la partita in corso. Il file precedente resta come copia «" +
+                                                    save_replace_ + ".json.bak» fino al prossimo salvataggio con questo nome.",
+                                                changed ? "Sovrascrivi comunque" : "Sovrascrivi", "Annulla");
         if (r == ui::ConfirmResult::Confirm) {
             save_replace_confirm_ = false;
-            request_save(save_replace_, true);
+            request_save(save_replace_, true, save_replace_version_);
         } else if (r == ui::ConfirmResult::Cancel) {
             save_replace_confirm_ = false;
-            save_result_ = "Nessun file sostituito.";
+            save_result_ = "Nessun file sovrascritto.";
             save_result_ok_ = true;
         }
     }
     if (top == Page::Load) draw_load_confirm(c);
+    if (top != Page::QuitConfirm && top != Page::AbandonConfirm) exit_page_checked_ = false;
+    draw_quick_conflict(c);
+    draw_exit_question(c);
 }
 
 // --- the pages ------------------------------------------------------------------------------------------
@@ -608,6 +798,8 @@ void Application::draw_page(Page page, const ui::Rect& r, bool modal) {
         ui::label(c, band, title, ui::TextStyle{ui::Face::Historic, size, t.color("text.gold"), ui::Align::Start, false});
         c.fill(ui::Rect{band.x, band.y + band.h, band.w, t.size("border.hairline")}, t.color("line.subtle"));
     } else {
+        // Phase 4.3: opaque under the panel. In a small window the page covers the menu's column, which showed through it.
+        c.fill(r, t.color("surface.primary"), t.size("radius.panel"));
         inner = ui::panel(c, id, r, title);
     }
     // "Indietro" at the bottom, where the eye ends: back to where the page was opened from.
@@ -637,7 +829,7 @@ void Application::draw_page(Page page, const ui::Rect& r, bool modal) {
         if (c.escape_for(id)) go_back = true;
         c.end_modal();
     }
-    if (go_back && shell_.top() == page && !save_replace_confirm_ && load_confirm_.empty() && pending_.kind == PendingKind::None) {
+    if (go_back && shell_.top() == page && !save_replace_confirm_ && load_confirm_.empty() && delete_confirm_.empty() && pending_.kind == PendingKind::None) {
         shell_.back();
         menu_notice_.clear();
     }
@@ -690,7 +882,12 @@ void Application::draw_options_page(const ui::Rect& area) {
           on_off("audio.mute", "Silenzia tutto", "Ogni suono ha anche un messaggio scritto: senza audio non si perde nulla."),
           on_off("audio.mute_music", "Silenzia la musica", ""),
           on_off("audio.mute_effects", "Silenzia gli effetti", "Interfaccia, gioco e ambiente.")}},
-        {"Partita", {one_of("game.autosave", "Salvataggio automatico", "A rotazione su tre file (autosave-1, -2, -3) nella cartella dei salvataggi; un file danneggiato non viene mai sovrascritto.", autosave_labels())}},
+        {"Partita",
+         {on_off("game.autosave", "Salvataggio automatico",
+                 "Nella cartella «autosaves», separata dai salvataggi con nome, a date del calendario di gioco. Un nuovo file sostituisce il più vecchio solo dopo essere stato scritto e ricaricato con successo."),
+          one_of("game.autosave_every", "Frequenza", "", autosave_labels(), prefs_.autosave, "Salvataggio automatico disattivato."),
+          one_of("game.autosave_copies", "Copie conservate", "Per ogni partita; i salvataggi con nome non vengono mai toccati.", autosave_copy_labels(), prefs_.autosave,
+                 "Salvataggio automatico disattivato.")}},
     };
     // Nothing is cut: notes and the status wrap, and a row grows to hold its note (measured at the width the view will
     // have with its scroll bar, as the drawing wraps).
@@ -940,7 +1137,7 @@ void Application::select_scenario(int index) {
     chosen_tag_.clear();
 }
 
-bool Application::start_campaign() {
+bool Application::start_campaign(const game::CountrySelection* selection) {
     if (scenarios_.empty()) {
         menu_notice_ = "Nessuno scenario disponibile.";
         return false;
@@ -948,7 +1145,7 @@ bool Application::start_campaign() {
     const std::string id = scenarios_[static_cast<std::size_t>(scenario_index_)].id;
     // Always a fresh simulation from the scenario file: the same loader as at
     // start, validation against the world map included.
-    if (std::string error; !load_campaign_data(id, error)) {
+    if (std::string error; !load_campaign_data(id, error, selection)) {
         menu_notice_ = "Scenario non caricato: " + error;
         return false;
     }
@@ -956,7 +1153,17 @@ bool Application::start_campaign() {
     has_selection_ = false;
     close_state_card();
     apply_mode(render::MapMode::Political);  // rebuilds holders, borders, labels and colours for this campaign
-    sim_->state().player = campaign_->nation(chosen_tag_) ? chosen_tag_ : std::string{};
+    if (!selection) {
+        sim_->state().player = campaign_->nation(chosen_tag_) ? chosen_tag_ : std::string{};  // else set in the candidate
+        // Phase 4.8: the same campaign, now with the state chosen in the menu (its id was made by load_campaign_data).
+        const std::string id_made = campaign_identity_.id;
+        campaign_start_.nation = sim_->state().player;
+        const world::Nation* n = campaign_->nation(campaign_start_.nation);
+        campaign_start_.nation_name = n ? n->name : std::string();
+        campaign_identity_ = game::new_campaign(campaign_start_);
+        campaign_identity_.id = id_made;
+        campaign_identity_.name = game::unique_campaign_name(campaign_identity_.name, id_made, saves_);
+    }
     const std::string& player = sim_->state().player;
     shell_.start_game();
     camera_->fit_world();
@@ -970,6 +1177,8 @@ bool Application::start_campaign() {
         }
     }
     play_seconds_ = 0;  // phase 2.13: a new game, a new count
+    saved_checksum_ = sim_->checksum();  // phase 4.9B: a game just started has nothing to lose yet
+    saved_date_.clear();
     std::cout << "campaign started: " << id << (player.empty() ? std::string(" (observer)") : " as " + player) << "\n";
     return true;
 }
@@ -1018,6 +1227,39 @@ bool Application::run_menu_command(const std::string& line, std::string& error) 
                   << std::endl;
         return true;
     }
+    if (head == "catalog") {  // phase 4.6: the Scenarios page's catalog, driven and checked by scripts (any scene)
+        std::string what, arg;
+        words >> what;
+        std::getline(words >> std::ws, arg);
+        const auto ids = [&] {
+            std::string out;
+            for (const world::CatalogEntry* e : catalog_rows_) out += (out.empty() ? "" : ",") + e->id;
+            return out;
+        };
+        if (what == "search") catalog_query_.text = arg == "-" ? std::string{} : arg, refresh_catalog_rows();
+        else if (what == "sort") catalog_sort_ = arg == "name" ? 1 : 0, refresh_catalog_rows();
+        else if (what == "period") catalog_period_ = std::atoi(arg.c_str()), refresh_catalog_rows();
+        else if (what == "filter") catalog_filter_ = std::atoi(arg.c_str()), refresh_catalog_rows();
+        else if (what == "select") {
+            if (!catalog_.find(arg)) return error = "catalog select: no scenario " + arg, false;
+            catalog_select(arg);
+        } else if (what == "expect-rows") {
+            if (ids() != arg) return error = "catalog expect-rows: " + ids() + ", expected " + arg, false;
+        } else if (what == "expect-card") {  // ID TECHNICAL|PLAYABILITY words, as the card says them
+            const world::CatalogEntry* e = catalog_.find(catalog_selected_);
+            const std::string got = e ? e->id + " " + std::string(world::technical_label(e->technical)) + "|" + std::string(world::playability_label(e->playability())) : "-";
+            if (got != arg) return error = "catalog expect-card: " + got + ", expected " + arg, false;
+        } else if (what == "expect-selection") {  // ID or none: what the choice handed to the next step
+            const std::string got = scenario_selection_.empty() ? std::string("none") : scenario_selection_.id;
+            if (got != arg) return error = "catalog expect-selection: " + got + ", expected " + arg, false;
+        } else {
+            return error = "catalog search|sort|period|filter|select|expect-rows|expect-card|expect-selection", false;
+        }
+        std::cout << "  catalog: rows " << ids() << ", card " << (catalog_selected_.empty() ? "-" : catalog_selected_) << ", selection "
+                  << (scenario_selection_.empty() ? std::string("none") : scenario_selection_.id + " v" + std::to_string(scenario_selection_.data_version) + " " + scenario_selection_.start_date)
+                  << std::endl;
+        return true;
+    }
     if (head == "audio") {  // phase 2.14: status | play ID | unplug | replug (SDL's own device events, sent as SDL sends them)
         words >> verb;
         if (verb == "play") {
@@ -1063,8 +1305,10 @@ bool Application::run_menu_command(const std::string& line, std::string& error) 
         for (const sim::SaveInfo& s : saves_)
             std::cout << "    " << game::utf8_path(s.path.filename()) << ": "
                       << (s.loadable ? std::string("loadable, ") + game::save_kind_label(game::save_kind(s.meta)) + ", " + s.meta.player + " " + s.meta.game_date +
-                                           (s.meta.migrated_from ? ", format " + std::to_string(s.meta.migrated_from) + " migrated" : std::string(", format 27"))
+                                           (s.meta.migrated_from ? ", format " + std::to_string(s.meta.migrated_from) + " migrated" : ", format " + std::to_string(s.meta.format))
                                      : "NOT loadable: " + s.problem)
+                      << " [" << game::save_compatibility(s).label << ", " << s.bytes << " bytes]"
+                      << (s.loadable ? " campaign " + s.meta.campaign.id.substr(0, 8) + " \"" + s.meta.campaign.name + "\" " + game::campaign_status_label(s.meta.campaign.status) : std::string())
                       << std::endl;
         return true;
     }
@@ -1127,7 +1371,7 @@ bool Application::run_menu_command(const std::string& line, std::string& error) 
     if (verb == "option") {  // also over the pause
         int row = 0, value = 1;
         words >> row >> value;
-        if (row < 0 || row >= static_cast<int>(std::size(kOptionIds))) return error = "menu option ROW VALUE: row 0-17", false;
+        if (row < 0 || row >= static_cast<int>(std::size(kOptionIds))) return error = "menu option ROW VALUE: row 0-19", false;
         set_option(kOptionIds[row], value);
         // A script has no event loop: the window's new size (fullscreen, size) reaches the game as the loop would bring it.
         SDL_SyncWindow(window_);

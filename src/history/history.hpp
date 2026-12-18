@@ -191,6 +191,9 @@ struct CheckedArticle {
 
 struct Dataset {
     std::string start_date;
+    // Phase 4.6: "regional" (regions.json "coverage") = the dataset describes only the provinces of its census
+    // subregions; the others are outside the scenario, not errors. "" = the whole world, every province resolved.
+    std::string coverage;
     std::vector<Entity> entities;
     std::vector<Ruler> rulers;
     std::vector<Relation> relations;
@@ -269,6 +272,9 @@ struct Attribution {
 // Census subregion of a province ("macro/sub"; "" if none). An explicit
 // province entry wins over a province set, which wins over a region code.
 [[nodiscard]] std::string census_of(const Dataset& dataset, const ProvinceInfo& province);
+// The provinces the dataset is about: all of them for a world dataset; for a regional one (phase 4.6) only those
+// in its census subregions, so the others stay outside the scenario instead of being "without a holder".
+[[nodiscard]] std::vector<ProvinceInfo> dataset_provinces(const Dataset& dataset, std::vector<ProvinceInfo> provinces);
 
 // --- campaign -----------------------------------------------------------------
 struct BuildResult {

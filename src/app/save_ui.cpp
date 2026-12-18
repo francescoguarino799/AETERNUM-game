@@ -1,11 +1,13 @@
 // Saves, loading and scenarios on screen (GUI phase 2.13; docs/reports/gui/PHASE_2_13_SAVE_SYSTEM.md, _LOAD_SYSTEM.md,
 // _SCENARIO_SELECTION.md, _UX.md). Everything is drawn with the interface components (src/ui) in the language of the
 // menu and the pause: the same column, pages, modals and tokens. The files are written and read by sim/save.cpp; what
-// the lists show and the names allowed are game/save_catalog.cpp's. Nothing here deletes a file.
+// the lists show and the names allowed are game/save_catalog.cpp's. Phase 4.3 (docs/reports/PHASE_4_3_SAVE_UI_REPORT.md):
+// the Load page chooses before it acts, and deletes only a save the player chose, after the question (game::delete_save).
 
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <ctime>
 #include <iostream>
 
 #include <SDL3/SDL.h>
@@ -22,15 +24,6 @@ namespace aeternum::app {
 namespace fs = std::filesystem;
 
 namespace {
-
-// Changes when the file is written again: its time and its size.
-std::uint64_t file_stamp(const fs::path& p) {
-    std::error_code ec;
-    const auto time = fs::last_write_time(p, ec);
-    const std::uint64_t t = ec ? 0 : static_cast<std::uint64_t>(time.time_since_epoch().count());
-    const std::uint64_t size = fs::file_size(p, ec);
-    return (t * 1315423911ull) ^ (ec ? 0 : size);
-}
 
 // "x.json" -> "x.preview.bmp": the picture of the map written beside a save.
 fs::path preview_path(const fs::path& save) {
@@ -50,6 +43,26 @@ std::string game_date_label(const std::string& iso) {
     return iso;
 }
 
+// The file's last write (seconds since 1970, UTC) in the local time of the computer, as the other times of the list.
+// Phase 4.4: a file of the autosaves' folder says so in every row and card: a checkpoint, not a save the player named.
+std::string kind_text(const sim::SaveInfo& info) {
+    if (info.path.parent_path().filename() == fs::path(std::string(game::kAutosaveFolder))) return "checkpoint automatico (cartella autosaves)";
+    return game::save_kind_label(game::save_kind(info.meta));
+}
+
+std::string modified_label(std::int64_t seconds) {
+    const std::time_t t = static_cast<std::time_t>(seconds);
+    std::tm utc{};
+#if defined(_WIN32)
+    gmtime_s(&utc, &t);
+#else
+    gmtime_r(&t, &utc);
+#endif
+    char iso[32];
+    std::strftime(iso, sizeof iso, "%Y-%m-%dT%H:%M:%SZ", &utc);
+    return game::local_time_label(iso);
+}
+
 }  // namespace
 
 // --- the list of saves ------------------------------------------------------------------------------------
@@ -59,27 +72,33 @@ void Application::refresh_saves() {
         geo::IssueLog log;
         scenarios_ = game::list_scenarios(options_.root, log);
     }
-    std::vector<sim::SaveInfo> out;
-    std::map<std::string, std::pair<std::uint64_t, sim::SaveInfo>> next;
-    std::error_code ec;
-    for (fs::directory_iterator it(saves_dir_, ec), end; !ec && it != end; it.increment(ec)) {
-        const fs::path p = it->path();
-        std::error_code fe;
-        if (p.extension() != ".json" || !it->is_regular_file(fe)) continue;
-        const std::string key = game::utf8_path(p);
-        const std::uint64_t stamp = file_stamp(p);
-        const auto found = save_scan_.find(key);
-        // A file read before and not written since is not read again (the integrity check reads all of it).
-        sim::SaveInfo info = found != save_scan_.end() && found->second.first == stamp ? found->second.second : sim::read_save_info(p, options_.root);
-        next[key] = {stamp, info};
-        out.push_back(std::move(info));
+    (void)poll_scan_job(!options_.editor_script.empty());  // what the other thread finished first (scripts: waited for)
+    // Phase 4.4: the player's folder and the autosaves' one; new or changed files are read on another thread (643 ms for
+    // 18 MB were on this one in 4.3) and listed meanwhile as being checked.
+    game::SaveScan::Pass pass = save_scan_.list({saves_dir_, game::autosave_dir(saves_dir_)});
+    if (!pass.unread.empty() && !scan_job_) {
+        scan_job_ = std::async(std::launch::async, [unread = pass.unread, root = options_.root]() { return game::SaveScan::read(unread, root); });
+        if (!options_.editor_script.empty() && poll_scan_job(true)) return refresh_saves();  // scripts: the whole list at once, as before 4.4
     }
+    std::vector<sim::SaveInfo> out = std::move(pass.listed);
     std::sort(out.begin(), out.end(), [](const sim::SaveInfo& a, const sim::SaveInfo& b) {
+        if (a.modified != b.modified) return a.modified > b.modified;  // phase 4.3: last written first
         return a.meta.saved_at != b.meta.saved_at ? a.meta.saved_at > b.meta.saved_at : a.path < b.path;
     });
-    save_scan_ = std::move(next);
     saves_ = std::move(out);
     load_rows_ = game::arrange_saves(saves_, load_query_);
+}
+
+bool Application::poll_scan_job(bool wait) {
+    if (!scan_job_ || (!wait && scan_job_->wait_for(std::chrono::seconds(0)) != std::future_status::ready)) return false;
+    const auto t0 = std::chrono::steady_clock::now();
+    auto read = scan_job_->get();
+    scan_job_.reset();
+    const std::size_t count = read.size();
+    save_scan_.store(std::move(read));
+    std::cout << "catalog: " << count << " file(s) read and checked on another thread" << (wait ? " (waited for)" : "") << ", merged in "
+              << std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count() << " ms" << std::endl;
+    return true;
 }
 
 // --- operations that take time ------------------------------------------------------------------------------
@@ -87,14 +106,17 @@ void Application::refresh_saves() {
 void Application::request_load(fs::path file, std::string title) {
     if (pending_.kind != PendingKind::None) return;  // one at a time: a second click waits for nothing
     poll_write_job(true);  // a save being written ends before another game replaces this one
-    pending_ = Pending{PendingKind::Load, file, std::move(title), false, false};
+    pending_ = Pending{PendingKind::Load, file, std::move(title), false, false, false, {}};
     load_confirm_.clear();
+    load_notice_.clear();
     std::cout << "load requested: " << game::utf8_path(file.filename()) << std::endl;
 }
 
-void Application::request_save(const std::string& name, bool replace) {
+void Application::request_save(const std::string& name, bool replace, const game::FileVersion& expect) {
     if (pending_.kind != PendingKind::None) return;
-    pending_ = Pending{PendingKind::Save, {}, name, replace, false};
+    pending_ = Pending{PendingKind::Save, {}, name, replace, false, false, {}};
+    // Phase 4.9: a replacement is for the file the question was about; a new save expects no file. Checked when written.
+    pending_.expect = replace ? expect : game::FileVersion{};
     save_result_.clear();
 }
 
@@ -113,8 +135,9 @@ void Application::perform_pending() {
             std::string e;
             std::vector<std::string> warnings;
             sim::SaveMeta meta;
+            const game::FileVersion version = game::file_version(file);  // phase 4.9B: before reading, by its bytes
             auto sim = sim::load_save(file, root, e, warnings, &meta);
-            return std::make_tuple(std::move(sim), meta, std::move(warnings), e);
+            return std::make_tuple(std::move(sim), meta, std::move(warnings), e, version);
         });
         load_job_ = std::move(job);
         pending_ = p;
@@ -133,11 +156,11 @@ void Application::perform_pending() {
     std::error_code ec;
     if (!p.replace && fs::exists(game::save_path(saves_dir_, check.name), ec)) {
         save_result_ok_ = false;
-        save_result_ = "Esiste già «" + check.name + "»: niente è stato sovrascritto. Salva di nuovo per decidere se sostituirlo.";
+        save_result_ = "Esiste già «" + check.name + "»: niente è stato sovrascritto. Salva di nuovo per decidere se sovrascriverlo.";
         refresh_saves();
         return;
     }
-    if (start_save_job(check.name + ".json", game::SaveKind::Manual, check.name, error)) {
+    if (start_save_job(game::save_path(saves_dir_, check.name), game::SaveKind::Manual, check.name, error, p.expect)) {
         pending_ = p;  // "in corso" stays until the file is written and verified (poll_write_job)
         pending_.writing = true;
         return;
@@ -145,12 +168,12 @@ void Application::perform_pending() {
     save_result_ok_ = false;
     save_result_ = "Salvataggio non riuscito: " + error + ".";
     op_error_title_ = "Salvataggio non riuscito";
-    op_error_ = error + ". Il salvataggio precedente con lo stesso nome, se c'era, è intatto.";
+    op_error_ = error + (error.find("precedente") == std::string::npos ? ". Il salvataggio precedente con lo stesso nome, se c'era, è intatto." : ".");
     std::cout << "save failed: " << error << std::endl;
     refresh_saves();
 }
 
-bool Application::start_save_job(const std::string& file_name, game::SaveKind kind, const std::string& name, std::string& error) {
+bool Application::start_save_job(const fs::path& file, game::SaveKind kind, const std::string& name, std::string& error, std::optional<game::FileVersion> expect) {
     if (!sim_) {
         error = "nessuna partita in corso";
         return false;
@@ -167,17 +190,32 @@ bool Application::start_save_job(const std::string& file_name, game::SaveKind ki
     const sim::SaveMeta meta = save_meta(kind, name);
     WriteJob job;
     job.snapshot_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
-    job.file = saves_dir_ / fs::path(std::u8string(reinterpret_cast<const char8_t*>(file_name.data()), file_name.size()));
+    job.file = file;
     job.kind = kind;
+    if (kind == game::SaveKind::Auto) job.stream = autosave_stream_;
     job.name = name;
+    job.campaign_id = meta.campaign.id;
+    job.campaign_name = meta.campaign.name;
     job.date = sim::format_it(sim_->state().date());
     if (!render_save_preview(job.preview, job.preview_w, job.preview_h)) job.preview.clear();
     job.started = std::chrono::steady_clock::now();
-    job.result = std::async(std::launch::async, [snapshot = std::move(snapshot), meta, file = job.file]() {
-        std::string e;
-        const auto text = sim::save_text(*snapshot, meta, e);
-        const bool ok = text && sim::write_save_text(*text, file, e);
-        return std::pair<bool, std::string>{ok, e};
+    // Phase 4.4: an autosave is also loaded back on that thread, then its stream rotated (game::write_autosave).
+    job.result = std::async(std::launch::async, [snapshot = std::move(snapshot), meta, file = job.file, stream = job.stream,
+                                                 copies = prefs_.autosave_copies, root = options_.root, expect]() {
+        if (!stream.empty()) {
+            game::SaveWriteResult a = game::write_autosave(*snapshot, meta, file, stream, copies, root);
+            a.checksum = snapshot->checksum();
+            return a;
+        }
+        game::SaveWriteResult r;
+        const auto t = std::chrono::steady_clock::now();
+        const auto text = sim::save_text(*snapshot, meta, r.error);
+        // Phase 4.9/4.9B: under the folder's lock, the file must still be the one this session knows (another session may
+        // have written it, even while a question was open); otherwise nothing is written and it stays as it was.
+        r.ok = text && game::write_save_guarded(*text, file, expect, r.version, r.error);
+        r.checksum = snapshot->checksum();
+        r.write_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t).count();
+        return r;
     });
     write_job_ = std::move(job);
     return true;
@@ -188,30 +226,83 @@ void Application::poll_write_job(bool wait) {
     if (!wait && write_job_->result.wait_for(std::chrono::seconds(0)) != std::future_status::ready) return;
     WriteJob job = std::move(*write_job_);
     write_job_.reset();
-    const auto [ok, error] = job.result.get();
+    const game::SaveWriteResult result = job.result.get();
+    const bool ok = result.ok;
+    const std::string& error = result.error;
     const double write_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - job.started).count();
     const bool picture = ok && !job.preview.empty() && write_preview_file(job.file, std::move(job.preview), job.preview_w, job.preview_h);
+    if (ok && job.stream.empty()) known_versions_[job.file] = result.version;  // phase 4.9: the file as this session wrote it
+    if (ok) {  // phase 4.9B: the game as this save holds it (the game may have gone on since the snapshot: the checksum says)
+        saved_checksum_ = result.checksum;
+        saved_date_ = job.date;
+    }
+    // Phase 4.9: any save of this campaign (autosaves too) carrying its current name makes a rename permanent.
+    if (ok && job.campaign_id == campaign_identity_.id && job.campaign_name == campaign_identity_.name) campaign_name_unsaved_ = campaign_name_provisional_ = false;
     if (ok)
         std::cout << "saved " << game::utf8_path(job.file) << " (" << game::save_kind_label(job.kind) << ", snapshot " << static_cast<int>(job.snapshot_ms)
                   << " ms on the game's thread, built, written and verified in " << static_cast<int>(write_ms) << " ms on another" << (picture ? ", preview" : ", no preview")
                   << ")" << std::endl;
     else
         std::cout << "save failed: " << game::utf8_path(job.file.filename()) << ": " << error << std::endl;
+    if (!job.stream.empty()) {  // phase 4.4: the autosave's own report, then the stream's marker
+        std::cout << "autosave: write " << static_cast<int>(result.write_ms) << " ms, loaded back " << static_cast<int>(result.verify_ms) << " ms, rotation "
+                  << static_cast<int>(result.rotate_ms) << " ms, " << result.rotation.deleted.size() << " old file(s) removed" << std::endl;
+        for (const std::string& e : result.rotation.errors) std::cout << "autosave: rotation kept a file: " << e << std::endl;
+        if (ok) {
+            autosave_last_date_ = job.date;
+            autosave_error_.clear();
+            if (job.stream == autosave_stream_) {
+                session_.last_autosave = game::utf8_path(job.file.filename());
+                if (const auto n = game::parse_autosave_name(session_.last_autosave)) session_.last_sequence = n->sequence;
+                write_marker();
+            }
+        } else {
+            autosave_error_ = error;  // the last valid autosave and the marker stay as they were
+        }
+    }
     const bool manual = pending_.kind == PendingKind::Save && pending_.writing;
     switch (job.kind) {
         case game::SaveKind::Auto: notify(ok ? "Salvataggio automatico: " + job.date : "Salvataggio automatico non riuscito: " + error); break;
-        case game::SaveKind::Quick: notify(ok ? std::string("Partita salvata: salvataggio rapido (F9 per riprenderlo)") : "Salvataggio rapido non riuscito: " + error); break;
+        case game::SaveKind::Quick:
+            notify(ok ? std::string("Partita salvata: salvataggio rapido (F9 per riprenderlo)") : "Salvataggio rapido non riuscito: " + error);
+            if (!ok) {  // phase 4.9B: said in a window, not only a toast (a refused overwrite must be seen)
+                op_error_title_ = "Salvataggio rapido non riuscito";
+                op_error_ = error + (error.find("precedente") == std::string::npos && error.find("non è stato sovrascritto") == std::string::npos
+                                         ? ". Il salvataggio rapido precedente, se c'era, è intatto."
+                                         : ".");
+            }
+            break;
         default:
             if (ok) notify("Partita salvata: «" + job.name + "»");
             break;
     }
+    // Phase 4.9B: "Salva" of the exit question: the game is left only once its save is in place.
+    bool exit_failed = false;
+    if (manual && exit_question_ && exit_question_->saving) {
+        const ExitIntent intent = exit_question_->intent;
+        exit_question_.reset();
+        if (ok) {
+            pending_ = Pending{};
+            save_result_ok_ = true;
+            save_result_ = "Salvataggio completato: «" + job.name + "».";
+            std::cout << "exit: saved as " << game::utf8_path(job.file.filename()) << ", now leaving" << std::endl;
+            leave(intent);
+            return;
+        }
+        std::cout << "exit: the save failed, the game stays open: " << error << std::endl;
+        exit_failed = true;
+    }
     if (manual) {
         pending_ = Pending{};
         save_result_ok_ = ok;
-        save_result_ = ok ? "Salvataggio completato: «" + job.name + "»." : "Salvataggio non riuscito: " + error + ".";
+        save_result_ = ok ? "Salvataggio completato: «" + job.name + "», file «" + game::utf8_path(job.file.filename()) + "»." : "Salvataggio non riuscito: " + error + ".";
         if (!ok) {
             op_error_title_ = "Salvataggio non riuscito";
-            op_error_ = error + ". Il salvataggio precedente con lo stesso nome, se c'era, è intatto.";
+            // The writer's words already say it when the previous file was there (phase 4.9: not twice).
+            op_error_ = error + (error.find("precedente") == std::string::npos && error.find("non è stato sovrascritto") == std::string::npos
+                                     ? ". Il salvataggio precedente con lo stesso nome, se c'era, è intatto."
+                                     : ".");
+            if (exit_failed) op_error_ += " Il gioco non è stato chiuso: la partita è aperta com'era, niente è andato perso.";
         }
     }
     refresh_saves();
@@ -234,9 +325,13 @@ void Application::poll_load_job() {
     if (load_job_->result.wait_for(std::chrono::seconds(0)) != std::future_status::ready) return;
     LoadJob job = std::move(*load_job_);
     load_job_.reset();
-    auto [loaded, meta, warnings, error] = job.result.get();
+    auto [loaded, meta, warnings, error, version] = job.result.get();
     const double read_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - job.started).count();
     pending_ = Pending{};
+    const bool from_start = shell_.scene() == Scene::Start;
+    const auto t1 = std::chrono::steady_clock::now();
+    // Phase 4.1: a game that reads but does not install (finish_load) fails as one that does not read: nothing replaced.
+    if (loaded && !finish_load(std::move(*loaded), meta, std::move(warnings), job.file, error, version)) loaded.reset();
     if (!loaded) {
         op_error_title_ = "Impossibile caricare la partita";
         op_error_ = error + ".";
@@ -247,9 +342,6 @@ void Application::poll_load_job() {
         refresh_saves();
         return;
     }
-    const bool from_start = shell_.scene() == Scene::Start;
-    const auto t1 = std::chrono::steady_clock::now();
-    finish_load(std::move(*loaded), meta, std::move(warnings), job.file);
     const double install_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t1).count();
     std::cout << "load timing: read, checked and rebuilt in " << static_cast<int>(read_ms) << " ms on another thread, installed in " << static_cast<int>(install_ms)
               << " ms on the game's" << std::endl;
@@ -332,11 +424,88 @@ void Application::draw_op_error(ui::Context& c) {
 }
 
 void Application::draw_load_confirm(ui::Context& c) {
-    if (load_confirm_.empty() || pending_.kind != PendingKind::None) return;
-    const ui::ConfirmResult r = ui::confirm(c, "load.confirm", "Caricare «" + load_confirm_title_ + "»?",
-                                            "La partita in corso viene sostituita da quella salvata. I progressi non salvati andranno persi.", "Carica", "Annulla");
-    if (r == ui::ConfirmResult::Confirm) request_load(load_confirm_, load_confirm_title_);
-    else if (r == ui::ConfirmResult::Cancel) load_confirm_.clear();
+    if (pending_.kind != PendingKind::None) return;
+    if (!load_confirm_.empty()) {
+        const ui::ConfirmResult r = ui::confirm(c, "load.confirm", "Caricare «" + load_confirm_title_ + "»?",
+                                                "Caricare questo salvataggio sostituirà la partita attualmente in corso. Le modifiche non salvate andranno perse.",
+                                                "Carica", "Annulla");
+        if (r == ui::ConfirmResult::Confirm) request_load(load_confirm_, load_confirm_title_);
+        else if (r == ui::ConfirmResult::Cancel) load_confirm_.clear();
+        return;
+    }
+    if (delete_confirm_.empty()) return;
+    // Phase 4.3: the file named, what it holds, and that it cannot be undone. "Annulla" is the default answer.
+    std::string detail;
+    for (const sim::SaveInfo& s : saves_) {
+        if (s.path != delete_confirm_) continue;
+        if (!s.meta.player_name.empty() || !s.meta.game_date.empty())
+            detail = " (" + (s.meta.player_name.empty() ? std::string("Osservatore") : s.meta.player_name) +
+                     (s.meta.game_date.empty() ? std::string() : ", " + game_date_label(s.meta.game_date)) + ")";
+        if (s.modified > 0) detail += ", modificato il " + modified_label(s.modified) + ",";
+    }
+    const std::string file = game::utf8_path(delete_confirm_.filename());
+    const ui::ConfirmResult r = ui::confirm(c, "load.delete", "Eliminare «" + delete_confirm_title_ + "»?",
+                                            "Il file «" + file + "»" + detail + " viene eliminato dalla cartella dei salvataggi. L'operazione non si può annullare. "
+                                            "La copia .bak e l'anteprima, se ci sono, restano.",
+                                            "Elimina", "Annulla");
+    if (r == ui::ConfirmResult::Cancel) {
+        delete_confirm_.clear();
+        return;
+    }
+    if (r != ui::ConfirmResult::Confirm) return;
+    std::string error;
+    const fs::path folder = delete_confirm_.parent_path() == game::autosave_dir(saves_dir_) ? game::autosave_dir(saves_dir_) : saves_dir_;
+    if (game::delete_save(folder, delete_confirm_, error)) {
+        std::cout << "save deleted: " << file << std::endl;
+        load_notice_ = "Eliminato «" + file + "».";
+        notify("Salvataggio eliminato: «" + delete_confirm_title_ + "»");
+    } else {
+        std::cout << "delete refused: " << error << std::endl;
+        op_error_title_ = "Eliminazione non riuscita";
+        op_error_ = error + ".";
+        play_cue("ui.error");
+    }
+    delete_confirm_.clear();
+    refresh_saves();
+}
+
+// Phase 4.4: the previous session did not close regularly and left an autosave that reads. Nothing loads without an
+// answer; the load is the player's own (request_load: sim::load_save, migrations, complete_load).
+void Application::draw_recovery(ui::Context& c) {
+    if (!recovery_ || !recovery_->offer || pending_.kind != PendingKind::None || !load_confirm_.empty() || !delete_confirm_.empty()) return;
+    const game::RecoveryOffer& o = *recovery_->offer;
+    const sim::SaveMeta& m = o.info.meta;
+    const game::Compatibility compat = game::save_compatibility(o.info);
+    std::string body = "Campagna: " + game::campaign_display_name(m, scenario_title(scenarios_, m.scenario)) + ". Nazione: " + (m.player_name.empty() ? std::string("Osservatore") : m.player_name) + ". Data di gioco: " + game_date_label(m.game_date) +
+                       ". Scenario: " + (m.scenario.empty() ? std::string("non indicato") : scenario_title(scenarios_, m.scenario)) + ".";
+    if (o.info.modified > 0) {
+        const auto ago = std::chrono::duration_cast<std::chrono::minutes>(std::chrono::system_clock::now().time_since_epoch()).count() - o.info.modified / 60;
+        body += " Ultimo salvataggio automatico: " + modified_label(o.info.modified);
+        if (ago >= 0) body += " (" + (ago < 60 ? std::to_string(ago) + " min fa" : ago < 48 * 60 ? std::to_string(ago / 60) + " h fa" : std::to_string(ago / 1440) + " giorni fa") + ", secondo la data del file)";
+        body += ".";
+    }
+    body += " Formato " + std::to_string(compat.format) + ": " + compat.label + ".";
+    if (o.fell_back)
+        body += " Attenzione: l'ultimo salvataggio automatico («" + o.newest + "») non si può caricare (" + o.newest_problem +
+                "). Viene proposto quello precedente: la partita riprende dal " + game_date_label(m.game_date) + ".";
+    for (const std::string& w : compat.warnings) body += " Avviso: " + w + ".";
+    body += " File «" + game::utf8_path(o.file.filename()) + "», cartella dei salvataggi automatici. Niente viene caricato senza la tua scelta.";
+    const ui::ConfirmResult r = ui::confirm(c, "recovery", "Recuperare la partita precedente?", body, "Recupera partita", "Ignora e continua", false, "Visualizza salvataggi");
+    if (r == ui::ConfirmResult::None) return;
+    const char* answer = r == ui::ConfirmResult::Confirm ? "recover" : r == ui::ConfirmResult::Cancel ? "ignore" : "view saves";
+    std::cout << "recovery: " << answer << " (" << game::utf8_path(o.file.filename()) << ")" << std::endl;
+    const fs::path file = o.file;
+    const std::string title = "Recupero: " + game::save_title(o.info);
+    recovery_.reset();
+    session_.pending_recovery.clear();  // answered: not asked again (the files stay, in the list)
+    write_marker();
+    if (r == ui::ConfirmResult::Confirm) {
+        request_load(file, title);
+    } else if (r == ui::ConfirmResult::Extra) {
+        load_query_.filter = game::SaveFilter::Automatic;
+        load_selected_ = file;
+        open_menu_page(Page::Load);
+    }
 }
 
 bool Application::continue_game() {
@@ -442,7 +611,7 @@ gl::GLuint Application::save_preview(const fs::path& save_file) {
     const std::string key = game::utf8_path(p);
     std::error_code ec;
     if (!fs::exists(p, ec)) return 0;
-    const std::uint64_t stamp = file_stamp(p);
+    const std::uint64_t stamp = game::file_stamp(p);
     if (const auto it = save_previews_.find(key); it != save_previews_.end()) {
         if (it->second.first == stamp) return it->second.second;
         if (it->second.second != 0) render::MapRenderer::destroy_texture(it->second.second);
@@ -465,9 +634,11 @@ gl::GLuint Application::save_preview(const fs::path& save_file) {
 }
 
 void Application::prepare_scenario_preview() {
-    if (shell_.top() != Page::Scenarios || scenarios_.empty() || !renderer_ || !world_ || !projection_) return;
-    const game::ScenarioInfo& s = scenarios_[static_cast<std::size_t>(std::clamp(scenario_index_, 0, static_cast<int>(scenarios_.size()) - 1))];
-    if (!s.available || scenario_previews_.contains(s.id)) return;
+    if (shell_.top() != Page::Scenarios || !renderer_ || !world_ || !projection_) return;
+    // Phase 4.6: the card open in the catalog, once its data passed the check.
+    const world::CatalogEntry* entry = catalog_.find(catalog_selected_);
+    if (entry == nullptr || entry->technical != world::TechnicalStatus::Loadable || scenario_previews_.contains(entry->id)) return;
+    const struct { std::string id; } s{entry->id};
     geo::IssueLog log;
     auto campaign = world::load_campaign(options_.root / "data/campaigns" / s.id / "campaign.json", log);
     if (!campaign) {
@@ -521,15 +692,45 @@ void Application::prepare_scenario_preview() {
 // --- the Scenarios page ------------------------------------------------------------------------------------
 
 void Application::open_scenarios(bool new_game) {
-    geo::IssueLog log;
-    scenarios_ = game::list_scenarios(options_.root, log);
+    // Phase 4.6: the catalog from the manifests alone; a scenario's data are read when its card is opened.
+    const auto t0 = std::chrono::steady_clock::now();
+    catalog_ = world::ScenarioCatalog::scan(options_.root);
+    for (const world::ScenarioFinding& f : catalog_.findings) std::cerr << "catalog: " << f.message << "\n";
     scenarios_for_new_game_ = new_game;
-    int index = 0;  // the scenario of the last game, otherwise the first (the whole world)
-    for (std::size_t i = 0; i < scenarios_.size(); ++i)
-        if (scenarios_[i].id == options_.campaign && scenarios_[i].available) index = static_cast<int>(i);
-    scenario_index_ = index;
+    catalog_query_ = {};
+    catalog_period_ = catalog_filter_ = catalog_sort_ = 0;
+    refresh_catalog_rows();
+    // The scenario of the last game, otherwise the first row (the earliest).
+    std::string first = catalog_rows_.empty() ? std::string{} : catalog_rows_.front()->id;
+    if (const world::CatalogEntry* e = catalog_.find(options_.campaign); e && e->playability() != world::Playability::Unavailable) first = e->id;
+    std::cout << "catalog: " << catalog_.entries.size() << " scenario(s) from their manifests in "
+              << std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count() << " ms" << std::endl;
     open_menu_page(Page::Scenarios);
-    if (ui_ && !scenarios_.empty()) ui_->focus().set("scenario.row." + std::to_string(scenario_index_), false);
+    if (!first.empty()) catalog_select(first);
+}
+
+void Application::refresh_catalog_rows() {
+    static constexpr std::array<std::pair<int, int>, 5> kPeriods{{{0, 0}, {1400, 1499}, {1500, 1599}, {1600, 1699}, {1700, 1821}}};
+    catalog_query_.sort = catalog_sort_ == 0 ? world::CatalogSort::Date : world::CatalogSort::Name;
+    catalog_query_.filter = static_cast<world::CatalogFilter>(std::clamp(catalog_filter_, 0, 3));
+    const auto [from, to] = kPeriods[static_cast<std::size_t>(std::clamp(catalog_period_, 0, 4))];
+    catalog_query_.from_year = from;
+    catalog_query_.to_year = to;
+    catalog_rows_ = catalog_.query(catalog_query_);
+}
+
+void Application::catalog_select(const std::string& id) {
+    world::CatalogEntry* e = catalog_.find(id);
+    if (e == nullptr) return;
+    catalog_selected_ = id;
+    if (!e->validation && world_) {  // opening the card: the data are read and checked once, the result kept in the entry
+        const auto t0 = std::chrono::steady_clock::now();
+        const std::vector<std::string> units = sim::unit_type_ids(engine_);
+        world::validate_entry(*e, options_.root, *world_, units.empty() ? nullptr : &units);
+        std::cout << "catalog: card of " << id << " (" << world::technical_label(e->technical) << ") in "
+                  << std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count() << " ms" << std::endl;
+    }
+    if (ui_) ui_->focus().set("scenario.row." + id, false);
 }
 
 void Application::draw_scenarios_page(const ui::Rect& area) {
@@ -537,89 +738,199 @@ void Application::draw_scenarios_page(const ui::Rect& area) {
     const ui::Theme& t = ui_theme_;
     ui::Rect body = area;
     const ui::TextStyle secondary = ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary");
-    const std::string intro = scenarios_for_new_game_ ? "Nuova partita · passo 1 di 2: lo scenario. Poi la nazione, sulla mappa dello scenario."
-                                                      : "Gli scenari presenti nei dati del gioco, con quello che i loro file dicono.";
+    const std::string intro = scenarios_for_new_game_ ? "Nuova partita · passo 1 di 2: lo scenario, cioè la data e il mondo da cui si parte. Poi la nazione."
+                                                      : "Gli scenari presenti nei dati del gioco, letti dai loro manifesti.";
     const ui::Rect intro_box = ui::take_top(body, ui::paragraph_height(c, body.w, intro, secondary), t.size("space.3"));
     (void)ui::paragraph(c, intro_box, intro, secondary);
-    if (scenarios_.empty()) {
-        (void)ui::paragraph(c, body, "Nessuno scenario in data/campaigns.", ui::text_style(c, ui::Face::UiBold, "font.lg", "status.warning"));
-        return;
+
+    // Search, order, period, what to show.
+    const float bh = t.size("control.standard"), gap = t.size("space.3");
+    {
+        ui::Rect row = ui::take_top(body, bh, t.size("space.4"));
+        const float cw = std::clamp(row.w * 0.2f, 190.0f, 230.0f);  // phase 4.7: "Tutti i periodi" whole at 1280x720
+        const ui::Rect show = ui::take_right(row, cw + 30.0f, gap);
+        const ui::Rect period = ui::take_right(row, cw, gap);
+        const ui::Rect order = ui::take_right(row, std::clamp(row.w * 0.15f, 150.0f, 190.0f), gap);
+        ui::TextFieldOptions to;
+        to.placeholder = "Cerca per nome";
+        to.max_chars = 40;
+        bool changed = ui::text_field(c, "scenario.search", row, catalog_query_.text, to).changed;
+        static const std::vector<std::string> kOrders{"Per data", "Per nome"};
+        static const std::vector<std::string> kPeriodNames{"Tutti i periodi", "1400–1499", "1500–1599", "1600–1699", "1700–1821"};
+        static const std::vector<std::string> kShow{"Tutti gli scenari", "Solo giocabili", "Solo storici", "Dimostrativi e sperimentali"};
+        changed |= ui::choice(c, "scenario.sort", order, kOrders, catalog_sort_);
+        changed |= ui::choice(c, "scenario.period", period, kPeriodNames, catalog_period_);
+        changed |= ui::choice(c, "scenario.filter", show, kShow, catalog_filter_);
+        if (changed) refresh_catalog_rows();
     }
-    scenario_index_ = std::clamp(scenario_index_, 0, static_cast<int>(scenarios_.size()) - 1);
+
+    const world::CatalogEntry* sel = catalog_.find(catalog_selected_);
     // The action of the page, bottom right, on the row of "Indietro" (drawn by the page under this area).
     const ui::Rect actions{area.x, area.y + area.h + t.size("space.3"), area.w, t.size("control.standard")};
-    const game::ScenarioInfo& sel = scenarios_[static_cast<std::size_t>(scenario_index_)];
     {
+        std::string why;
+        const auto choice = sel ? world::select_scenario(*sel, why) : std::nullopt;
         ui::ButtonOptions go = ui::ButtonOptions::of(ui::ButtonStyle::Primary);
-        go.enabled = sel.available && sel.playable > 0;
-        go.reason = !sel.available ? "Scenario non disponibile: " + sel.unavailable_reason : "Nessuna nazione dello scenario può iniziare una partita.";
-        go.description = "Apre la mappa di «" + sel.name + "» per scegliere la nazione da giocare.";
+        go.enabled = choice.has_value();
+        go.reason = sel ? "Non si può scegliere: " + why : "Nessuno scenario scelto.";
+        go.description = sel ? "Sceglie «" + sel->name() + "» e apre la sua mappa per scegliere la nazione." : std::string{};
         const std::string label = "Scegli la nazione";
         const float bw = c.text_width(ui::Face::UiBold, t.size("font.md"), label) + t.size("space.4") * 2 + 8.0f;
-        if (ui::button(c, "scenario.next", label, ui::Rect{actions.x + actions.w - bw, actions.y, bw, actions.h}, go)) {
+        if (ui::button(c, "scenario.next", label, ui::Rect{actions.x + actions.w - bw, actions.y, bw, actions.h}, go) && choice) {
+            // Phase 4.6: what is chosen goes to the next step (the start screen, until the nation's choice of phase 4.7).
+            scenario_selection_ = *choice;
+            std::cout << "scenario chosen: " << choice->id << " (data v" << choice->data_version << ", " << choice->start_date << ", "
+                      << choice->content_sha256.substr(0, 12) << ")" << std::endl;
             start_from_scenarios_ = true;
-            open_start_screen(scenario_index_);
+            open_start_screen(-2);
             return;
         }
     }
-    // The list: one row per scenario; Up and Down move the choice when a row has the focus.
-    const float row_h = 58.0f;
-    const ui::Rect list = ui::take_top(body, std::min(row_h * static_cast<float>(scenarios_.size()), row_h * 3.0f), t.size("space.4"));
-    c.fill(list, t.color("surface.sunken"), t.size("radius.control"));
-    ui::list(c, "page.scenarios.list", list, static_cast<int>(scenarios_.size()), row_h, [&](int i, const ui::Rect& row) {
-        const game::ScenarioInfo& s = scenarios_[static_cast<std::size_t>(i)];
-        const std::string id = "scenario.row." + std::to_string(i);
+
+    if (catalog_.entries.empty()) {
+        (void)ui::paragraph(c, body, "Nessuno scenario con un manifesto in data/campaigns.", ui::text_style(c, ui::Face::UiBold, "font.lg", "status.warning"));
+        return;
+    }
+    // The list on the left, the card of the scenario chosen on the right (one below the other when narrow).
+    const bool wide = body.w >= 860.0f;
+    // Phase 4.7: narrow (1280x720 and below), compact rows of two lines and a list as tall as its rows (up to half the
+    // page): at 4.6 the list showed one and a half rows there, and the third scenario was out of sight.
+    const float row_h = wide ? 78.0f : 56.0f;
+    const float label_h = c.line_height(ui::Face::Ui, t.size("font.sm")) + t.size("space.2");
+    const float rows_h = static_cast<float>(std::max<std::size_t>(1, catalog_rows_.size())) * row_h + label_h + 4.0f;
+    ui::Rect list_area = wide ? ui::take_left(body, std::floor(body.w * 0.36f), t.size("space.6")) : ui::take_top(body, std::min(body.h * 0.5f, rows_h), t.size("space.4"));
+    const std::string counted = std::to_string(catalog_rows_.size()) + " di " + std::to_string(catalog_.entries.size()) + " scenari";
+    ui::label(c, ui::take_top(list_area, c.line_height(ui::Face::Ui, t.size("font.sm")), t.size("space.2")), counted, secondary);
+    c.fill(list_area, t.color("surface.sunken"), t.size("radius.control"));
+    if (catalog_rows_.empty())
+        ui::label(c, ui::inset(list_area, ui::Insets{t.size("space.4"), t.size("space.4"), t.size("space.4"), t.size("space.4")}),
+                  "Nessuno scenario corrisponde alla ricerca o ai filtri.", secondary);
+    ui::list(c, "page.scenarios.list", list_area, static_cast<int>(catalog_rows_.size()), row_h, [&](int i, const ui::Rect& row) {
+        const world::CatalogEntry& s = *catalog_rows_[static_cast<std::size_t>(i)];
+        const std::string id = "scenario.row." + s.id;
         const ui::Rect box{row.x, row.y + 1.0f, row.w, row.h - 2.0f};
         const ui::Interaction in = c.interact(id, box);
-        const bool on = i == scenario_index_;
+        const bool on = s.id == catalog_selected_;
+        const world::Playability p = s.playability();
+        const bool usable = p != world::Playability::Unavailable;
         if (on || in.hovered) c.fill(box, t.color(on ? "surface.secondary" : "button.secondary.hover"), t.size("radius.control"));
         if (on) c.fill(ui::Rect{box.x, box.y + 6.0f, 3.0f, box.h - 12.0f}, t.color("accent.gold"));
         const ui::Rect inner = ui::inset(box, ui::Insets{t.size("space.4"), t.size("space.2"), t.size("space.4"), t.size("space.2")});
         const float lh = c.line_height(ui::Face::Historic, t.size("font.lg"), "title");
-        ui::label(c, ui::Rect{inner.x, inner.y, inner.w, lh}, s.name,
-                  ui::TextStyle{ui::Face::Historic, t.size("font.lg"), t.color(s.available ? (on ? "text.gold" : "text.primary") : "text.disabled"), ui::Align::Start, true});
-        const std::string detail = s.available ? game_date_label(s.start_date) + " · " + std::to_string(s.nations) + " nazioni · " + game::scenario_status_label(s.status)
-                                               : "non disponibile: " + s.unavailable_reason;
-        ui::label(c, ui::Rect{inner.x, inner.y + lh, inner.w, inner.h - lh}, detail,
-                  ui::text_style(c, ui::Face::Ui, "font.sm", s.available ? "text.secondary" : "status.danger", ui::Align::Start, true));
+        const float ls = c.line_height(ui::Face::Ui, t.size("font.sm"));
+        ui::label(c, ui::Rect{inner.x, inner.y, inner.w, lh}, s.name(),
+                  ui::TextStyle{ui::Face::Historic, t.size("font.lg"), t.color(usable ? (on ? "text.gold" : "text.primary") : "text.disabled"), ui::Align::Start, true});
+        const std::string where = s.manifest && !s.manifest->region.empty() ? " · " + s.manifest->region : std::string{};
+        const std::string date = s.manifest ? world::start_date_label(*s.manifest) : std::string("manifesto non leggibile");
+        // Playability in its colour; the kind beside it in words, so a demonstration never passes for history.
+        const char* tone = p == world::Playability::Available ? "status.success" : p == world::Playability::AvailableWithWarnings ? "status.warning"
+                           : p == world::Playability::Unavailable                                          ? "status.danger" : "status.info";
+        const std::string kind = s.manifest && s.manifest->kind != "historical" ? std::string(world::kind_label(s.manifest->kind)) + " · " : std::string{};
+        const std::string tech = s.technical == world::TechnicalStatus::Unchecked ? " · da verificare" : std::string{};
+        if (wide) {
+            ui::label(c, ui::Rect{inner.x, inner.y + lh, inner.w, ls}, date + where, ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary", ui::Align::Start, true));
+            ui::label(c, ui::Rect{inner.x, inner.y + lh + ls, inner.w, ls}, kind + std::string(world::playability_label(p)) + tech,
+                      ui::text_style(c, ui::Face::UiBold, "font.sm", tone, ui::Align::Start, true));
+        } else {  // one line: the date, then the kind and playability in its colour
+            const float dw = std::min(inner.w * 0.45f, c.text_width(ui::Face::Ui, t.size("font.sm"), date + " · ") + 2.0f);
+            ui::label(c, ui::Rect{inner.x, inner.y + lh, dw, ls}, date + " · ", ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary", ui::Align::Start, true));
+            ui::label(c, ui::Rect{inner.x + dw, inner.y + lh, inner.w - dw, ls}, kind + std::string(world::playability_label(p)) + tech,
+                      ui::text_style(c, ui::Face::UiBold, "font.sm", tone, ui::Align::Start, true));
+        }
         ui::focus_ring(c, id, box);
-        if (in.triggered() || (in.focused && c.focus().visible() && i != scenario_index_)) scenario_index_ = i;
+        if (in.triggered() && !on) catalog_select(s.id);
         if (in.focused && c.focus().visible()) {
-            const int n = static_cast<int>(scenarios_.size());
+            const int n = static_cast<int>(catalog_rows_.size());
             const int to = c.key(ui::Key::Down) ? std::min(i + 1, n - 1) : c.key(ui::Key::Up) ? std::max(i - 1, 0) : i;
-            if (to != i) c.focus().set("scenario.row." + std::to_string(to), true);
+            if (to != i) catalog_select(catalog_rows_[static_cast<std::size_t>(to)]->id);
         }
     });
+    if (sel == nullptr) return;
+    draw_scenario_card(*sel, body);
+}
 
-    // The card of the scenario chosen: its map, its data, its description. It scrolls when the window is short.
+void Application::draw_scenario_card(const world::CatalogEntry& sel, const ui::Rect& body) {
+    ui::Context& c = *ui_;
+    const ui::Theme& t = ui_theme_;
     const ui::TextStyle key_style = ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary");
     const ui::TextStyle value_style = ui::text_style(c, ui::Face::Ui, "font.md", "text.primary");
-    std::vector<std::pair<std::string, std::string>> rows = {
-        {"Identificativo", sel.id},
-        {"Periodo", sel.start_date.substr(0, 4) + (sel.end_date.empty() ? "" : "–" + sel.end_date.substr(0, 4))},
-        {"Data iniziale", game_date_label(sel.start_date)},
-        {"Data finale", sel.end_date.empty() ? "non indicata nei dati" : game_date_label(sel.end_date) + " (regola del calendario, uguale per ogni scenario)"},
-        {"Regione", game::scenario_region_label(sel)},
-        {"Nazioni", std::to_string(sel.nations) + ", di cui " + std::to_string(sel.playable) + " avviabili (con almeno una provincia)"},
-        {"Province", std::to_string(sel.provinces) + " con un titolare nel file dello scenario"},
-        {"Stato dei dati", game::scenario_status_label(sel.status) + (sel.status == "draft" ? ": attribuzioni da verificare" : sel.status == "demo" ? ": non storico, per le prove" : "")},
-        {"Versione dei dati", "campaign.json " + sel.data_version + (sel.source_dataset.empty() ? std::string(" (scritto a mano)") : ", generato da " + sel.source_dataset)},
-        {"Disponibilità", sel.available ? "disponibile" : "non disponibile: " + sel.unavailable_reason},
-    };
-    const bool wide = body.w >= 720.0f;
+    const ui::TextStyle head_style = ui::text_style(c, ui::Face::UiBold, "font.md", "text.gold");
+    const world::ScenarioManifest* m = sel.manifest ? &*sel.manifest : nullptr;
+    const auto or_missing = [](const std::string& s) { return s.empty() ? std::string("non indicato nel manifesto") : s; };
+    const bool checked = sel.validation.has_value() && sel.technical == world::TechnicalStatus::Loadable;
+    const std::string sha = sel.content_sha256.empty() ? std::string{} : ", contenuto " + sel.content_sha256.substr(0, 12);
+    std::vector<std::pair<std::string, std::string>> rows;
+    if (m) {
+        const std::string precision = m->date_precision == "day" ? "" : m->date_precision == "month" ? " (precisione: mese)" : " (precisione: anno)";
+        rows = {
+            {"Data iniziale", world::start_date_label(*m) + precision},
+            {"Periodo", or_missing(m->period)},
+            {"Area", or_missing(m->region)},
+            {"Tipo", std::string(world::kind_label(m->kind)) + (m->kind == "demo" ? ": dati di prova, non uno scenario storico" : "")},
+            {"Giocabilità", std::string(world::playability_label(sel.playability()))},
+            {"Stato tecnico", std::string(world::technical_label(sel.technical))},
+            {"Qualità storica", std::string(world::historical_label(sel.historical())) + (m->status == "reviewed" ? "" : ", nessuna attribuzione rivista da una persona")},
+            {"Stati", checked ? std::to_string(sel.states) + " nei dati" : m->declared_states ? std::to_string(*m->declared_states) + " secondo il manifesto, da verificare" : "non indicato nel manifesto"},
+            {"Province", checked ? std::to_string(sel.provinces) + " nei dati" : m->declared_provinces ? std::to_string(*m->declared_provinces) + " secondo il manifesto, da verificare" : "non indicato nel manifesto"},
+            {"Identificativo", sel.id},
+            {"Versione", "schema " + std::to_string(m->schema) + ", dati v" + std::to_string(m->data_version) + sha},
+        };
+    } else {
+        rows = {{"Identificativo", sel.id}, {"Stato tecnico", std::string(world::technical_label(sel.technical))}};
+    }
+    // The sections below the table: text the manifest gives, and what the check found.
+    std::vector<std::pair<std::string, std::string>> sections;
+    if (m) {
+        if (!m->summary.empty() || !m->description.empty()) sections.push_back({"Descrizione", m->summary.empty() ? m->description : m->summary + "\n\n" + m->description});
+        sections.push_back({"Copertura dei dati", or_missing(m->coverage)});
+        std::string src;
+        for (const std::string& s : m->sources) src += (src.empty() ? "" : "\n") + ("· " + s);
+        sections.push_back({"Fonti principali", src.empty() ? std::string("nessuna fonte indicata nel manifesto") : src});
+        if (!m->provenance.empty()) sections.push_back({"Provenienza", m->provenance});
+        std::string lim;
+        for (const std::string& l : m->limitations) lim += (lim.empty() ? "" : "\n") + ("· " + l);
+        sections.push_back({"Limitazioni dichiarate", lim.empty() ? std::string("nessuna dichiarata") : lim});
+    }
+    std::string check;
+    if (!sel.validation) {
+        check = "Non ancora verificato.";
+    } else {
+        const world::ScenarioReport& r = *sel.validation;
+        check = std::to_string(r.count(world::ScenarioSeverity::Error)) + " errori, " + std::to_string(r.count(world::ScenarioSeverity::Warning)) + " avvisi, " +
+                std::to_string(r.count(world::ScenarioSeverity::Info)) + " informazioni.";
+        std::size_t shown = 0;
+        for (const world::ScenarioFinding& f : r.findings) {
+            if (f.code == "scenario.limitation" || f.code == "scenario.module_rules") continue;  // already said above
+            if (++shown > 14) break;
+            const char* tag = f.severity == world::ScenarioSeverity::Error ? "Errore: " : f.severity == world::ScenarioSeverity::Warning ? "Avviso: " : "";
+            const std::string msg = f.message.substr(f.message.find(": ") == std::string::npos ? 0 : f.message.find(": ") + 2);
+            check += "\n· " + std::string(tag) + msg;
+        }
+    }
+    sections.push_back({"Verifica dei dati", check});
+
     const float view_w = ui::scroll_view_width(body.w);
-    const float preview_w = wide ? std::floor(view_w * 0.46f) : view_w;
-    const float preview_h = std::floor(preview_w * 9.0f / 16.0f);
+    const bool wide = view_w >= 640.0f;
+    const float preview_w = wide ? std::floor(view_w * 0.46f) : view_w, preview_h = std::floor(preview_w * 9.0f / 16.0f);
     const float table_w = wide ? view_w - preview_w - t.size("space.6") : view_w;
-    const float key_w = std::min(150.0f, table_w * 0.36f), val_w = table_w - key_w - t.size("space.3");
+    const float key_w = std::min(130.0f, table_w * 0.34f), val_w = table_w - key_w - t.size("space.3");
+    const float lmd = c.line_height(ui::Face::Ui, t.size("font.md"));
+    const float title_h = c.line_height(ui::Face::Historic, t.size("font.xl"), "title");
+    const std::string subtitle = m ? m->subtitle : std::string{};
+    const float sub_h = subtitle.empty() ? 0.0f : ui::paragraph_height(c, view_w, subtitle, key_style);
     float table_h = 0;
-    for (const auto& [k, v] : rows) table_h += std::max(ui::paragraph_height(c, val_w, v, value_style), c.line_height(ui::Face::Ui, t.size("font.md"))) + t.size("space.2");
-    const std::string description = sel.description.empty() ? "Il file dello scenario non contiene una descrizione." : sel.description;
-    const float desc_h = c.line_height(ui::Face::UiBold, t.size("font.md")) + t.size("space.2") + ui::paragraph_height(c, view_w, description, value_style);
-    const float card_h = (wide ? std::max(preview_h + 22.0f, table_h) : preview_h + 22.0f + t.size("space.4") + table_h) + t.size("space.5") + desc_h;
+    for (const auto& [k, v] : rows) table_h += std::max(ui::paragraph_height(c, val_w, v, value_style), lmd) + t.size("space.2");
+    float sections_h = 0;
+    for (const auto& [k, v] : sections) sections_h += lmd + t.size("space.2") + ui::paragraph_height(c, view_w, v, value_style) + t.size("space.5");
+    const float top_h = wide ? std::max(preview_h + 22.0f, table_h) : preview_h + 22.0f + t.size("space.4") + table_h;
+    const float card_h = title_h + sub_h + t.size("space.4") + top_h + t.size("space.5") + sections_h;
     const ui::Scroll scroll = ui::begin_scroll(c, "page.scenarios.card", body, card_h);
     const ui::Rect view = scroll.view;
     float y = view.y - scroll.offset;
+    ui::label(c, ui::Rect{view.x, y, view.w, title_h}, sel.name(), ui::TextStyle{ui::Face::Historic, t.size("font.xl"), t.color("text.gold"), ui::Align::Start, true});
+    y += title_h;
+    if (!subtitle.empty()) y += ui::paragraph(c, ui::Rect{view.x, y, view.w, sub_h}, subtitle, key_style);
+    y += t.size("space.4");
     const ui::Rect pic{view.x, y, preview_w, preview_h};
     const auto tex = scenario_previews_.find(sel.id);
     if (tex != scenario_previews_.end() && tex->second != 0) {
@@ -627,27 +938,39 @@ void Application::draw_scenarios_page(const ui::Rect& area) {
         c.frame(pic, t.size("border.hairline"), t.color("line.subtle"));
     } else {
         c.fill(pic, t.color("surface.sunken"));
-        ui::label(c, pic, sel.available ? "Mappa in preparazione…" : "Nessuna mappa: lo scenario non si carica",
-                  ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary", ui::Align::Center));
+        ui::label(c, pic, checked ? "Mappa in preparazione…" : "Nessuna mappa: lo scenario non si carica", ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary", ui::Align::Center));
     }
-    ui::label(c, ui::Rect{pic.x, pic.y + pic.h + 4.0f, pic.w, 18.0f}, "La mappa politica del file dello scenario, alla data iniziale.", key_style);
+    ui::label(c, ui::Rect{pic.x, pic.y + pic.h + 4.0f, pic.w, 18.0f}, "La mappa politica dei dati dello scenario, alla data iniziale.", key_style);
     float ty = wide ? y : y + preview_h + 22.0f + t.size("space.4");
     const float tx = wide ? view.x + preview_w + t.size("space.6") : view.x;
     for (const auto& [k, v] : rows) {
-        const float h = std::max(ui::paragraph_height(c, val_w, v, value_style), c.line_height(ui::Face::Ui, t.size("font.md")));
-        ui::label(c, ui::Rect{tx, ty, key_w, c.line_height(ui::Face::Ui, t.size("font.md"))}, k, key_style);
+        const float h = std::max(ui::paragraph_height(c, val_w, v, value_style), lmd);
+        ui::label(c, ui::Rect{tx, ty, key_w, lmd}, k, key_style);
         (void)ui::paragraph(c, ui::Rect{tx + key_w + t.size("space.3"), ty, val_w, h}, v, value_style);
         ty += h + t.size("space.2");
     }
     y = (wide ? std::max(y + preview_h + 22.0f, ty) : ty) + t.size("space.5");
-    ui::label(c, ui::Rect{view.x, y, view.w, c.line_height(ui::Face::UiBold, t.size("font.md"))}, "Descrizione nel file dello scenario",
-              ui::text_style(c, ui::Face::UiBold, "font.md", "text.gold"));
-    y += c.line_height(ui::Face::UiBold, t.size("font.md")) + t.size("space.2");
-    (void)ui::paragraph(c, ui::Rect{view.x, y, view.w, view.h}, description, value_style);
+    for (const auto& [k, v] : sections) {
+        ui::label(c, ui::Rect{view.x, y, view.w, lmd}, k, head_style);
+        y += lmd + t.size("space.2");
+        y += ui::paragraph(c, ui::Rect{view.x, y, view.w, view.h}, v, value_style) + t.size("space.5");
+    }
     ui::end_scroll(c, scroll);
 }
 
 // --- the Load page -------------------------------------------------------------------------------------------
+// Phase 4.3: the list on one side, the card of the save chosen on the other. A click (or Up/Down) only chooses; "Carica"
+// and "Elimina" act, each after its question when one is due.
+
+void Application::ask_load(const sim::SaveInfo& info) {
+    if (!info.loadable || pending_.kind != PendingKind::None) return;
+    if (shell_.game_in_progress()) {
+        load_confirm_ = info.path;
+        load_confirm_title_ = game::save_title(info);
+    } else {
+        request_load(info.path, game::save_title(info));
+    }
+}
 
 void Application::draw_load_page(const ui::Rect& area) {
     ui::Context& c = *ui_;
@@ -655,24 +978,24 @@ void Application::draw_load_page(const ui::Rect& area) {
     ui::Rect body = area;
     // Search, order and kind: on one line when there is room.
     const float ch = t.size("control.standard");
+    const std::vector<std::string> orders = {"Più recenti", "Per scenario", "Per nazione", "Per nome", "Per data di gioco", "Per dimensione"};
     {
         ui::Rect bar = ui::take_top(body, ch, t.size("space.3"));
         const bool one_line = bar.w >= 640.0f;
-        const float choice_w = one_line ? std::min(200.0f, bar.w * 0.25f) : (bar.w - t.size("space.3")) * 0.5f;
+        const float choice_w = one_line ? std::min(210.0f, bar.w * 0.25f) : (bar.w - t.size("space.3")) * 0.5f;
         ui::Rect search = bar;
+        int filter = static_cast<int>(load_query_.filter), sort = static_cast<int>(load_query_.sort);
+        ui::Rect order, kind;
         if (one_line) {
-            const ui::Rect kind = ui::take_right(search, choice_w, t.size("space.3"));
-            const ui::Rect order = ui::take_right(search, choice_w, t.size("space.3"));
-            int filter = static_cast<int>(load_query_.filter), sort = static_cast<int>(load_query_.sort);
-            if (ui::choice(c, "load.sort", order, {"Più recenti", "Per scenario", "Per nazione"}, sort)) load_query_.sort = static_cast<game::SaveSort>(sort);
-            if (ui::choice(c, "load.filter", kind, {"Tutti", "Manuali", "Automatici"}, filter)) load_query_.filter = static_cast<game::SaveFilter>(filter);
+            kind = ui::take_right(search, choice_w, t.size("space.3"));
+            order = ui::take_right(search, choice_w, t.size("space.3"));
         } else {
             ui::Rect second = ui::take_top(body, ch, t.size("space.3"));
-            int filter = static_cast<int>(load_query_.filter), sort = static_cast<int>(load_query_.sort);
-            if (ui::choice(c, "load.sort", ui::take_left(second, choice_w, t.size("space.3")), {"Più recenti", "Per scenario", "Per nazione"}, sort))
-                load_query_.sort = static_cast<game::SaveSort>(sort);
-            if (ui::choice(c, "load.filter", second, {"Tutti", "Manuali", "Automatici"}, filter)) load_query_.filter = static_cast<game::SaveFilter>(filter);
+            order = ui::take_left(second, choice_w, t.size("space.3"));
+            kind = second;
         }
+        if (ui::choice(c, "load.sort", order, orders, sort)) load_query_.sort = static_cast<game::SaveSort>(sort);
+        if (ui::choice(c, "load.filter", kind, {"Tutti", "Manuali", "Automatici"}, filter)) load_query_.filter = static_cast<game::SaveFilter>(filter);
         ui::TextFieldOptions so;
         so.placeholder = "Cerca per nome, Stato, scenario o file";
         so.max_chars = 60;
@@ -683,7 +1006,7 @@ void Application::draw_load_page(const ui::Rect& area) {
     for (const sim::SaveInfo& s : saves_) broken += s.loadable ? 0 : 1;
     {
         std::string count = std::to_string(saves_.size()) + (saves_.size() == 1 ? " salvataggio" : " salvataggi");
-        if (broken > 0) count += ", " + std::to_string(broken) + " non caricabil" + (broken == 1 ? "e" : "i") + " (mostrat" + (broken == 1 ? "o" : "i") + " in fondo, mai cancellat" + (broken == 1 ? "o" : "i") + ")";
+        if (broken > 0) count += ", " + std::to_string(broken) + " non caricabil" + (broken == 1 ? "e" : "i") + " (in fondo, mai cancellat" + (broken == 1 ? "o" : "i") + " da soli)";
         if (load_rows_.size() != saves_.size()) count += " · " + std::to_string(load_rows_.size()) + " mostrati";
         // Phase 2.14: one line; the folder, often long, is cut with «…» and given whole in the tooltip.
         const ui::Rect line = ui::take_top(body, c.line_height(ui::Face::Ui, t.size("font.sm")), t.size("space.2"));
@@ -693,25 +1016,53 @@ void Application::draw_load_page(const ui::Rect& area) {
         folder.text = game::utf8_path(saves_dir_);
         c.tooltip("load.count", std::move(folder));
     }
+    if (!load_notice_.empty()) {
+        const ui::TextStyle st = ui::text_style(c, ui::Face::Ui, "font.sm", "status.success");
+        (void)ui::paragraph(c, ui::take_top(body, ui::paragraph_height(c, body.w, load_notice_, st), t.size("space.2")), load_notice_, st);
+    }
     if (saves_.empty() || load_rows_.empty()) {
-        float y = body.y + t.size("space.2");
-        y += ui::paragraph(c, ui::Rect{body.x, y, std::min(body.w, 640.0f), body.h}, saves_.empty() ? "Nessun salvataggio." : "Nessun salvataggio corrisponde alla ricerca.",
-                           ui::text_style(c, ui::Face::UiBold, "font.lg", "text.primary"));
-        if (saves_.empty())
-            (void)ui::paragraph(c, ui::Rect{body.x, y + t.size("space.2"), std::min(body.w, 640.0f), body.h},
-                                "Durante una partita: «Salva» nel menu di pausa (con un nome), F5 per il salvataggio rapido, oppure il salvataggio automatico nelle Opzioni.",
-                                ui::text_style(c, ui::Face::Ui, "font.md", "text.secondary"));
+        // The empty state: what to do to have one, not an empty frame.
+        load_selected_.clear();
+        const float w = std::min(body.w, 620.0f);
+        float y = body.y + t.size("space.6");
+        c.fill(ui::Rect{body.x, y, 48.0f, 2.0f}, t.color("accent.gold"));
+        y += t.size("space.4");
+        const float title_h = c.line_height(ui::Face::Historic, t.size("font.xl"), "title");
+        ui::label(c, ui::Rect{body.x, y, w, title_h}, saves_.empty() ? "Nessun salvataggio" : "Nessun salvataggio corrisponde alla ricerca",
+                  ui::TextStyle{ui::Face::Historic, t.size("font.xl"), t.color("text.gold"), ui::Align::Start, false});
+        y += title_h + t.size("space.2");
+        const std::string help = saves_.empty() ? "Durante una partita: «Salva» nel menu di pausa, con un nome; F5 per il salvataggio rapido; il salvataggio automatico "
+                                                  "si attiva nelle Opzioni. I file compariranno qui."
+                                                : "Cambia la ricerca o il tipo: i file che non si aprono restano comunque elencati.";
+        (void)ui::paragraph(c, ui::Rect{body.x, y, w, body.h}, help, ui::text_style(c, ui::Face::Ui, "font.md", "text.secondary"));
         return;
     }
-    const float row_h = 96.0f;
+    // The save chosen: kept by its file across refreshes; the first row when it is gone (deleted, filtered out).
+    std::size_t chosen = load_rows_.front();
+    bool found = false;
+    for (const std::size_t i : load_rows_)
+        if (saves_[i].path == load_selected_) chosen = i, found = true;
+    if (!found) load_selected_ = saves_[chosen].path;
     const bool busy = pending_.kind != PendingKind::None;
-    ui::list(c, "page.load.list", body, static_cast<int>(load_rows_.size()), row_h, [&](int i, const ui::Rect& row) {
+    const bool wide = body.w >= 760.0f;
+    ui::Rect list_area = body, card_area = body;
+    if (wide) {
+        list_area = ui::take_left(card_area, std::floor(body.w * 0.52f), t.size("space.6"));
+    } else {
+        list_area = ui::take_top(card_area, std::floor(body.h * 0.5f), t.size("space.3"));
+    }
+    const float row_h = 80.0f;
+    const auto latest_names = game::latest_campaign_names(saves_);  // phase 4.8: one name per campaign in the list
+    ui::list(c, "page.load.list", list_area, static_cast<int>(load_rows_.size()), row_h, [&](int i, const ui::Rect& row) {
         const std::size_t index = load_rows_[static_cast<std::size_t>(i)];
         const sim::SaveInfo& info = saves_[index];
+        const game::Compatibility compat = game::save_compatibility(info);
         const std::string id = "load.save." + std::to_string(i);
         const ui::Rect box{row.x, row.y + 2.0f, row.w, row.h - 4.0f};
-        const ui::Interaction in = c.interact(id, box, info.loadable && !busy);
-        if (in.hovered && info.loadable) c.fill(box, t.color("surface.raised"), t.size("radius.control"));
+        const ui::Interaction in = c.interact(id, box, !busy);
+        const bool on = index == chosen;
+        if (on || in.hovered) c.fill(box, t.color(on ? "surface.secondary" : "surface.raised"), t.size("radius.control"));
+        if (on) c.fill(ui::Rect{box.x, box.y + 6.0f, 3.0f, box.h - 12.0f}, t.color("accent.gold"));
         c.fill(ui::Rect{box.x, box.y + box.h - 1.0f, box.w, 1.0f}, t.color("line.subtle", 0.6f));
         const sim::SaveMeta& m = info.meta;
         // The picture of the map at the moment of the save, when one was written; otherwise the state's symbol.
@@ -737,42 +1088,142 @@ void Application::draw_load_page(const ui::Rect& area) {
         const ui::Rect text{x, box.y + t.size("space.2"), box.x + box.w - x - t.size("space.3"), box.h - t.size("space.2") * 2};
         const float l1 = c.line_height(ui::Face::UiBold, t.size("font.md")), l2 = c.line_height(ui::Face::Ui, t.size("font.sm"));
         const std::string title = game::save_title(info);
-        const std::string kind = info.loadable ? std::string(game::save_kind_label(game::save_kind(m))) : std::string("non caricabile");
-        ui::label(c, ui::Rect{text.x, text.y, text.w, l1}, title + "  ·  " + kind,
-                  ui::text_style(c, ui::Face::UiBold, "font.md", info.loadable ? "text.primary" : "status.danger", ui::Align::Start, true));
-        std::string line2, line3;
-        if (info.loadable) {
-            line2 = (m.player_name.empty() ? std::string("Osservatore") : m.player_name) + " · " + game_date_label(m.game_date) + " · " + scenario_title(scenarios_, m.scenario);
-            line3 = "Salvato il " + game::local_time_label(m.saved_at);
-            if (const std::string played = game::format_play_time(m.play_seconds); !played.empty()) line3 += " · " + played + " di gioco";
-            line3 += " · AETERNUM " + (m.game_version.empty() ? std::string("?") : m.game_version);
-            if (m.migrated_from != 0) line3 += " · formato " + std::to_string(m.migrated_from) + ", convertito in memoria al caricamento";
-            line3 += " · " + game::utf8_path(info.path.filename());
-        } else {
-            line2 = info.problem;
-            line3 = game::utf8_path(info.path.filename()) + (m.game_version.empty() ? std::string() : " · scritto da AETERNUM " + m.game_version);
-        }
-        ui::label(c, ui::Rect{text.x, text.y + l1, text.w, l2}, line2,
-                  ui::text_style(c, ui::Face::Ui, "font.sm", info.loadable ? "text.primary" : "status.danger", ui::Align::Start, true));
-        ui::label(c, ui::Rect{text.x, text.y + l1 + l2, text.w, l2}, line3, ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary", ui::Align::Start, true));
+        ui::label(c, ui::Rect{text.x, text.y, text.w, l1}, title, ui::text_style(c, ui::Face::UiBold, "font.md", on ? "text.gold" : "text.primary", ui::Align::Start, true));
+        // Phase 4.8: the campaign first, so that the saves of one campaign read as one.
+        const std::string line2 = info.loadable ? game::campaign_line(game::with_latest_name(m, latest_names), scenario_title(scenarios_, m.scenario)) + " · " + game_date_label(m.game_date)
+                                                : game::utf8_path(info.path.filename());
+        ui::label(c, ui::Rect{text.x, text.y + l1, text.w, l2}, line2, ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary", ui::Align::Start, true));
+        const char* tone = compat.status == game::SaveStatus::Checking ? "text.secondary" : compat.status == game::SaveStatus::Current ? "status.success"
+                           : compat.status == game::SaveStatus::Migrated ? "text.primary"
+                           : compat.status == game::SaveStatus::Warnings ? "status.warning"
+                                                                         : "status.danger";
+        ui::label(c, ui::Rect{text.x, text.y + l1 + l2, text.w, l2}, compat.label + (info.loadable ? " · " + kind_text(info) : std::string()),
+                  ui::text_style(c, ui::Face::Ui, "font.sm", tone, ui::Align::Start, true));
         ui::focus_ring(c, id, box);
         ui::TooltipContent tip;
-        if (info.loadable) {
-            tip.title = "Carica «" + title + "»";
-            tip.consequence = shell_.game_in_progress() ? "La partita in corso viene sostituita, dopo una conferma." : "";
-        } else {
-            tip.reason = info.problem + ". Il file resta nella cartella: non viene cancellato.";
-        }
+        tip.title = title;
+        tip.text = "Un clic lo sceglie: i dati sono a lato, «Carica» lo apre.";
         c.tooltip(id, std::move(tip));
-        if (in.triggered() && info.loadable && !busy) {
-            if (shell_.game_in_progress() && shell_.scene() == Scene::Map) {
-                load_confirm_ = info.path;
-                load_confirm_title_ = title;
-            } else {
-                request_load(info.path, title);
-            }
+        if (in.triggered() || (in.focused && c.focus().visible() && !on)) load_selected_ = info.path;  // choosing never loads
+        if (in.focused && c.focus().visible()) {
+            const int n = static_cast<int>(load_rows_.size());
+            const int to = c.key(ui::Key::Down) ? std::min(i + 1, n - 1) : c.key(ui::Key::Up) ? std::max(i - 1, 0) : i;
+            if (to != i) c.focus().set("load.save." + std::to_string(to), true);
         }
     });
+
+    // The card of the save chosen: everything the file says, "Non disponibile" for what it does not.
+    const sim::SaveInfo& sel = saves_[chosen];
+    const sim::SaveMeta& m = sel.meta;
+    const game::Compatibility compat = game::save_compatibility(sel);
+    const std::string nd = "Non disponibile";
+    const bool meta_read = m.format != 0;
+    // Phase 4.8: the campaign (what stays the same in all its saves), then this save. Unknown origin data are said so.
+    const sim::CampaignIdentity& camp = m.campaign;
+    const bool has_campaign = sel.loadable && !camp.id.empty();
+    std::string campaign_saves = nd;
+    if (has_campaign) {
+        const std::size_t count = game::saves_of_campaign(saves_, camp.id);
+        campaign_saves = (count == 1 ? std::string("1 salvataggio") : std::to_string(count) + " salvataggi") + " in questo elenco";
+        for (const game::CampaignGroup& g : game::group_by_campaign(saves_))
+            if (g.id == camp.id && g.conflict) campaign_saves += " (attenzione: alcuni hanno un'origine diversa, forse copiati o modificati)";
+        if (!campaign_identity_.id.empty() && camp.id == campaign_identity_.id && sim_) campaign_saves += " · è la campagna in corso";
+    }
+    const auto& o = camp.origin;
+    std::string scenario_origin = nd;
+    if (has_campaign && !o.scenario.empty())
+        scenario_origin = scenario_title(scenarios_, o.scenario) + (o.scenario_version > 0 ? ", dati versione " + std::to_string(o.scenario_version) : ", versione non nota");
+    std::vector<std::pair<std::string, std::string>> rows = {
+        {"Campagna", has_campaign ? game::campaign_display_name(game::with_latest_name(m, game::latest_campaign_names(saves_)), scenario_title(scenarios_, m.scenario)) + (camp.name.empty() ? " (nome provvisorio)" : "") : nd},
+        {"Stato della campagna", has_campaign ? std::string(game::campaign_status_label(camp.status)) + (camp.note.empty() ? "" : " — " + camp.note) : nd},
+        {"Salvataggi collegati", campaign_saves},
+        {"Nazione iniziale", !has_campaign ? nd : !o.nation_name.empty() ? o.nation_name : !o.nation.empty() ? o.nation + " (nome all'avvio non noto)" : std::string("Osservatore")},
+        {"Scenario d'origine", scenario_origin},
+        {"Creata il", has_campaign && !camp.created_at.empty() ? game::local_time_label(camp.created_at) : nd},
+        {"Nome del salvataggio", m.name.empty() ? (sel.loadable ? game::save_title(sel) + " (nessun nome dato)" : nd) : m.name},
+        {"File", game::utf8_path(sel.path.filename())},
+        {"Ultima modifica", sel.modified > 0 ? modified_label(sel.modified) : nd},
+        {"Data di gioco", m.game_date.empty() ? nd : game_date_label(m.game_date)},
+        {"Data iniziale", sel.start_date.empty() ? nd : game_date_label(sel.start_date)},
+        {"Stato corrente", !m.player_name.empty() ? m.player_name : sel.loadable ? std::string("Osservatore (nessuna nazione)") : nd},
+        {"Scenario", m.scenario.empty() ? nd : scenario_title(scenarios_, m.scenario)},
+        {"Seed", meta_read && !m.scenario.empty() ? std::to_string(m.seed) : nd},
+        {"Formato", compat.format > 0 ? std::to_string(compat.format) + (compat.format == sim::kSaveFormat ? " (attuale)" : "") : nd},
+        {"Versione del gioco", m.game_version.empty() ? nd : "AETERNUM " + m.game_version},
+        {"Tipo", sel.loadable ? kind_text(sel) : nd},
+        {"Dimensione", game::size_label(sel.bytes)},
+    };
+    if (const std::string played = game::format_play_time(m.play_seconds); !played.empty() && sel.loadable) rows.insert(rows.begin() + 10, {"Tempo di gioco", played});
+    const ui::TextStyle key_style = ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary");
+    const ui::TextStyle value_style = ui::text_style(c, ui::Face::Ui, "font.md", "text.primary");
+    const float view_w = ui::scroll_view_width(card_area.w);
+    const float key_w = std::min(150.0f, view_w * 0.36f), val_w = view_w - key_w - t.size("space.3");
+    const float title_h = c.line_height(ui::Face::Historic, t.size("font.lg"), "title");
+    const char* tone = compat.status == game::SaveStatus::Checking ? "text.secondary" : compat.status == game::SaveStatus::Current ? "status.success"
+                       : compat.status == game::SaveStatus::Migrated ? "text.gold"
+                       : compat.status == game::SaveStatus::Warnings ? "status.warning"
+                                                                     : "status.danger";
+    const ui::TextStyle status_style = ui::text_style(c, ui::Face::UiBold, "font.md", tone);
+    const ui::TextStyle detail_style = ui::text_style(c, ui::Face::Ui, "font.sm", "text.primary");
+    const ui::TextStyle warn_style = ui::text_style(c, ui::Face::Ui, "font.sm", "status.warning");
+    std::vector<std::string> warns;
+    for (const std::string& w : compat.warnings) warns.push_back("Avviso: " + w + ".");
+    float card_h = title_h + t.size("space.3") + c.line_height(ui::Face::UiBold, t.size("font.md")) + t.size("space.1") + ui::paragraph_height(c, view_w, compat.detail, detail_style);
+    for (const std::string& w : warns) card_h += t.size("space.1") + ui::paragraph_height(c, view_w, w, warn_style);
+    card_h += t.size("space.4");
+    for (const auto& [k, v] : rows) card_h += std::max(ui::paragraph_height(c, val_w, v, value_style), c.line_height(ui::Face::Ui, t.size("font.md"))) + t.size("space.2");
+    const ui::Scroll scroll = ui::begin_scroll(c, "page.load.card", card_area, card_h);
+    const ui::Rect view = scroll.view;
+    float y = view.y - scroll.offset;
+    ui::label(c, ui::Rect{view.x, y, view.w, title_h}, game::save_title(sel),
+              ui::TextStyle{ui::Face::Historic, t.size("font.lg"), t.color("text.gold"), ui::Align::Start, true}, "load.card.title");
+    y += title_h + t.size("space.3");
+    ui::label(c, ui::Rect{view.x, y, view.w, c.line_height(ui::Face::UiBold, t.size("font.md"))}, compat.label, status_style, "load.card.status");
+    y += c.line_height(ui::Face::UiBold, t.size("font.md")) + t.size("space.1");
+    y += ui::paragraph(c, ui::Rect{view.x, y, view.w, view.h}, compat.detail, detail_style);
+    for (const std::string& w : warns) {
+        y += t.size("space.1");
+        y += ui::paragraph(c, ui::Rect{view.x, y, view.w, view.h}, w, warn_style);
+    }
+    y += t.size("space.4");
+    c.fill(ui::Rect{view.x, y - t.size("space.2"), view.w, t.size("border.hairline")}, t.color("line.subtle"));
+    for (const auto& [k, v] : rows) {
+        // Keys wrap instead of being cut: at 1280×720 «Stato della campagna» does not fit in one line.
+        const float h = std::max({ui::paragraph_height(c, val_w, v, value_style), ui::paragraph_height(c, key_w, k, key_style),
+                                  c.line_height(ui::Face::Ui, t.size("font.md"))});
+        (void)ui::paragraph(c, ui::Rect{view.x, y, key_w, h}, k, key_style);
+        (void)ui::paragraph(c, ui::Rect{view.x + key_w + t.size("space.3"), y, val_w, h}, v, value_style);
+        y += h + t.size("space.2");
+    }
+    ui::end_scroll(c, scroll);
+
+    // The actions of the page, bottom right, on the row of "Indietro" (drawn by the page under this area): real ones only.
+    const ui::Rect actions{area.x, area.y + area.h + t.size("space.3"), area.w, ch};
+    float right = actions.x + actions.w;
+    {
+        ui::ButtonOptions go = ui::ButtonOptions::of(ui::ButtonStyle::Primary);
+        go.enabled = sel.loadable && !busy;
+        go.reason = busy ? "Un'operazione è in corso." : compat.detail;
+        go.description = shell_.game_in_progress() ? "Apre il salvataggio scelto, dopo una conferma: la partita in corso viene sostituita." : "Apre il salvataggio scelto.";
+        go.icon = "game.load";
+        const float bw = c.text_width(ui::Face::UiBold, t.size("font.md"), "Carica") + t.size("icon.md") + t.size("space.3") * 3 + 8.0f;
+        right -= bw;
+        if (ui::button(c, "load.do", "Carica", ui::Rect{right, actions.y, bw, ch}, go)) ask_load(sel);
+        right -= t.size("space.3");
+    }
+    {
+        ui::ButtonOptions del = ui::ButtonOptions::of(ui::ButtonStyle::Secondary);
+        del.enabled = !busy && !write_job_;
+        del.reason = "Un salvataggio è in corso.";
+        del.description = "Elimina il file «" + game::utf8_path(sel.path.filename()) + "», dopo una conferma.";
+        const float bw = c.text_width(ui::Face::UiBold, t.size("font.md"), "Elimina…") + t.size("space.4") * 2 + 8.0f;
+        right -= bw;
+        if (ui::button(c, "load.delete", "Elimina…", ui::Rect{right, actions.y, bw, ch}, del)) {
+            delete_confirm_ = sel.path;
+            delete_confirm_title_ = game::save_title(sel);
+            load_notice_.clear();
+        }
+    }
 }
 
 // --- the Save page ------------------------------------------------------------------------------------------
@@ -784,20 +1235,91 @@ void Application::draw_save_page(const ui::Rect& area) {
     const ui::TextStyle secondary = ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary");
     const float ch = t.size("control.standard");
     const bool busy = pending_.kind != PendingKind::None;
-    if (save_name_.empty() && sim_) {
-        const world::Nation* n = campaign_ ? campaign_->nation(sim_->state().player) : nullptr;
-        save_name_ = game::suggest_save_name(n ? n->name : std::string(), sim::format_iso(sim_->state().date()));
-    }
+    // Phase 4.4: only the player's own folder: an autosave is never offered to be replaced, nor counted as a name taken.
+    std::vector<sim::SaveInfo> own;
+    for (const sim::SaveInfo& s : saves_)
+        if (s.path.parent_path() == saves_dir_) own.push_back(s);
+    if (save_name_.empty() && sim_) save_name_ = fresh_save_name();
     const game::NameCheck check = game::check_save_name(save_name_);
-    const auto existing = check.ok ? game::find_save_named(saves_, check.name) : std::nullopt;
+    const auto existing = check.ok ? game::find_save_named(own, check.name) : std::nullopt;
     std::error_code ec;
     const bool exists = check.ok && (existing.has_value() || fs::exists(game::save_path(saves_dir_, check.name), ec));
-    // Name, then the action.
-    ui::label(c, ui::take_top(body, c.line_height(ui::Face::UiBold, t.size("font.md")), t.size("space.1")), "Nome del salvataggio",
-              ui::text_style(c, ui::Face::UiBold, "font.md", "text.primary"));
+    // Phase 4.3: the game that will be written, then its name and the action.
+    if (sim_) {
+        const world::Nation* n = campaign_ ? campaign_->nation(sim_->state().player) : nullptr;
+        // Phase 4.8: the campaign this save belongs to: its name (renamable), where it began, where it is now.
+        const sim::CampaignIdentity& camp = campaign_identity_;
+        {
+            ui::Rect line = ui::take_top(body, std::max(c.line_height(ui::Face::Historic, t.size("font.md")), t.size("control.compact")), t.size("space.1"));
+            const float bw = c.text_width(ui::Face::UiBold, t.size("font.sm"), "Rinomina") + t.size("space.3") * 2 + 8.0f;
+            const ui::Rect button = ui::take_right(line, bw, t.size("space.2"));
+            const ui::Rect field = ui::take_right(line, std::min(320.0f, line.w * 0.42f), t.size("space.3"));
+            // Phase 4.9: a legacy campaign's name made from its state now is never shown as a name it always had.
+            ui::label(c, line, (camp.name.empty() ? std::string("Campagna senza nome") : camp.name) + (campaign_name_provisional_ ? " (nome provvisorio)" : ""),
+                      ui::TextStyle{ui::Face::Historic, t.size("font.md"), t.color("text.gold"), ui::Align::Start, true}, "save.campaign.name");
+            ui::TextFieldOptions o;
+            o.placeholder = "Nuovo nome della campagna";
+            o.max_chars = game::kMaxCampaignNameChars;
+            o.enabled = !busy;
+            const game::CampaignNameCheck name_check = game::check_campaign_name(campaign_name_edit_);
+            o.invalid = !campaign_name_edit_.empty() && !name_check.ok;
+            const ui::TextFieldResult typed = ui::text_field(c, "campaign.name", field, campaign_name_edit_, o);
+            if (typed.changed) campaign_rename_note_.clear();
+            ui::ButtonOptions go = ui::ButtonOptions::of(ui::ButtonStyle::Secondary);
+            go.enabled = !busy && name_check.ok && name_check.name != camp.name;
+            go.reason = campaign_name_edit_.empty() ? "Scrivi il nuovo nome nel campo." : name_check.ok ? "È già il nome della campagna." : name_check.reason;
+            go.description = "Cambia solo il nome mostrato: identità, scenario e partita restano gli stessi.";
+            if (ui::button(c, "campaign.rename", "Rinomina", button, go) || (typed.submitted && go.enabled)) {
+                std::string why;
+                campaign_rename_ok_ = game::rename_campaign(campaign_identity_, campaign_name_edit_, why);
+                campaign_rename_note_ = campaign_rename_ok_ ? std::string() : why;
+                if (campaign_rename_ok_) {
+                    campaign_name_edit_.clear();
+                    campaign_name_unsaved_ = true;  // phase 4.9: said until a save carries it, and before leaving the game
+                    campaign_name_provisional_ = false;
+                }
+            }
+        }
+        const auto& o = camp.origin;
+        const std::string start = o.start_date.empty() ? std::string("data iniziale non nota") : "iniziata il " + game_date_label(o.start_date);
+        const std::string initial = !o.nation_name.empty() ? o.nation_name : !o.nation.empty() ? o.nation + " (nome iniziale non noto)" : std::string("come osservatore");
+        const std::size_t count = game::saves_of_campaign(saves_, camp.id);
+        const std::string origin = start + (o.nation.empty() && o.nation_name.empty() ? " " : " con ") + initial + " · " +
+                                   scenario_title(scenarios_, o.scenario.empty() ? options_.campaign : o.scenario) + " · ora: " +
+                                   (n ? n->name : std::string("Osservatore")) + ", " + sim::format_it(sim_->state().date()) + " · " +
+                                   (count == 1 ? std::string("1 salvataggio") : std::to_string(count) + " salvataggi");
+        ui::label(c, ui::take_top(body, c.line_height(ui::Face::Ui, t.size("font.sm")), t.size("space.1")), origin,
+                  ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary", ui::Align::Start, true), "save.current");
+        // One line: a refused name, else a rename not yet in a file, else a campaign that is not complete.
+        std::string note;
+        const char* tone = "status.warning";
+        if (!campaign_rename_note_.empty()) note = campaign_rename_note_, tone = "status.danger";
+        else if (campaign_name_unsaved_) note = "Nuovo nome non ancora salvato: lo scrive il prossimo salvataggio, anche automatico. Uscendo prima, si perde.";
+        else if (camp.status != sim::CampaignStatus::Complete) note = std::string("Campagna ") + game::campaign_status_label(camp.status) + ".";
+        if (!note.empty())
+            ui::label(c, ui::take_top(body, c.line_height(ui::Face::Ui, t.size("font.sm")), t.size("space.1")), note,
+                      ui::text_style(c, ui::Face::Ui, "font.sm", tone, ui::Align::Start, true), "save.campaign.note");
+        body.y += t.size("space.2"), body.h -= t.size("space.2");
+        // Phase 4.4: the autosaves in one line (on or off, the last one, in progress, the last error).
+        ui::label(c, ui::take_top(body, c.line_height(ui::Face::Ui, t.size("font.sm")), t.size("space.3")), autosave_status(),
+                  ui::text_style(c, ui::Face::Ui, "font.sm", autosave_error_.empty() ? "text.secondary" : "status.warning", ui::Align::Start, true), "save.autosave");
+    }
+    {
+        ui::Rect head = ui::take_top(body, std::max(c.line_height(ui::Face::UiBold, t.size("font.md")), t.size("control.compact")), t.size("space.1"));
+        const float nw = c.text_width(ui::Face::UiBold, t.size("font.sm"), "Nuovo salvataggio") + t.size("space.3") * 2 + 8.0f;
+        ui::ButtonOptions fresh = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+        fresh.enabled = !busy;
+        fresh.description = "Un nome nuovo, proposto dalla nazione e dalla data: salvando si crea un altro file.";
+        if (ui::button(c, "save.new", "Nuovo salvataggio", ui::take_right(head, nw, t.size("space.3")), fresh)) {
+            save_name_.clear();  // the suggestion comes back on the next frame
+            save_result_.clear();
+            c.focus().set("save.name", false);
+        }
+        ui::label(c, head, "Nome del salvataggio", ui::text_style(c, ui::Face::UiBold, "font.md", "text.primary"));
+    }
     {
         ui::Rect line = ui::take_top(body, ch, t.size("space.2"));
-        const std::string label = exists ? "Sostituisci…" : "Salva";
+        const std::string label = exists ? "Sovrascrivi…" : "Salva";
         const float bw = c.text_width(ui::Face::UiBold, t.size("font.md"), label) + t.size("icon.md") + t.size("space.3") * 3 + t.size("space.4") + 8.0f;
         const ui::Rect button = ui::take_right(line, bw, t.size("space.3"));
         ui::TextFieldOptions o;
@@ -810,12 +1332,14 @@ void Application::draw_save_page(const ui::Rect& area) {
         ui::ButtonOptions go = ui::ButtonOptions::of(ui::ButtonStyle::Primary);
         go.enabled = check.ok && !busy;
         go.reason = busy ? "Un'operazione è in corso." : check.reason;
-        go.description = exists ? "Esiste già un salvataggio con questo nome: verrà chiesto se sostituirlo." : "Scrive la partita in un file nuovo.";
+        go.description = exists ? "Esiste già un salvataggio con questo nome: verrà chiesto se sovrascriverlo." : "Scrive la partita in un file nuovo.";
         go.icon = "game.save";
         if ((ui::button(c, "save.do", label, button, go) || (typed.submitted && check.ok && !busy))) {
             if (exists) {
-                save_replace_ = check.name;
+                // The file that is there, by its own name: "roma" replaces "Roma.json", never a second file beside it.
+                save_replace_ = existing ? game::utf8_path(own[*existing].path.stem()) : check.name;
                 save_replace_confirm_ = true;
+                save_replace_version_ = game::file_version(game::save_path(saves_dir_, save_replace_));
             } else {
                 request_save(check.name, false);
             }
@@ -827,7 +1351,7 @@ void Application::draw_save_page(const ui::Rect& area) {
         const char* colour = "text.secondary";
         if (!save_name_.empty() && !check.ok) note = check.reason, colour = "status.danger";
         else if (!save_result_.empty()) note = save_result_, colour = save_result_ok_ ? "status.success" : "status.danger";
-        else if (exists) note = "Esiste già «" + check.name + "»: salvando verrà chiesto se sostituirlo.", colour = "status.warning";
+        else if (exists) note = "Esiste già «" + (existing ? game::utf8_path(own[*existing].path.filename()) : check.name + ".json") + "»: salvando verrà chiesto se sovrascriverlo.", colour = "status.warning";
         else note = "Il file sarà «" + check.name + ".json» nella cartella dei salvataggi.";
         const ui::TextStyle st = ui::text_style(c, ui::Face::Ui, "font.sm", colour);
         (void)ui::paragraph(c, ui::take_top(body, ui::paragraph_height(c, body.w, note, st), t.size("space.4")), note, st);
@@ -836,11 +1360,12 @@ void Application::draw_save_page(const ui::Rect& area) {
     ui::label(c, ui::take_top(body, c.line_height(ui::Face::UiBold, t.size("font.md")), t.size("space.2")), "Salvataggi esistenti",
               ui::text_style(c, ui::Face::UiBold, "font.md", "text.gold"));
     const float row_h = 56.0f;
-    if (saves_.empty()) {
+    const auto latest_names = game::latest_campaign_names(saves_);
+    if (own.empty()) {
         (void)ui::paragraph(c, body, "Nessuno ancora in " + game::utf8_path(saves_dir_) + ".", secondary);
     } else {
-        ui::list(c, "page.save.list", body, static_cast<int>(saves_.size()), row_h, [&](int i, const ui::Rect& row) {
-            const sim::SaveInfo& info = saves_[static_cast<std::size_t>(i)];
+        ui::list(c, "page.save.list", body, static_cast<int>(own.size()), row_h, [&](int i, const ui::Rect& row) {
+            const sim::SaveInfo& info = own[static_cast<std::size_t>(i)];
             const game::SaveKind kind = game::save_kind(info.meta);
             const bool choosable = info.loadable && (kind == game::SaveKind::Manual || kind == game::SaveKind::Script) && !busy;
             const std::string id = "save.existing." + std::to_string(i);
@@ -853,7 +1378,9 @@ void Application::draw_save_page(const ui::Rect& area) {
             const float l1 = c.line_height(ui::Face::UiBold, t.size("font.md"));
             ui::label(c, ui::Rect{inner.x, inner.y, inner.w, l1}, title + "  ·  " + (info.loadable ? game::save_kind_label(kind) : "non caricabile"),
                       ui::text_style(c, ui::Face::UiBold, "font.md", info.loadable ? (choosable ? "text.primary" : "text.secondary") : "status.danger", ui::Align::Start, true));
-            const std::string detail = info.loadable ? (info.meta.player_name.empty() ? std::string("Osservatore") : info.meta.player_name) + " · " +
+            const bool this_campaign = !campaign_identity_.id.empty() && info.meta.campaign.id == campaign_identity_.id;
+            const std::string detail = info.loadable ? (this_campaign ? "Questa campagna · " + (info.meta.player_name.empty() ? std::string("Osservatore") : info.meta.player_name)
+                                                                      : game::campaign_line(game::with_latest_name(info.meta, latest_names), scenario_title(scenarios_, info.meta.scenario))) + " · " +
                                                            game_date_label(info.meta.game_date) + " · salvato il " + game::local_time_label(info.meta.saved_at)
                                                      : info.problem;
             ui::label(c, ui::Rect{inner.x, inner.y + l1, inner.w, inner.h - l1}, detail,
@@ -861,7 +1388,7 @@ void Application::draw_save_page(const ui::Rect& area) {
             ui::focus_ring(c, id, box);
             ui::TooltipContent tip;
             if (choosable) {
-                tip.title = "Sostituisci «" + title + "»";
+                tip.title = "Sovrascrivi «" + title + "»";
                 tip.text = "Il nome va nel campo; salvando verrà chiesta conferma.";
             } else {
                 tip.reason = !info.loadable ? info.problem + ". Non viene sovrascritto."

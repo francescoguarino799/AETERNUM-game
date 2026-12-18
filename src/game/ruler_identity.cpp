@@ -130,7 +130,7 @@ RulerIdentity ruler_identity(const sim::GameState& state, const std::string& tag
         }
         id.religion = "Religione: " + (c->religion.empty() ? std::string("non documentata") : c->religion);
         id.culture = "Cultura: " + (c->culture.empty() ? std::string("non documentata") : c->culture);
-        id.origin = c->person.empty() ? "Personaggio storico (dati dello scenario del 1444)" : "Personaggio storico · Wikidata " + c->person;
+        id.origin = c->person.empty() ? "Personaggio storico (dati dello scenario del " + state.campaign.start_date.substr(0, 4) + ")" : "Personaggio storico · Wikidata " + c->person;
         return id;
     }
     // No one rules: what the scenario says governs.

@@ -122,7 +122,8 @@ int main(int argc, char** argv) {
     for (const auto& issue : log.items())
         std::cout << (issue.severity == aeternum::geo::Severity::Error ? "ERROR " : "warn  ") << issue.code << "  " << issue.message << "\n";
     std::cout << "nations " << c.entities << ", with symbol " << c.with_symbol << " (state " << c.state_symbol << ", house only "
-              << c.house_only << ", original emblems " << c.original << "), verified " << c.verified << ", missing " << c.missing << ", images " << c.images << "\n";
+              << c.house_only << ", original emblems " << c.original << "), verified " << c.verified << ", missing " << c.missing << ", images " << c.images
+              << ", accepted for use in the game " << c.usage_approved << "\n";
     std::cout << "historical status:";
     for (const auto& [k, n] : c.by_historical) std::cout << " " << k << " " << n;
     std::cout << "\n" << log.error_count() << " errors, " << log.warning_count() << " warnings\n";
@@ -141,6 +142,7 @@ int main(int argc, char** argv) {
                             {"state_symbol", c.state_symbol},
                             {"house_only", c.house_only},
                             {"original_emblems", c.original},
+                            {"usage_approved", c.usage_approved},
                             {"verified", c.verified},
                             {"candidates", c.candidates},
                             {"missing", c.missing},

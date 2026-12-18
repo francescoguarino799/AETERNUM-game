@@ -8,6 +8,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "sim/political_events.hpp"
 #include "sim/random.hpp"
 #include "sim/succession.hpp"
 
@@ -129,7 +130,7 @@ std::uint64_t generate_heir(GameState& s, const DynastyRules& r, const world::Na
     }
     h.name = member_name(s, r, n, h.given, h.dynasty, &ruler, sex, child);
     h.traits = pick_traits(r, rng);
-    h.note = newborn ? "nato durante la partita" : "personaggio generato: l'erede del 1444 non è nei dati";
+    h.note = newborn ? "nato durante la partita" : "personaggio generato: l'erede del " + s.campaign.start_date.substr(0, 4) + " non è nei dati";
     if (!child) h.note += " (fratello del sovrano)";
     const Character& added = add_character(s, h);
     court.heir = added.id;
@@ -207,7 +208,7 @@ void build_courts(GameState& s, const DynastyRules& r) {
             ruler.birth_calendar = n.head.birth_calendar;
             ruler.religion = n.head.religion.empty() || n.head.religion_source != "office" ? n.head.religion : n.head.religion + " (dalla carica ricoperta)";
             ruler.culture = n.head.culture;
-            ruler.note = "sovrano documentato nello scenario del 1444";
+            ruler.note = "sovrano documentato nello scenario del " + s.campaign.start_date.substr(0, 4);
             Dynasty d{"dyn_" + n.tag, "", n.tag, false};
             s.dynasties[d.id] = d;
             ruler.dynasty = d.id;
@@ -221,7 +222,7 @@ void build_courts(GameState& s, const DynastyRules& r) {
             ruler.dynasty = d.id;
             ruler.name = full_name(t, ruler.given, d.name);
             ruler.birth = day_of_year(s.date().year - rng.range(elective ? r.elective_head_min : r.generated_ruler_min, elective ? r.elective_head_max : r.generated_ruler_max), rng);
-            ruler.note = "personaggio generato: il capo di Stato del 1444 non è nei dati";
+            ruler.note = "personaggio generato: il capo di Stato del " + s.campaign.start_date.substr(0, 4) + " non è nei dati";
         }
         court.ruler = add_character(s, ruler).id;
         court.reign_start = 0;
@@ -232,7 +233,7 @@ void build_courts(GameState& s, const DynastyRules& r) {
 void yearly(GameState& s, const DynastyRules& r, Rng& rng) {
     for (const world::Nation& n : s.campaign.nations) {
         const auto cit = s.courts.find(n.tag);
-        if (cit == s.courts.end()) continue;
+        if (cit == s.courts.end() || is_dissolved(s, n.tag)) continue;  // ED-3.3: a dissolved state's court is history
         if (union_of(s, n.tag)) continue;  // E4.5.1: one person on two thrones lives and dies once, on the senior's
         // Deaths: only generated characters roll; documented reigns end on the dataset's date.
         for (const std::uint64_t id : {cit->second.heir, cit->second.ruler}) {
@@ -460,6 +461,7 @@ std::vector<std::uint64_t> succession_line(const GameState& s, const DynastyRule
     const Court& court = cit->second;
     const auto rit = s.characters.find(court.ruler);
     if (court.heir != 0) line.push_back(court.heir);
+    if (court.law == "designated") return line;  // phase 3.1: only the heir the ruler designated; without one, a crisis
     if (rit == s.characters.end()) return line;
     // Children of the ruler, then siblings: men first (both laws), eldest first; women only if the law allows.
     auto add_family = [&](std::uint64_t father) {
@@ -548,9 +550,46 @@ std::uint64_t succeed(GameState& s, const DynastyRules& r, const std::string& ta
         how = elective ? "viene eletto " + s.characters.at(next).name : "crisi di successione: nessun erede valido, la corte sceglie " + s.characters.at(next).name;
         log_court(s, tag, elective ? "election" : "succession_crisis", n->name + ": " + how);
     }
+    // Phase 3.1: the record of the succession, and the claim of the house that reigns now.
+    const std::uint64_t ruler_before = court.ruler;
+    const std::string dynasty_before = s.characters.count(ruler_before) ? s.characters.at(ruler_before).dynasty : std::string();
     court.ruler = next;
     court.heir = 0;
     court.reign_start = s.today;
+    {
+        const std::string claim = crisis ? "crisis" : (court.law == "elective" && how.starts_with("viene eletto")) ? "elected" : "lawful";
+        if (claim != "lawful") court.dynastic_legitimacy = -1;  // set again from the rules; a lawful heir keeps the house's claim
+        if (claim != "lawful" || court.claim.empty()) court.claim = claim;
+        const std::string dynasty_after = s.characters.at(next).dynasty;
+        PoliticalEvent e;
+        e.state = tag;
+        e.kind = "succession";
+        e.ruler_before = ruler_before;
+        e.ruler_after = next;
+        e.dynasty_before = dynasty_before;
+        e.dynasty_after = dynasty_after;
+        e.government_before = e.government_after = s.identities.count(tag) ? s.identities.at(tag).government : 0;
+        e.cause = reason;
+        e.consequences = {how};
+        record_political_event(s, std::move(e));
+        // A house with no living member left has ended: the state does not.
+        if (!dynasty_before.empty() && dynasty_before != dynasty_after) {
+            const bool alive = std::any_of(s.characters.begin(), s.characters.end(), [&](const auto& kv) { return kv.second.dynasty == dynasty_before && kv.second.alive(); });
+            if (auto d = s.dynasties.find(dynasty_before); !alive && d != s.dynasties.end() && d->second.extinct == 0) {
+                d->second.extinct = s.today;
+                PoliticalEvent x;
+                x.state = tag;
+                x.kind = "dynasty_extinct";
+                x.dynasty_before = dynasty_before;
+                x.dynasty_after = dynasty_after;
+                x.ruler_before = ruler_before;
+                x.ruler_after = next;
+                x.cause = "nessun membro vivente della casa";
+                x.consequences = {"lo Stato continua con un'altra casa"};
+                record_political_event(s, std::move(x));
+            }
+        }
+    }
     if (court.law != "elective") court.heir = first_valid(s, succession_line(s, r, tag));
     if (court.heir == 0 && court.law != "elective") {
         Rng heir_rng = Rng::stream(s.seed, "heir:" + tag, s.today);

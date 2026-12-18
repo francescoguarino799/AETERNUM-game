@@ -29,13 +29,13 @@ PersonView person(const sim::GameState& s, const sim::DynastyRules& r, const sim
     if (is_ruler) {
         if (court.reign_start != 0) p.reign = "regna dal " + std::to_string(sim::from_serial(court.reign_start).year) + " (nella partita)";
         else if (const world::Nation* n = s.campaign.nation(c.nation); n && c.historical && !n->head.reign_start.empty())
-            p.reign = "regna dal " + n->head.reign_start.substr(0, 4) + " (dati del 1444)";
+            p.reign = "regna dal " + n->head.reign_start.substr(0, 4) + " (dati del " + s.campaign.start_date.substr(0, 4) + ")";
         else p.reign = "inizio del regno non registrato";
     }
     for (const std::string& id : c.traits)
         if (const sim::Trait* t = r.trait(id)) p.traits.emplace_back(t->name, t->summary);
     p.relation = is_ruler ? "" : sim::relation_to_ruler(s, c);
-    p.origin = c.historical ? "documentato nello scenario del 1444" : "personaggio generato, non storico";
+    p.origin = c.historical ? "documentato nello scenario del " + s.campaign.start_date.substr(0, 4) : "personaggio generato, non storico";
     return p;
 }
 

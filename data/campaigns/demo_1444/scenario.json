@@ -1,0 +1,41 @@
+{
+	"$comment": "Manifesto dello scenario (schema 1, docs/campaigns.md). Scritto a mano; i dati stanno in campaign.json.",
+	"schema": 1,
+	"id": "demo_1444",
+	"name": "Dimostrazione: Italia, 1444",
+	"subtitle": "Dati di prova del prototipo, non storici",
+	"summary": "Possedimenti segnaposto nella regione pilota italiana, per provare il motore: non è un secondo scenario storico del 1444.",
+	"description": "Possedimenti dimostrativi per la regione pilota, ripresi dal prototipo, per provare il livello politico separato dalla geografia.",
+	"start_date": "1444-01-01",
+	"date_precision": "day",
+	"data_version": 1,
+	"period": "1444–1821",
+	"status": "draft",
+	"kind": "demo",
+	"historical_status": "unverified",
+	"enabled": true,
+	"region": "Penisola italiana (regione pilota)",
+	"coverage": "46 province del set italiano con valori segnaposto.",
+	"counts": { "states": 13, "provinces": 46 },
+	"sources": [
+		"Nessuna fonte: valori del prototipo della milestone 1"
+	],
+	"geography": "data/geo/build/world.aegeo",
+	"modules": {
+		"politics": { "file": "data/campaigns/demo_1444/campaign.json", "section": "nations" },
+		"territory": { "file": "data/campaigns/demo_1444/campaign.json", "section": "provinces" },
+		"military": { "source": "rules", "file": "data/rules/military.json" },
+		"economy": { "source": "rules", "file": "data/rules/economy.json" },
+		"provenance": { "file": "data/provenance/campaigns/demo_1444.json" }
+	},
+	"provenance": "Valori segnaposto del prototipo della milestone 1: plausibili, non ricercati, nessuna fonte li sostiene (data/provenance/campaigns/demo_1444.json).",
+	"limitations": [
+		"Dati dimostrativi, non storici: non vanno presentati come la situazione del 1444.",
+		"Nessuna relazione diplomatica iniziale."
+	],
+	"requirements": [
+		"data/rules/time.json",
+		"data/rules/economy.json",
+		"data/rules/military.json"
+	]
+}

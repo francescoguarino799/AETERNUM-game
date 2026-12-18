@@ -462,7 +462,8 @@ TEST(UiInput, ModalBlocksEverythingAndKeepsTheFocus) {
         switch (ui::confirm(c, "disband", "Sciogliere l'esercito?", "Duemila uomini tornano a casa.", "Sciogli", "Annulla")) {
             case ui::ConfirmResult::Confirm: ++confirmed, open = false; break;
             case ui::ConfirmResult::Cancel: ++cancelled, open = false; break;
-            case ui::ConfirmResult::None: break;
+            case ui::ConfirmResult::None:
+            case ui::ConfirmResult::Extra: break;  // no third answer in this dialog
         }
     };
     hs.frame(draw);

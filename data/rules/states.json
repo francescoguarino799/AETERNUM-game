@@ -1,0 +1,68 @@
+{
+	"$comment": "ED-3.3 (docs/reports/phase-ed-3.3/ED_3_3_REPORT.md): birth, continuity and end of states. Thousandths unless said otherwise. These numbers are conventions of the game, not historical data. Nothing here creates a state by itself: a state is born only from a movement or a region that meets every requirement, from a treaty, a fragmentation or a unification.",
+	"update_months": 1,
+	"tag_prefix": "N",
+	"founding": {
+		"$comment": "min_provinces: provinces a new state needs. control_share: share of the provinces of a movement in arms its side must hold to found a state after a victory. min_organization: organisation of that movement. support_from: discontent (= support) of a province still held by the old state that lets it pass to the new one with the held provinces next to it; below it the province is contested and stays where it is, with a claim of the new state. autonomy_months and declaration_discontent: how long a region must have been autonomous, and how discontented on average, before it declares its independence. treasury_share: the new state receives this share (per thousand) of the old state's treasury in proportion to the development it takes; the old state loses the same amount (a transfer, never new money). militia_per_province and militia_max: regiments a region that declares its independence raises from its own provinces (the explicit rule for the armies of a new state without rebel armies). truce_months: truce after a recognised separation. independence_relief: discontent taken away from the provinces of the new state.",
+		"min_provinces": 2,
+		"control_share": 500,
+		"min_organization": 300,
+		"support_from": 330,
+		"autonomy_months": 24,
+		"declaration_discontent": 300,
+		"treasury_share": 1000,
+		"militia_per_province": 1,
+		"militia_max": 6,
+		"truce_months": 60,
+		"independence_relief": 200
+	},
+	"predecessor_ai": {
+		"$comment": "A state whose autonomous region declares its independence accepts the separation (agreement, recognition, truce) when it is weak: legitimacy below accept_legitimacy_below, or stability below accept_stability_below (thousandths of a point), or already at war; otherwise it refuses and the new state must fight for it (a war of independence).",
+		"accept_legitimacy_below": 300,
+		"accept_stability_below": -1000
+	},
+	"capital": {
+		"$comment": "Score of a province of the new state as capital: development × development_weight, plus origin_bonus for the province the movement was born in, held_bonus for one its side holds, former_capital_bonus for the old capital of a state it restores. The highest wins, by id if tied. Only a province of the state and held by it may be its capital.",
+		"development_weight": 10,
+		"origin_bonus": 30,
+		"held_bonus": 20,
+		"former_capital_bonus": 50
+	},
+	"names": {
+		"$comment": "Names made by the game for a state with no documented name: always marked generated, never historical. {place} is the name of the capital (a province id read as a name). A restored state takes back the last official name of the state it restores (its name kind stays the one of that name).",
+		"provisional": { "official": "Governo provvisorio di {place}", "title": "governo provvisorio" },
+		"republic": { "official": "Repubblica di {place}", "title": "repubblica" },
+		"monarchy": { "official": "Principato di {place}", "title": "principato" },
+		"union": { "official": "Unione di {place}", "title": "unione" }
+	},
+	"regimes": {
+		"$comment": "Regime of a new state: with a living leader the movement's chief rules (entity type principality, a feudal monarchy of politics.json); without one a provisional government. A union takes the regime of the state whose capital it keeps.",
+		"with_leader": "principality",
+		"without_leader": "provisional_government"
+	},
+	"recognition": {
+		"$comment": "A new state is recognised by nobody at first, except the old state when it agreed. Every month each state with land decides on the new states it has not judged yet: the old state refuses while it fights it and recognises once a peace or truce stands; its allies follow it; any other state recognises after wait_months if its opinion of the new state is at least opinion_from, otherwise it refuses and thinks again after reconsider_months. A state that does not recognise another cannot propose it alliances, pacts, marriages or trade treaties.",
+		"wait_months": 6,
+		"opinion_from": -20,
+		"reconsider_months": 12
+	},
+	"dissolution": {
+		"$comment": "A state that lost its last province in play is not dissolved at once: with a living ruler it is in exile. It is dissolved after landless_months without land and without war, or after landless_without_ruler_months when nobody leads it. The player's state is never dissolved by these rules. States without land in the scenario never count: they never held a province in play.",
+		"landless_months": 120,
+		"landless_without_ruler_months": 24
+	},
+	"restoration": {
+		"$comment": "A new state whose provinces were for at least former_share of them part of one dissolved state restores it (a new tag, its old name, a declared continuity) instead of being a new state.",
+		"former_share": 600
+	},
+	"collapse": {
+		"$comment": "A state in civil war with at least min_movements independence movements in arms and legitimacy below legitimacy_below breaks up: every one of those movements holding at least founding.min_provinces provinces becomes a successor state; the old state keeps the rest and its continuity.",
+		"legitimacy_below": 150,
+		"min_movements": 2
+	},
+	"colors": [
+		[122, 88, 64], [64, 102, 92], [140, 116, 60], [86, 74, 120], [150, 84, 84], [70, 118, 140], [112, 128, 72], [132, 92, 128],
+		[96, 96, 96], [160, 128, 96], [74, 92, 70], [118, 70, 96], [88, 128, 116], [146, 106, 70], [100, 84, 64], [70, 84, 124],
+		[136, 140, 104], [110, 60, 60], [60, 110, 120], [128, 110, 140], [150, 140, 120], [84, 110, 84], [124, 76, 60], [92, 72, 96]
+	]
+}

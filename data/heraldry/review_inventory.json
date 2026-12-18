@@ -33,7 +33,14 @@
    "needs_research": 0,
    "rejected": 0,
    "decisions_in_file": 0,
-   "ignored_not_by_a_person": 0
+   "ignored_not_by_a_person": 0,
+   "note": "revisione storica; le accettazioni per l'uso nel gioco sono in usage_approval"
+  },
+  "usage_approval": {
+   "approved": 328,
+   "by_owner": 328,
+   "decisions_in_file": 328,
+   "note": "accettazione per l'uso nel gioco: non è una verifica storica"
   },
   "groups": {
    "01_grandi_potenze": 18,
@@ -139,6 +146,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -200,6 +212,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -252,6 +269,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -313,6 +335,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -374,6 +401,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -424,6 +456,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -485,6 +522,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -535,6 +577,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -596,6 +643,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -659,6 +711,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -720,6 +777,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -781,6 +843,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -831,6 +898,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -892,6 +964,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -942,6 +1019,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1003,6 +1085,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1053,6 +1140,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1114,6 +1206,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1179,6 +1276,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1242,6 +1344,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1307,6 +1414,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1370,6 +1482,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1431,6 +1548,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1494,6 +1616,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1557,6 +1684,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1618,6 +1750,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1681,6 +1818,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1733,6 +1875,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1794,6 +1941,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1847,6 +1999,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-27",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1910,6 +2067,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -1960,6 +2122,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2021,6 +2188,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2071,6 +2243,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2132,6 +2309,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2184,6 +2366,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2247,6 +2434,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2302,6 +2494,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2363,6 +2560,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2424,6 +2626,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2485,6 +2692,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2546,6 +2758,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2609,6 +2826,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2672,6 +2894,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2722,6 +2949,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2783,6 +3015,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2833,6 +3070,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2894,6 +3136,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -2955,6 +3202,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3016,6 +3268,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3077,6 +3334,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3140,6 +3402,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3203,6 +3470,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3264,6 +3536,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3325,6 +3602,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3386,6 +3668,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3447,6 +3734,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3508,6 +3800,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3569,6 +3866,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3619,6 +3921,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3683,6 +3990,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3746,6 +4058,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3809,6 +4126,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3872,6 +4194,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3933,6 +4260,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -3997,6 +4329,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4058,6 +4395,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4123,6 +4465,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4184,6 +4531,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4245,6 +4597,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4295,6 +4652,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4358,6 +4720,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4419,6 +4786,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4480,6 +4852,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4543,6 +4920,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4593,6 +4975,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4658,6 +5045,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4725,6 +5117,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4786,6 +5183,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4851,6 +5253,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4912,6 +5319,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -4975,6 +5387,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5038,6 +5455,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5099,6 +5521,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5160,6 +5587,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5221,6 +5653,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5271,6 +5708,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5332,6 +5774,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5393,6 +5840,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5443,6 +5895,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5504,6 +5961,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5554,6 +6016,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5615,6 +6082,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5676,6 +6148,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5726,6 +6203,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5789,6 +6271,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5852,6 +6339,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5913,6 +6405,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -5976,6 +6473,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6039,6 +6541,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6102,6 +6609,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-27",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6163,6 +6675,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6226,6 +6743,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6289,6 +6811,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6350,6 +6877,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6411,6 +6943,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6476,6 +7013,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6539,6 +7081,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6600,6 +7147,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6661,6 +7213,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6722,6 +7279,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6783,6 +7345,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6844,6 +7411,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6909,6 +7481,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -6978,6 +7555,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7041,6 +7623,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7104,6 +7691,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7169,6 +7761,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-27",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7233,6 +7830,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7294,6 +7896,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7355,6 +7962,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7422,6 +8034,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7485,6 +8102,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7548,6 +8170,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7598,6 +8225,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7663,6 +8295,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7726,6 +8363,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7787,6 +8429,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7848,6 +8495,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7909,6 +8561,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -7970,6 +8627,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8036,6 +8698,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8088,6 +8755,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8153,6 +8825,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8216,6 +8893,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8285,6 +8967,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-27",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8348,6 +9035,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8398,6 +9090,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8461,6 +9158,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-30",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8522,6 +9224,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8572,6 +9279,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8633,6 +9345,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8696,6 +9413,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8751,6 +9473,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8816,6 +9543,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8879,6 +9611,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -8942,6 +9679,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9008,6 +9750,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9071,6 +9818,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9132,6 +9884,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9193,6 +9950,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-10",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9254,6 +10016,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9317,6 +10084,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9378,6 +10150,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9439,6 +10216,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9502,6 +10284,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9563,6 +10350,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9624,6 +10416,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9689,6 +10486,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9750,6 +10552,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9811,6 +10618,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9872,6 +10684,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9933,6 +10750,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -9994,6 +10816,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10055,6 +10882,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10116,6 +10948,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10177,6 +11014,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10238,6 +11080,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10301,6 +11148,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10362,6 +11214,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10416,6 +11273,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10479,6 +11341,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10544,6 +11411,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10607,6 +11479,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10670,6 +11547,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10731,6 +11613,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10792,6 +11679,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10853,6 +11745,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10914,6 +11811,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -10975,6 +11877,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11036,6 +11943,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11097,6 +12009,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11158,6 +12075,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11219,6 +12141,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11280,6 +12207,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11341,6 +12273,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11402,6 +12339,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11463,6 +12405,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11524,6 +12471,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11585,6 +12537,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11646,6 +12603,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11707,6 +12669,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11768,6 +12735,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11829,6 +12801,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11890,6 +12867,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -11951,6 +12933,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12012,6 +12999,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12073,6 +13065,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12134,6 +13131,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12195,6 +13197,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12256,6 +13263,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12317,6 +13329,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12378,6 +13395,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12439,6 +13461,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12500,6 +13527,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12561,6 +13593,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12622,6 +13659,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12683,6 +13725,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12744,6 +13791,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12805,6 +13857,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12866,6 +13923,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12927,6 +13989,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -12988,6 +14055,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13049,6 +14121,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13114,6 +14191,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13177,6 +14259,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13238,6 +14325,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13301,6 +14393,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13362,6 +14459,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13423,6 +14525,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13484,6 +14591,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13547,6 +14659,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13608,6 +14725,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13669,6 +14791,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13730,6 +14857,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13791,6 +14923,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13852,6 +14989,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13913,6 +15055,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -13974,6 +15121,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14035,6 +15187,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14096,6 +15253,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14157,6 +15319,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14218,6 +15385,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14279,6 +15451,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14342,6 +15519,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14405,6 +15587,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14466,6 +15653,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14527,6 +15719,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14588,6 +15785,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14649,6 +15851,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14710,6 +15917,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14773,6 +15985,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14834,6 +16051,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14895,6 +16117,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -14958,6 +16185,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15019,6 +16251,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15080,6 +16317,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15141,6 +16383,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15202,6 +16449,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15265,6 +16517,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-11-27",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15328,6 +16585,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15389,6 +16651,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15450,6 +16717,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15511,6 +16783,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15572,6 +16849,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15633,6 +16915,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15694,6 +16981,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15755,6 +17047,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15816,6 +17113,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15877,6 +17179,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15938,6 +17245,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -15999,6 +17311,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16060,6 +17377,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16121,6 +17443,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16182,6 +17509,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16243,6 +17575,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16304,6 +17641,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16365,6 +17707,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16426,6 +17773,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16487,6 +17839,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16548,6 +17905,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16609,6 +17971,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16670,6 +18037,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16733,6 +18105,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16796,6 +18173,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16859,6 +18241,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16920,6 +18307,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -16981,6 +18373,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17042,6 +18439,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17103,6 +18505,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17164,6 +18571,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17227,6 +18639,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17288,6 +18705,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17349,6 +18771,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17410,6 +18837,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17471,6 +18903,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17532,6 +18969,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17593,6 +19035,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17654,6 +19101,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17715,6 +19167,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17776,6 +19233,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17837,6 +19299,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17898,6 +19365,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -17959,6 +19431,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18020,6 +19497,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18081,6 +19563,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18142,6 +19629,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18203,6 +19695,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18264,6 +19761,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18325,6 +19827,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18388,6 +19895,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18449,6 +19961,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18510,6 +20027,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18571,6 +20093,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18632,6 +20159,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18697,6 +20229,11 @@
      ],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18747,6 +20284,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-10-26",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18808,6 +20350,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18869,6 +20416,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18930,6 +20482,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -18991,6 +20548,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19052,6 +20614,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19113,6 +20680,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19174,6 +20746,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19235,6 +20812,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19296,6 +20878,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19357,6 +20944,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19418,6 +21010,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19479,6 +21076,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19540,6 +21142,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19601,6 +21208,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19662,6 +21274,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19723,6 +21340,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19784,6 +21406,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19845,6 +21472,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19906,6 +21538,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -19967,6 +21604,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",
@@ -20028,6 +21670,11 @@
      "problems": [],
      "reviewed_by_assistant": "assistant:claude",
      "assistant_review_date": "2026-12-02",
+     "usage_approval": {
+      "status": "approved",
+      "authority": "project_owner",
+      "date": "2026-12-02"
+     },
      "human_review": {
       "status": "pending_review",
       "reviewer": "",

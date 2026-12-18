@@ -54,6 +54,102 @@ std::string faction_name(const sim::Polity& p, const std::string& id) {
     return f ? f->name : id;
 }
 
+std::string date_of(int serial) { return serial == 0 ? std::string("dall'inizio della partita") : sim::format_it(sim::from_serial(serial)); }
+
+const char* succession_text(const std::string& method) {
+    if (method == "primogeniture") return "primogenitura (preferenza maschile)";
+    if (method == "agnatic") return "agnatizia (solo per linea maschile)";
+    if (method == "elective") return "elettiva";
+    if (method == "designated") return "designata dal sovrano";
+    if (method == "contested") return "contestata: una successione è in disputa";
+    if (method == "term") return "a mandato";
+    if (method == "clerical") return "elezione ecclesiastica";
+    if (method == "collective") return "collegiale";
+    if (method == "appointed") return "per nomina";
+    return "non specificata";
+}
+
+const char* family_text(const std::string& family) {
+    return family == "monarchy" ? "monarchia" : family == "republic" ? "repubblica" : "altra forma di governo";
+}
+
+const char* event_kind_text(const std::string& kind) {
+    if (kind == "government") return "Governo";
+    if (kind == "regime") return "Regime";
+    if (kind == "succession") return "Successione";
+    if (kind == "dynasty_extinct") return "Dinastia estinta";
+    if (kind == "rename") return "Nome";
+    if (kind == "ideology") return "Ideologia";
+    if (kind == "institution") return "Istituzioni";
+    return "Evento";
+}
+
+// Phase 3.1: the state apart from its government, the chronology of its political events, the changes of regime the
+// rules allow (for the state played: actions "stc:<transition>").
+void add_statehood(CardTab& tab, const sim::GameState& s, const sim::StatehoodRules& st, const std::string& tag, bool played) {
+    const sim::StateIdentity* id = sim::identity_of(s, tag);
+    const world::Nation* nation = nullptr;
+    for (const world::Nation& n : s.campaign.nations)
+        if (n.tag == tag) nation = &n;
+    if (!id || !nation) return;
+    CardSection sec{"Stato e governo", {}};
+    sec.rows.push_back({"Nome ufficiale", nation->name, "identificativo permanente: " + tag, false});
+    sec.rows.push_back({"Nome breve", id->short_name.empty() ? std::string("non specificato") : id->short_name,
+                        id->short_name.empty() ? "" : id->short_derived ? "ricavato dal nome ufficiale" : "", id->short_name.empty()});
+    if (!id->title.empty()) sec.rows.push_back({"Titolo", id->title, "", false});
+    const std::string exists = sim::existence(s, tag);
+    sec.rows.push_back({"Esistenza", exists == "exists" ? "esiste" : exists == "without_territory" ? "senza territorio" : "dissolto", "", false});
+    const sim::RegimeInfo* info = sim::regime_info_of(s, st, tag);
+    if (info) {
+        sec.rows.push_back({"Forma di governo", info->label, family_text(info->family), false});
+        sec.rows.push_back({"Legittimazione", info->legitimation, "", false});
+    }
+    sec.rows.push_back({"Governo in carica", "n. " + std::to_string(id->government), date_of(id->government_since) + (id->government_cause.empty() ? "" : " · " + id->government_cause),
+                        false});
+    sec.rows.push_back({"Successione", succession_text(sim::succession_method(s, st, tag)), "", false});
+    const sim::Ideology* ideo = st.ideology(id->ideology);
+    sec.rows.push_back({"Ideologia", ideo ? ideo->name : std::string("non specificata"), ideo ? ideo->reference : "", ideo == nullptr});
+    if (const auto court = s.courts.find(tag); court != s.courts.end()) {
+        const auto ruler = s.characters.find(court->second.ruler);
+        if (ruler != s.characters.end())
+            if (const auto d = s.dynasties.find(ruler->second.dynasty); d != s.dynasties.end()) {
+                std::string note = d->second.generated ? "dinastia generata dal gioco" : "dinastia del dataset";
+                if (d->second.founded) note += " · fondata il " + sim::format_it(sim::from_serial(d->second.founded));
+                if (d->second.extinct) note += " · estinta il " + sim::format_it(sim::from_serial(d->second.extinct));
+                sec.rows.push_back({"Dinastia", d->second.name.empty() ? std::string("non specificata") : d->second.name, note, d->second.name.empty()});
+            }
+        if (const int claim = sim::dynastic_legitimacy_of(s, st, tag); claim >= 0)
+            sec.rows.push_back({"Legittimità dinastica", pct(claim), court->second.claim.empty() ? "" : "pretesa: " + court->second.claim, false});
+    }
+    if (id->names.size() > 1)
+        for (std::size_t k = 0; k + 1 < id->names.size(); ++k)
+            sec.rows.push_back({"Nome precedente", id->names[k].official, "fino al " + sim::format_it(sim::from_serial(id->names[k + 1].from)), false});
+    tab.sections.push_back(std::move(sec));
+
+    CardSection chrono{"Cronologia politica", {}};
+    int shown = 0;
+    for (auto it = s.political_events.rbegin(); it != s.political_events.rend() && shown < 8; ++it) {
+        if (it->state != tag) continue;
+        std::string what = it->cause;
+        for (const std::string& c : it->consequences) what += (what.empty() ? "" : "; ") + c;
+        chrono.rows.push_back({sim::format_it(sim::from_serial(it->day)), event_kind_text(it->kind), what, false});
+        ++shown;
+    }
+    if (shown == 0) chrono.rows.push_back({"Nessun evento", "nessun cambiamento politico registrato in questa partita", "", true});
+    tab.sections.push_back(std::move(chrono));
+
+    if (!played) return;
+    CardSection change{"Cambi di regime", {}};
+    for (const sim::TransitionOption& o : sim::transitions_for(s, st, tag)) {
+        if (!o.rule->action) continue;  // coups and revolutions happen, they are not decided
+        const sim::RegimeInfo* to = st.regime(o.rule->to);
+        const std::string label = o.rule->label.empty() ? (to ? to->label : o.rule->to) : o.rule->label;
+        tab.actions.push_back({"stc:" + o.rule->id, label, o.allowed, o.reason});
+        change.rows.push_back({label, to ? "verso: " + to->label : o.rule->to, o.allowed ? "possibile" : "non possibile: " + o.reason, false});
+    }
+    if (!change.rows.empty()) tab.sections.push_back(std::move(change));
+}
+
 }  // namespace
 
 std::string person_tip(const sim::GameState& s, const sim::PoliticsRules& r, std::uint64_t id) {
@@ -99,7 +195,8 @@ std::string person_tip(const sim::GameState& s, const sim::PoliticsRules& r, std
 
 bool has_politics_tab(const StateCard& card, const sim::GameState& s) { return card.is_state && sim::polity_of(s, card.tag) != nullptr; }
 
-void add_politics_tab(StateCard& card, const sim::GameState& s, const sim::PoliticsRules& r, const std::string& player, const std::string& focus) {
+void add_politics_tab(StateCard& card, const sim::GameState& s, const sim::PoliticsRules& r, const std::string& player, const std::string& focus,
+                      const sim::StatehoodRules* statehood) {
     if (!has_politics_tab(card, s)) return;
     const sim::Polity* p = sim::polity_of(s, card.tag);
     const sim::RegimeRule* reg = r.regime(p->regime);
@@ -152,6 +249,7 @@ void add_politics_tab(StateCard& card, const sim::GameState& s, const sim::Polit
             tab.sections.push_back(std::move(sec));
         }
     }
+    if (statehood) add_statehood(tab, s, *statehood, card.tag, card.tag == player);
     // Regime and institutions.
     CardSection regime{"Regime e istituzioni", {}};
     regime.rows.push_back({"Regime", reg ? reg->name : p->regime, r.era(sim::from_serial(s.today).year).name, false});
@@ -329,12 +427,15 @@ void add_politics_tab(StateCard& card, const sim::GameState& s, const sim::Polit
         if (sec.title == "Persona selezionata" || sec.title.rfind("Famiglia ", 0) == 0) return 0;
         if (sec.title == "Crisi e rischi") return 1;
         if (sec.title == "Decisioni") return 2;
+        if (sec.title == "Cambi di regime") return 2;
+        if (sec.title == "Stato e governo") return 3;
         if (sec.title == "Governo") return 3;
         if (sec.title == "Società") return 4;
         if (sec.title == "Regime e istituzioni") return 5;
         if (sec.title == "Fazioni") return 7;
         if (sec.title == "Famiglie") return 8;
         if (sec.title == "Avvenimenti recenti") return 9;
+        if (sec.title == "Cronologia politica") return 9;
         return 6;  // the institutions with their people
     };
     std::stable_sort(tab.sections.begin(), tab.sections.end(), [&](const CardSection& x, const CardSection& y) { return rank(x) < rank(y); });

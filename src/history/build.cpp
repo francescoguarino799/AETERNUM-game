@@ -114,8 +114,12 @@ BuildResult build_world_campaign(const Dataset& ds, const std::vector<ProvinceIn
     c.status = "draft";
     c.start_date = day;
     c.description = "Generata da aeternum_history build a partire da " + options.history_dir +
-                    ". Ogni attribuzione è una bozza (draft) con un livello di confidenza: nessun dato è verificato. "
-                    "Le province moderne di primo livello approssimano i domini del 1444: ogni unità va al titolare prevalente.";
+                    ". Ogni attribuzione è una bozza (draft) con un livello di confidenza: nessun dato è verificato. " +
+                    (ds.coverage == "regional"
+                         ? "Scenario regionale: contiene solo le " + std::to_string(provinces.size()) +
+                               " province della sua area, le altre sono fuori dallo scenario. Ogni unità va al titolare prevalente il " + day + "."
+                         : "Le province moderne di primo livello approssimano i domini del " + day.substr(0, 4) +
+                               ": ogni unità va al titolare prevalente.");
     ojson campaign;
     campaign["$comment"] = "File generato: non modificarlo a mano. Correzioni in " + options.history_dir + "/overrides.json.";
     campaign["id"] = c.id;

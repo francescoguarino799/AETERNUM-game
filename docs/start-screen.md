@@ -75,15 +75,40 @@ parte da 1444 e cresce a ogni pressione, quindi la sequenza è riproducibile.
 
 ## Avvio
 
-- Scegliere uno scenario lo carica con `load_campaign` in un'anteprima (la
-  partita in corso non viene toccata) e mostra la sua mappa.
-- **Gioca** controlla di nuovo la regola di avvio e chiama `start_campaign()`,
-  che ricarica lo scenario con il loader normale (validazione compresa) e
-  imposta la nazione del giocatore. L'anteprima viene liberata solo dopo il
-  successo; se l'avvio fallisce la schermata resta aperta con il motivo.
+- Scegliere uno scenario lo carica con `world::load_scenario` +
+  `validate_scenario` in un'anteprima (la partita in corso non viene toccata)
+  e mostra la sua mappa. Uno scenario bloccato lascia l'anteprima precedente e
+  scrive il motivo.
+- La scelta vive in `game::CountrySelection` (`src/game/country_selection.hpp`):
+  nazione **evidenziata** (clic sulla mappa, elenco, frecce su/giù) e nazione
+  **confermata** (solo con **Gioca**), più id, versione dei dati, impronta e
+  data dello scenario.
+- **Gioca** conferma e chiama `start_campaign(&selezione)`. Dopo il caricamento
+  `check_launch` ricontrolla: scenario ancora caricabile, stesso id, stessa
+  versione, stessa impronta, nazione esistente e avviabile. Poi la nazione
+  passa a `sim::start_scenario` come `Setup::player`. Se qualcosa fallisce la
+  partita di prima resta com'era e la schermata riappare con il motivo.
 - **Carica** (scheda Salvataggi) chiama `load_game()`.
-- **Indietro** / **Esc** torna al menu principale e rimette la campagna di
-  prima.
+- **Esc** toglie prima l'evidenziazione; un secondo **Esc** (o **Indietro**)
+  torna al menu principale e rimette la campagna di prima. **H** o «Vista
+  iniziale» rimettono l'inquadratura.
+
+### Classi di provincia sulla mappa
+
+`classify_pick` distingue: provincia di uno Stato (selezionabile se avviabile),
+provincia senza titolare, provincia **fuori dallo scenario** (grigio
+`kOutsideScenario`, non selezionabile: lo scenario non la descrive), acque,
+nulla. Per uno scenario regionale (`italia_1492`, 50 province) la vista si
+inquadra sulle province definite e una fascia lo dice in alto.
+
+### Scheda della nazione
+
+`nation_card` produce cinque blocchi: Politica, Territorio (province, superficie
+sulla mappa, territori principali, parti staccate, enclavi), Forze armate,
+Economia, Diplomazia. Solo dati dello scenario; ciò che manca è scritto «Non
+disponibile» in grigio. Eserciti e tesoro non definiti dallo scenario sono
+dichiarati come creati dalle regole all'avvio. L'elenco si ordina per nome o per
+territorio (numero di province).
 
 ## Rapporto delle nazioni incomplete
 
@@ -101,13 +126,17 @@ attraverso `handle()`), `start pick LON LAT` (clic sulla mappa),
 2 salvataggi), `start list N`, `start recommended N`, `start random`,
 `start save N`, `start play`, `start report FILE`, `start status` (stampa
 scena, scenario, conteggi, righe, ricerca, nazione scelta, giocatore, zoom,
-messaggio). Sessione completa: `artifacts/start-screen/sessione_selezione.txt`
+messaggio). Dalla 4.7: `start drag X0 Y0 X1 Y1`, `start key
+up|down|escape|enter|h`, `start sort name|territory`, `start expect
+chosen|confirmed|scene|player|notice VALORE` (`expect` e `status` valgono anche
+fuori dalla schermata; sessione `artifacts/phase-4.7/scripts/s47_selection.txt`).
+Sessione completa della 2.13: `artifacts/start-screen/sessione_selezione.txt`
 con il suo registro e le schermate.
 
 ## Limiti
 
-- Gli scenari sono quelli di `data/campaigns/`: oggi `world_1444` e
-  `demo_1444`.
+- Gli scenari sono quelli di `data/campaigns/`: oggi `world_1444`,
+  `demo_1444` e `italia_1492` (dalla 4.6).
 - Il pannello mostra solo campi presenti nello scenario: per 188 nazioni il
   capo politico manca e viene scritto «non documentato».
 - Non c'è un pulsante Opzioni: porterebbe fuori dalla schermata.

@@ -11,6 +11,7 @@
 
 #include "app/application.hpp"
 #include "game/war_overview.hpp"
+#include "sim/rebels.hpp"
 #include "ui/components.hpp"
 
 namespace aeternum::app {
@@ -122,7 +123,8 @@ std::optional<Application::ArmyPanelModel> Application::army_panel_model() const
     const bool mine = a.owner == st.player;
     const world::Nation* owner = campaign_ ? campaign_->nation(a.owner) : nullptr;
     m.title = "Esercito " + std::to_string(a.id);
-    m.subtitle = (owner ? owner->name + " · " : std::string{}) + thousands(a.men()) + " uomini";
+    const std::string rebels = sim::rebel_side_name(st, a.owner);  // ED-3.2: an army of a revolt has no state of its own
+    m.subtitle = (owner ? owner->name + " · " : rebels.empty() ? std::string{} : "Ribelli: " + rebels + " · ") + thousands(a.men()) + " uomini";
     m.owner = a.owner;
     auto& rows = m.rows;
     const auto row = [&](std::string text, const char* tone) { rows.push_back(PanelRow{std::move(text), tone}); };
@@ -162,7 +164,8 @@ std::optional<Application::ArmyPanelModel> Application::army_panel_model() const
         if (const auto b = st.battles.find(a.battle); b != st.battles.end()) {
             const std::string other = b->second.attacker == a.owner ? b->second.defender : b->second.attacker;
             const world::Nation* n = campaign_ ? campaign_->nation(other) : nullptr;
-            row("In battaglia contro " + (n ? n->name : other) + ", giorno " + std::to_string(b->second.days) + "; perdite " +
+            const std::string foe = sim::rebel_side_name(st, other);
+            row("In battaglia contro " + (n ? n->name : foe.empty() ? other : foe) + ", giorno " + std::to_string(b->second.days) + "; perdite " +
                     std::to_string(b->second.attacker == a.owner ? b->second.attacker_losses : b->second.defender_losses),
                 "status.warning");
         }
@@ -458,12 +461,12 @@ float surface_chrome(ui::Context& c, const std::string& title, const std::string
 
 void Application::draw_left_column() {
     left_column_ms_ = 0;
-    journal_box_ = army_box_ = war_box_ = game::ScreenBox{0, 0, 0, 0};
+    journal_box_ = army_box_ = war_box_ = chronicle_box_ = game::ScreenBox{0, 0, 0, 0};
     if (!ui_ || editing() || shell_.scene() != Scene::Map) return;
     const bool journal = journal_open_ && sim_;
     std::optional<ArmyPanelModel> army = army_panel_model();
     std::optional<WarPanelModel> war = war_panel_model();
-    if (!journal && !army && !war) return;
+    if (!journal && !army && !war && !(chronicle_open_ && sim_)) return;
     const Uint64 t0 = SDL_GetPerformanceCounter();
     ui::Context& c = *ui_;
     const ui::Theme& t = ui_theme_;
@@ -471,6 +474,21 @@ void Application::draw_left_column() {
     const game::ScreenBox column = game::left_column(chrome_, gap);  // logical units (tests/test_hud_chrome.cpp)
     const float x = column.x0, top = column.y0, bottom = column.y1, width = column.x1 - column.x0;
     if (bottom - top < 120 || width < 200) return;  // nothing readable fits
+    // ED-3.7: the world chronicle takes the whole column, wider than the other surfaces (chronicle_ui.cpp).
+    if (chronicle_open_ && sim_) {
+        const float vw = c.viewport().w;
+        const float cw = std::min(vw - x - gap, std::clamp(vw * 0.58f, width, 1000.0f));
+        const ui::Rect r{x, top, cw, bottom - top};
+        const float s = c.scale();
+        chronicle_box_ = game::ScreenBox{r.x * s, r.y * s, (r.x + r.w) * s, (r.y + r.h) * s};
+        panel_blockers_.push_back(chronicle_box_);
+        const ui::Layer was = c.layer();
+        c.set_layer(ui::Layer::Panel);
+        draw_chronicle_panel(r);
+        c.set_layer(was);
+        left_column_ms_ = ms_since(t0);
+        return;
+    }
 
     // The room each surface wants: its top, then its content at this width (a scroll area when it does not fit).
     const float pad = t.size("space.4"), content_w = ui::scroll_view_width(width - 2 * pad);

@@ -1,5 +1,6 @@
 #include "game/map_query.hpp"
 
+#include <algorithm>
 #include <cmath>
 
 
@@ -100,20 +101,28 @@ std::vector<Rgba> political_colors(const world::WorldMap& map, const world::Camp
     for (const world::ProvinceRecord& p : map.provinces) {
         if (campaign == nullptr || p.feature >= colors.size()) continue;
         const world::ProvinceState* state = campaign->state(p.id);
-        if (state == nullptr) continue;
-        colors[p.feature] = political_color(*campaign, *state);
+        // Phase 4.7: a province the scenario does not describe (outside a regional scenario) is not "without holder".
+        colors[p.feature] = state == nullptr ? kOutsideScenario : political_color(*campaign, *state);
     }
     return colors;
 }
 
-std::vector<Rgba> occupation_colors(const world::WorldMap& map, const world::Campaign* campaign) {
+std::vector<Rgba> occupation_colors(const world::WorldMap& map, const world::Campaign* campaign, const std::map<std::string, int>* revolts) {
     const geo::MapLayer* layer = map.layer(world::layer_id::kProvinces);
     std::vector<Rgba> colors(layer != nullptr ? layer->features.size() : 0, Rgba{0, 0, 0, 0});
     if (campaign == nullptr) return colors;
     for (const world::ProvinceRecord& p : map.provinces) {
         if (p.feature >= colors.size()) continue;
         const world::ProvinceState* state = campaign->state(p.id);
-        if (state == nullptr || state->controller.empty() || state->controller == state->owner) continue;
+        if (state == nullptr) continue;
+        if (state->controller.size() > 2 && state->controller[0] == '~' && state->controller[1] == 'R') {  // ED-3.2: held by a revolt
+            colors[p.feature] = Rgba{kRebel[0], kRebel[1], kRebel[2], 235};
+            continue;
+        }
+        if (revolts && (state->controller.empty() || state->controller == state->owner))
+            if (const auto r = revolts->find(p.id); r != revolts->end())
+                colors[p.feature] = Rgba{kRebel[0], kRebel[1], kRebel[2], static_cast<std::uint8_t>(std::clamp(r->second, 0, 255))};
+        if (state->controller.empty() || state->controller == state->owner) continue;
         const world::Nation* occupier = campaign->nation(state->controller);
         if (occupier == nullptr) continue;
         // The occupier's colour, a little darker: the lines stay visible on a similar fill.

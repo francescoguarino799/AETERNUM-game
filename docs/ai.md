@@ -59,3 +59,46 @@ Stati, gli eserciti e le province sono visitati in ordine fisso.
 L'IA militare non dichiara guerre e non fa la pace: combatte le guerre che ci
 sono. Le decide l'IA diplomatica ([diplomacy.md](diplomacy.md)). Test
 `LandWarfare.MilitaryAiRecruitsWhatItCanPayAndFights`.
+
+## Strategia e memoria storica (ogni mese, prima della diplomazia; ED-3.8)
+
+Modulo `sim/strategy`, regole in `data/rules/strategy.json`, rapporto
+[ED_3_8_INTEGRATION_REPORT.md](reports/ED_3_8_INTEGRATION_REPORT.md).
+Non è un secondo motore: gli obiettivi aprono o chiudono porte e spostano
+soglie nelle decisioni che esistono già (IA diplomatica, IA dei trattati,
+pace strutturata, risposta del governo alle rivolte). Ogni azione passa per
+le stesse funzioni e gli stessi controlli del giocatore. Nessun numero
+casuale è estratto qui.
+
+- **Memoria** derivata dalla cronologia (ED-3.7), mai salvata: si ricostruisce
+  dagli eventi salvati, nell'ordine dei loro identificativi. Ogni Stato ricorda
+  solo i fatti a cui ha preso parte: guerre combattute contro un altro Stato,
+  guerre combattute dalla stessa parte, province perse e guadagnate,
+  violazioni subite, riconoscimenti rifiutati o revocati, e della propria
+  storia guerre civili, cambi di regime, estinzioni della dinastia, rivolte,
+  province cedute per trattato, fondazione o indipendenza. Il peso di un fatto
+  cala con l'età (`H / (H + età)`, con `H` = 25 anni: metà a 25 anni, un terzo
+  a 50) senza mai arrivare a zero; un evento maggiore o epocale conserva il
+  10 %. Nell'opinione compare come voce «memoria storica» (tra −60 e +30). Le
+  violazioni restano pesate dalla fiducia di ED-3.6, non due volte.
+- **Obiettivo** di ogni Stato, salvato (formato 36): consolidamento interno,
+  sopravvivenza, ricostruzione, recupero dei territori, contenimento di un
+  rivale, espansione, difesa dei confini. Rivisto una volta l'anno nel mese
+  dello Stato, o prima se nella sua memoria entra un fatto nuovo; dura almeno
+  24 mesi salvo emergenza (sopravvivenza o consolidamento con punteggio ≥ 700)
+  e cambia solo se il nuovo obiettivo supera il vecchio, ripesato, di 120.
+- **Effetti**: consolidamento, sopravvivenza e ricostruzione vietano le guerre
+  scelte (non le difese né le indipendenze); il recupero mette per primo tra i
+  bersagli validi lo Stato che tiene le province rivendicate o perse e alza la
+  probabilità di guerra contro di lui; tra gli altri bersagli un nemico
+  ricordato sembra più debole (solo nella scelta: la sostenibilità si giudica
+  sulle forze reali); sopravvivenza e contenimento accettano alleati meno graditi
+  e preferiscono chi teme lo stesso Stato; chi deve consolidare, sopravvivere o
+  ricostruire accetta prima la pace e tratta prima con i ribelli; un alleato
+  diventato la minaccia dell'obiettivo può essere lasciato, alle condizioni di
+  durata e di pace già previste.
+- **Diagnostica**: le decisioni vanno nella telemetria del laboratorio
+  (`aeternum_sim lab --telemetry`, sottosistema `strategy`) e nei contatori di
+  `aeternum_sim run` (riga `strategy:`); il piano salvato porta il motivo e i
+  fattori con cui è stato scelto. La cronologia pubblica non registra le
+  valutazioni interne.

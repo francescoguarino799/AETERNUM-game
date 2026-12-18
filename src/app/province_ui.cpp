@@ -20,6 +20,7 @@ void Application::select_province(std::uint32_t index, bool centre) {
     province_panel_open_ = true;
     // The left side holds one thing at a time: the province, the journal, an army or a battle.
     journal_open_ = false;
+    chronicle_open_ = false;
     selected_army_ = 0;
     selected_battle_ = 0;
     selected_siege_.clear();
@@ -84,7 +85,7 @@ void Application::draw_province_panel() {
     province_on_right_ = false;
     if (!ui_ || !world_ || !province_panel_open_ || !province_selected_ || editing()) return;
     // An army, a battle or the journal take the left side while they are open; the province comes back after.
-    if (journal_open_ || selected_army_ != 0 || selected_battle_ != 0 || !selected_siege_.empty()) return;
+    if (journal_open_ || chronicle_open_ || selected_army_ != 0 || selected_battle_ != 0 || !selected_siege_.empty()) return;
     const Uint64 t0 = SDL_GetPerformanceCounter();
     ui::Context& c = *ui_;
     const ui::Theme& t = ui_theme_;
@@ -165,6 +166,18 @@ void Application::draw_province_panel() {
         if (ui::button(c, "province.focus", "Inquadra", ui::Rect{row.x + bw + gap, row.y, vw, row.h}, view) && projection_) {
             camera_->set_center(projection_->forward(world_->provinces[v.index].label_point));
         }
+        // ED-3.7: the whole history of the province, in the world chronicle.
+        ui::ButtonOptions hist = ui::ButtonOptions::of(ui::ButtonStyle::Quiet);
+        hist.icon = "nav.chronicle";
+        hist.enabled = sim_.has_value();
+        hist.reason = "Nessuna campagna in corso.";
+        hist.description = "La cronologia del mondo, ristretta a questa provincia.";
+        hist.description = "Cronologia: la storia della provincia nella cronologia del mondo (L).";
+        const float hx = row.x + bw + gap + vw + gap;
+        if (hx + row.h <= row.x + row.w && ui::icon_button(c, "province.chronicle", "nav.chronicle", ui::Rect{hx, row.y, row.h, row.h}, hist)) {
+            const std::string id = v.id;
+            open_chronicle({}, id);
+        }
     }
 
     // The sections, measured then drawn (the same arithmetic), in a scroll area.
@@ -187,9 +200,25 @@ void Application::draw_province_panel() {
             for (const game::CardRow& r : evo.rows) evolution_facts.push_back({"", r.label, r.value, r.note, r.tip, r.missing});
         }
     }
+    // ED-3.7: the last facts of the province in the world chronicle (the names of their day).
+    std::vector<game::ProvinceFact> history_facts;
+    if (sim_ && sim_->state().chronicle.built) {
+        const sim::GameState& gs = sim_->state();
+        sim::ChronicleQuery q;
+        q.province = v.id;
+        q.newest_first = true;
+        const sim::ChroniclePage page = sim::query_chronicle(gs, q, 0, 8);
+        for (const sim::ChronicleEvent* e : page.events)
+            history_facts.push_back({"", sim::format_it(sim::from_serial(e->day)), sim::chronicle_title(gs, *e),
+                                     sim::chronicle_category_name(e->category) + " · " + sim::chronicle_importance_name(e->importance), "", false});
+        if (page.total > page.events.size())
+            history_facts.push_back({"", "Altri eventi", std::to_string(page.total - page.events.size()) + " più antichi", "nella cronologia (pulsante «Cronologia»)", "", false});
+        if (history_facts.empty()) history_facts.push_back({"", "Nessun evento", "la cronologia non registra fatti di questa provincia", "", "", true});
+    }
     const Section sections[] = {{theme_title.c_str(), &theme_facts},       {"Evoluzione dello sviluppo", &evolution_facts},
                                 {"Territorio", &v.territory},              {"Economia", &v.economy},
-                                {"Situazione militare", &v.military},      {"Geografia", &v.geography}};
+                                {"Situazione militare", &v.military},      {"Storia della provincia", &history_facts},
+                                {"Geografia", &v.geography}};
     const ui::TextStyle head_style = ui::text_style(c, ui::Face::UiBold, "font.lg", "text.gold");
     const ui::TextStyle label_style = ui::text_style(c, ui::Face::Ui, "font.sm", "text.secondary");
     const float head_h = c.line_height(ui::Face::UiBold, head_style.size, "title") + t.size("space.1");

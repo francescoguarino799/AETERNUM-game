@@ -1,4 +1,6 @@
 #include "sim/policy.hpp"
+#include "sim/state_formation.hpp"
+#include "sim/treaties.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -235,6 +237,7 @@ ActionResult would_accept_trade_treaty(const GameState& s, const PolicyRules& r,
 ActionResult can_propose_trade_treaty(const GameState& s, const PolicyRules& r, const std::string& from, const std::string& to, const std::string& kind, int months) {
     if (from.empty() || to.empty() || from == to || !s.countries.count(from) || !s.countries.count(to)) return {false, "serve un altro Stato"};
     if (kind != "trade_exemption" && kind != "tariff_reduction") return {false, "accordo sconosciuto"};
+    if (!recognizes(s, from, to) || !recognizes(s, to, from)) return {false, "uno dei due Stati non riconosce l'altro"};  // ED-3.3
     if (std::find(r.treaty_months.begin(), r.treaty_months.end(), months) == r.treaty_months.end()) return {false, "durata non prevista"};
     if (const Treaty* t = trade_treaty(s, from, to)) return {false, "c'è già un accordo commerciale fino al " + format_it(from_serial(t->until))};
     if (to == s.player) return {false, "lo Stato governato risponde dalla propria scheda"};
@@ -243,7 +246,13 @@ ActionResult can_propose_trade_treaty(const GameState& s, const PolicyRules& r, 
 
 ActionResult propose_trade_treaty(GameState& s, const PolicyRules& r, const std::string& from, const std::string& to, const std::string& kind, int months, bool record) {
     if (auto c = can_propose_trade_treaty(s, r, from, to, kind, months); !c.ok) return c;
-    s.treaties.push_back({s.next_treaty_id++, kind, from, to, s.today, add_months(s.today, months)});
+    Treaty t;  // ED-3.6: through the registry, with its clauses and cause
+    t.type = kind;
+    t.a = from;
+    t.b = to;
+    t.until = add_months(s.today, months);
+    t.cause = "proposto da " + name_of(s, from);
+    (void)sign_treaty(s, std::move(t));
     const std::string what = kind == "trade_exemption" ? "un'esenzione dai dazi" : "una riduzione dei dazi";
     if (record) {
         s.log.push_back({s.today, "trade_treaty", from, name_of(s, from) + " e " + name_of(s, to) + " firmano " + what + " per " + std::to_string(months / 12) + " anni"});
@@ -260,11 +269,7 @@ ActionResult can_end_trade_treaty(const GameState& s, const std::string& by, con
 ActionResult end_trade_treaty(GameState& s, const std::string& by, const std::string& other, bool record) {
     if (auto c = can_end_trade_treaty(s, by, other); !c.ok) return c;
     // Ends now; the exchanges already made keep the duties they paid.
-    s.treaties.erase(std::remove_if(s.treaties.begin(), s.treaties.end(),
-                                    [&](const Treaty& t) {
-                                        return (t.type == "trade_exemption" || t.type == "tariff_reduction") && ((t.a == by && t.b == other) || (t.a == other && t.b == by));
-                                    }),
-                     s.treaties.end());
+    if (const Treaty* t = trade_treaty(s, by, other)) (void)end_treaty(s, t->id, "terminated", "terminato da " + name_of(s, by));  // ED-3.6
     if (record) {
         s.log.push_back({s.today, "trade_treaty_ended", by, name_of(s, by) + " pone fine all'accordo commerciale con " + name_of(s, other)});
         s.diplomatic_history.push_back({s.today, "trade_treaty_ended", by, other, name_of(s, by) + " pone fine all'accordo commerciale con " + name_of(s, other)});
@@ -275,18 +280,9 @@ ActionResult end_trade_treaty(GameState& s, const std::string& by, const std::st
 void policy_month(GameState& s, const PolicyRules& r, const GoodsRules& goods) {
     for (auto& [id, c] : s.concessions)
         if (c.status == "active" && c.until <= s.today) c.status = "expired";
-    // Trade treaties at their term: ended, and said so (the diplomacy system does the same
-    // when it runs first; either way once).
-    for (const Treaty& t : s.treaties)
-        if ((t.type == "trade_exemption" || t.type == "tariff_reduction") && t.until != 0 && t.until <= s.today) {
-            const std::string text = std::string("scade ") + (t.type == "trade_exemption" ? "l'esenzione dai dazi" : "la riduzione dei dazi") + " tra " + name_of(s, t.a) +
-                                     " e " + name_of(s, t.b);
-            if (!s.player.empty() && (t.a == s.player || t.b == s.player)) s.log.push_back({s.today, "trade_treaty_expired", s.player, text});
-            s.diplomatic_history.push_back({s.today, "trade_treaty_expired", t.a, t.b, text});
-        }
-    s.treaties.erase(std::remove_if(s.treaties.begin(), s.treaties.end(),
-                                    [&](const Treaty& t) { return (t.type == "trade_exemption" || t.type == "tariff_reduction") && t.until != 0 && t.until <= s.today; }),
-                     s.treaties.end());
+    // Trade treaties at their term: ended through the registry (ED-3.6), the same place the diplomacy system uses;
+    // whichever runs first, once.
+    (void)expire_treaties(s, [](const Treaty& t) { return t.type == "trade_exemption" || t.type == "tariff_reduction"; });
     // The year's trade of each state with other markets, non-essential goods at base prices.
     for (const auto& [pid, pg] : s.province_goods) {
         const world::ProvinceState* ps = s.campaign.state(pid);

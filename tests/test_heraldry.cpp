@@ -271,7 +271,9 @@ TEST(Heraldry, H09_HistoricalAndProvisionalAreDistinct) {
     const game::CardSymbol real = game::card_symbol(&*reg, "savoia");
     const game::CardSymbol none = game::card_symbol(&*reg, "stato_inesistente");
     EXPECT_TRUE(real.present);
-    EXPECT_NE(real.status.find("candidato"), std::string::npos);
+    // P2-R: accepted for use in the game by the owner, its history still to be verified (never "verificato").
+    EXPECT_NE(real.status.find("verifica storica da fare"), std::string::npos) << real.status;
+    EXPECT_EQ(real.status.find("verificato"), std::string::npos) << real.status;
     EXPECT_FALSE(none.present);
     EXPECT_EQ(none.caption, "Simbolo non documentato");
     EXPECT_NE(none.status.find("provvisorio"), std::string::npos);

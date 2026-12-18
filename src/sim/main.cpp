@@ -58,6 +58,7 @@
 #include "sim/economy_study.hpp"
 #include "sim/military.hpp"
 #include "sim/engine.hpp"
+#include "world/scenario.hpp"
 #include "sim/lab.hpp"
 #include "sim/military_report.hpp"
 #include "sim/war_city.hpp"
@@ -580,6 +581,41 @@ int economy_command(const std::vector<std::string>& args) {
 }
 }  // namespace
 
+// Phase 4.5: checks a scenario before any game starts from it: manifest, modules, references, provenance.
+// Exit 0 valid (warnings allowed), 1 blocked, 2 usage.
+int scenario_command(const std::vector<std::string>& args) {
+    namespace sim = aeternum::sim;
+    namespace w = aeternum::world;
+    if (args.size() < 2) {
+        std::cerr << "usage: aeternum_sim scenario ID [--all]\n";
+        return 2;
+    }
+    const fs::path root = find_root(fs::current_path());
+    const bool all = std::find(args.begin(), args.end(), "--all") != args.end();
+    w::ScenarioReport report;
+    const auto t0 = std::chrono::steady_clock::now();
+    auto scenario = w::load_scenario(root, args[1], report);
+    std::string map_error;
+    const auto map = w::read_world_map(root / "data/geo/build/world.aegeo", map_error);
+    const sim::EngineRules rules = sim::load_engine_rules(root);
+    if (scenario && map) {
+        const std::vector<std::string> units = sim::unit_type_ids(rules);
+        w::validate_scenario(*scenario, *map, report, units.empty() ? nullptr : &units);
+    }
+    if (!map) report.error("scenario.map", "mappa non letta: " + map_error);
+    const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    static constexpr const char* kSeverity[] = {"ERRORE", "avviso", "info"};
+    for (const w::ScenarioFinding& f : report.findings)
+        if (all || f.severity != w::ScenarioSeverity::Info || f.code == "scenario.provenance") std::cout << kSeverity[static_cast<int>(f.severity)] << " " << f.code << ": " << f.message << "\n";
+    if (scenario)
+        std::cout << "scenario " << scenario->manifest.id << " (schema " << scenario->manifest.schema << ", dati v" << scenario->manifest.data_version << ", " << scenario->manifest.start_date
+                  << "): " << scenario->world.nations.size() << " Stati, " << scenario->world.provinces.size() << " province, " << scenario->world.relations.size() << " relazioni; contenuto "
+                  << scenario->content_sha256.substr(0, 12) << "\n";
+    std::cout << report.count(w::ScenarioSeverity::Error) << " errori, " << report.count(w::ScenarioSeverity::Warning) << " avvisi, " << report.count(w::ScenarioSeverity::Info)
+              << " informazioni (" << static_cast<int>(ms) << " ms)\n";
+    return report.blocked() ? 1 : 0;
+}
+
 int main(int argc, char** argv) {
     namespace sim = aeternum::sim;
     std::vector<std::string> args(argv + 1, argv + argc);
@@ -588,6 +624,7 @@ int main(int argc, char** argv) {
     if (!args.empty() && args[0] == "movement") return movement_command(args);
     if (!args.empty() && args[0] == "exposure") return exposure_command(args);
     if (!args.empty() && args[0] == "campaign") return campaign_command(args);
+    if (!args.empty() && args[0] == "scenario") return scenario_command(args);
     if (!args.empty() && args[0] == "lab") return sim::lab_command(args, find_root(fs::current_path()));
     bool distance_only = false, without_fatigue = false, without_exposure = false, without_campaign = false;
     if (args.empty() || args[0] != "run") {
@@ -595,6 +632,7 @@ int main(int argc, char** argv) {
                      "                        [--report FILE.json [--report-every MONTHS] [--report-tags A,B]] [--check] [--roundtrip-at DAYS FILE]\n"
                      "                        [--military-report FILE.json]\n"
                      "       aeternum_sim lab --out DIR [--seed N] [--until YYYY-MM-DD] [--label NAME] [--checkpoint-years N] [--resume]\n"
+                     "       aeternum_sim scenario ID [--all]\n"
                      "       aeternum_sim economy [--root DIR] [--campaign ID] [--months N] [--tags A,B] [--out DIR] [--label NAME]\n";
         return args.size() == 1 && args[0] == "--help" ? 0 : 2;
     }
@@ -667,10 +705,11 @@ int main(int argc, char** argv) {
         std::cerr << "--roundtrip-at DAYS FILE needs a file and does not go with --report\n";
         return 2;
     }
-    aeternum::geo::IssueLog issues;
-    auto campaign = aeternum::world::load_campaign(root / "data/campaigns" / campaign_id / "campaign.json", issues);
-    if (!campaign || issues.has_errors()) {
-        for (const auto& i : issues.items()) std::cerr << i.message << "\n";
+    // Phase 4.5: the scenario as the game reads it (world/scenario.hpp): manifest, modules, then its references below.
+    aeternum::world::ScenarioReport scenario_report;
+    auto scenario = aeternum::world::load_scenario(root, campaign_id, scenario_report);
+    if (!scenario) {
+        for (const auto& f : scenario_report.findings) std::cerr << f.message << "\n";
         return 1;
     }
     // The engine as the game builds it (sim/engine.hpp), with the comparisons asked for. Nothing essential may be missing:
@@ -692,11 +731,11 @@ int main(int argc, char** argv) {
     if (map) graph = sim::build_engine_graph(*map, root, engine, distance_only);
     std::vector<sim::EngineIssue> missing = sim::missing_for_simulation(engine, map ? &*map : nullptr, graph.get());
     if (map) {
-        aeternum::geo::IssueLog scenario_log;
-        aeternum::world::validate_campaign(*campaign, *map, scenario_log);
-        for (const auto& i : scenario_log.items())
-            if (i.severity == aeternum::geo::Severity::Error) missing.push_back({"scenario", "data/campaigns/" + campaign_id + "/campaign.json", i.message, true});
+        const std::vector<std::string> units = sim::unit_type_ids(engine);
+        aeternum::world::validate_scenario(*scenario, *map, scenario_report, units.empty() ? nullptr : &units);
     }
+    for (const auto& f : scenario_report.findings)
+        if (f.severity == aeternum::world::ScenarioSeverity::Error) missing.push_back({"scenario", "data/campaigns/" + campaign_id + "/scenario.json", f.message, true});
     for (const sim::EngineIssue& i : engine.issues)
         if (!i.required) std::cerr << "warning: " << i.component << ": " << i.message << "\n";
     if (!missing.empty()) {
@@ -710,15 +749,16 @@ int main(int argc, char** argv) {
     setup.scenario = campaign_id;
     setup.seed = seed;
     if (engine.time) setup.end = engine.time->end_date;
-    // For a new campaign and for a loaded one (P0.3.5: --roundtrip-at installs them again on the reloaded state, as the game does).
-    const auto install_systems = [&](sim::Simulation& target) {
-        const sim::EngineInstalled installed = sim::install_engine_systems(target, engine, &*map, graph);
-        if (installed.regiments_raised > 0) std::cerr << "starting armies: " << installed.regiments_raised << " regiments raised\n";
-    };
-    sim::Simulation s(std::move(*campaign), setup);
-    sim::install_core_rules(s);
-    const sim::DataEvents events = sim::schedule_documented_events(s);
-    install_systems(s);
+    sim::ScenarioStart started;
+    std::string start_error;
+    auto built = sim::start_scenario(*scenario, setup, engine, &*map, graph, start_error, &started);
+    if (!built) {
+        std::cerr << "error: scenario: " << start_error << "\n";
+        return 1;
+    }
+    sim::Simulation& s = *built;
+    const sim::DataEvents events = started.events;
+    if (started.installed.regiments_raised > 0) std::cerr << "starting armies: " << started.installed.regiments_raised << " regiments raised\n";
     if (until) days = sim::to_serial(*until) - s.state().today;
     const auto t0 = std::chrono::steady_clock::now();
     std::optional<sim::MoneyReport> report;
@@ -766,15 +806,13 @@ int main(int argc, char** argv) {
                 }
                 std::vector<std::string> warnings;
                 auto loaded = sim::load_save(roundtrip_file, root, error, warnings);
-                if (!loaded) {
+                if (!loaded || !sim::complete_load(*loaded, engine, &*map, graph, error)) {  // phase 4.1: as the game loads
                     std::cerr << "roundtrip: load failed: " << error << "\n";
                     return 4;
                 }
                 for (const std::string& w : warnings) std::cerr << "roundtrip warning: " << w << "\n";
                 const std::uint64_t before = s.checksum();
                 s = std::move(*loaded);
-                sim::install_core_rules(s);
-                install_systems(s);
                 std::printf("roundtrip at day %d (%s): saved and reloaded, checksum %016llx before, %016llx after\n", done, sim::format_iso(s.state().date()).c_str(),
                             static_cast<unsigned long long>(before), static_cast<unsigned long long>(s.checksum()));
             }
@@ -974,6 +1012,31 @@ int main(int argc, char** argv) {
         for (const auto& [key, value] : s.state().ai_diagnostics)
             if (key.rfind("season:", 0) == 0) choices += " " + key.substr(7) + "=" + std::to_string(value);
         std::printf("season choices:%s\n", choices.c_str());
+        // ED-3.8: the goals of the states now, how often they changed, and the decisions they motivated.
+        std::map<std::string, int> goals;
+        int changes = 0;
+        for (const auto& [tag, p] : s.state().strategies) {
+            ++goals[p.goal];
+            changes += p.changes;
+        }
+        std::string goal_text, motivated;
+        for (const auto& [g, n] : goals) goal_text += " " + g + "=" + std::to_string(n);
+        for (const auto& [key, value] : s.state().ai_diagnostics)
+            if (key.rfind("strategy:", 0) == 0 || key.rfind("war_gate:goal", 0) == 0 || key.rfind("war_gate:remembered", 0) == 0 || key.rfind("war_gate:declared_for", 0) == 0 ||
+                key.rfind("treaty_ai:alliance_broken", 0) == 0 || key.rfind("rebellion:ai_", 0) == 0)
+                motivated += " " + key + "=" + std::to_string(value);
+        std::printf("strategy: plans %zu, goals now%s; goal changes %d;%s\n", s.state().strategies.size(), goal_text.c_str(), changes, motivated.c_str());
+        // ED-3.8: what the chronicle recorded, by kind (the phenomena of the campaign; all organic in a run).
+        std::map<std::string, int> kinds;
+        for (const sim::ChronicleEvent& e : s.state().chronicle.events)
+            if (e.provenance != "scenario") ++kinds[e.kind];
+        std::string kind_text;
+        for (const char* k : {"war_declared", "war_joined", "war_ended", "peace_signed", "alliance_signed", "alliance_terminated", "alliance_annulled", "guarantee_signed", "military_access_signed",
+                              "non_aggression_signed", "trade_exemption_signed", "violation", "recognition_refused", "recognition_revoked", "cession", "annexation", "independence", "secession",
+                              "state_founded", "state_dissolved", "restoration", "unification", "regime", "succession", "dynasty_extinct", "insurrection", "civil_war", "government_victory",
+                              "rebel_victory", "compromise"})
+            if (const auto it = kinds.find(k); it != kinds.end()) kind_text += " " + std::string(k) + "=" + std::to_string(it->second);
+        std::printf("chronicle: %zu events;%s\n", s.state().chronicle.events.size(), kind_text.c_str());
     }
     std::printf("checksum %016llx, %.1f ms (%.3f ms per day)\n", static_cast<unsigned long long>(s.checksum()), ms, done > 0 ? ms / done : 0.0);
     return monitor && monitor->violations() > 0 ? 5 : 0;

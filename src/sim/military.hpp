@@ -170,7 +170,8 @@ struct MilitaryRules {
 // with a white peace, which also gives back the occupied provinces.
 [[nodiscard]] bool at_war(const GameState& state, const std::string& a, const std::string& b);
 [[nodiscard]] std::vector<std::string> enemies_of(const GameState& state, const std::string& tag);
-[[nodiscard]] ActionResult can_declare_war(const GameState& state, const MilitaryRules& rules, const std::string& tag, const std::string& target);
+// ED-3.6: `ignore_pacts` asks whether only a non-aggression pact stands in the way (sim/treaties.hpp, declare_war_breaking).
+[[nodiscard]] ActionResult can_declare_war(const GameState& state, const MilitaryRules& rules, const std::string& tag, const std::string& target, bool ignore_pacts = false);
 ActionResult declare_war(GameState& state, const MilitaryRules& rules, const std::string& tag, const std::string& target, bool record = true);
 [[nodiscard]] ActionResult can_make_peace(const GameState& state, const std::string& tag, const std::string& other);
 ActionResult make_peace(GameState& state, const std::string& tag, const std::string& other, bool record = true);

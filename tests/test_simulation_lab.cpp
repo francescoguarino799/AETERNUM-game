@@ -93,13 +93,15 @@ TEST(EngineComposition, TheCompleteEngineInstallsTheCanonicalSystemsInOrder) {
     ASSERT_TRUE(s);
     const sim::EngineInstalled installed = sim::install_engine_systems(*s, rules, &*map, graph);
     EXPECT_EQ(s->system_names(), sim::canonical_system_names());
+    ASSERT_TRUE(s->state().place_names) << "ED-3.9: the names of the map reach the simulation";
+    EXPECT_EQ(s->state().place_names->size(), map->provinces.size());
     EXPECT_GT(installed.regiments_raised, 0);
     EXPECT_FALSE(s->state().armies.empty());
 }
 
 TEST(EngineComposition, NoSystemOfTheEngineIsLeftOutOfTheCanonicalList) {
     const std::vector<std::string>& names = sim::canonical_system_names();
-    EXPECT_EQ(names.size(), 29u);
+    EXPECT_EQ(names.size(), 38u);  // ED-3.2: rebellion (monthly), rebel_orders (daily); ED-3.3: states (monthly); ED-3.4: heraldry (daily); ED-3.5: territory (monthly); ED-3.6: treaties, treaty_ai (monthly); ED-3.7: chronicle (daily, last); ED-3.8: strategy (monthly)
     EXPECT_EQ(std::set<std::string>(names.begin(), names.end()).size(), names.size());
     // Every name given to add_system in the library, read from the sources: a new system must enter the list.
     std::set<std::string> found;
@@ -122,8 +124,12 @@ TEST(EngineComposition, GameCliAndExportGoThroughTheSameInstallation) {
         const std::string text = read_all(kRepo / file);
         EXPECT_NE(text.find("sim::load_engine_rules("), std::string::npos) << file;
         EXPECT_NE(text.find("sim::build_engine_graph("), std::string::npos) << file;
-        EXPECT_NE(text.find("sim::install_engine_systems("), std::string::npos) << file;
+        // Phase 4.5: a new game may go through sim::start_scenario, which calls install_engine_systems itself.
+        EXPECT_TRUE(text.find("sim::install_engine_systems(") != std::string::npos ||
+                    text.find("sim::start_scenario(") != std::string::npos)
+            << file;
     }
+    EXPECT_NE(read_all(kRepo / "src/sim/engine.cpp").find("done.installed = install_engine_systems("), std::string::npos);
     // Outside the engine only the benchmarks of the CLI, which test one system at a time, may install by hand.
     for (const char* forbidden : {"sim::install_diplomacy(", "sim::install_goods(", "sim::install_war_peace(", "sim::install_politics(", "sim::install_court_events("}) {
         EXPECT_EQ(read_all(kRepo / "src/app/application.cpp").find(forbidden), std::string::npos) << forbidden;
@@ -544,12 +550,17 @@ TEST(SavePersistence, ACapitalMovedInPlaySurvivesTheSave) {
     // Found by the resumed runs of this phase: a capital given up by treaty came back after a load.
     auto s = campaign_for(kRepo);
     ASSERT_TRUE(s);
+    // ED-3.5: a capital must be a real province of the state (check_territory), so it moves to another one it owns.
     world::Nation* nation = nullptr;
-    for (world::Nation& n : s->state().campaign.nations)
-        if (!n.capital.empty()) nation = &n;
+    std::string moved_there;
+    for (world::Nation& n : s->state().campaign.nations) {
+        if (n.capital.empty() || nation) continue;
+        for (const auto& [id, p] : s->state().campaign.provinces)
+            if (p.owner == n.tag && id != n.capital) { nation = &n; moved_there = id; break; }
+    }
     ASSERT_NE(nation, nullptr);
     const std::string tag = nation->tag;
-    nation->capital = "moved_there";
+    nation->capital = moved_there;
     nation->capital_name.clear();
     nation->capital_note = "capitale trasferita";
     const fs::path dir = fresh_dir("capital");
@@ -561,7 +572,7 @@ TEST(SavePersistence, ACapitalMovedInPlaySurvivesTheSave) {
     ASSERT_TRUE(loaded) << error;
     const world::Nation* back = loaded->state().campaign.nation(tag);
     ASSERT_NE(back, nullptr);
-    EXPECT_EQ(back->capital, "moved_there");
+    EXPECT_EQ(back->capital, moved_there);
     EXPECT_EQ(back->capital_note, "capitale trasferita");
 }
 

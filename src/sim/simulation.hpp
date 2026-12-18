@@ -10,19 +10,26 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "sim/army_campaign.hpp"
 #include "sim/army_fatigue.hpp"
 #include "sim/campaign_diagnostics.hpp"
+#include "sim/chronicle.hpp"
 #include "sim/decision_telemetry.hpp"
 #include "sim/logistics_stats.hpp"
 #include "sim/war_stats.hpp"
 #include "sim/war_state.hpp"
+#include "sim/strategy.hpp"
 #include "sim/climate_exposure.hpp"
 #include "sim/date.hpp"
 #include "sim/random.hpp"
 #include "world/campaign.hpp"
+
+namespace aeternum::world {
+struct WorldMap;
+}
 
 namespace aeternum::sim {
 
@@ -359,18 +366,20 @@ struct CrisisWatch {
 };
 
 // --- armies (docs/military.md) -------------------------------------------------
-// A movement order. The path is derived state: it is computed from the current
-// province, the destination and the world (sim/movement_graph.hpp) and rebuilt
-// after a load; what is saved is the destination, the province the army is
-// marching into, the days already marched towards it and, under the environment
-// of E4.1, the share of the leg they covered.
+// A movement order. The path is computed from the current province, the destination
+// and the world (sim/movement_graph.hpp) when the order is given, and found again
+// only when a province on it can no longer be entered. Since format 35 (ED-3.7B) it
+// is saved with the destination, the province the army is marching into, the days
+// already marched towards it and, under the environment of E4.1, the share of the
+// leg they covered: found again after a load, on another day and season, it could
+// go another way and the game would drift from the one never saved.
 struct ArmyOrder {
     std::string destination;        // "" = no order
     std::string next;               // province being entered ("" before the first day)
     int days_marched = 0;           // towards `next`
     std::int64_t leg_progress = 0;  // E4.1: billionths of the leg done, by the conditions of each day; 0 without the environment
     MarchPace pace = MarchPace::Ordinary;  // E4.2: belongs to the order, and ends with it
-    std::vector<std::string> path;  // derived: provinces still to enter, `next` first
+    std::vector<std::string> path;  // provinces still to enter, `next` first (saved since format 35)
 };
 
 // A regiment: the unit of the land forces. Its type points into the unit
@@ -455,6 +464,47 @@ struct ProvinceTimeline {
     std::vector<ProvinceChange> changes;  // oldest first, at most kProvinceHistoryMax
 };
 inline constexpr std::size_t kProvinceHistoryMax = 96;
+
+// ED-3.5 (sim/territory.hpp): the territorial chronology and the registry of claims. ProvinceState::owner, controller
+// and claims stay the only truth; these records say how and why they changed. Not in the checksum.
+struct TerritorialChange {
+    std::string province, owner_before, owner_after, controller_before, controller_after;  // controller "" = the owner holds it
+};
+struct TerritorialEvent {
+    std::uint64_t id = 0;
+    int day = 0;
+    std::string kind;      // cession, annexation, independence, secession, fragmentation, unification, restoration,
+                           // incorporation, occupation, liberation, rebel_control, control_returned, rebel_withdrawal,
+                           // capital_moved, transfer
+    std::string category;  // military | diplomatic | political | administrative | dynastic
+    std::string state;     // the state that loses or acts
+    std::string recipient; // the state that gains ("" none)
+    std::string cause;     // readable
+    std::string treaty;    // the treaty, when one decided it
+    std::uint64_t political_event = 0;  // PoliticalEvent::id, when one decided it
+    std::string source;    // simulation | treaty | migration | developer
+    std::string capital_before, capital_after;  // the capital of `state`, when it moved because of this event
+    std::vector<TerritorialChange> changes;      // one per province, in the order they happened
+};
+struct ClaimRecord {
+    std::uint64_t id = 0;
+    std::string tag, province;
+    std::string origin;  // scenario | founding | registry | developer | migration | treaty | restoration | succession (ED-3.6)
+    std::string reason;
+    int created = 0, expires = 0;  // expires 0: never
+    std::string status = "active";  // active | resolved | expired | void
+    int resolved = 0;
+    std::string resolution;
+};
+inline constexpr std::size_t kTerritoryEventsMax = 20000;  // the oldest go beyond it (docs/reports/ED_3_5_TERRITORIAL_REPORT.md)
+struct TerritoryState {
+    std::vector<TerritorialEvent> events;  // oldest first
+    std::vector<ClaimRecord> claims;       // by id
+    std::uint64_t next_event_id = 1, next_claim_id = 1;
+    bool built = false;  // the registry of claims covers ProvinceState::claims (build_territory)
+    int open = -1;       // transient: index in `events` of the event a TerritoryScope is building (not saved)
+};
+
 struct GameState;
 // Appends a change (the oldest goes beyond the limit; the initial development stays).
 void record_province_change(GameState& state, const std::string& province, ProvinceChange change);
@@ -516,12 +566,224 @@ struct Dynasty {
     std::string id, name;  // name "" = not recorded in the data
     std::string nation;    // where it reigns first
     bool generated = false;
+    // Phase 3.1 (docs/reports/phase-3.1/PHASE_3_1_REPORT.md): a house is not the state. Founder and founding are known only
+    // for houses founded during the game (0 = not recorded: never estimated for the houses of the 1444 dataset).
+    std::uint64_t founder = 0;
+    int founded = 0;  // serial day, 0 = before the game or not recorded
+    int extinct = 0;  // serial day the last member died or the house lost every claim, 0 = active
 };
 struct Court {
     std::uint64_t ruler = 0, heir = 0;  // character ids, 0 = none
-    std::string law;                    // male_preference | agnatic | elective
+    std::string law;                    // male_preference | agnatic | elective | designated (phase 3.1)
     std::string title;                  // "re", "duca", "doge"...
     int reign_start = 0;                // serial day the ruler was crowned (0 = before the game, see the dataset)
+    // Phase 3.1: legitimacy of the reigning house's claim, thousandths; apart from the regime's legitimacy
+    // (Polity::legitimacy). Rules and range in data/rules/statehood.json, "dynastic_legitimacy".
+    int dynastic_legitimacy = -1;  // -1 = to set from `claim` by the rules (a new court, a new kind of claim)
+    std::string claim;             // on what the reigning house holds the throne: documented | generated | lawful | crisis | elected | usurper
+};
+
+// --- phase 3.1: the state, its government and what happens to them --------------------------
+// A change of the political order, recorded once, structured (docs/reports/phase-3.1/PHASE_3_1_REPORT.md): the base of the
+// world chronology of phase 3.7. Kinds: government | regime | succession | dynasty_extinct | rename | ideology | institution.
+struct PoliticalEvent {
+    std::uint64_t id = 0;
+    std::string state;  // tag: the stable id of the state, never its name
+    std::string kind;
+    int day = 0;        // serial day of the simulation
+    std::uint64_t government_before = 0, government_after = 0;
+    std::string regime_before, regime_after;
+    std::string dynasty_before, dynasty_after;
+    std::uint64_t ruler_before = 0, ruler_after = 0;  // character ids
+    std::string name_before, name_after;
+    std::string ideology_before, ideology_after;
+    std::string cause;         // why, in Italian
+    std::vector<std::string> consequences;  // what changed, in Italian
+    // ED-3.2: the movement and the civil war an event of a rebellion belongs to (0 = none). Kinds of ED-3.2:
+    // movement_founded | movement_spread | movement_lost_support | movement_merged | movement_split | movement_ended |
+    // insurrection | rebel_army | civil_war | rebel_battle | province_taken | province_retaken | negotiation | concession |
+    // repression | amnesty | autonomy | arrest | stalemate | government_victory | rebel_victory | compromise; ED-3.2B:
+    // movement_reactivated (an autonomous region takes up its cause again).
+    std::uint64_t movement = 0, conflict = 0;
+    std::string province;  // the province it happened in, "" = the state as a whole
+    // ED-3.3: a change of the map of states. Kinds: state_founded | independence | secession | territory_lost |
+    // exile | state_dissolved | successor | unification | absorbed | annexation | restoration | capital_moved |
+    // recognition | recognition_refused | independence_war. `source`: independence | war | treaty | agreement |
+    // dissolution | fusion | restoration | collapse.
+    std::string predecessor;               // tag of the state it comes from (founding, restoration) or merged into
+    std::vector<std::string> successors;   // tags of the states that take its place (dissolution, fragmentation)
+    std::vector<std::string> provinces;    // provinces concerned, sorted
+    std::string capital_before, capital_after, source, outcome;
+};
+// --- ED-3.2: rebellions and civil wars (docs/reports/phase-ed-3.2/ED_3_2_REPORT.md) --------------------
+// The discontent of a province: a value moved every month towards what the conditions of the simulation ask
+// (`target`), never drawn. The causes of the last month are kept with their weight, the largest first.
+struct Discontent {
+    int value = 0;       // 0..1000
+    int target = 0;      // what the conditions asked last month
+    int resentment = 0;  // left by repression, fades every month
+    int relief = 0;      // left by concessions, fades every month
+    int autonomy = 0;    // serial day an autonomy was granted, 0 = none
+    std::vector<std::pair<std::string, int>> causes;  // cause id -> thousandths of discontent, largest first
+};
+// A movement of opposition of a state, before and during an armed revolt. Stage: opposition (organised discontent),
+// movement (a rebel movement), insurrection (in arms), civil_war (a civil war), ended. Its armies are Army entries
+// whose owner is side() ("~R<id>"), never a state: they march, fight and besiege through sim/military.
+struct RebelMovement {
+    std::uint64_t id = 0;
+    std::string state;                // tag of the state it rises in (never changed)
+    std::string name, kind, stage;    // kind: popular | independence | dynastic | religious | feudal | political | military
+    int founded = 0, stage_since = 0, ended = 0, last_action = 0;
+    std::vector<std::string> causes;  // cause ids that made it, the heaviest first
+    std::vector<std::string> goals;   // goal ids (data/rules/rebellion.json)
+    std::string ideology;             // id of statehood.json, "" = none stated
+    std::string origin;               // province it was born in
+    std::vector<std::string> provinces;  // provinces supporting it, sorted
+    int organization = 0, support = 0;   // thousandths
+    std::uint64_t leader = 0;         // character id, 0 = none known
+    std::uint64_t claimant = 0;       // dynastic: the pretender it fights for
+    std::string relation = "hostile";  // hostile | negotiating | truce
+    std::vector<std::uint64_t> linked;  // movements merged into it or split from it
+    std::uint64_t civil_war = 0;
+    int raised = 0;                   // men raised since it took up arms
+    int weak_months = 0;              // months in a row below the support it needs
+    int strong_months = 0;            // months in a row with the strength to win (outcomes.win_men_ratio)
+    std::string outcome;              // when ended
+    [[nodiscard]] std::string side() const { return "~R" + std::to_string(id); }
+    [[nodiscard]] bool armed() const { return stage == "insurrection" || stage == "civil_war"; }
+    [[nodiscard]] bool active() const { return stage != "ended"; }
+};
+// A civil war: the government of a state against one or more of its movements in arms.
+struct CivilWar {
+    std::uint64_t id = 0;
+    std::string state, cause, status;  // status: active | stalemate | ended
+    int started = 0, ended = 0, last_change = 0;  // last_change: the last battle or province changing hands
+    std::uint64_t government = 0;      // government in office when it began (phase 3.1)
+    std::vector<std::uint64_t> movements;
+    std::vector<std::string> goals;
+    std::string rival_government;      // the rebels' government, "" = none (a provisional government, a pretender's court)
+    std::uint64_t rival_leader = 0;
+    int government_losses = 0, rebel_losses = 0;  // men lost in battle
+    std::string outcome;
+};
+// A name the state has borne. The current official name is Nation::name (its only owner); this keeps the history.
+struct StateName {
+    int from = 0;  // serial day it was taken, 0 = the scenario's
+    std::string official, short_name, title;
+    std::string cause;
+};
+// The identity of a state, apart from its government and its house. The tag is the permanent id; the name may change.
+struct StateIdentity {
+    std::string short_name;          // "" = not specified
+    bool short_derived = false;      // read from the official name by a rule ("Regno di Francia" -> "Francia"), not documented
+    std::string title;               // the form of state in the name ("regno", "repubblica"...), "" = not stated
+    std::vector<StateName> names;    // oldest first; the last is the current one
+    std::string symbol;              // heraldic entity id (data/heraldry): the symbolic identity, not the government's
+    std::vector<std::string> past_symbols;  // symbolic identities no longer used (phase 3.4)
+    std::string ideology;            // id of data/rules/statehood.json "ideologies"
+    int ideology_since = 0;          // serial day, 0 = the scenario's (a default of the game, not documented)
+    std::uint64_t government = 0;    // id of the government in office
+    int government_since = 0;        // serial day it took office, 0 = before the game
+    std::string government_cause;    // how it took office
+    int dissolved = 0;               // serial day the state ceased to exist, 0 = exists (phase 3.3)
+    // ED-3.3 (docs/reports/phase-ed-3.3/ED_3_3_REPORT.md): birth, continuity and end of the state. Empty for the states
+    // of the scenario until something happens to them.
+    bool dynamic = false;            // founded during the game (its tag is "N" + a number, never reused)
+    int founded = 0;                 // serial day of the founding (dynamic states)
+    std::string origin;              // independence | civil_war | secession | fragmentation | successor | unification | restoration
+    std::string origin_note;         // how it was born, in Italian
+    std::uint64_t origin_movement = 0, origin_civil_war = 0;
+    std::vector<std::string> predecessors, successors;  // tags
+    std::string continuity;          // new | continuing | restored | claimed; "" = a state of the scenario
+    std::string continuity_of;       // the state whose legal continuity it holds, restores or claims
+    std::string name_kind;           // historical | reconstruction | generated (how its current name was made)
+    std::string emblem_kind;         // historical | reconstruction | original | provisional (dynamic states)
+    std::string emblem_note;         // where its emblem comes from
+    std::array<std::uint8_t, 3> colors{0, 0, 0};  // second national colour (the first is Nation::color)
+    bool ever_held = false;          // held a province at some point of the game
+    int landless_since = 0;          // serial day it lost its last province in play, 0 = holds land or never held any
+    std::string dissolution_cause;   // why it ceased to exist
+    std::string absorbed_by;         // the state it was merged into
+    std::vector<std::string> recognized_by, refused_by;  // dynamic states: who recognises it and who refuses (sorted)
+};
+
+// --- ED-3.4: heraldic identity (docs/reports/phase-ed-3.4/ED_3_4_REPORT.md) -------------------------------------
+// A version of the visual identity of a state: what it shows (an image of the registry, data/heraldry, by entity id, or
+// an original composition of the catalogue, heraldry::Composition::key), where it comes from, when and why it was
+// adopted, and the versions before and after it. Versions are never rewritten: a change adds one and closes the last.
+struct HeraldicVersion {
+    std::uint64_t id = 0;        // permanent, never reused ("H" + id in the interface)
+    std::uint64_t identity = 0;  // the heraldic identity it belongs to
+    std::string state;           // tag of the state that adopted it
+    int adopted = 0;             // serial day; 0 with `initial` = in use at the start of the campaign
+    bool initial = false;
+    bool closed = false;
+    int ended = 0;               // serial day it ceased (when closed)
+    // historical | reconstruction | original | provisional | derived | restored (the five categories of the report,
+    // "restored" being a historical/derived version taken back)
+    std::string provenance;
+    std::string asset;           // registry entity whose state symbol it shows ("" = a composition)
+    std::string composition;     // heraldry::Composition::key ("" = an asset)
+    std::string flag;            // composition key of the flag | "registry" (the entity's documented flag) | "" = none documented
+    std::string ornament;        // external ornament of the regime: crown | wreath | swords | ""
+    // initial | founding | provisional_end | dynastic | institutional_variant | new_emblem | restoration | unification |
+    // succession | movement
+    std::string change;
+    std::string cause;           // in Italian
+    std::uint64_t event = 0;     // the political event that caused it (0 = none)
+    std::string regime, dynasty; // at adoption ("" = none)
+    std::uint64_t government = 0;
+    std::uint64_t previous = 0, next = 0;  // versions of the same identity
+    std::uint64_t restored_from = 0;       // the version a restoration took back
+    std::string derived_from;              // what it derives from, in words of the game (a state tag, "movimento N")
+    std::string end_cause;                 // why it ceased
+};
+// The heraldic identity: apart from the state's technical tag (a restored state continues the identity of the one it
+// restores), it keeps every version, never deleted (dissolution and annexation close it, never erase it).
+struct HeraldicIdentity {
+    std::uint64_t id = 0;
+    std::vector<std::string> states;       // tags that carried it, in order
+    std::string tradition;                 // symbolic tradition (data/heraldry/catalog.json "traditions")
+    std::vector<std::uint64_t> versions;   // oldest first
+};
+// The arms of a house founded or raised to a throne in play (original), or the record that its arms are the registry's
+// (asset = entity id of a dynastic symbol). Extinction keeps them.
+struct DynasticArms {
+    std::string dynasty;
+    std::string composition, asset;
+    std::string provenance;   // original | historical | reconstruction | none
+    int adopted = 0;
+    int extinct = 0;          // serial day, 0 = alive
+    bool restored = false;    // came back to a throne after losing it
+};
+// A house on a throne: the dynastic chronology of a state, apart from its arms.
+struct DynasticTenure {
+    std::string state, dynasty;
+    int from = 0, to = 0;
+    bool initial = false, closed = false;
+    bool contested = false;   // came to the throne in a crisis or by usurpation
+    std::string cause;
+};
+// The symbol of a movement, once it has a political structure (an insurrection, an autonomous region).
+struct MovementSymbol {
+    std::uint64_t movement = 0;
+    std::string composition;
+    std::string orientation;  // the movement's kind
+    std::string territory;    // its first province
+    int adopted = 0;
+};
+struct HeraldryState {
+    bool built = false;
+    std::uint64_t next_identity = 1, next_version = 1;
+    std::uint64_t last_event = 0;    // last political event read
+    std::uint64_t revision = 0;      // grows at every change (the interface's caches)
+    std::uint64_t months_seen = 0;   // last month the provisional versions were checked
+    std::map<std::uint64_t, HeraldicIdentity> identities;
+    std::map<std::string, std::uint64_t> of_state;  // tag -> identity
+    std::map<std::uint64_t, HeraldicVersion> versions;
+    std::map<std::string, DynasticArms> houses;
+    std::vector<DynasticTenure> tenures;
+    std::map<std::uint64_t, MovementSymbol> movements;
 };
 
 // --- internal politics (docs/politics/README.md) --------------------------------------
@@ -637,19 +899,73 @@ struct Polity {
 };
 
 // --- treaties and proposals (docs/diplomacy.md) ----------------------------------------
+// ED-3.6 (docs/reports/ED_3_6_DIPLOMATIC_REPORT.md): one thing a treaty binds its parties to. Structured, never text:
+// `kind` says what, the other fields only what that kind needs.
+struct TreatyClause {
+    // mutual_defence | no_war | dynastic_tie | embargo | duty_exemption | tariff_reduction | passage | guarantee |
+    // end_hostilities | truce | and the kinds of PeaceClause applied by a peace (cede_province, independence, ...)
+    std::string kind;
+    std::string party, other;              // who is bound, and towards whom ("" = both parties, each to the other)
+    std::vector<std::string> provinces;    // territorial clauses
+    int months = 0;                        // a duration of its own, 0 = the treaty's
+    std::string obligation;                // what the bound party must do or not do, in Italian
+    std::string on_violation;              // what follows when it does not
+};
 struct Treaty {
     std::uint64_t id = 0;
-    std::string type;  // non_aggression | royal_marriage | embargo (a promulgates it against b: docs/trade.md)
-                       // | trade_exemption | tariff_reduction (docs/trade_policy.md)
+    // non_aggression | royal_marriage | embargo (a promulgates it against b: docs/trade.md) | trade_exemption |
+    // tariff_reduction (docs/trade_policy.md); ED-3.6: alliance (documents the relation "alliance") | military_access
+    // (a grants b passage) | guarantee (a guarantees b) | peace (the peace that made a truce; until = its end)
+    std::string type;
     std::string a, b;
-    int since = 0, until = 0;  // serial days; until 0 = no term
+    int since = 0, until = 0;  // serial days: in force from, term (0 = none)
+    // ED-3.6: its life. GameState::treaties holds the treaties in force; an ended one goes to DiplomacyState::archive.
+    int proposed = 0;                 // serial day it was proposed (= since when signed at once)
+    std::string status = "active";    // active | expired | terminated | violated | annulled
+    int ended = 0;                    // serial day it stopped binding
+    std::string end_reason{};         // why, in Italian
+    std::string cause{};              // why it was signed, in Italian
+    std::string source = "game";      // game | scenario | migration (how the record came to be)
+    std::uint64_t political_event = 0;
+    std::vector<TreatyClause> clauses{};
 };
 // A proposal waiting for the player's answer (the AI decides its own at once).
 struct Proposal {
     std::uint64_t id = 0;
-    std::string kind;  // alliance | peace | non_aggression | royal_marriage
+    // alliance | peace | non_aggression | royal_marriage; ED-3.6: recognition (from asks to be recognised by to) |
+    // military_access (from asks passage in to's lands) | guarantee (from offers to guarantee to)
+    std::string kind;
     std::string from, to;
     int day = 0, expires = 0;
+};
+// ED-3.6: a recognition given, refused, withdrawn or asked, as it happened. The truth stays in StateIdentity's lists.
+struct RecognitionRecord {
+    std::uint64_t id = 0;
+    int day = 0;
+    std::string by, of;          // who decides, about whom
+    std::string kind;            // recognized | refused | revoked | requested
+    std::string cause, source;   // why; source: founding | judgement | player | treaty | migration
+    std::uint64_t treaty = 0, political_event = 0;
+};
+// ED-3.6: a treaty broken. Always names an existing treaty (in force or archived) and one of its clauses.
+struct TreatyViolation {
+    std::uint64_t id = 0;
+    std::uint64_t treaty = 0;
+    std::string treaty_type, clause;   // the clause's kind
+    std::string by, against;           // responsible, harmed
+    int day = 0;
+    std::string event;                 // what caused it, in Italian
+    std::vector<std::string> consequences;
+};
+struct DiplomacyState {
+    static constexpr std::size_t kArchiveMax = 5000, kRecordsMax = 5000;
+    std::vector<Treaty> archive;                    // ended treaties, oldest first (capped: the oldest leave)
+    std::vector<RecognitionRecord> recognitions;    // oldest first (capped)
+    std::vector<TreatyViolation> violations;        // oldest first (capped)
+    std::map<std::string, int> trust;               // "A>B": how far A trusts B's word, -100..100; absent = 0
+    std::map<std::string, int> cooldowns;           // "kind:A>B": no new proposal of that kind before this serial day
+    std::uint64_t next_recognition_id = 1, next_violation_id = 1;
+    bool built = false;                             // the records of a game started or saved before ED-3.6 are made
 };
 // The diplomatic history of a pair of states, as structured records.
 struct DiploRecord {
@@ -751,6 +1067,7 @@ struct GameState {
     std::map<std::uint64_t, FormerRuler> former_rulers;
     std::map<std::string, std::vector<PeaceClause>> peace_drafts;  // the player's treaty being written, by enemy; not saved
     std::shared_ptr<const struct DynastyRules> dynasty_rules;       // set when the courts are installed; not saved
+    std::shared_ptr<const struct DiplomacyRules> diplomacy_rules;   // ED-3.6: set by install_treaties; not saved
     // Set when the rules are installed, for the accounts, which do not read them. Not saved.
     struct {
         int town_development = 0;  // 0: no city refits regiments
@@ -768,6 +1085,11 @@ struct GameState {
     std::vector<Proposal> proposals;
     std::uint64_t next_proposal_id = 1;
     std::vector<DiploRecord> diplomatic_history;
+    // ED-3.6: the archive of ended treaties, recognitions, violations, trust, cooldowns (sim/treaties.hpp).
+    DiplomacyState diplomacy;
+    // ED-3.6: the map of the provinces, for the AI's view of continuity (territory_shape). Set by
+    // install_engine_systems; null in a game without a map. Not saved, not in the checksum.
+    const world::WorldMap* geography = nullptr;
     // Courts by nation tag, their characters and houses (empty until install_dynasties).
     std::map<std::string, Court> courts;
     std::map<std::uint64_t, Character> characters;
@@ -778,9 +1100,36 @@ struct GameState {
     std::map<std::string, Polity> polities;
     std::map<std::uint64_t, PoliticalProfile> political;
     std::map<std::string, PoliticalFamily> families;
+    // Phase 3.1: the identity of every state by tag, and the structured record of political changes (empty until
+    // install_statehood; sim/statehood.hpp).
+    std::map<std::string, StateIdentity> identities;
+    std::vector<PoliticalEvent> political_events;
+    std::uint64_t next_political_event_id = 1, next_government_id = 1;
+    // ED-3.2: discontent of the provinces, movements of opposition and civil wars.
+    std::map<std::string, Discontent> discontent;
+    std::map<std::uint64_t, RebelMovement> movements;
+    std::map<std::uint64_t, CivilWar> civil_wars;
+    std::uint64_t next_movement_id = 1, next_civil_war_id = 1;
+    // ED-3.3: the number of the next state founded in play (its tag "N" + number); never goes back, so a tag is never reused.
+    std::uint64_t next_state_number = 1;
+    // ED-3.4: the heraldic identities of the states, their versions, the arms of houses and of movements (empty until
+    // install_heraldry; sim/heraldry_evolution.hpp). Not in the checksum: the heraldry never changes the simulation.
+    HeraldryState heraldry;
     // Changes of development and control by province id, since the start of the
     // game or since a save older than format 7 was loaded.
     std::map<std::string, ProvinceTimeline> province_history;
+    // ED-3.5: the territorial chronology and the registry of claims (sim/territory.hpp). Not in the checksum.
+    TerritoryState territory;
+    // ED-3.7: the memory of the world (sim/chronicle.hpp), append-only. Not in the checksum, read by no rule.
+    ChronicleState chronicle;
+    // ED-3.8 (sim/strategy.hpp): the strategic goal of each state the AI governs. Saved (format 36), in the checksum.
+    std::map<std::string, StrategicPlan> strategies;
+    // ED-3.8: what each state remembers, derived from the chronicle (read up to its end when asked). Never saved.
+    mutable StrategicMemory strategic_memory;
+    std::shared_ptr<const StrategyRules> strategy_rules;  // set by install_strategy; not saved
+    // ED-3.9: province id -> its name on the world map, for the names the simulation writes (new states, capitals).
+    // Set by install_engine_systems from the map, not saved; without a map the id is turned into words.
+    std::shared_ptr<const std::unordered_map<std::string, std::string>> place_names;
     // P0.3.2: the states' private economies hold the money of goods bought and sold and receive
     // the state's spending on its people (set by install_goods with the rules' private_economy).
     bool private_economy = false;
@@ -812,6 +1161,12 @@ inline void spend_on_people(GameState& s, CountryEconomy& c, const char* cause, 
 // The same for a merchant's capital, `v` in the merchant's currency.
 inline void trace_capital(const GameState& s, Merchant& m, const char* cause, Money v) {
     if (s.trace_money && v != 0) m.trace[cause] += v;
+}
+
+// ED-3.3: a state that ceased to exist keeps its tag, its identity and its history, but is no actor any more.
+inline bool is_dissolved(const GameState& s, const std::string& tag) {
+    const auto it = s.identities.find(tag);
+    return it != s.identities.end() && it->second.dissolved != 0;
 }
 
 struct Setup {

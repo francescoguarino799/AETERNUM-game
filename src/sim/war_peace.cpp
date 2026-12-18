@@ -1,5 +1,7 @@
 #include "sim/war_peace.hpp"
 
+#include "sim/strategy.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <map>
@@ -10,6 +12,8 @@
 #include "sim/war_city.hpp"
 #include "sim/war_crown.hpp"
 #include "sim/succession.hpp"
+#include "sim/territory.hpp"
+#include "sim/treaties.hpp"
 
 namespace aeternum::sim {
 
@@ -472,6 +476,11 @@ ActionResult validate_terms(const GameState& s, const MilitaryRules& r, const st
                 const auto court = s.courts.find(c.tag);
                 if (court == s.courts.end() || court->second.ruler == 0) return {false, name_of(s, c.tag) + " non ha un trono da unire"};
             }
+        } else if (c.kind == "renounce_claim") {  // ED-3.6: one of the two gives up an active claim on the other's province
+            const world::ProvinceState* p = s.campaign.state(c.province);
+            if (!of_the_two(c.tag) || !p || !of_the_two(p->owner) || p->owner == c.tag) return {false, "la rinuncia riguarda una provincia dell'altro Stato"};
+            if (std::find(p->claims.begin(), p->claims.end(), c.tag) == p->claims.end()) return {false, name_of(s, c.tag) + " non rivendica " + c.province};
+            if (!ceded.insert("renounce:" + c.province).second) return {false, c.province + " compare due volte nel trattato"};
         } else if (c.kind == "release_prisoner" || c.kind == "ransom") {
             const auto p = s.prisoners.find(c.character);
             if (p == s.prisoners.end()) return {false, "nessun prigioniero con questo nome"};
@@ -505,8 +514,12 @@ int terms_cost(const GameState& s, const MilitaryRules& r, const std::string& wh
                     if (const WarRecord* w = war_record(s, who, c.tag); w && !clause_on_goal(*w, c)) points += points * q.cost_off_goal / 1000;
                     points = std::max<std::int64_t>(points, q.cost_province_min);
                 }
+                // ED-3.6: territorial continuity: dearer next to its capital, cheaper (never free) in an exclave.
+                if (s.diplomacy_rules && !c.tag.empty()) points = std::max<std::int64_t>(1, points * cession_weight(s, s.diplomacy_rules->treaties, c.province, who, c.tag) / 1000);
                 cost += points;
             }
+        } else if (c.kind == "renounce_claim") {  // ED-3.6: a quarter of what the province would cost, at least a point
+            if (c.tag == who && p) cost += std::max<std::int64_t>(1, static_cast<std::int64_t>(development_of(s, c.province)) * 100 * q.cost_cede_factor / 1000 / realm / 4);
         } else if (c.kind == "reparations") {
             if (c.tag == who) cost += c.money * c.months * q.cost_reparations_month / 1000 / income;
         } else if (c.kind == "vassalize") {
@@ -596,12 +609,21 @@ std::vector<PeaceClause> build_demands(const GameState& s, const MilitaryRules& 
     // What it took and holds, the most developed first; only a war of conquest asks for what no goal names.
     if (goal == "territory" || goal == "claim" || goal == "reconquest" || goal == "unstated") {
         std::vector<std::pair<int, std::string>> held;
+        // ED-3.6: what touches its own lands, and the loser's enclaves inside them, first (territorial continuity).
+        const auto worth = [&](const std::string& id) {
+            const int dev = development_of(s, id);
+            return s.diplomacy_rules ? dev * demand_weight(s, s.diplomacy_rules->treaties, id, winner, loser) : dev * 1000;
+        };
         for (const auto& [id, p] : s.campaign.provinces)
-            if (p.owner == loser && p.controller == winner) held.emplace_back(development_of(s, id), id);
+            if (p.owner == loser && p.controller == winner) held.emplace_back(worth(id), id);
         std::sort(held.begin(), held.end(), [](const auto& x, const auto& y) { return x.first != y.first ? x.first > y.first : x.second < y.second; });
         if (winner_began || goal == "unstated")
             for (const auto& [dev, id] : held) (void)spend({"cede_province", id, winner});
     }
+    // ED-3.6: a winner whose provinces the loser claims asks it to give the claims up (only with the rules of treaties).
+    if (s.diplomacy_rules)
+        for (const auto& [id, p] : s.campaign.provinces)
+            if (p.owner == winner && std::find(p.claims.begin(), p.claims.end(), loser) != p.claims.end()) (void)spend({"renounce_claim", id, loser});
     // Who defended, or has nothing more to take, is paid.
     if (budget > 0) {
         const auto c = s.countries.find(loser);
@@ -635,39 +657,25 @@ int peace_tolerance(const GameState& s, const MilitaryRules& r, const DiplomacyR
         if (const world::ProvinceState* p = s.campaign.state(n->capital); p && holder_of(*p) != loser) bearable += q.tolerance_capital;
     if (const auto c = s.countries.find(loser); c != s.countries.end() && c->second.treasury < 0) bearable += q.tolerance_broke;
     if (d.dynasty) bearable -= ruler_effects(s, *d.dynasty, loser).peace_score;
+    bearable += goal_peace_tolerance(s, loser);  // ED-3.8: a state that must consolidate, survive or rebuild settles sooner
     return std::max(0, bearable);
 }
 
 namespace {
 
-void transfer_province(GameState& s, const std::string& province, const std::string& to) {
-    world::ProvinceState& p = s.campaign.provinces.at(province);
-    const std::string from = p.owner;
-    s.ceded_from[province] = from;
-    record_province_change(s, province, {s.today, "controller", 0, 0, p.controller, {}});
-    p.owner = to;
-    p.controller.clear();
-    s.taken_from.erase(province);
-    s.occupations.erase(province);
-    s.changes.owners = true;
-    // A capital given up: the court needs another. The most developed province left, by id if tied.
-    for (world::Nation& n : s.campaign.nations) {
-        if (n.tag != from || n.capital != province) continue;
-        std::string best;
-        int best_dev = -1;
-        for (const auto& [id, q] : s.campaign.provinces) {
-            if (q.owner != from) continue;
-            const int dev = development_of(s, id);
-            if (dev > best_dev) {
-                best_dev = dev;
-                best = id;
-            }
-        }
-        n.capital = best;
-        n.capital_name.clear();
-        n.capital_note = "capitale trasferita dopo la cessione di " + province;
-        if (const auto crown = s.crowns.find(from); crown != s.crowns.end() && crown->second.seat == province) crown->second.seat.clear();
-    }
+// ED-3.5: through the one transfer of sovereignty (sim/territory): the cession is recorded, the new owner holds what it
+// receives, a capital given up moves to the most developed province left (by id if tied, as before), recorded.
+void transfer_province(GameState& s, const std::vector<std::string>& provinces, const std::string& to, const std::string& kind, const std::string& treaty) {
+    TransferRequest q;
+    q.provinces = provinces;
+    q.to = to;
+    q.kind = kind;
+    q.category = "diplomatic";
+    q.cause = treaty;
+    q.treaty = treaty;
+    q.source = "treaty";
+    q.cession = CessionMark::Record;
+    (void)transfer_provinces(s, q);
 }
 
 }  // namespace
@@ -731,12 +739,21 @@ ActionResult apply_treaty(GameState& s, const MilitaryRules& r, const std::strin
     if (auto peace = make_peace(s, from, to, record); !peace.ok) return peace;
     const WarRules& q = r.war;
     std::string words;
+    const std::string treaty = "pace tra " + name_of(s, from) + " e " + name_of(s, to) + " (" + format_iso(s.date()) + ")";  // ED-3.5
     for (const PeaceClause& c : clauses) {
         if (c.kind == "cede_province" || c.kind == "return_province") {
-            transfer_province(s, c.province, c.tag);
+            const world::ProvinceState* before = s.campaign.state(c.province);
+            const std::string old_owner = before ? before->owner : std::string();
+            transfer_province(s, {c.province}, c.tag, c.kind == "return_province" ? "return" : "cession", treaty);
             words += "; " + c.province + " passa a " + name_of(s, c.tag);
+            // ED-3.6: a province ceded leaves its old owner a claim, with its provenance and an expiry (not a returned one).
+            if (c.kind == "cede_province" && s.diplomacy_rules && !old_owner.empty() && old_owner != c.tag && s.diplomacy_rules->treaties.claim_cession_years > 0)
+                (void)add_claim(s, old_owner, c.province, "treaty", "ceduta con la " + treaty, s.today + s.diplomacy_rules->treaties.claim_cession_years * 365);
+        } else if (c.kind == "renounce_claim") {
+            (void)end_claim(s, c.tag, c.province, "void", "rinunciata con la " + treaty);
+            words += "; " + name_of(s, c.tag) + " rinuncia a rivendicare " + c.province;
         } else if (c.kind == "liberate_state") {
-            transfer_province(s, c.province, c.tag);
+            transfer_province(s, {c.province}, c.tag, "liberate_state", treaty);
             words += "; " + c.province + " torna a " + name_of(s, c.tag);
         } else if (c.kind == "reparations") {
             const std::string& payee = c.tag == from ? to : from;
@@ -747,7 +764,7 @@ ActionResult apply_treaty(GameState& s, const MilitaryRules& r, const std::strin
             std::vector<std::string> land;
             for (const auto& [id, p] : s.campaign.provinces)
                 if (p.owner == c.tag) land.push_back(id);
-            for (const std::string& id : land) transfer_province(s, id, over);
+            if (!land.empty()) transfer_province(s, land, over, "annexation", treaty);
             std::vector<std::uint64_t> armies;
             for (const auto& [id, a] : s.armies)
                 if (a.owner == c.tag) armies.push_back(id);
@@ -789,7 +806,7 @@ ActionResult apply_treaty(GameState& s, const MilitaryRules& r, const std::strin
     }
     if (!bond.empty()) s.campaign.relations.push_back({bond, bond_subject, bond_overlord, format_iso(s.date()), "game", "", "legame ristabilito dalla pace"});
     s.war_records.erase(std::remove_if(s.war_records.begin(), s.war_records.end(), [&](const WarRecord& w) { return between(w, from, to); }), s.war_records.end());
-    s.truces.push_back({from, to, s.today + q.truce_months * 365 / 12});
+    (void)make_truce(s, from, to, s.today + q.truce_months * 365 / 12, clauses, treaty);  // ED-3.6: the truce and its treaty of peace
     s.log.push_back({s.today, "treaty", from, "trattato tra " + name_of(s, from) + " e " + name_of(s, to) + words + "; tregua di " + std::to_string(q.truce_months) + " mesi"});
     s.diplomatic_history.push_back({s.today, "peace", from, to, "trattato di pace" + words});
     (void)record;

@@ -13,6 +13,7 @@
 #include <filesystem>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "sim/simulation.hpp"
@@ -30,9 +31,79 @@ namespace aeternum::sim {
 // 18: whom each province controlled in play was taken from (P1.2.1).
 // 19: an owner freeing its capital is no siege (P1.2.4).
 // 27: the file's integrity (SHA-256 of its content), the kind of save, its name and the time played (GUI phase 2.13).
-inline constexpr int kSaveFormat = 27;
+// 30: states founded and dissolved in play, their identity, continuity and recognition, claims of provinces (ED-3.3).
+// 31: the heraldic identities of states, their versions, the arms of houses and the symbols of movements (ED-3.4).
+// 32: the territorial chronology and the registry of claims (ED-3.5).
+// 33: treaties with their life, clauses, cause and provenance; the diplomatic archive, recognitions, violations, trust
+//     and cooldowns (ED-3.6).
+// 34: the chronicle of the world: every recorded fact with its source, provenance and the names of its day (ED-3.7).
+// 35: the route of each march order (ED-3.7B): found again after loading it could go another way.
+// 36: the strategic plans of the states (ED-3.8).
+inline constexpr int kSaveFormat = 36;
+// Phase 4.2: the oldest format this version reads. Every format from here to kSaveFormat is read; none is ever dropped
+// without saying so here and in docs/reports/PHASE_4_2_SAVE_COMPATIBILITY_REPORT.md.
+inline constexpr int kOldestSaveFormat = 1;
+
+// Phase 4.2: one step of the chain that brings an older save to the current format, in memory only (the file is never
+// written while loading). The steps go one format at a time, in order; save_migrations() lists them all, from 1 -> 2.
+struct SaveMigration {
+    int from = 0;               // the step reads this format and leaves the next one (from + 1)
+    const char* what = "";      // what it does, as written in the code (and in the report, section E)
+    bool rebuilt = false;       // what the format added is absent from such a file and is built at install from what it holds
+    bool may_warn = false;      // loading such a file may warn the player (see load_save)
+};
+[[nodiscard]] const std::vector<SaveMigration>& save_migrations();
+
+// Phase 4.2: what the chain did to a file when it was read: its format, the steps taken, how long they took. A file of
+// the current format has no step. On failure, the step that failed and why; nothing of it is installed.
+struct MigrationReport {
+    int from = 0;               // the format of the file (0 = not read)
+    int to = 0;                 // the format reached
+    std::vector<int> steps;     // `from` of each step taken, in order
+    double ms = 0;              // time of the chain (diagnostics only: it never enters the state)
+    int failed_at = 0;          // the step that failed (its `from`); 0 = none failed
+    std::string error;
+};
+// One line for the technical log ("formato 26 -> 36: 10 passi in 3 ms"); never written in the game's chronicle.
+[[nodiscard]] std::string describe_migration(const MigrationReport& report);
 // The name written in "$format": what says that a JSON file is a save of AETERNUM.
 inline constexpr const char* kSaveFormatName = "aeternum-save";
+// Phase 4.1: the largest file read as a save, about 20 times what a campaign of 100 years writes (50 MB, ED-3.9). A
+// bigger file is refused as damaged before it is read into memory.
+inline constexpr std::uintmax_t kMaxSaveBytes = std::uintmax_t{1} << 30;  // 1 GiB
+
+// Phase 4.8: the identity of a campaign (docs/reports/PHASE_4_8_CAMPAIGN_IDENTITY_REPORT.md). A campaign is the game
+// played from one start; a save is a picture of it at one date. The identity is descriptive metadata in `meta.campaign`:
+// never in the state, never in the checksum, never a path. Optional in format 36: a file without it is "legacy".
+inline constexpr int kCampaignMetaVersion = 1;
+enum class CampaignStatus {
+    Complete,      // written by 4.8 or later at the start of the campaign
+    Legacy,        // the save is older than 4.8 (or its campaign was): what the file does not say stays unknown
+    Damaged,       // the block is there but unreadable: treated as legacy, and said
+    Inconsistent,  // the block contradicts the save (another scenario or start date): the identity is kept, the origin doubted
+};
+// A picture of the start, taken once and never updated by the game (the state may rename itself, fall, come back).
+struct CampaignOrigin {
+    std::string scenario;             // id of the scenario
+    int scenario_version = 0;         // its data_version; 0 = unknown
+    std::string scenario_sha256;      // its content fingerprint; "" = unknown
+    std::string start_date;           // YYYY-MM-DD
+    std::string nation, nation_name;  // tag and name at the start; "" = unknown (or an observer)
+    std::optional<std::uint64_t> seed;
+};
+struct CampaignIdentity {
+    int version = kCampaignMetaVersion;
+    std::string id;          // 32 lowercase hex characters, made once at the start; "" = none
+    std::string name;        // the name shown; "" = none given (a default is shown)
+    std::string created_at;  // real date and time of the start, UTC ISO 8601; "" = unknown
+    CampaignOrigin origin;
+    bool origin_complete = true;  // false: recovered from a save older than 4.8 (written, so it stays known)
+    // When read, never written:
+    CampaignStatus status = CampaignStatus::Complete;
+    std::string note;  // why it is not complete, in words
+};
+// 32 lowercase hex characters.
+[[nodiscard]] bool valid_campaign_id(std::string_view id);
 
 struct SaveMeta {
     int format = kSaveFormat;
@@ -51,6 +122,10 @@ struct SaveMeta {
     std::int64_t play_seconds = -1;  // real time spent in the game until this save; -1 = not recorded (older files)
     std::string integrity;        // SHA-256 of the file's content with this field empty; "" in files before format 27
     int migrated_from = 0;        // when read: the format the file was written in, if it was migrated (0 = it was not)
+    MigrationReport migration;    // when read: what the chain of migrations did (phase 4.2); never written
+    // Phase 4.8: written when `campaign.id` is set; when read, always set (a legacy file gets an id derived from its own
+    // content, the same at every read).
+    CampaignIdentity campaign;
 };
 
 // What is wrong with a file that cannot be loaded. Every problem has its own words (describe_problem).
@@ -64,6 +139,7 @@ enum class SaveProblem {
     UnknownFormat,    // a format number no version ever wrote
     IntegrityFailed,  // the content does not match the SHA-256 written with it: changed or damaged after writing
     MissingScenario,  // the scenario it was played in is not in data/campaigns
+    MigrationFailed,  // an older format whose conversion stopped at a step (phase 4.2): the step and the cause are in the detail
 };
 [[nodiscard]] std::string describe_problem(SaveProblem problem);
 
@@ -82,6 +158,11 @@ struct SaveInfo {
     bool loadable = false;
     SaveProblem kind = SaveProblem::None;
     std::string problem;  // why it cannot be loaded, in words (with the detail when there is one)
+    // Phase 4.3: what the file system and the state say, for the list (never written: read with the file).
+    std::uintmax_t bytes = 0;    // size of the file
+    std::int64_t modified = 0;   // last write of the file, seconds since 1970 UTC; 0 = unknown
+    std::string start_date;      // YYYY-MM-DD the campaign began (state.start); "" when the file does not say
+    bool checking = false;       // phase 4.4: listed by the interface while another thread reads it (not loadable until then)
 };
 // Reads the head of a save and checks what can be checked without rebuilding the world: JSON, format, integrity,
 // required fields and, with `root`, that the scenario exists in `root`/data/campaigns.
@@ -103,6 +184,8 @@ struct SaveInfo {
 namespace save_testing {
 enum class Fault { None, DiskFull, Denied, Interrupted, Rename };
 void inject_write_fault(Fault fault);
+// Makes the next migration fail at the step that reads format `from` (0 = none), as a step meeting data it cannot read.
+void fail_migration_at(int from);
 }  // namespace save_testing
 
 }  // namespace aeternum::sim

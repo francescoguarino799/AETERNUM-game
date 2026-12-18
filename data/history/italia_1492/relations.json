@@ -1,0 +1,24 @@
+{
+ "schema": "aeternum-history-relations/1",
+ "start_date": "1492-01-01",
+ "note": "Generato da scripts/history: dati in bozza (draft), nessun elemento verificato. Le correzioni manuali vanno in overrides.json.",
+ "relations": [
+  {
+   "id": "personal_union.sicilia.sardegna",
+   "type": "personal_union",
+   "a": "sicilia",
+   "b": "sardegna",
+   "since": "1479",
+   "until": null,
+   "status": "draft",
+   "confidence": "high",
+   "sources": [
+    {
+     "source": "wikipedia_en",
+     "citation": "Crown of Aragon"
+    }
+   ],
+   "notes": "Entrambi i regni appartengono alla Corona d'Aragona di Ferdinando II."
+  }
+ ]
+}

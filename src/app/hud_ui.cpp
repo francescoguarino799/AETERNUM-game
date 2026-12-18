@@ -230,7 +230,7 @@ void Application::hud_hit(const game::ScreenBox& box, std::function<void()> acti
 // --- layout and clicks ---------------------------------------------------------------------
 
 namespace {
-constexpr int kRailButtons = 6;
+constexpr int kRailButtons = 7;
 constexpr int kMinimapControls = 5;
 }  // namespace
 
@@ -730,13 +730,14 @@ void Application::draw_navigation() {
         {"nav.war", "Guerra", "Guerra ed eserciti", "Guerre in corso, province occupate, dichiarazioni e paci.", "le regole militari non sono caricate"},
         {"nav.diplomacy", "Diplomazia", "Diplomazia", "Alleanze, patti, rivalità e proposte.", "lo scenario non registra rapporti politici per questo Stato"},
         {"nav.journal", "", "Registro", "Gli avvenimenti dello Stato e del mondo, dal più recente.", ""},
+        {"nav.chronicle", "@chronicle", "Cronologia", "La memoria storica del mondo: eventi, guerre, trattati, filtri e mappa a una data.", ""},
     };
     const PlayerView& pv = player_view();
     const bool observer = pv.player.empty();
     const bool campaign = sim_.has_value();
     const auto entry_state = [&](const Entry& e, bool& enabled, std::string& reason, bool& active) {
-        const bool journal = e.tab[0] == '\0';
-        active = journal ? journal_open_ : (state_.open && state_.owner == pv.player && card_tab_title_ == e.tab);
+        const bool journal = e.tab[0] == '\0' || e.tab[0] == '@';  // ED-3.7: the chronicle, like the journal, needs no state
+        active = e.tab[0] == '@' ? chronicle_open_ : journal ? journal_open_ : (state_.open && state_.owner == pv.player && card_tab_title_ == e.tab);
         enabled = true;
         if (!campaign) {
             enabled = false;
@@ -751,6 +752,7 @@ void Application::draw_navigation() {
     };
     const auto run = [this](const Entry& e, bool active) {
         if (e.tab[0] == '\0') journal_open_ = !journal_open_;
+        else if (e.tab[0] == '@') run_command("ui.chronicle");
         else if (active) close_state_card();
         else {
             player_view(true);  // the tabs as they are now
@@ -770,7 +772,8 @@ void Application::draw_navigation() {
         o.description = e.text;
         o.consequence = active ? "Un clic chiude il pannello." : std::string();
         if (e.tab[0] == '\0') o.command = "ui.journal";
-        const std::string id = std::string("hud.nav.") + (e.tab[0] == '\0' ? "registro" : e.tab);
+        if (e.tab[0] == '@') o.command = "ui.chronicle";
+        const std::string id = std::string("hud.nav.") + (e.tab[0] == '\0' ? "registro" : e.tab[0] == '@' ? "cronologia" : e.tab);
         if (active) c.fill(ui::Rect{0, r.y + 4, 3, r.h - 8}, t.color("accent.gold"));  // the open one, also without colour: a mark at the edge
         if (ui::icon_button(c, id, e.icon, r, o)) run(e, active);
         hud_report_.rail.push_back(std::string(e.title) + (enabled ? (active ? ": open" : ": on") : ": off (" + reason + ")"));
@@ -1143,7 +1146,8 @@ void Application::open_nation_panel(const std::string& tag, const std::string& t
     if (!n) return;
     const std::optional<std::uint32_t> at = nation_province(tag);
     if (!at) {
-        toast(n->name + ": nessuna provincia nello scenario, il pannello non ha un territorio da mostrare.", ui::ToastSeverity::Warning);
+        // ED-3.9: also a state that lost its land in play (exile, dissolution), not only one without land in the scenario.
+        toast(n->name + ": nessuna provincia, il pannello nazionale non può ancora mostrare uno Stato senza territorio.", ui::ToastSeverity::Warning);
         return;
     }
     state_.province = at;

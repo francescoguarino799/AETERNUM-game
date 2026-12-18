@@ -1,0 +1,243 @@
+{
+ "archive_after": 5000,
+ "campaign_1444": {
+  "campaign_ms": 33152.6791,
+  "checksum": "10045216349414284357",
+  "diplomacy": {
+   "alliance_pairs_made_twice": 0,
+   "archive_by_status": {
+    "annulled": 1,
+    "expired": 42
+   },
+   "archive_by_type": {
+    "non_aggression": 19,
+    "peace": 17,
+    "trade_exemption": 7
+   },
+   "claims": {
+    "scenario:active": 302,
+    "scenario:resolved": 11,
+    "scenario:void": 1,
+    "treaty:active": 30
+   },
+   "cooldowns": 10,
+   "proposals_pending": 0,
+   "recognitions": {},
+   "shortest_alliance_days": -1,
+   "treaties_in_force": {
+    "alliance": 27,
+    "guarantee": 9,
+    "non_aggression": 18,
+    "peace": 9,
+    "royal_marriage": 14,
+    "trade_exemption": 3
+   },
+   "treaty_sources_in_force": {
+    "game": 78,
+    "scenario": 2
+   },
+   "truces": 9,
+   "trust_entries": 83,
+   "violations": {},
+   "wars_open": 1
+  },
+  "first_violation_year": 0,
+  "ms_per_year": 3315.26791,
+  "seed": 1444,
+  "worst_year_violations": 0,
+  "years": 10
+ },
+ "campaign_2026": {
+  "campaign_ms": 29903.1032,
+  "checksum": "18245948698363422757",
+  "diplomacy": {
+   "alliance_pairs_made_twice": 0,
+   "archive_by_status": {
+    "annulled": 1,
+    "expired": 61
+   },
+   "archive_by_type": {
+    "non_aggression": 36,
+    "peace": 19,
+    "trade_exemption": 7
+   },
+   "claims": {
+    "scenario:active": 304,
+    "scenario:resolved": 8,
+    "scenario:void": 2,
+    "treaty:active": 21
+   },
+   "cooldowns": 9,
+   "proposals_pending": 0,
+   "recognitions": {},
+   "shortest_alliance_days": -1,
+   "treaties_in_force": {
+    "alliance": 28,
+    "guarantee": 7,
+    "military_access": 4,
+    "non_aggression": 24,
+    "peace": 7,
+    "royal_marriage": 18,
+    "trade_exemption": 2
+   },
+   "treaty_sources_in_force": {
+    "game": 88,
+    "scenario": 2
+   },
+   "truces": 7,
+   "trust_entries": 123,
+   "violations": {},
+   "wars_open": 7
+  },
+  "first_violation_year": 0,
+  "ms_per_year": 2990.31032,
+  "seed": 2026,
+  "worst_year_violations": 0,
+  "years": 10
+ },
+ "campaign_7": {
+  "campaign_ms": 32649.3543,
+  "checksum": "1446419528147927555",
+  "diplomacy": {
+   "alliance_pairs_made_twice": 0,
+   "archive_by_status": {
+    "annulled": 1,
+    "expired": 53
+   },
+   "archive_by_type": {
+    "military_access": 1,
+    "non_aggression": 25,
+    "peace": 20,
+    "trade_exemption": 8
+   },
+   "claims": {
+    "scenario:active": 304,
+    "scenario:resolved": 9,
+    "scenario:void": 1,
+    "treaty:active": 30
+   },
+   "cooldowns": 11,
+   "proposals_pending": 0,
+   "recognitions": {},
+   "shortest_alliance_days": -1,
+   "treaties_in_force": {
+    "alliance": 24,
+    "guarantee": 5,
+    "non_aggression": 14,
+    "peace": 9,
+    "royal_marriage": 12,
+    "trade_exemption": 5
+   },
+   "treaty_sources_in_force": {
+    "game": 67,
+    "scenario": 2
+   },
+   "truces": 9,
+   "trust_entries": 100,
+   "violations": {},
+   "wars_open": 2
+  },
+  "first_violation_year": 0,
+  "ms_per_year": 3264.93543,
+  "seed": 7,
+  "worst_year_violations": 0,
+  "years": 10
+ },
+ "campaign_repeat_1444": {
+  "campaign_ms": 30874.7328,
+  "checksum": "10045216349414284357",
+  "diplomacy": {
+   "alliance_pairs_made_twice": 0,
+   "archive_by_status": {
+    "annulled": 1,
+    "expired": 42
+   },
+   "archive_by_type": {
+    "non_aggression": 19,
+    "peace": 17,
+    "trade_exemption": 7
+   },
+   "claims": {
+    "scenario:active": 302,
+    "scenario:resolved": 11,
+    "scenario:void": 1,
+    "treaty:active": 30
+   },
+   "cooldowns": 10,
+   "proposals_pending": 0,
+   "recognitions": {},
+   "shortest_alliance_days": -1,
+   "treaties_in_force": {
+    "alliance": 27,
+    "guarantee": 9,
+    "non_aggression": 18,
+    "peace": 9,
+    "royal_marriage": 14,
+    "trade_exemption": 3
+   },
+   "treaty_sources_in_force": {
+    "game": 78,
+    "scenario": 2
+   },
+   "truces": 9,
+   "trust_entries": 83,
+   "violations": {},
+   "wars_open": 1
+  },
+  "first_violation_year": 0,
+  "ms_per_year": 3087.47328,
+  "seed": 1444,
+  "worst_year_violations": 0,
+  "years": 10
+ },
+ "cession_weight_us_each": 188.6205,
+ "check_diplomacy_full_ms": 6.3466,
+ "check_diplomacy_lines": 0,
+ "crisis_diplomacy": {
+  "alliance_pairs_made_twice": 0,
+  "archive_by_status": {
+   "annulled": 1
+  },
+  "archive_by_type": {
+   "peace": 1
+  },
+  "claims": {
+   "scenario:active": 310,
+   "scenario:resolved": 3,
+   "scenario:void": 1,
+   "treaty:active": 5
+  },
+  "cooldowns": 2,
+  "proposals_pending": 0,
+  "recognitions": {
+   "recognized": 101,
+   "refused": 15,
+   "requested": 4
+  },
+  "shortest_alliance_days": -1,
+  "treaties_in_force": {
+   "alliance": 17,
+   "guarantee": 1,
+   "non_aggression": 15,
+   "peace": 38,
+   "royal_marriage": 7,
+   "trade_exemption": 7
+  },
+  "treaty_sources_in_force": {
+   "game": 83,
+   "scenario": 2
+  },
+  "truces": 38,
+  "trust_entries": 0,
+  "violations": {},
+  "wars_open": 9
+ },
+ "crisis_states_founded": 28,
+ "crisis_two_years_ms": 7981.6739,
+ "crisis_violations": 0,
+ "guards_exclave_us_each": 199.357,
+ "invariants_full_records_ms": 10.9859,
+ "invariants_full_records_violations": 0,
+ "opinion_us_each": 6.85681,
+ "sign_and_end_us_each": 0.43223999999999996
+}

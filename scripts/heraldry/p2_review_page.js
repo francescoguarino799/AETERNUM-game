@@ -56,6 +56,8 @@ for (const n of inventory) {
       problems: anomalies.filter(a => a.entity === n.id && (!a.file || a.file === s.file)).map(a => `${a.code}: ${a.what}`),
       alternatives: rejected.slice(0, 4).map(r => `${r.file}: ${r.reason}`), alternatives_total: rejected.length,
       proposal: proposal ? `${proposal.proposed_decision} — ${proposal.review_notes || ''}` : '',
+      // P2-R: the owner's acceptance for use in the game, from the registry (never a historical verification).
+      usage: s.usage_approval ? { authority: s.usage_approval.authority, reviewer: s.usage_approval.reviewer, date: s.usage_approval.date, note: s.usage_approval.note } : null,
     });
   }
 }
@@ -113,6 +115,7 @@ main { padding: 16px 24px 48px; display: grid; gap: 16px; }
 h2 { font-size: 18px; margin: 0; font-weight: normal; } h2 small { color: var(--soft); font-size: 13px; }
 dl { display: grid; grid-template-columns: 150px 1fr; gap: 3px 12px; margin: 10px 0; font-size: 14px; }
 dt { color: var(--soft); } dd { margin: 0; overflow-wrap: anywhere; }
+.flag-ok { display: inline-block; font-size: 12px; padding: 1px 6px; border: 1px solid var(--ok); color: var(--ok); border-radius: 2px; }
 .flag-orig { display: inline-block; font-size: 12px; padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent); border-radius: 2px; }
 fieldset { border: 0; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 fieldset label { border: 1px solid var(--rule); border-radius: 3px; padding: 4px 10px; cursor: pointer; }
@@ -126,7 +129,7 @@ ul { margin: 0; padding-left: 18px; }
 <body>
 <header>
   <h1>Revisione araldica di AETERNUM</h1>
-  <p class="lead">Ogni scheda è un simbolo del gioco. Le decisioni restano in questo browser finché non le esporti; la pagina non approva nulla da sola. Gli emblemi originali AETERNUM non sono simboli storici: approvarli vuol dire accettarli come emblemi del gioco. Tasti: <b>J</b>/<b>K</b> scheda seguente/precedente, <b>1</b> approva, <b>2</b> rifiuta, <b>3</b> richiedi ricerca, <b>4</b> mantieni provvisorio, <b>N</b> nota.</p>
+  <p class="lead"><b>Il proprietario del progetto ha accettato tutti i ${cards.filter(c => c.usage).length} simboli per l'utilizzo nel gioco</b> (decisione del ${[...new Set(cards.filter(c => c.usage).map(c => c.usage.date))].join(', ')}). È un'accettazione d'uso, <b>non una verifica storica</b>: nessun simbolo è storicamente autenticato, e i dubbi segnalati sotto restano aperti. Gli emblemi originali AETERNUM non sono simboli storici. Le scelte qui sotto sono la <b>revisione storica</b>, separata: restano in questo browser finché non le esporti, e la pagina non decide nulla da sola. Tasti: <b>J</b>/<b>K</b> scheda seguente/precedente, <b>1</b> approva, <b>2</b> rifiuta, <b>3</b> richiedi ricerca, <b>4</b> mantieni provvisorio, <b>N</b> nota.</p>
   <div class="bar">
     <label class="f">Revisore (person:Nome Cognome o github:utente)<input id="reviewer" size="30" autocomplete="name"></label>
     <label class="f">Pacchetto<select id="packet"></select></label>
@@ -163,7 +166,8 @@ function render() {
       '<div><div class="img"><img src="' + esc(img) + '" alt="' + esc(c.name + ': ' + c.kind) + '"></div>' +
       '<div class="small"><img src="' + esc(img) + '" alt=""><img class="m" src="' + esc(img) + '" alt=""><span>dimensioni dell\\'interfaccia</span></div></div>' +
       '<div><h2 id="t' + i + '">' + esc(c.name) + ' <small>' + esc(c.tag + ' · ' + c.entity + ' · ' + c.area + ' · ' + c.polity) + '</small></h2>' +
-      (c.original ? '<span class="flag-orig">emblema originale AETERNUM, non storico</span>' : '') +
+      (c.original ? '<span class="flag-orig">emblema originale AETERNUM, non storico</span> ' : '') +
+      (c.usage ? '<span class="flag-ok">accettato dal proprietario per l\\'uso nel gioco · ' + esc(c.usage.date) + (c.original ? '' : ' · verifica storica da fare') + '</span>' : '') +
       '<dl>' + row('Simbolo', esc(c.kind + ' · ' + c.role + (c.insignia ? ' · ' + c.insignia : '') + (c.primary ? ' · principale' : ' · non principale'))) +
       row('Fonte', c.source_url ? '<a href="' + esc(c.source_url) + '">' + esc(c.source_title) + '</a>' : esc(c.source_title)) +
       row('Fonti storiche', list(c.historical_sources)) + row('Datazione', esc([c.period, c.used && 'uso ' + c.used, c.attested && 'attestato ' + c.attested].filter(Boolean).join(' · '))) +
@@ -172,7 +176,7 @@ function render() {
       row('Licenza', esc(c.license + (c.license_status ? ' — ' + c.license_status : ''))) + row('Autore', esc(c.author)) +
       row('Problemi', list(c.problems)) + row('Alternative esaminate', c.alternatives_total ? list(c.alternatives) + (c.alternatives_total > c.alternatives.length ? esc('… e altre ' + (c.alternatives_total - c.alternatives.length)) : '') : '') +
       row('Proposta dell\\'assistente', c.proposal ? esc(c.proposal + ' (proposta, non decisione)') : '') + '</dl>' +
-      '<fieldset><legend class="status">Decisione</legend>' + DEC.map(([v, t], j) => '<label><input type="radio" name="d' + i + '" value="' + v + '"' + (d.decision === v ? ' checked' : '') + '>' + (j + 1) + ' · ' + t + '</label>').join('') + '</fieldset>' +
+      '<fieldset><legend class="status">Revisione storica (separata dall\\'accettazione d\\'uso)</legend>' + DEC.map(([v, t], j) => '<label><input type="radio" name="d' + i + '" value="' + v + '"' + (d.decision === v ? ' checked' : '') + '>' + (j + 1) + ' · ' + t + '</label>').join('') + '</fieldset>' +
       '<textarea aria-label="Nota sulla decisione" placeholder="Nota (obbligatoria per un rifiuto)">' + esc(d.note || '') + '</textarea></div></article>');
   });
   $('main').innerHTML = html.join('');
@@ -190,15 +194,18 @@ function decide(card, k, v) {
 }
 function count() {
   const n = Object.values(state).filter(s => s.decision).length;
-  $('count').textContent = n + ' decisioni su ' + DATA.cards.length + ' schede (nel browser, non ancora esportate)';
+  $('count').textContent = DATA.cards.filter(c => c.usage).length + ' su ' + DATA.cards.length + ' accettati per l\\'uso nel gioco · revisione storica: ' + n + ' decisioni (nel browser, non ancora esportate)';
 }
 $('packet').addEventListener('change', render);
 $('prev').addEventListener('click', () => { $('packet').value = Math.max(0, +$('packet').value - 1); render(); });
 $('next').addEventListener('click', () => { $('packet').value = Math.min(DATA.packets.length - 1, +$('packet').value + 1); render(); });
 $('export').addEventListener('click', () => {
   const reviewer = $('reviewer').value.trim();
-  if (!/^(person|github):\\S/.test(reviewer)) { alert('Indica il revisore come person:Nome Cognome o github:utente: build.js ignora le altre decisioni.'); $('reviewer').focus(); return; }
-  const decisions = [], kept = [], problems = [];
+  const historical = Object.values(state).some(s => s.decision && s.decision !== 'keep');
+  if (historical && !/^(person|github):\\S/.test(reviewer)) { alert('Indica il revisore come person:Nome Cognome o github:utente: build.js ignora le altre decisioni.'); $('reviewer').focus(); return; }
+  // P2-R: the owner's in-game-use decisions are exported as they are in human_review.json, beside the historical ones.
+  const decisions = DATA.cards.filter(c => c.usage).map(c => ({ entity: c.entity, file: c.file, decision: 'approved', scope: 'in_game_use',
+    authority: c.usage.authority, reviewer: c.usage.reviewer, date: c.usage.date, note: c.usage.note })), kept = [], problems = [];
   for (const [k, s] of Object.entries(state)) {
     if (!s.decision) continue;
     const c = byKey.get(k); if (!c) continue;

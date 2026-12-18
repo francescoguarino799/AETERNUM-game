@@ -197,7 +197,9 @@ TEST(Preferences, SaveAndReadBack) {
     p.emblems = false;
     p.rivers = false;
     p.animations = false;
-    p.autosave_months = 1;
+    p.autosave = false;
+    p.autosave_months = 60;
+    p.autosave_copies = 8;
     ASSERT_EQ(app::save_preferences(file, p), "");
     EXPECT_FALSE(std::filesystem::exists(dir.path / "preferences.json.tmp"));
     const app::PrefsLoad r = app::load_preferences(file);
@@ -266,7 +268,8 @@ TEST(Preferences, OneInvalidValueDoesNotLoseTheOthers) {
     EXPECT_FALSE(r.prefs.emblems);
     EXPECT_TRUE(r.prefs.rivers);  // default
     EXPECT_FALSE(r.prefs.animations);
-    EXPECT_EQ(r.prefs.autosave_months, 6);
+    EXPECT_EQ(r.prefs.autosave_months, 3) << "phase 4.4: the 6 months of a file of before 4.4 become every 3 months, not an error";
+    EXPECT_TRUE(r.prefs.autosave);
 }
 
 TEST(Preferences, ValidationOfEachRange) {
@@ -283,8 +286,20 @@ TEST(Preferences, ValidationOfEachRange) {
     EXPECT_EQ(with(R"({"interface": {"ui_scale_percent": 125}})").ui_scale_percent, 100);  // not a step (120, 130)
     EXPECT_EQ(with(R"({"interface": {"ui_scale_percent": 130}})").ui_scale_percent, 130);
     EXPECT_EQ(with(R"({"interface": {"ui_scale_percent": 110.5}})").ui_scale_percent, 100);
-    EXPECT_EQ(with(R"({"game": {"autosave_months": 3}})").autosave_months, 12);
-    EXPECT_EQ(with(R"({"game": {"autosave_months": 0}})").autosave_months, 0);
+    // Phase 4.4: on/off, every 1, 3, 12 or 60 months, 2-10 copies; the 0 and 6 of before 4.4 read as they meant.
+    EXPECT_EQ(with(R"({"game": {"autosave_months": 3}})").autosave_months, 3);
+    EXPECT_EQ(with(R"({"game": {"autosave_months": 60}})").autosave_months, 60);
+    EXPECT_FALSE(with(R"({"game": {"autosave_months": 0}})").autosave);
+    EXPECT_EQ(with(R"({"game": {"autosave_months": 0}})").autosave_months, 12);
+    EXPECT_TRUE(w.empty());
+    EXPECT_EQ(with(R"({"game": {"autosave": true, "autosave_months": 6}})").autosave_months, 12);  // a 4.4 file: 6 is not a choice
+    EXPECT_EQ(w.size(), 1u);
+    EXPECT_EQ(with(R"({"game": {"autosave_months": 2}})").autosave_months, 12);
+    EXPECT_EQ(with(R"({"game": {"autosave_copies": 1}})").autosave_copies, 5);
+    EXPECT_EQ(with(R"({"game": {"autosave_copies": 11}})").autosave_copies, 5);
+    EXPECT_EQ(with(R"({"game": {"autosave_copies": 2}})").autosave_copies, 2);
+    EXPECT_EQ(with(R"({"game": {"autosave_copies": 10}})").autosave_copies, 10);
+    EXPECT_EQ(with(R"({"game": {"autosave": "sì"}})").autosave, true);
     // A size: both values or neither, so the window keeps its shape.
     const app::Preferences s = with(R"({"display": {"width": 1920, "height": 100}})");
     EXPECT_EQ(s.width, 1600);

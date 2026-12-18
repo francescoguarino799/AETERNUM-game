@@ -1,0 +1,53 @@
+{
+ "border_update_us_each": 1949.2445,
+ "campaign_round_1": {
+  "campaign_ms": 31101.7621,
+  "checksum": "10045216349414284357",
+  "claims_records": 344,
+  "events": 247,
+  "events_by_kind": {
+   "cession": 30,
+   "control_returned": 19,
+   "liberation": 58,
+   "occupation": 140
+  },
+  "ms_per_year": 3110.17621,
+  "owner_changes": 30,
+  "violations": 0,
+  "years": 10
+ },
+ "campaign_round_2": {
+  "campaign_ms": 33517.1486,
+  "checksum": "10045216349414284357",
+  "claims_records": 344,
+  "events": 247,
+  "events_by_kind": {
+   "cession": 30,
+   "control_returned": 19,
+   "liberation": 58,
+   "occupation": 140
+  },
+  "ms_per_year": 3351.71486,
+  "owner_changes": 30,
+  "violations": 0,
+  "years": 10
+ },
+ "cession_us_each": 1.8794,
+ "chronology_events": 20000,
+ "chronology_read_us_each": 1.0175,
+ "dynamic_shapes_all_ms": 3.5482,
+ "dynamic_states_found_ms": 1480.3982,
+ "dynamic_states_founded": 45,
+ "dynamic_year_events": 108,
+ "dynamic_year_ms": 3413.2442,
+ "dynamic_year_violations": 0,
+ "invariants_full_chronology_ms": 9.2536,
+ "invariants_violations": 0,
+ "occupation_us_each": 0.56105,
+ "scenario_enclaves": 2,
+ "scenario_exclaves": 57,
+ "shape_one_state_us_each": 195.0715,
+ "shapes_all_states_ms": 2.0333,
+ "shapes_states": 259,
+ "transfer_20_us_each": 17.397000000000002
+}

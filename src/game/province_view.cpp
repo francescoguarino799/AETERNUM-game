@@ -4,6 +4,8 @@
 #include <cstdio>
 
 #include "game/politics.hpp"
+#include "sim/date.hpp"
+#include "sim/territory.hpp"
 #include "world/seasonal_climate.hpp"
 
 namespace aeternum::game {
@@ -148,10 +150,42 @@ ProvinceView province_view(const ProvinceContext& ctx, std::uint32_t index) {
         if (st->population) v.territory.push_back({"nav.society", "Popolazione", thousands(*st->population)});
         if (!st->peoples.empty())
             v.territory.push_back({"nav.society", "Popoli", join(st->peoples), "senza uno Stato nel modello", "Popoli registrati dallo scenario che non formano uno Stato della partita."});
+        // ED-3.5: what it is now (derived), who claims it and why, how it came to be so.
+        if (s != nullptr) {
+            const sim::TerritorialStatus ts = sim::territorial_status(*s, p.id);
+            std::vector<std::string> flags;
+            if (ts.contested) flags.push_back("contesa");
+            if (ts.autonomous) flags.push_back("autonoma");
+            v.territory.push_back({"hud.wars", "Stato territoriale", ts.label, join(flags),
+                                   "Sovranità e controllo sono distinti: un'occupazione cambia chi la tiene, non a chi appartiene."});
+        }
         if (!st->claims.empty()) {
-            std::vector<std::string> names;
-            for (const std::string& t : st->claims) names.push_back(nation_name(c, t));
-            v.territory.push_back({"hud.wars", "Rivendicata da", join(names), "", "Stati che rivendicano la provincia secondo lo scenario."});
+            std::vector<std::string> names, origins;
+            for (const std::string& t : st->claims) {
+                names.push_back(nation_name(c, t));
+                if (s == nullptr) continue;
+                for (const sim::ClaimRecord* r : sim::claims_on(*s, p.id))
+                    if (r->tag == t)
+                        origins.push_back(nation_name(c, t) + ": " + sim::claim_origin_name(r->origin) + ", dal " + sim::format_iso(sim::from_serial(r->created)) +
+                                          (r->expires != 0 ? ", scade il " + sim::format_iso(sim::from_serial(r->expires)) : std::string()));
+            }
+            v.territory.push_back({"hud.wars", "Rivendicata da", join(names), origins.empty() ? std::string() : origins.front() + (origins.size() > 1 ? " (+" + std::to_string(origins.size() - 1) + ")" : ""),
+                                   origins.empty() ? std::string("Stati che rivendicano la provincia secondo lo scenario.") : join(origins)});
+        }
+        if (s != nullptr) {
+            const auto events = sim::territorial_events_of_province(*s, p.id, 4);
+            for (const sim::TerritorialEvent* e : events) {
+                std::string what;
+                for (const sim::TerritorialChange& ch : e->changes) {
+                    if (ch.province != p.id) continue;
+                    if (ch.owner_before != ch.owner_after) what = "da " + nation_name(c, ch.owner_before) + " a " + nation_name(c, ch.owner_after);
+                    else what = ch.controller_after.empty() ? "il titolare riprende il controllo" : "controllo a " + nation_name(c, ch.controller_after);
+                }
+                v.territory.push_back({"nav.journal", sim::format_iso(sim::from_serial(e->day)), sim::territorial_kind_name(e->kind) + ": " + what,
+                                       sim::territorial_category_name(e->category) + (e->treaty.empty() ? std::string() : " · " + e->treaty),
+                                       e->cause.empty() ? std::string("Mutamento territoriale registrato dalla simulazione.") : e->cause});
+            }
+            if (events.empty()) v.territory.push_back({"nav.journal", "Mutamenti territoriali", "nessuno in questa partita", "", "Nessun cambio di titolare o di controllo registrato.", true});
         }
         v.territory.push_back({"nav.journal", "Attribuzione", std::string(attribution_label(st->attribution)), std::string(confidence_label(st->confidence)),
                                st->notes.empty() ? std::string("Come lo scenario attribuisce la provincia al titolare, e con quale affidabilità.") : st->notes});

@@ -1,4 +1,8 @@
 #include "sim/diplomacy.hpp"
+
+#include "sim/strategy.hpp"
+#include "sim/state_formation.hpp"
+#include "sim/treaties.hpp"
 #include "sim/succession.hpp"
 #include "sim/war_goals.hpp"
 #include "sim/war_peace.hpp"
@@ -172,6 +176,55 @@ std::optional<DiplomacyRules> load_diplomacy_rules(const std::filesystem::path& 
         r.denounce_opinion = j.at("denounce").at("opinion").get<int>();
         r.proposal_days = j.at("proposals").at("days").get<int>();
         r.decline_opinion = j.at("proposals").at("decline_opinion").get<int>();
+        if (j.contains("treaties")) {  // ED-3.6
+            const json& t = j.at("treaties");
+            TreatyRules& q = r.treaties;
+            const json& tr = t.at("trust");
+            q.trust_min = tr.at("min").get<int>();
+            q.trust_max = tr.at("max").get<int>();
+            q.trust_violation = tr.at("violation").get<int>();
+            q.trust_broken = tr.at("broken").get<int>();
+            q.trust_kept = tr.at("kept").get<int>();
+            q.trust_honoured = tr.at("honoured").get<int>();
+            q.trust_refused = tr.at("refused").get<int>();
+            q.trust_decay_months = tr.at("decay_months").get<int>();
+            q.trust_opinion_permille = tr.at("opinion_permille").get<int>();
+            q.violation_opinion = t.at("violation_opinion").get<int>();
+            q.access_months = t.at("access").at("durations").get<std::vector<int>>();
+            q.access_accept_opinion = t.at("access").at("accept_opinion").get<int>();
+            q.recognition_accept_opinion = t.at("recognition_accept_opinion").get<int>();
+            const json& gu = t.at("guarantee");
+            q.guarantee_months = gu.at("months").get<int>();
+            q.guarantee_max = gu.at("max").get<int>();
+            q.guarantee_accept_opinion = gu.at("accept_opinion").get<int>();
+            q.guarantee_honour_permille = gu.at("honour_permille").get<int>();
+            const json& cl = t.at("claims");
+            q.claim_cession_years = cl.at("cession_years").get<int>();
+            q.claim_restoration_years = cl.at("restoration_years").get<int>();
+            q.claim_succession_years = cl.at("succession_years").get<int>();
+            q.cooldown_refused_months = t.at("cooldowns").at("refused_months").get<int>();
+            q.cooldown_broken_months = t.at("cooldowns").at("broken_months").get<int>();
+            q.rival_opinion = t.at("rival_opinion").get<int>();
+            const json& ta = t.at("ai");
+            q.ai_every_months = ta.at("evaluate_every_months").get<int>();
+            q.ai_guarantee_chance = ta.at("guarantee_chance").get<int>();
+            q.ai_access_chance = ta.at("access_chance").get<int>();
+            q.ai_trade_chance = ta.at("trade_chance").get<int>();
+            q.ai_guarantee_weak_permille = ta.at("guarantee_weak_permille").get<int>();
+            q.ai_guarantee_threat_permille = ta.at("guarantee_threat_permille").get<int>();
+            q.ai_break_alliance_opinion = ta.at("break_alliance_opinion").get<int>();
+            q.ai_break_alliance_trust = ta.at("break_alliance_trust").get<int>();
+            q.ai_alliance_min_years = ta.at("alliance_min_years").get<int>();
+            const json& co = t.at("continuity");
+            q.demand_adjacent_permille = co.at("demand_adjacent_permille").get<int>();
+            q.demand_enclave_permille = co.at("demand_enclave_permille").get<int>();
+            q.cost_core_permille = co.at("cost_core_permille").get<int>();
+            q.cost_exclave_permille = co.at("cost_exclave_permille").get<int>();
+            q.alliance_exclave_bonus = co.at("alliance_exclave_bonus").get<int>();
+            q.guarantee_enclave_bonus = co.at("guarantee_enclave_bonus").get<int>();
+            if (q.trust_min >= q.trust_max || q.ai_every_months < 1 || q.trust_decay_months < 1 || q.access_months.empty() || q.cost_exclave_permille >= 1000)
+                throw std::runtime_error("treaties: trust min < max, evaluate_every_months >= 1, decay_months >= 1, a duration of access, cost_exclave_permille < 1000");
+        }
     } catch (const std::exception& ex) {
         log.error("diplomacy.field", path.generic_string() + ": " + ex.what());
         return std::nullopt;
@@ -235,6 +288,10 @@ Opinion opinion_with(const GameState& s, const DiplomacyRules& r, const std::str
     }
     if (const auto e = s.opinion_events.find(key(from, to)); e != s.opinion_events.end() && e->second != 0)
         o.parts.push_back({"fatti della partita", e->second});
+    // ED-3.6: how far it trusts the other's word (sim/treaties.hpp).
+    if (const int t = trust(s, from, to) * r.treaties.trust_opinion_permille / 1000; t != 0) o.parts.push_back({"fiducia", t});
+    // ED-3.8: what it remembers of the other (wars fought, provinces lost, wars fought side by side; sim/strategy.hpp).
+    if (const int m = memory_opinion(s, from, to); m != 0) o.parts.push_back({"memoria storica", m});
     for (const OpinionPart& p : o.parts) o.total += p.value;
     o.total = std::clamp(o.total, r.opinion_min, r.opinion_max);
     std::stable_sort(o.parts.begin(), o.parts.end(), [](const OpinionPart& x, const OpinionPart& y) { return std::abs(x.value) > std::abs(y.value); });
@@ -307,8 +364,10 @@ int war_months(const GameState& s, const std::string& a, const std::string& b) {
 ActionResult can_propose_alliance(const GameState& s, const DiplomacyRules& r, const MovementGraph* g, const std::string& from, const std::string& to) {
     if (from.empty() || to.empty() || from == to) return {false, "serve un altro Stato"};
     if (!s.campaign.nation(to) || !alive(s, from) || !alive(s, to)) return {false, "entrambi gli Stati devono avere province"};
+    if (!recognizes(s, from, to) || !recognizes(s, to, from)) return {false, "uno dei due Stati non riconosce l'altro"};  // ED-3.3
     if (allied(s, from, to)) return {false, "già alleati"};
     if (at_war(s, from, to)) return {false, "i due Stati sono in guerra"};
+    if (cooling(s, "alliance", from, to) || cooling(s, "alliance", to, from)) return {false, "un'alleanza tra i due è stata rotta da poco"};  // ED-3.6
     if (static_cast<int>(allies_of(s, from).size()) >= r.alliance_max) return {false, "già " + std::to_string(r.alliance_max) + " alleanze: il massimo"};
     if (static_cast<int>(allies_of(s, to).size()) >= r.alliance_max) return {false, name_of(s, to) + " ha già il massimo di alleanze"};
     if (to == s.player) return {false, "lo Stato del giocatore risponde da sé (proposta nel suo pannello)"};
@@ -320,8 +379,7 @@ ActionResult can_propose_alliance(const GameState& s, const DiplomacyRules& r, c
 
 ActionResult propose_alliance(GameState& s, const DiplomacyRules& r, const MovementGraph* g, const std::string& from, const std::string& to, bool record) {
     if (auto check = can_propose_alliance(s, r, g, from, to); !check.ok) return check;
-    s.campaign.relations.push_back({"alliance", from, to, format_iso(s.date()), "game", "", "stretta durante la partita"});
-    s.changes.owners = true;  // access and borders of the map follow the relations
+    form_alliance(s, from, to, "stretta durante la partita");  // ED-3.6: the relation and its treaty
     log_as(s, from, "alliance", name_of(s, from) + " e " + name_of(s, to) + " stringono un'alleanza", record);
     remember(s, "alliance", from, to, "alleanza stretta", record);
     return {true, {}};
@@ -334,8 +392,15 @@ ActionResult can_break_alliance(const GameState& s, const std::string& from, con
 
 ActionResult break_alliance(GameState& s, const DiplomacyRules& r, const std::string& from, const std::string& to, bool record) {
     if (auto check = can_break_alliance(s, from, to); !check.ok) return check;
-    auto& rel = s.campaign.relations;
-    rel.erase(std::remove_if(rel.begin(), rel.end(), [&](const world::Relation& x) { return x.type == "alliance" && between(x, from, to); }), rel.end());
+    // ED-3.6: leaving an ally in the middle of a war is a violation of the alliance; otherwise it ends, terminated.
+    const auto ally_enemies = enemies_of(s, to);
+    if (!ally_enemies.empty()) {
+        if (const Treaty* t = treaty_in_force(s, "alliance", from, to))
+            (void)record_violation(s, r, t->id, "mutual_defence", from, to, "alleanza rotta mentre l'alleato è in guerra con " + name_of(s, ally_enemies.front()));
+    }
+    (void)end_alliance(s, from, to, "terminated", "rotta da " + name_of(s, from));
+    change_trust(s, r.treaties, to, from, r.treaties.trust_broken);
+    start_cooldown(s, "alliance", from, to, r.treaties.cooldown_broken_months);
     change_opinion(s, r, to, from, r.alliance_break_opinion + effects(s, r, to).betrayal);  // a loyal ruler does not forget
     s.changes.owners = true;
     log_as(s, from, "alliance_broken", name_of(s, from) + " rompe l'alleanza con " + name_of(s, to), record);
@@ -376,8 +441,7 @@ ActionResult declare_war_on(GameState& s, const DiplomacyRules& r, const Militar
     remember(s, "war", from, to, name_of(s, from) + " dichiara guerra", record);
     // A war ends a royal marriage between the two (a pact would have forbidden the war).
     if (treaty_between(s, "royal_marriage", from, to)) {
-        s.treaties.erase(std::remove_if(s.treaties.begin(), s.treaties.end(), [&](const Treaty& t) { return t.type == "royal_marriage" && ((t.a == from && t.b == to) || (t.a == to && t.b == from)); }),
-                         s.treaties.end());
+        if (const Treaty* t = treaty_in_force(s, "royal_marriage", from, to)) (void)end_treaty(s, t->id, "terminated", "sciolto dalla guerra");  // ED-3.6
         log_as(s, from, "marriage_ended", "la guerra scioglie il matrimonio dinastico tra " + name_of(s, from) + " e " + name_of(s, to), record);
         remember(s, "marriage_ended", from, to, "matrimonio sciolto dalla guerra", record);
     }
@@ -388,7 +452,13 @@ ActionResult declare_war_on(GameState& s, const DiplomacyRules& r, const Militar
     for (const CrownUnion& u : s.crown_unions)
         if (u.senior == to && u.kind == "personal" && std::find(defenders.begin(), defenders.end(), u.junior) == defenders.end()) defenders.push_back(u.junior);
     for (const std::string& ally : defenders) {
-        if (ally == from || allied(s, ally, from) || !can_declare_war(s, m, ally, from).ok) continue;
+        if (ally == from) continue;
+        if (allied(s, ally, from) || !can_declare_war(s, m, ally, from).ok) {
+            // ED-3.6: an ally prevented (bound to the attacker too, a truce, a pact) is recorded, not a violation.
+            if (!at_war(s, ally, from)) remember(s, "ally_prevented", ally, to, name_of(s, ally) + " non può entrare in guerra contro " + name_of(s, from), record);
+            continue;
+        }
+        change_trust(s, r.treaties, to, ally, r.treaties.trust_honoured);  // ED-3.6: an obligation honoured
         open_war_record(s, m, ally, from, "defend_ally", to);  // E4.5
         s.campaign.relations.push_back({"war", ally, from, date, "game", "", "in difesa di " + name_of(s, to)});
         change_opinion(s, r, ally, from, r.declaration_opinion / 2);
@@ -396,6 +466,7 @@ ActionResult declare_war_on(GameState& s, const DiplomacyRules& r, const Militar
         remember(s, "war", ally, from, name_of(s, ally) + " entra in guerra in difesa di " + name_of(s, to), record);
         if (!s.player.empty() && from == s.player) log_as(s, from, "war_declared_on", name_of(s, ally) + " entra in guerra contro di noi", record);
     }
+    (void)honour_guarantees(s, r, m, from, to, record);  // ED-3.6
     return {true, {}};
 }
 
@@ -417,7 +488,7 @@ ActionResult can_propose_peace(const GameState& s, const DiplomacyRules& r, cons
 ActionResult propose_peace(GameState& s, const DiplomacyRules& r, const std::string& from, const std::string& to, bool record) {
     if (auto check = can_propose_peace(s, r, from, to); !check.ok) return check;
     if (auto res = make_peace(s, from, to, record); !res.ok) return res;
-    s.truces.push_back({from, to, add_months(s, r.truce_months)});
+    (void)make_truce(s, from, to, add_months(s, r.truce_months), {}, "pace bianca");  // ED-3.6
     remember(s, "peace", from, to, "pace bianca, tregua di " + std::to_string(r.truce_months) + " mesi", record);
     return {true, {}};
 }
@@ -441,6 +512,9 @@ ActionResult basic_pair(const GameState& s, const std::string& from, const std::
     if (from.empty() || to.empty() || from == to || !s.campaign.nation(to)) return {false, "serve un altro Stato"};
     if (!alive(s, from) || !alive(s, to)) return {false, "entrambi gli Stati devono avere province"};
     if (at_war(s, from, to)) return {false, "i due Stati sono in guerra"};
+    // ED-3.3: no treaty with a state one does not recognise (or that does not recognise it).
+    if (!recognizes(s, from, to)) return {false, name_of(s, from) + " non riconosce " + name_of(s, to)};
+    if (!recognizes(s, to, from)) return {false, name_of(s, to) + " non riconosce " + name_of(s, from)};
     return {true, {}};
 }
 }  // namespace
@@ -458,14 +532,20 @@ ActionResult can_propose_pact(const GameState& s, const DiplomacyRules& r, const
 }
 
 namespace {
-void sign(GameState& s, const std::string& type, const std::string& a, const std::string& b, int until) {
-    s.treaties.push_back({s.next_treaty_id++, type, a, b, s.today, until});
+void sign(GameState& s, const std::string& type, const std::string& a, const std::string& b, int until, const std::string& cause) {
+    Treaty t;  // ED-3.6: through the registry, with its clauses and cause
+    t.type = type;
+    t.a = a;
+    t.b = b;
+    t.until = until;
+    t.cause = cause;
+    (void)sign_treaty(s, std::move(t));
 }
 }  // namespace
 
 ActionResult propose_pact(GameState& s, const DiplomacyRules& r, const MovementGraph* g, const std::string& from, const std::string& to, int months, bool record) {
     if (auto c = can_propose_pact(s, r, g, from, to, months); !c.ok) return c;
-    sign(s, "non_aggression", from, to, add_months(s, months));
+    sign(s, "non_aggression", from, to, add_months(s, months), "proposto da " + name_of(s, from));
     log_as(s, from, "pact", name_of(s, from) + " e " + name_of(s, to) + " firmano un patto di non aggressione per " + std::to_string(months / 12) + " anni", record);
     remember(s, "pact", from, to, "patto di non aggressione fino al " + format_it(from_serial(add_months(s, months))), record);
     return {true, {}};
@@ -478,9 +558,8 @@ ActionResult can_break_pact(const GameState& s, const std::string& from, const s
 
 ActionResult break_pact(GameState& s, const DiplomacyRules& r, const std::string& from, const std::string& to, bool record) {
     if (auto c = can_break_pact(s, from, to); !c.ok) return c;
-    s.treaties.erase(std::remove_if(s.treaties.begin(), s.treaties.end(),
-                                    [&](const Treaty& t) { return t.type == "non_aggression" && ((t.a == from && t.b == to) || (t.a == to && t.b == from)); }),
-                     s.treaties.end());
+    if (const Treaty* t = treaty_in_force(s, "non_aggression", from, to)) (void)end_treaty(s, t->id, "terminated", "rotto da " + name_of(s, from));  // ED-3.6
+    change_trust(s, r.treaties, to, from, r.treaties.trust_broken);
     if (auto c = s.countries.find(from); c != s.countries.end()) c->second.stability += r.pact_break_stability_permille;
     change_opinion(s, r, to, from, r.alliance_break_opinion + effects(s, r, to).betrayal);
     log_as(s, from, "pact_broken", name_of(s, from) + " rompe il patto di non aggressione con " + name_of(s, to), record);
@@ -503,7 +582,7 @@ ActionResult can_propose_marriage(const GameState& s, const DiplomacyRules& r, c
 
 ActionResult propose_marriage(GameState& s, const DiplomacyRules& r, const MovementGraph* g, const std::string& from, const std::string& to, bool record) {
     if (auto c = can_propose_marriage(s, r, g, from, to); !c.ok) return c;
-    sign(s, "royal_marriage", from, to, 0);
+    sign(s, "royal_marriage", from, to, 0, "proposto da " + name_of(s, from));
     log_as(s, from, "marriage", "matrimonio dinastico tra le case di " + name_of(s, from) + " e di " + name_of(s, to), record);
     remember(s, "marriage", from, to, "matrimonio dinastico", record);
     return {true, {}};
@@ -560,7 +639,7 @@ ActionResult can_declare_embargo(const GameState& s, const std::string& by, cons
 
 ActionResult declare_embargo(GameState& s, const std::string& by, const std::string& target, bool record) {
     if (auto c = can_declare_embargo(s, by, target); !c.ok) return c;
-    s.treaties.push_back({s.next_treaty_id++, "embargo", by, target, s.today, 0});
+    sign(s, "embargo", by, target, 0, "proclamato da " + name_of(s, by));  // ED-3.6
     log_as(s, by, "embargo", name_of(s, by) + " proclama un embargo commerciale contro " + name_of(s, target), record);
     remember(s, "embargo", by, target, name_of(s, by) + " proclama un embargo contro " + name_of(s, target), record);
     return {true, {}};
@@ -573,8 +652,7 @@ ActionResult can_lift_embargo(const GameState& s, const std::string& by, const s
 
 ActionResult lift_embargo(GameState& s, const std::string& by, const std::string& target, bool record) {
     if (auto c = can_lift_embargo(s, by, target); !c.ok) return c;
-    s.treaties.erase(std::remove_if(s.treaties.begin(), s.treaties.end(), [&](const Treaty& t) { return t.type == "embargo" && t.a == by && t.b == target; }),
-                     s.treaties.end());
+    if (const Treaty* t = embargo_by(s, by, target)) (void)end_treaty(s, t->id, "terminated", "revocato da " + name_of(s, by));  // ED-3.6
     log_as(s, by, "embargo_lifted", name_of(s, by) + " revoca l'embargo contro " + name_of(s, target), record);
     remember(s, "embargo_lifted", by, target, name_of(s, by) + " revoca l'embargo contro " + name_of(s, target), record);
     return {true, {}};
@@ -591,35 +669,51 @@ ActionResult answer_proposal(GameState& s, const DiplomacyRules& r, const Moveme
     if (!found) return {false, "proposta scaduta o già decisa"};
     const Proposal p = *found;
     s.proposals.erase(std::remove_if(s.proposals.begin(), s.proposals.end(), [&](const Proposal& x) { return x.id == id; }), s.proposals.end());
-    static const std::map<std::string, std::string> words = {{"alliance", "l'alleanza"}, {"peace", "la pace bianca"}, {"non_aggression", "il patto di non aggressione"}, {"royal_marriage", "il matrimonio dinastico"}};
+    static const std::map<std::string, std::string> words = {{"alliance", "l'alleanza"}, {"peace", "la pace bianca"}, {"non_aggression", "il patto di non aggressione"}, {"royal_marriage", "il matrimonio dinastico"},
+                                                                {"recognition", "il riconoscimento"}, {"military_access", "l'accesso militare"}, {"guarantee", "la garanzia d'indipendenza"}};
     const std::string what = words.count(p.kind) ? words.at(p.kind) : p.kind;
     if (!accept) {
         change_opinion(s, r, p.from, p.to, r.decline_opinion);
+        start_cooldown(s, p.kind, p.from, p.to, r.treaties.cooldown_refused_months);  // ED-3.6: not asked again at once
+        if (p.kind == "recognition") note_recognition(s, p.to, p.from, "refused", "richiesta rifiutata", "game");
         log_as(s, p.to, "proposal_declined", name_of(s, p.to) + " rifiuta " + what + " proposta da " + name_of(s, p.from), record);
         remember(s, "proposal_declined", p.to, p.from, "rifiutata: " + what, record);
         return {true, {}};
     }
     // Made now, with today's checks: the world may have changed since the proposal.
-    if (auto b = basic_pair(s, p.from, p.to); !b.ok && p.kind != "peace") return b;
+    if (auto b = basic_pair(s, p.from, p.to); !b.ok && p.kind != "peace" && p.kind != "recognition") return b;
     if (p.kind == "alliance") {
         if (allied(s, p.from, p.to)) return {false, "già alleati"};
         if (static_cast<int>(allies_of(s, p.from).size()) >= r.alliance_max || static_cast<int>(allies_of(s, p.to).size()) >= r.alliance_max)
             return {false, "una delle due parti ha già il massimo di alleanze"};
-        s.campaign.relations.push_back({"alliance", p.from, p.to, format_iso(s.date()), "game", "", "stretta durante la partita"});
-        s.changes.owners = true;
+        form_alliance(s, p.from, p.to, "proposta da " + name_of(s, p.from) + ", accettata");  // ED-3.6
         log_as(s, p.from, "alliance", name_of(s, p.from) + " e " + name_of(s, p.to) + " stringono un'alleanza", record);
     } else if (p.kind == "peace") {
         if (!at_war(s, p.from, p.to)) return {false, "i due Stati non sono più in guerra"};
         if (auto res = make_peace(s, p.from, p.to, record); !res.ok) return res;
-        s.truces.push_back({p.from, p.to, add_months(s, r.truce_months)});
+        (void)make_truce(s, p.from, p.to, add_months(s, r.truce_months), {}, "pace bianca proposta da " + name_of(s, p.from));  // ED-3.6
     } else if (p.kind == "non_aggression") {
         if (treaty_between(s, "non_aggression", p.from, p.to)) return {false, "c'è già un patto"};
-        sign(s, "non_aggression", p.from, p.to, add_months(s, r.pact_months.empty() ? 60 : r.pact_months.front()));
+        sign(s, "non_aggression", p.from, p.to, add_months(s, r.pact_months.empty() ? 60 : r.pact_months.front()), "proposto da " + name_of(s, p.from));
         log_as(s, p.from, "pact", name_of(s, p.from) + " e " + name_of(s, p.to) + " firmano un patto di non aggressione", record);
     } else if (p.kind == "royal_marriage") {
         if (treaty_between(s, "royal_marriage", p.from, p.to)) return {false, "c'è già un matrimonio"};
-        sign(s, "royal_marriage", p.from, p.to, 0);
+        sign(s, "royal_marriage", p.from, p.to, 0, "proposto da " + name_of(s, p.from));
         log_as(s, p.from, "marriage", "matrimonio dinastico tra le case di " + name_of(s, p.from) + " e di " + name_of(s, p.to), record);
+    } else if (p.kind == "recognition") {  // ED-3.6: from asks to be recognised by to
+        if (recognizes(s, p.to, p.from)) return {false, "già riconosciuto"};
+        if (!alive(s, p.from) || is_dissolved(s, p.from)) return {false, name_of(s, p.from) + " non esiste più"};
+        set_recognition(s, p.to, p.from, true, "richiesta accettata");
+        log_as(s, p.to, "recognition", name_of(s, p.to) + " riconosce " + name_of(s, p.from), record);
+    } else if (p.kind == "military_access") {  // from asks passage through to's lands
+        if (directed_treaty(s, "military_access", p.to, p.from)) return {false, "l'accesso è già in vigore"};
+        sign(s, "military_access", p.to, p.from, add_months(s, r.treaties.access_months.empty() ? 60 : r.treaties.access_months.front()), "chiesto da " + name_of(s, p.from));
+        s.changes.owners = true;
+        log_as(s, p.to, "access", name_of(s, p.to) + " concede l'accesso militare a " + name_of(s, p.from), record);
+    } else if (p.kind == "guarantee") {  // from offers to guarantee to
+        if (directed_treaty(s, "guarantee", p.from, p.to)) return {false, "la garanzia è già in vigore"};
+        sign(s, "guarantee", p.from, p.to, add_months(s, r.treaties.guarantee_months), "offerta da " + name_of(s, p.from));
+        log_as(s, p.from, "guarantee", name_of(s, p.from) + " garantisce l'indipendenza di " + name_of(s, p.to), record);
     } else {
         return {false, "proposta sconosciuta"};
     }
@@ -651,18 +745,16 @@ void install_diplomacy(Simulation& simulation, const DiplomacyRules& rules) {
         };
         for (const Truce& t : s.truces)
             if (t.until <= s.today) tell(t.a, t.b, "truce_ended", "finisce la tregua tra " + name_of(s, t.a) + " e " + name_of(s, t.b));
+        (void)expire_treaties(s);  // ED-3.6: every treaty, the peaces with their truces, to the archive
         s.truces.erase(std::remove_if(s.truces.begin(), s.truces.end(), [&](const Truce& t) { return t.until <= s.today; }), s.truces.end());
-        for (const Treaty& t : s.treaties)
-            if (t.until != 0 && t.until <= s.today) {
-                const std::string what = t.type == "trade_exemption" ? "l'esenzione dai dazi"
-                                         : t.type == "tariff_reduction" ? "la riduzione dei dazi"
-                                                                        : "il patto di non aggressione";
-                tell(t.a, t.b, t.type == "non_aggression" ? "pact_expired" : "trade_treaty_expired", "scade " + what + " tra " + name_of(s, t.a) + " e " + name_of(s, t.b));
-            }
-        s.treaties.erase(std::remove_if(s.treaties.begin(), s.treaties.end(), [&](const Treaty& t) { return t.until != 0 && t.until <= s.today; }), s.treaties.end());
+        std::vector<Proposal> lapsed;
         for (const Proposal& p : s.proposals)
-            if (p.expires <= s.today) tell(p.from, p.to, "proposal_expired", "la proposta di " + name_of(s, p.from) + " è scaduta senza risposta");
+            if (p.expires <= s.today) {
+                tell(p.from, p.to, "proposal_expired", "la proposta di " + name_of(s, p.from) + " è scaduta senza risposta");
+                lapsed.push_back(p);
+            }
         s.proposals.erase(std::remove_if(s.proposals.begin(), s.proposals.end(), [&](const Proposal& p) { return p.expires <= s.today; }), s.proposals.end());
+        for (const Proposal& p : lapsed) start_cooldown(s, p.kind, p.from, p.to, rules.treaties.cooldown_refused_months);
         // A state with no land left: its alliances, treaties and proposals end, explicitly.
         std::set<std::string> gone;
         for (const world::Nation& n : s.campaign.nations)
@@ -670,9 +762,11 @@ void install_diplomacy(Simulation& simulation, const DiplomacyRules& rules) {
         auto ended = [&](const std::string& a, const std::string& b) { return gone.count(a) || gone.count(b); };
         for (const world::Relation& rel : s.campaign.relations)
             if (rel.type == "alliance" && rel.status == "game" && ended(rel.a, rel.b)) tell(rel.a, rel.b, "alliance_broken", "l'alleanza tra " + name_of(s, rel.a) + " e " + name_of(s, rel.b) + " finisce: uno dei due non ha più territorio");
-        auto& rel = s.campaign.relations;
-        rel.erase(std::remove_if(rel.begin(), rel.end(), [&](const world::Relation& x) { return x.type == "alliance" && x.status == "game" && ended(x.a, x.b); }), rel.end());
-        s.treaties.erase(std::remove_if(s.treaties.begin(), s.treaties.end(), [&](const Treaty& t) { return ended(t.a, t.b); }), s.treaties.end());
+        std::vector<std::pair<std::string, std::string>> lost;
+        for (const world::Relation& x : s.campaign.relations)
+            if (x.type == "alliance" && x.status == "game" && ended(x.a, x.b)) lost.emplace_back(x.a, x.b);
+        for (const auto& [a, b] : lost) (void)end_alliance(s, a, b, "annulled", "senza territorio");  // ED-3.6
+        (void)end_treaties_where(s, [&](const Treaty& t) { return ended(t.a, t.b); }, "annulled", "senza territorio");
         s.proposals.erase(std::remove_if(s.proposals.begin(), s.proposals.end(), [&](const Proposal& p) { return ended(p.from, p.to); }), s.proposals.end());
     });
 }
@@ -701,6 +795,7 @@ std::map<std::string, std::set<std::string>> all_borders(const GameState& s, con
 void offer(GameState& s, const DiplomacyRules& r, const std::string& kind, const std::string& from, const std::string& to, Rng& rng) {
     for (const Proposal& p : s.proposals)
         if (p.kind == kind && p.from == from && p.to == to) return;
+    if (cooling(s, kind, from, to)) return;  // ED-3.6: refused or unanswered not long ago
     if (rng.range(0, 999) >= r.ai_player_offer_chance) return;
     if (kind == "royal_marriage" && (!monarchy(s, from) || !monarchy(s, to))) return;
     s.proposals.push_back({s.next_proposal_id++, kind, from, to, s.today, s.today + r.proposal_days});
@@ -749,6 +844,9 @@ void think(GameState& s, const DiplomacyRules& r, const MilitaryRules& m, const 
         // 2. Alliance: the friendliest neighbour (or neighbour's neighbour) that likes us back.
         const TraitEffects fx = effects(s, r, tag);
         if (static_cast<int>(allies_of(s, tag).size()) < r.alliance_max) {
+            const int relief = goal_alliance_relief(s, tag);
+            const StrategicPlan* plan = plan_of(s, tag);
+            const std::string threat = plan && relief > 0 ? plan->target : std::string();
             std::set<std::string> pool(near.begin(), near.end());
             for (const std::string& n : near)
                 for (const std::string& nn : near_of(n)) pool.insert(nn);
@@ -757,10 +855,15 @@ void think(GameState& s, const DiplomacyRules& r, const MilitaryRules& m, const 
             int best_score = 0;
             for (const std::string& c : pool) {
                 if (allied(s, tag, c)) continue;
+                if (cooling(s, "alliance", tag, c) || cooling(s, "alliance", c, tag)) continue;  // ED-3.6: broken or refused not long ago
                 const int mine = view(tag, c), theirs = view(c, tag);
-                if (mine < r.ai_alliance_min_opinion || theirs < r.ai_alliance_min_opinion) continue;
-                if (mine + theirs > best_score) {
-                    best_score = mine + theirs;
+                // ED-3.8: a state that fears for its survival or contains a rival accepts a partner it likes less.
+                if (mine < r.ai_alliance_min_opinion - relief || theirs < r.ai_alliance_min_opinion) continue;
+                // ED-3.6: a partner next to one of its exclaves is worth more (territorial continuity).
+                // ED-3.8: and one that also dislikes the threat of its goal (a common enemy).
+                const int score = mine + theirs + (guards_exclave(s, tag, c) ? r.treaties.alliance_exclave_bonus : 0) + (threat.empty() || c == threat ? 0 : goal_partner_bonus(s, tag, c, view(c, threat)));
+                if (score > best_score) {
+                    best_score = score;
                     best = c;
                 }
             }
@@ -869,7 +972,7 @@ void think(GameState& s, const DiplomacyRules& r, const MilitaryRules& m, const 
                 continue;
             }
             // E4.5.2: a marriage and a throne with no heir: a claim the AI sees, whatever else it thinks of that court.
-            if (m.war.refining() && s.countries.at(tag).stability >= 0 && men_of(s, tag) > 0)
+            if (m.war.refining() && s.countries.at(tag).stability >= 0 && men_of(s, tag) > 0 && goal_allows_offensive_war(s, tag))
                 for (const std::string& n : near) {
                     const auto court = s.courts.find(n);
                     if (!treaty_between(s, "royal_marriage", tag, n) || court == s.courts.end() || court->second.heir != 0 || court->second.ruler == 0) continue;
@@ -908,9 +1011,20 @@ void think(GameState& s, const DiplomacyRules& r, const MilitaryRules& m, const 
             if (s.telemetry) s.telemetry->note(s, tag, "war", "declare", "rejected", "own_crisis", {}, {{"crisis_level", own->second.crisis.level}, {"max", r.war_max_own_crisis}});
             continue;
         }
+        // ED-3.8: a state whose goal is to consolidate, survive or rebuild begins no war of its own choosing.
+        if (!goal_allows_offensive_war(s, tag)) {
+            const StrategicPlan* plan = plan_of(s, tag);
+            ++s.ai_diagnostics["war_gate:goal_" + plan->goal];
+            if (s.telemetry) s.telemetry->note(s, tag, "war", "declare", "rejected", "goal_" + plan->goal, plan->target, {{"goal_score", plan->score}});
+            continue;
+        }
         const long long mine = std::max(1000, men_of(s, tag)) * (1000 - internal_weakness(s, r, tag)) / 1000;
         std::string target;
         long long weakest = 0;
+        // ED-3.8: the target of a recovery comes first when it is eligible; among the others a remembered enemy looks
+        // weaker (the choice only: whether the war can be borne is still judged on the real forces).
+        const StrategicPlan* plan = plan_of(s, tag);
+        bool goal_target = false;
         for (const std::string& n : near) {
             ++s.ai_diagnostics["war_gate:neighbours_seen"];
             if (const ActionResult can = can_declare_war(s, m, tag, n); !can.ok) {
@@ -948,24 +1062,37 @@ void think(GameState& s, const DiplomacyRules& r, const MilitaryRules& m, const 
                 if (s.telemetry) s.telemetry->note(s, tag, "war", "target", "rejected", "cannot_prosecute", n);
                 continue;
             }
-            if (s.telemetry) s.telemetry->note(s, tag, "war", "target", "selected", "eligible", n, {{"mine", mine}, {"theirs", theirs}});
-            if (target.empty() || theirs < weakest) {
+            const int grudge = grievance_discount(s, tag, n);
+            if (s.telemetry) s.telemetry->note(s, tag, "war", "target", "selected", "eligible", n, {{"mine", mine}, {"theirs", theirs}, {"grievance_permille", grudge}});
+            if (goal_target) continue;
+            if (plan && plan->goal == "recover" && plan->target == n) {
+                goal_target = true;
                 weakest = theirs;
                 target = n;
+                ++s.ai_diagnostics["war_gate:goal_target_eligible"];
+                continue;
+            }
+            const long long seen = theirs * (1000 - grudge) / 1000;
+            if (target.empty() || seen < weakest) {
+                weakest = seen;
+                target = n;
+                if (grudge > 0) ++s.ai_diagnostics["war_gate:remembered_enemy_ranked"];
             }
         }
         if (!target.empty()) ++s.ai_diagnostics["war_gate:had_a_target"];
-        const bool drawn = !target.empty() && rng.range(0, 999) < r.ai_war_chance + fx.war_chance;  // the draw only with a target, as before
+        const int chance = r.ai_war_chance + fx.war_chance + (target.empty() ? 0 : goal_war_chance(s, tag, target));
+        const bool drawn = !target.empty() && rng.range(0, 999) < chance;  // the draw only with a target, as before
         if (drawn) {
             const ActionResult declared = declare_war_on(s, r, m, tag, target);
             if (declared.ok) ++s.ai_diagnostics["war_gate:declared"];
+            if (declared.ok && goal_target) ++s.ai_diagnostics["war_gate:declared_for_goal_recover"];
             if (s.telemetry) {
-                if (declared.ok) s.telemetry->event(s, tag, "war", "declare", "executed", "weakest_eligible_neighbour", target, {{"mine", mine}, {"theirs", weakest}});
+                if (declared.ok) s.telemetry->event(s, tag, "war", "declare", "executed", goal_target ? "goal_recover" : "weakest_eligible_neighbour", target, {{"mine", mine}, {"theirs", weakest}, {"chance_permille", chance}});
                 else s.telemetry->note(s, tag, "war", "declare", "failed", "declaration_refused", target);
             }
         } else if (s.telemetry) {
             if (target.empty()) s.telemetry->note(s, tag, "war", "declare", "rejected", "no_eligible_target", {}, {{"neighbours", static_cast<std::int64_t>(near.size())}});
-            else s.telemetry->note(s, tag, "war", "declare", "deferred", "chance_not_drawn", target, {{"chance_permille", r.ai_war_chance + fx.war_chance}});
+            else s.telemetry->note(s, tag, "war", "declare", "deferred", "chance_not_drawn", target, {{"chance_permille", chance}});
         }
     }
 }
@@ -979,6 +1106,8 @@ int internal_weakness(const GameState& s, const DiplomacyRules& r, const std::st
     int w = r.crisis_weakness.size() == 4 ? r.crisis_weakness[static_cast<std::size_t>(level)] : 0;
     if (p->second.revolution.active && p->second.revolution.civil_war) w = std::max(w, r.civil_war_weakness);
     if (const auto contest = s.contests.find(tag); contest != s.contests.end() && contest->second.civil_war) w = std::max(w, r.civil_war_weakness);  // E4.5.1
+    for (const auto& [id, cw] : s.civil_wars)  // ED-3.2: a civil war of the rebellion system weakens the state as much
+        if (cw.state == tag && cw.status != "ended") w = std::max(w, r.civil_war_weakness);
     return std::clamp(w, 0, 900);
 }
 
